@@ -23,12 +23,12 @@ On the device: files `1.wav`–`4.wav` in `fx-mic-disk/`. Readable copies are in
 
 | Slot | File | Duration | Size | Peak / RMS | Mode |
 |---|---|---|---|---|---|
-| 1 | `1.wav` = `1-digital-glitch.wav` | 0.750 s | 48,044 B | −2.0 / −10.4 dBFS | oneshot |
+| 1 | `1.wav` = `1-digital-glitch.wav` | 0.750 s | 48,044 B | −2.0 / −12.5 dBFS | oneshot |
 | 2 | `2.wav` = `2-reverse-impact.wav` | 1.738 s | 111,264 B | −1.0 / −21.3 dBFS | oneshot |
 | 3 | `3.wav` = `3-sub-drop.wav` | 1.500 s | 96,044 B | −1.0 / −9.1 dBFS | oneshot |
 | 4 | `4.wav` = `4-noise-sweep.wav` | 2.599 s | 166,396 B | −2.0 / −20.3 dBFS | oneshot |
 
-1. **Digital Glitch.** Six 16th-note slices at **120 BPM**: crushed square, a decimated blip, a noise tick, a buffer-repeat stutter, a 2-bit tone, and a crushed up-chirp. *Use:* fills, ends of phrases, rhythmic punctuation.
+1. **Digital Glitch.** One crunchy electronic hit: a metallic FM zap that dives from about 1.2 kHz into a low growl, with a square sub-octave underneath. It's crushed to 5-bit at 6.4 kHz and hard-driven, so it's gritty from start to finish. *Use:* accents, stabs, fills, phrase endings.
 2. **Reverse Impact.** A synthetic hit through a generated hall tail, reversed so it swells into a hard stop. *Use:* time the stop to land on the downbeat for transitions and drops.
 3. **Sub Drop.** A clean sine dropping 120 → 32 Hz with a small 2nd harmonic, so it's still audible on small speakers. *Use:* the moment after a build. Needs a system with real low end to be felt.
 4. **Noise Sweep.** White noise through a band-pass rising exponentially from 200 Hz to 9 kHz, with a swelling level. *Use:* risers and build-ups. It pairs with Sub Drop.
