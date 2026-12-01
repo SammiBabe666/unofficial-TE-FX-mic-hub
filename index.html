@@ -96,7 +96,8 @@ footer{font:12px/1.8 var(--mono);color:var(--mute);padding:40px 0 60px}
 img,video,svg,iframe{max-width:100%}
 pre{max-width:100%;overflow-x:auto}
 td,th,dd,dt,p,li,h1,h2,h3,h4,.sdesc,.sname,.desc{overflow-wrap:break-word}
-td{overflow-wrap:anywhere}
+td{overflow-wrap:break-word}
+td:first-child{word-break:keep-all;overflow-wrap:normal;hyphens:none}
 .hero>*,.two>*,.controls>*,.grid4>*,.presets>*,.colls>*,.vids>*,.splay>*,.phead>div,.sinfo,.preset,.pcard,.coll{min-width:0}
 .stats{flex-wrap:wrap;row-gap:14px}
 .cta{flex-wrap:wrap}
@@ -126,6 +127,12 @@ td{overflow-wrap:anywhere}
  .steps li{padding:12px 12px 12px 48px}
  .steps li::before{left:12px}
  .meta{flex-wrap:wrap;gap:8px 14px}
+ table.facts,table.facts tbody,table.facts tr,table.facts td{display:block;width:100%}
+ table.facts tr{padding:12px 14px;border-bottom:1px solid #ecece8}
+ table.facts tr:last-child{border-bottom:0}
+ table.facts td{padding:0;border:0}
+ table.facts td:first-child{font:11px var(--mono);color:var(--mute);margin-bottom:3px;white-space:nowrap}
+ table.facts td:first-child b{font-weight:400}
 }
 html{overflow-x:clip}
 </style></head><body>
