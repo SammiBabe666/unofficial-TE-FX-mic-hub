@@ -1,0 +1,59 @@
+{
+  "pos": 2,
+  "name": "RUST CATHEDRAL",
+  "comment": "Steel-girder slapback into a long spring-coloured reverb. Handle stretches the decay, shake floods the reverb, slow LFO creaks the metal shimmer.",
+  "list": [
+    {
+      "effect": "SAMPLE"
+    },
+    {
+      "effect": "HIGHPASS",
+      "cutoff": 0.05
+    },
+    {
+      "effect": "RING",
+      "frequency": 2600.0,
+      "mix": 0.08
+    },
+    {
+      "effect": "DELAY",
+      "time": 0.32,
+      "echo": 0.3,
+      "lowpass-cutoff": 0.4,
+      "highpass-cutoff": 0.2,
+      "wet-level": 0.22,
+      "dry-level": 1.0,
+      "cross-feed": 0.4,
+      "balance": 0.5
+    },
+    {
+      "effect": "REVERB",
+      "time": 0.6,
+      "wet-level": 0.4,
+      "dry-level": 0.85,
+      "spring-mix": 0.55,
+      "highpass-cutoff": 0.15
+    }
+  ],
+  "handle": {
+    "row": 4,
+    "param": "time",
+    "depth": 0.38
+  },
+  "shake": {
+    "row": 4,
+    "param": "wet-level",
+    "depth": 0.6
+  },
+  "lfo": {
+    "row": 2,
+    "param": "frequency",
+    "depth": 60.0,
+    "shape": "sine",
+    "speed": 0.15,
+    "phase": 0
+  },
+  "trigger": {
+    "row": 0
+  }
+}

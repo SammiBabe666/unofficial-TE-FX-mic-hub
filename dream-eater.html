@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>dream eater · Nola Drift fx‑mic hub</title>
+<meta name="description" content="DREAM EATER for the FX-MIC: Lucid Dreams and The Dream Is Watching. 8 effects, 8 original samples, previews, downloads and full documentation. Unofficial.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23ff5a1f'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#f2f2ef;--paper:#fff;--ink:#111;--mute:#77776f;--line:#d7d7d2;--o:#ff5a1f;--mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;--sans:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}code{font-family:var(--mono)}
+.top{position:sticky;top:0;z-index:5;background:rgba(242,242,239,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:18px;padding:12px 28px;font:12px var(--mono);text-transform:lowercase}
+.top .logo{font-weight:700;letter-spacing:.02em;text-decoration:none;display:flex;align-items:center;gap:8px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--o);display:inline-block}
+.top nav{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap}.top nav a{text-decoration:none;color:var(--mute)}.top nav a:hover{color:var(--ink)}
+.dl{white-space:nowrap;background:var(--ink);color:#fff!important;padding:7px 12px;border-radius:999px;text-decoration:none}
+.wrap{display:grid;grid-template-columns:220px minmax(0,1fr);gap:48px;max-width:1240px;margin:0 auto;padding:0 28px}
+aside{position:sticky;top:70px;align-self:start;padding:36px 0;font:12px/2 var(--mono)}
+aside a{display:block;text-decoration:none;color:var(--mute)}aside a:hover{color:var(--ink)}
+aside .h{color:var(--ink);margin-top:14px}aside .n{display:inline-block;width:26px;color:var(--o)}
+main{padding:36px 0 80px;min-width:0}
+.hero{display:grid;grid-template-columns:1fr 220px;gap:40px;align-items:center;padding:30px 0 50px;border-bottom:1px solid var(--line)}
+.eyebrow{font:12px var(--mono);color:var(--mute);text-transform:lowercase;letter-spacing:.02em}
+h1{font-size:64px;line-height:.98;letter-spacing:-.035em;font-weight:600;margin:14px 0 18px;text-transform:lowercase}
+h1 em{font-style:normal;color:var(--o)}
+h2{font-size:40px;letter-spacing:-.03em;font-weight:600;margin:4px 0 10px;text-transform:lowercase;line-height:1.05}
+h3{font-size:21px;letter-spacing:-.015em;font-weight:600;margin:0}
+h4{font:12px var(--mono);color:var(--mute);margin:30px 0 10px;text-transform:lowercase}
+.lead{font-size:18px;max-width:640px;color:#333;margin:0 0 14px}
+.stats{display:flex;gap:28px;margin:26px 0;font:13px var(--mono)}.stats b{display:block;font:600 34px var(--sans);letter-spacing:-.03em}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.button{font:13px var(--mono);text-decoration:none;padding:12px 18px;border-radius:999px;border:1px solid var(--ink)}
+.button.primary{background:var(--o);border-color:var(--o);color:#fff}
+.note{font:12px var(--mono);color:var(--mute);margin-top:18px}
+.device{width:100%;max-width:220px}
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+.secnum{font:12px var(--mono);color:var(--o)}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+.pcard{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.pcard:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(0,0,0,.06)}
+.pglyph{width:38px;height:38px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:18px}
+.pglyph.big{width:64px;height:64px;font-size:30px;flex:none}
+.pnum{font:11px var(--mono);color:var(--mute);margin-top:14px}.ptitle{font-weight:600;font-size:18px;letter-spacing:-.01em;line-height:1.2}
+.proom{font:11px var(--mono);color:var(--o);margin:2px 0 10px}
+.pcard ul{list-style:none;padding:0;margin:0;font:12px/1.9 var(--mono);color:#444}.pcard li span{color:var(--mute);margin-right:8px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:20px 0;display:grid;gap:10px}
+.steps li{counter-increment:s;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px 14px 56px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:16px;top:13px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font:12px/26px var(--mono);text-align:center}
+.files{font:13px var(--mono);background:#e8e8e4;border-radius:8px;padding:2px 8px}
+.callout{border-left:3px solid var(--o);background:var(--paper);padding:12px 16px;border-radius:0 10px 10px 0;margin:14px 0;font-size:14px}
+.controls{display:grid;grid-template-columns:200px 1fr;gap:36px;align-items:start;margin-top:22px}
+table{width:100%;border-collapse:collapse;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14px}
+th{font:11px var(--mono);color:var(--mute);text-align:left;font-weight:400;padding:10px 14px;border-bottom:1px solid var(--line);text-transform:lowercase}
+td{padding:10px 14px;border-bottom:1px solid #ecece8;vertical-align:top}tr:last-child td{border-bottom:0}
+td.k{font-family:var(--mono);color:var(--o)}.tablewrap{overflow-x:auto}
+.btn{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+.btn.orange{background:var(--o)}.btn.white{background:#fff;border:1.5px solid #999}.btn.grey{background:#8c8c88}
+.phead{display:flex;gap:22px;align-items:flex-start}.meta{font:12px var(--mono);color:var(--mute);display:flex;gap:18px}
+.presets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.preset{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column}
+.preset header{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.slot{font:12px var(--mono);border:1px solid var(--line);border-radius:999px;padding:3px 10px 3px 8px}
+.desc{color:#333;margin:4px 0 12px;font-size:14px}
+.chain{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-bottom:12px}
+.chip{font:11px var(--mono);background:var(--ink);color:#fff;border-radius:6px;padding:3px 7px}.arr{color:var(--mute);font-size:11px}
+dl{display:grid;grid-template-columns:82px 1fr;gap:6px 10px;margin:0 0 14px;font-size:14px}
+dt{font:11px/1.9 var(--mono);color:var(--mute)}dd{margin:0}dd code{display:block;font-size:11px;color:var(--o);margin-top:1px}.mute{color:var(--mute)}
+.sound{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border-radius:12px;padding:12px;margin-top:auto}
+.play{flex:none;width:42px;height:42px;border-radius:50%;border:0;background:var(--o);cursor:pointer;display:grid;place-items:center}
+.play .tri{width:0;height:0;border-left:12px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
+.play.on .tri{width:12px;height:12px;border:0;background:#fff;margin:0}
+.sinfo{flex:1;min-width:0}.sname{font:12px var(--mono)}.mode{color:var(--mute);margin-left:8px}
+.sdesc{font-size:13px;color:#444;margin-top:3px}.bar{height:3px;background:var(--line);border-radius:3px;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--o)}
+details{margin-top:10px;font:12px var(--mono)}summary{cursor:pointer;color:var(--mute)}
+table.mini{margin-top:8px;font:12px var(--mono)}table.mini td,table.mini th{padding:6px 10px}
+.once{font:10px var(--mono);background:var(--o);color:#fff;border-radius:4px;padding:1px 5px;margin-left:4px}
+pre{background:var(--ink);color:#eee;border-radius:12px;padding:16px;overflow-x:auto;font:12.5px/1.6 var(--mono)}pre .c{color:#8a8a84}pre .o{color:var(--o)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.faq dt{font:600 15px var(--sans);color:var(--ink);margin-top:14px}.faq{display:block}.faq dd{color:#333;font-size:14px}
+footer{font:12px/1.8 var(--mono);color:var(--mute);padding:40px 0 60px}
+@media(max-width:980px){.wrap{grid-template-columns:1fr}aside{display:none}.grid4{grid-template-columns:repeat(2,1fr)}.presets,.two{grid-template-columns:1fr}h1{font-size:44px}.hero{grid-template-columns:1fr}.hero .device{display:none}.controls{grid-template-columns:1fr}.controls .device{display:none}.top nav a:not(.dl){display:none}}
+@media(max-width:560px){.grid4{grid-template-columns:1fr}.top{padding:12px 18px}.wrap{padding:0 18px}h1{font-size:40px}h2{font-size:32px}dl{grid-template-columns:70px 1fr}}
+</style><style>
+.colls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:26px}
+.coll{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column}
+.coll h2{font-size:30px;margin:16px 0 2px}.cline{font:13px var(--mono);color:var(--o);margin:0 0 10px}
+.ctop{display:flex;align-items:center;justify-content:space-between}.ctop .proom{margin:0}
+.stats.small{margin:12px 0}.stats.small b{font-size:26px}
+.plist{list-style:none;padding:0;margin:0 0 10px;font:12px/1.9 var(--mono);color:#444}.plist li::before{content:"— ";color:var(--mute)}
+.snd{font:11px var(--mono);color:var(--mute);margin:0 0 12px}
+.prevs{display:grid;gap:8px;margin-bottom:16px}.prevs .play{width:34px;height:34px}.prevs .play .tri{border-left-width:10px;border-top-width:6px;border-bottom-width:6px}
+.coll .cta{margin-top:auto;align-items:center}.coll .button{padding:10px 14px;font-size:12px}.link{font:12px var(--mono);color:var(--mute)}
+.wrap.single{grid-template-columns:minmax(0,1fr);max-width:1180px}
+.cmp td:not(:first-child){text-align:center}
+@media(max-width:980px){.colls{grid-template-columns:1fr}}
+</style><style>.coffee{white-space:nowrap;background:#ffdd00;color:#111!important;padding:7px 12px;border-radius:999px;text-decoration:none}.support{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin:40px 0 0}.support p{margin:0;font-size:15px;max-width:620px}.support .button{background:#ffdd00;border-color:#ffdd00;color:#111}@media(max-width:980px){.top nav a.coffee{display:inline-block}}@media(max-width:560px){.ctext{display:none}.top nav{flex-wrap:nowrap;gap:8px}}</style><style>.nd{text-transform:none}</style><style id="mobilefix">
+img,video,svg,iframe{max-width:100%}
+pre{max-width:100%;overflow-x:auto}
+td,th,dd,dt,p,li,h1,h2,h3,h4,.sdesc,.sname,.desc{overflow-wrap:break-word}
+td{overflow-wrap:break-word}
+td:first-child{word-break:keep-all;overflow-wrap:normal;hyphens:none}
+.hero>*,.two>*,.controls>*,.grid4>*,.presets>*,.colls>*,.vids>*,.splay>*,.phead>div,.sinfo,.preset,.pcard,.coll{min-width:0}
+.stats{flex-wrap:wrap;row-gap:14px}
+.cta{flex-wrap:wrap}
+.chain{min-width:0}
+@media(max-width:980px){
+ .wrap,.hero,.two,.controls,.presets,.colls,.vids,.vids.one,.splay{grid-template-columns:minmax(0,1fr)!important}
+ .tablewrap,table{max-width:100%}
+ table{display:block;overflow-x:auto}
+ table tbody{display:table;width:100%}
+}
+@media(max-width:560px){
+ .grid4{grid-template-columns:minmax(0,1fr)!important}
+ .top{gap:10px;padding:10px 14px}
+ .top .logo{min-width:0;font-size:11px;display:block;line-height:1.35}
+ .top .logo .dot{margin-right:6px;vertical-align:0}
+ .top nav{gap:6px;margin-left:auto}
+ .dl,.coffee{padding:6px 10px!important}
+ .wrap{padding:0 14px}
+ h1{font-size:36px}
+ h2{font-size:28px}
+ .stats{gap:12px 22px}
+ .stats b{font-size:28px}
+ .phead{flex-direction:column;gap:12px}
+ .pglyph.big{width:48px;height:48px;font-size:22px}
+ dl{grid-template-columns:64px minmax(0,1fr)}
+ .preset,.coll{padding:16px}
+ .steps li{padding:12px 12px 12px 48px}
+ .steps li::before{left:12px}
+ .meta{flex-wrap:wrap;gap:8px 14px}
+ table.facts,table.facts tbody,table.facts tr,table.facts td{display:block;width:100%}
+ table.facts tr{padding:12px 14px;border-bottom:1px solid #ecece8}
+ table.facts tr:last-child{border-bottom:0}
+ table.facts td{padding:0;border:0}
+ table.facts td:first-child{font:11px var(--mono);color:var(--mute);margin-bottom:3px;white-space:nowrap}
+ table.facts td:first-child b{font-weight:400}
+}
+html{overflow-x:clip}
+</style><style id="aboutcss">
+.about{display:grid;grid-template-columns:280px minmax(0,1fr);gap:36px;align-items:start;margin-top:22px}
+.aphoto{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:10px;position:sticky;top:80px}
+.aphoto img{display:block;width:100%;height:auto;border-radius:12px}
+.atext{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:26px 28px}
+.atext p{font-size:16px;line-height:1.7;color:#222;margin:0 0 16px;max-width:720px}.atext p:last-child{margin:0}
+
+@media(max-width:780px){.about{grid-template-columns:minmax(0,1fr);gap:16px}.aphoto{position:static;max-width:340px}.atext{padding:20px}}
+</style><style id="brandcss">.brand{display:block;width:min(360px,75%);height:auto;margin:40px auto 6px}.brandfoot{padding:40px 0 10px}.brandfoot img{display:block;width:180px;height:auto;opacity:.92;margin:0 auto}footer{text-align:center}@media(max-width:560px){.brand{width:min(260px,78%);margin:28px auto 0}.brandfoot img{width:150px}}</style><style id="listencss">.stream{display:flex;gap:14px;flex-wrap:wrap;margin-top:22px}
+.sbtn{display:flex;align-items:center;gap:14px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:12px 26px 12px 14px;text-decoration:none;transition:transform .15s,box-shadow .15s;min-width:220px}
+.sbtn:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(0,0,0,.07)}
+.sbtn img{width:34px;height:34px;flex:none}.sbtn span{display:flex;flex-direction:column;font:600 18px/1.15 var(--sans);letter-spacing:-.01em}
+.sbtn small{font:11px var(--mono);color:var(--mute);font-weight:400;letter-spacing:0}
+@media(max-width:560px){.stream{flex-direction:column}.sbtn{min-width:0}}.player{margin-top:22px;max-width:760px;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:10px}.player iframe{display:block;border:0;border-radius:12px;width:100%;height:352px}.player.yt iframe{height:auto;aspect-ratio:16/9}.hero{grid-template-columns:1fr 290px}.hero .device{max-width:290px;width:100%;justify-self:center}</style><style id="dream-eater">
+.pack{scroll-margin-top:70px}
+.packhead{border-radius:18px;padding:26px 26px 22px;margin-bottom:6px;position:relative;overflow:hidden}
+.tag{font:11px var(--mono);color:var(--o);margin-left:auto}
+.preset h3{margin:0 0 2px;text-transform:lowercase}
+.preset{scroll-margin-top:80px}
+.samples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:6px}
+.smp{margin:0;background:var(--paper);border:1px solid var(--line);scroll-margin-top:80px}
+.spec{font:11px var(--mono);color:var(--mute);margin-top:8px}.spec a{color:var(--o);margin-left:6px;white-space:nowrap}
+.ovw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}
+.ovw .card{border-radius:18px;padding:22px;text-decoration:none;display:block}
+.ovw .count{font:12px var(--mono);opacity:.75}
+.docs h3{margin-top:30px}.docs p,.docs li{font-size:14.5px;max-width:760px}
+.docs ul{padding-left:20px}.docs li{margin:4px 0}
+.fileslist td:last-child{white-space:nowrap}.fileslist a{color:var(--o)}
+@media(max-width:980px){.samples,.ovw{grid-template-columns:minmax(0,1fr)!important}}
+@media(max-width:560px){.packhead{padding:20px 16px 18px}.tag{display:none}}
+
+body{--o:#7d55c7}.btn.orange{background:#ff5a1f!important}
+.ld{--o:#7d55c7}.dw{--o:#4f46b8}
+.ld .packhead{background:linear-gradient(135deg,#efe7ff 0%,#fbe6f1 50%,#e2f0ff 100%);border:1px solid #ddd0f3}
+.ld .packhead::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 20%,rgba(255,255,255,.9),transparent 30%);pointer-events:none}
+.ld .packhead>*{position:relative;z-index:1}
+.ld .packhead .lead{color:#4b3d63}.ld .pglyph{background:#fff;color:#7d55c7;box-shadow:0 0 22px rgba(125,85,199,.35)}
+.ld .chip{background:#efe7ff;color:#5b3aa0}.ld .preset{border-top:3px solid #c3a8f0}
+.dw .packhead{background:#120f26 radial-gradient(70% 90% at 80% 10%,rgba(99,86,214,.45),transparent 65%);color:#e8e6fb;border:1px solid #000}
+.dw .packhead .eyebrow,.dw .packhead .note{color:#a49fd0}.dw .packhead .lead{color:#d1cdef}.dw .packhead .cline{color:#a89cff}
+.dw .packhead .button:not(.primary){border-color:#e8e6fb;color:#e8e6fb}
+.dw .pglyph{background:#e8e6fb;color:#120f26;box-shadow:0 0 26px rgba(168,156,255,.55)}
+.dw .chip{background:#120f26;color:#a89cff}.dw .preset{border-top:3px solid #4f46b8}
+.ovw .ld.card{background:linear-gradient(135deg,#efe7ff,#fbe6f1 55%,#e2f0ff);border:1px solid #ddd0f3}
+.ovw .dw.card{background:#120f26 radial-gradient(70% 90% at 80% 10%,rgba(99,86,214,.45),transparent 65%);color:#e8e6fb}
+.ovw .ld .cat,.ovw .ld li::before{color:#7d55c7}.ovw .dw .cat,.ovw .dw li::before{color:#a89cff}
+.art{width:100%;max-width:290px;justify-self:center;border-radius:18px;display:block}
+</style></head><body>
+<div class="top"><a class="logo" href="./"><span class="dot"></span><span class="nd">Nola Drift</span> · fx‑mic hub</a>
+<nav><a href="./">← all collections</a><a href="#lucid-dreams">lucid dreams</a><a href="#the-dream-is-watching">the dream is watching</a><a href="#docs">docs</a><a class="dl" href="dream-eater/DREAM_EATER_COLLECTION.zip?v=a9b50bb0" data-goatcounter-click="download-dream-eater" data-goatcounter-title="Download: Dream Eater">download ↓</a><a class="coffee" href="https://buymeacoffee.com/sammibabe666" target="_blank" rel="noopener" aria-label="buy me a coffee" data-goatcounter-click="buy-me-a-coffee" data-goatcounter-title="Buy me a coffee">☕<span class="ctext"> buy me a coffee</span></a></nav></div>
+<div class="wrap"><aside>
+<a href="#overview"><span class="n">00</span>overview</a>
+<a class="h" href="#lucid-dreams"><span class="n">01</span>lucid dreams</a>
+<a href="#pillow-talk">pillow talk</a>
+<a href="#lucid-echo">lucid echo</a>
+<a href="#weightless">weightless</a>
+<a href="#sleep-paralysis">sleep paralysis</a>
+<a class="h" href="#the-dream-is-watching"><span class="n">02</span>the dream is watching</a>
+<a href="#memory-bloom">memory bloom</a>
+<a href="#mirror-voice">mirror voice</a>
+<a href="#melting-hours">melting hours</a>
+<a href="#wakeless">wakeless</a>
+<a class="h" href="#docs"><span class="n">03</span>documentation</a>
+<a href="#install">install</a>
+<a href="#controls">controls</a>
+<a href="#compat">compatibility</a>
+<a href="#specs">specifications</a>
+<a href="#limits">limitations &amp; compromises</a>
+<a href="#confirm">to confirm on hardware</a>
+<a class="h" href="#downloads"><span class="n">04</span>downloads</a>
+</aside><main>
+<div class="hero" id="overview"><div>
+<div class="eyebrow">collection 6 · unofficial fx packs for the ep–2350 fx‑mic</div>
+<h1>dream<br><em>eater.</em></h1>
+<p class="cline" style="font:14px var(--mono);color:var(--o);margin:0 0 12px">beautiful dreams. unsettling realities.</p>
+<p class="lead">two dreamlike performance fx packs for the ep–2350 fx‑mic. dream pop, ethereal vocals, lucid dreaming, sleep paralysis, floating voices, shimmer, soft distortion: a beautiful dream that slowly becomes something you can&#x27;t quite explain. the softer, more atmospheric side of the witch house and industrial collections.</p>
+<div class="stats"><div><b>2</b>packs</div><div><b>8</b>effects</div><div><b>8</b>original samples</div><div><b>free</b>cc by 4.0</div><div data-dlwrap hidden><b data-dl="dreamall">0</b>lifetime downloads</div></div>
+<div class="cta"><a class="button primary" href="dream-eater/DREAM_EATER_COLLECTION.zip?v=a9b50bb0" data-goatcounter-click="download-dream-eater" data-goatcounter-title="Download: Dream Eater">download the whole collection (3,173 kb) ↓</a><a class="button" href="#docs">install guide</a><a class="button" href="https://github.com/SammiBabe666/PROJECT-EP-2350-DREAM-EATER">github ↗</a></div>
+<p class="note">by <span class="nd">Nola Drift</span> · every sound synthesized from scratch, approved by Nola Drift, free for any music including commercial releases · unofficial, not made or endorsed by teenage engineering.</p>
+</div><svg class="art" viewBox="0 0 290 290" role="img" aria-label="Dream Eater artwork: a crescent moon and a closed eye among clouds and stars"><defs><linearGradient id="dsky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#120f26"/><stop offset=".55" stop-color="#3b2f7a"/><stop offset="1" stop-color="#c3a8f0"/></linearGradient><radialGradient id="dglow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+<rect width="290" height="290" rx="18" fill="url(#dsky)"/>
+<g fill="#fff"><circle cx="40" cy="44" r="1.6"/><circle cx="92" cy="28" r="1.1"/><circle cx="250" cy="36" r="1.4"/><circle cx="214" cy="92" r="1"/><circle cx="30" cy="130" r="1.2"/><circle cx="262" cy="150" r="1.6"/><circle cx="130" cy="20" r="1"/></g>
+<circle cx="190" cy="86" r="62" fill="url(#dglow)"/>
+<path d="M200 40a46 46 0 1 0 30 80a38 38 0 1 1 -30 -80z" fill="#f4efff"/>
+<g transform="translate(130 170)" fill="none" stroke="#f4efff" stroke-width="3.5" stroke-linecap="round"><path d="M-58 0 Q0 38 58 0"/><path d="M-40 14 l-8 14M-18 22 l-4 15M4 25 l0 15M26 21 l5 14M46 12 l9 12"/></g>
+<g fill="#efe7ff" opacity=".85"><ellipse cx="60" cy="246" rx="70" ry="22"/><ellipse cx="130" cy="256" rx="70" ry="22"/><ellipse cx="230" cy="244" rx="80" ry="24"/></g>
+<g fill="#fbe6f1" opacity=".6"><ellipse cx="180" cy="262" rx="90" ry="20"/></g>
+</svg></div>
+
+<section style="padding-top:40px"><div class="secnum">00</div><h2>two packs, two ideas</h2>
+<p class="lead">one drifts into a beautiful, surreal dream. the other starts peacefully, then behaves wrong. each pack has four fx and four samples. one pack lives on the mic at a time.</p>
+<div class="ovw"><a class="ld card" href="#lucid-dreams"><div class="cat">drifting · surreal · weightless</div><h3>✧ lucid dreams</h3><ul><li>soft chorus</li><li>ping‑pong echoes</li><li>a rising pitched twin</li><li>dark reverb with a pulse</li></ul><div class="count">4 fx · 4 samples · drift off →</div></a><a class="dw card" href="#the-dream-is-watching"><div class="cat">hazy · uncanny · wakeless</div><h3>⊙ the dream is watching</h3><ul><li>faded memory</li><li>a detuned reflection</li><li>melting pitch</li><li>dissolving into echoes</li></ul><div class="count">4 fx · 4 samples · don't wake up →</div></a></div>
+<div class="tablewrap" style="margin-top:18px"><table class="cmp"><tr><th></th><th>lucid dreams</th><th>the dream is watching</th></tr>
+<tr><td><b>fx</b></td><td>pillow talk · lucid echo · weightless · sleep paralysis</td><td>memory bloom · mirror voice · melting hours · wakeless</td></tr>
+<tr><td><b>samples</b></td><td>dream pad · music box fragment · sleep breath · shimmer swell</td><td>distant lullaby · melting clock · reversed whisper · wakeless drone</td></tr>
+<tr><td><b>sample format</b></td><td colspan="2">22.05 khz · 16‑bit mono wav</td></tr>
+<tr><td><b>start here if…</b></td><td>you want soft, close, floating and lucid</td><td>you want the dream to turn on you</td></tr></table></div>
+</section>
+
+<section class="pack ld" id="lucid-dreams">
+<div class="packhead"><div class="phead"><div class="pglyph big">✧</div><div><div class="eyebrow">pack 1 of 2 · drifting · surreal · weightless</div><h2>lucid dreams</h2>
+<p class="cline">entering a beautiful, surreal dream.</p><p class="lead">pillow‑soft closeness, airy echoes, a voice that floats away, a dark reverb you can&#x27;t wake from. each fx has a distinct job: pillow talk is the intimate everyday voice, lucid echo is space and rhythm, weightless is pitch transformation, and sleep paralysis is dark atmosphere with a pulse.</p>
+<div class="cta"><a class="button primary" href="dream-eater/LUCID_DREAMS.zip?v=920264e4" data-goatcounter-click="download-lucid-dreams" data-goatcounter-title="Download: Lucid Dreams">download lucid dreams (803 kb) ↓</a><a class="button" href="dream-eater/lucid-dreams/config.json?v=87130adf" download="lucid-dreams-config.json">config.json ↓</a><a class="button" href="dream-eater/docs/Lucid-Dreams.md">pack guide (md)</a></div>
+<p class="note" data-dlwrap hidden><b data-dl="luciddreams">0</b> lifetime downloads</p></div></div></div>
+<h4>clean + the four fx · orange button</h4>
+<div class="callout"><span class="btn orange"></span><b>clean</b> is the orange button's built‑in no‑effect position: your completely unaffected mic. it's part of the hardware, so no config can colour it. fx 1–4 below are presets <code>pos 0–3</code>.</div>
+<div class="presets"><article class="preset" id="pillow-talk">
+<header><span class="slot"><span class="btn orange"></span>fx 1</span><span class="tag">lucid dreams</span></header>
+<h3>pillow talk</h3><p class="desc">your everyday “dream voice”: close, warm, softly chorused, in a small airy room.</p><dl>
+<dt>sound</dt><dd>at rest it&#x27;s your natural voice with a little warmth and air: gentle parallel saturation, a small intimate reverb, and a lowpass that softens sibilance. the chorus is silent until you push.</dd>
+<dt>handle</dt><dd>a soft chorus blurs the edges until the voice sounds like it&#x27;s being remembered rather than heard.<code>delay wet-level 0 → 0.6</code></dd>
+<dt>shake</dt><dd>on a breath or the end of a line: the little room blooms open, then settles.<code>reverb wet-level 0.12 → 0.72</code></dd>
+<dt>lfo</dt><dd>sweeps the chorus delay between 14 and 26 ms. this is the chorus movement.<code>delay time ±0.006 · sine · speed 0.7</code></dd>
+<dt>how</dt><dd>there is no chorus effect, so this is the classic chorus mechanism: a 20 ms delay whose time is swept ±6 ms by a sine lfo. the handle brings in its wet level.</dd>
+<dt>try</dt><dd>verses at 20–30% handle, choruses at 70%.</dd>
+</dl><div class="chain"><span class="chip">0 sample</span><span class="arr">→</span><span class="chip">1 highpass</span><span class="arr">→</span><span class="chip">2 dist</span><span class="arr">→</span><span class="chip">3 delay<span class="once">1×</span></span><span class="arr">→</span><span class="chip">4 reverb<span class="once">1×</span></span><span class="arr">→</span><span class="chip">5 lowpass</span></div>
+<details><summary>technical · every parameter</summary><table class="mini"><tr><th>row</th><th>effect</th><th>settings</th></tr><tr><td>0</td><td>sample</td><td>defaults (plays the samples)</td></tr><tr><td>1</td><td>highpass</td><td>cutoff 0.03</td></tr><tr><td>2</td><td>dist</td><td>amount 1.2, lowpass-cutoff 0.6, highpass-cutoff 0, mix 0.15</td></tr><tr><td>3</td><td>delay</td><td>time 0.02, echo 0.1, wet-level 0, dry-level 1, lowpass-cutoff 0.75, highpass-cutoff 0.05, cross-feed 0.5, balance 0.5</td></tr><tr><td>4</td><td>reverb</td><td>dry-level 1, wet-level 0.12, time 0.35</td></tr><tr><td>5</td><td>lowpass</td><td>cutoff 0.92</td></tr></table>
+<p class="mute">preset <code>pos 0</code> · trigger row 0 · samples run through this chain (sample is row 0) · <a href="dream-eater/lucid-dreams/fx/01-pillow-talk.json?v=d9d35f23" download>this fx as json ↓</a></p></details>
+</article>
+<article class="preset" id="lucid-echo">
+<header><span class="slot"><span class="btn orange"></span>fx 2</span><span class="tag">lucid dreams</span></header>
+<h3>lucid echo</h3><p class="desc">suspended repeats: airy ping‑pong echoes drifting across the stereo field into a soft hall.</p><dl>
+<dt>sound</dt><dd>420 ms repeats bounce left and right and slowly drift across the stereo field, high‑passed and kept bright, then into a soft hall.</dd>
+<dt>handle</dt><dd>brings the repeats forward, from a faint trail to a full echo cloud.<code>delay wet-level 0.2 → 0.75</code></dd>
+<dt>shake</dt><dd>cascades the feedback so the last word keeps falling down a staircase of echoes.<code>delay echo 0.45 → 0.83</code></dd>
+<dt>lfo</dt><dd>slowly auto‑pans the repeats across the stereo field.<code>delay balance ±0.35 · sine · speed 0.25</code></dd>
+<dt>how</dt><dd>there is no shimmer algorithm and no pitch shifter inside a delay&#x27;s feedback path. the repeats are high‑passed (0.3), kept bright (lowpass 0.85), cross‑fed ping‑pong and auto‑panned, then sent into a soft hall. airy and suspended, but the repeats don&#x27;t climb in pitch.</dd>
+<dt>try</dt><dd>sing a single word, push the handle, shake, then stay silent and let it hang.</dd>
+</dl><div class="chain"><span class="chip">0 sample</span><span class="arr">→</span><span class="chip">1 highpass</span><span class="arr">→</span><span class="chip">2 delay<span class="once">1×</span></span><span class="arr">→</span><span class="chip">3 reverb<span class="once">1×</span></span></div>
+<details><summary>technical · every parameter</summary><table class="mini"><tr><th>row</th><th>effect</th><th>settings</th></tr><tr><td>0</td><td>sample</td><td>defaults (plays the samples)</td></tr><tr><td>1</td><td>highpass</td><td>cutoff 0.04</td></tr><tr><td>2</td><td>delay</td><td>time 0.42, echo 0.45, wet-level 0.2, dry-level 1, lowpass-cutoff 0.85, highpass-cutoff 0.3, cross-feed 0.7, balance 0.5</td></tr><tr><td>3</td><td>reverb</td><td>dry-level 1, wet-level 0.22, time 0.6</td></tr></table>
+<p class="mute">preset <code>pos 1</code> · trigger row 0 · samples run through this chain (sample is row 0) · <a href="dream-eater/lucid-dreams/fx/02-lucid-echo.json?v=8851d1f8" download>this fx as json ↓</a></p></details>
+</article>
+<article class="preset" id="weightless">
+<header><span class="slot"><span class="btn orange"></span>fx 3</span><span class="tag">lucid dreams</span></header>
+<h3>weightless</h3><p class="desc">the voice leaves the body: a pitched twin rises out of the voice while a slow frequency‑shift drift unmoors it.</p><dl>
+<dt>sound</dt><dd>a pitched twin of your voice sits underneath, with short cross‑fed repeats and a hall around it.</dd>
+<dt>handle</dt><dd>the twin glides from unison up to a perfect fifth above, with a slight, unstable drift. the in‑between positions are deliberately strange, so glide through them slowly.<code>harmony pitch 1 → 1.5</code></dd>
+<dt>shake</dt><dd>shifts the entire voice upward by 90 hz, inharmonically, so it sounds detached from gravity for a moment.<code>ssb frequency 0 → 90</code></dd>
+<dt>lfo</dt><dd>a slow ±5 hz frequency‑shift drift: unstable, unmoored.<code>ssb frequency ±5 · sine · speed 0.15</code></dd>
+<dt>how</dt><dd>harmony only exposes dry‑level and pitch, so the twin is balanced against your voice with dry‑level (0.85). the exact loudness of the pitched voice has to be confirmed on hardware: if it&#x27;s louder than clean, lower harmony dry‑level by 0.1–0.2.</dd>
+<dt>try</dt><dd>long held notes while slowly raising the handle; shake at the top.</dd>
+</dl><div class="chain"><span class="chip">0 sample</span><span class="arr">→</span><span class="chip">1 highpass</span><span class="arr">→</span><span class="chip">2 harmony<span class="once">1×</span></span><span class="arr">→</span><span class="chip">3 ssb<span class="once">1×</span></span><span class="arr">→</span><span class="chip">4 delay<span class="once">1×</span></span><span class="arr">→</span><span class="chip">5 reverb<span class="once">1×</span></span><span class="arr">→</span><span class="chip">6 lowpass</span></div>
+<details><summary>technical · every parameter</summary><table class="mini"><tr><th>row</th><th>effect</th><th>settings</th></tr><tr><td>0</td><td>sample</td><td>defaults (plays the samples)</td></tr><tr><td>1</td><td>highpass</td><td>cutoff 0.05</td></tr><tr><td>2</td><td>harmony</td><td>dry-level 0.85, pitch 1</td></tr><tr><td>3</td><td>ssb</td><td>frequency 0</td></tr><tr><td>4</td><td>delay</td><td>time 0.06, echo 0.25, wet-level 0.2, dry-level 1, lowpass-cutoff 0.8, highpass-cutoff 0.2, cross-feed 0.8, balance 0.5</td></tr><tr><td>5</td><td>reverb</td><td>dry-level 1, wet-level 0.3, time 0.65</td></tr><tr><td>6</td><td>lowpass</td><td>cutoff 0.92</td></tr></table>
+<p class="mute">preset <code>pos 2</code> · trigger row 0 · samples run through this chain (sample is row 0) · <a href="dream-eater/lucid-dreams/fx/03-weightless.json?v=126dea72" download>this fx as json ↓</a></p></details>
+</article>
+<article class="preset" id="sleep-paralysis">
+<header><span class="slot"><span class="btn orange"></span>fx 4</span><span class="tag">lucid dreams</span></header>
+<h3>sleep paralysis</h3><p class="desc">awake inside the dream: a long, dark reverb with an irregular, heartbeat‑like throb under the voice.</p><dl>
+<dt>sound</dt><dd>a long, beautiful reverb with a faint throb underneath, like a heartbeat you can feel but not control. the ring modulator runs at 4.5 hz, sub‑audio, so it&#x27;s a throb rather than a metallic tone.</dd>
+<dt>handle</dt><dd>the darkness closes in: the lowpass closes and your voice moves away while the room stays.<code>lowpass cutoff 0.95 → 0.35</code></dd>
+<dt>shake</dt><dd>an overwhelming reverb wash: be swallowed by it.<code>reverb wet-level 0.4 → 0.95</code></dd>
+<dt>lfo</dt><dd>random movement of the throb between 2 and 7 hz: an irregular pulse.<code>ring frequency ±2.5 · random · speed 0.6</code></dd>
+<dt>how</dt><dd>one handle can only move one parameter, so it closes the lowpass: that darkens the sound and pushes the voice back at the same time, because high‑frequency loss reads as distance.</dd>
+<dt>try</dt><dd>whisper with the handle fully down, then shake.</dd>
+</dl><div class="chain"><span class="chip">0 sample</span><span class="arr">→</span><span class="chip">1 highpass</span><span class="arr">→</span><span class="chip">2 ring</span><span class="arr">→</span><span class="chip">3 reverb<span class="once">1×</span></span><span class="arr">→</span><span class="chip">4 lowpass</span></div>
+<details><summary>technical · every parameter</summary><table class="mini"><tr><th>row</th><th>effect</th><th>settings</th></tr><tr><td>0</td><td>sample</td><td>defaults (plays the samples)</td></tr><tr><td>1</td><td>highpass</td><td>cutoff 0.04</td></tr><tr><td>2</td><td>ring</td><td>frequency 4.5, mix 0.2</td></tr><tr><td>3</td><td>reverb</td><td>dry-level 0.9, wet-level 0.4, time 0.8</td></tr><tr><td>4</td><td>lowpass</td><td>cutoff 0.95</td></tr></table>
+<p class="mute">preset <code>pos 3</code> · trigger row 0 · samples run through this chain (sample is row 0) · <a href="dream-eater/lucid-dreams/fx/04-sleep-paralysis.json?v=b1165091" download>this fx as json ↓</a></p></details>
+</article></div>
+<h4>the four samples · white button picks, grey plays</h4>
+<div class="samples"><div class="sound smp" id="dream-pad"><button class="play" data-src="dream-eater/lucid-dreams/1.wav?v=3167001d" aria-label="play dream pad"><span class="tri"></span></button>
+<div class="sinfo"><div class="sname"><span class="btn white"></span>1 · <b>dream pad</b><span class="mode">start/stop loop</span></div>
+<div class="sdesc">an fmaj9 chord of detuned soft saws under a slowly breathing lowpass, in a small hall. a seamless loop.</div><div class="sdesc"><span class="mute">use:</span> press grey to start the loop, again to stop.</div>
+<div class="bar"><i></i></div>
+<div class="spec">7.00 s · wav · 22.05 khz · 16‑bit · mono · 302 kb <a href="dream-eater/lucid-dreams/1.wav?v=3167001d" download="lucid-dreams-1-dream-pad.wav">download ↓</a></div></div></div><div class="sound smp" id="music-box-fragment"><button class="play" data-src="dream-eater/lucid-dreams/2.wav?v=9de06b5b" aria-label="play music box fragment"><span class="tri"></span></button>
+<div class="sinfo"><div class="sname"><span class="btn white"></span>2 · <b>music box fragment</b><span class="mode">one‑shot</span></div>
+<div class="sdesc">six music‑box tines (fundamental, octave and a high inharmonic partial) in a soft room.</div><div class="sdesc"><span class="mute">use:</span> press grey to fire it once.</div>
+<div class="bar"><i></i></div>
+<div class="spec">3.00 s · wav · 22.05 khz · 16‑bit · mono · 129 kb <a href="dream-eater/lucid-dreams/2.wav?v=9de06b5b" download="lucid-dreams-2-music-box-fragment.wav">download ↓</a></div></div></div><div class="sound smp" id="sleep-breath"><button class="play" data-src="dream-eater/lucid-dreams/3.wav?v=6d3467aa" aria-label="play sleep breath"><span class="tri"></span></button>
+<div class="sinfo"><div class="sname"><span class="btn white"></span>3 · <b>sleep breath</b><span class="mode">one‑shot</span></div>
+<div class="sdesc">formant‑shaped noise: a soft inhale, then a longer, lower exhale.</div><div class="sdesc"><span class="mute">use:</span> press grey to fire it once.</div>
+<div class="bar"><i></i></div>
+<div class="spec">2.95 s · wav · 22.05 khz · 16‑bit · mono · 127 kb <a href="dream-eater/lucid-dreams/3.wav?v=6d3467aa" download="lucid-dreams-3-sleep-breath.wav">download ↓</a></div></div></div><div class="sound smp" id="shimmer-swell"><button class="play" data-src="dream-eater/lucid-dreams/4.wav?v=fd9908f7" aria-label="play shimmer swell"><span class="tri"></span></button>
+<div class="sinfo"><div class="sname"><span class="btn white"></span>4 · <b>shimmer swell</b><span class="mode">hold</span></div>
+<div class="sdesc">a glassy sine choir on a (a3 up to a6) with slow vibrato and air, swelling in. plays while held.</div><div class="sdesc"><span class="mute">use:</span> plays while you hold grey; let go to cut it.</div>
+<div class="bar"><i></i></div>
+<div class="spec">7.00 s · wav · 22.05 khz · 16‑bit · mono · 302 kb <a href="dream-eater/lucid-dreams/4.wav?v=fd9908f7" download="lucid-dreams-4-shimmer-swell.wav">download ↓</a></div></div></div></div>
+<p class="note">every chain starts with <code>SAMPLE</code>, so each sound runs through whichever fx is active. mix and match.</p>
+</section>
+<section class="pack dw" id="the-dream-is-watching">
+<div class="packhead"><div class="phead"><div class="pglyph big">⊙</div><div><div class="eyebrow">pack 2 of 2 · hazy · uncanny · wakeless</div><h2>the dream is watching</h2>
+<p class="cline">a dream that slowly starts behaving wrong.</p><p class="lead">hazy memory, a reflection that isn&#x27;t you, time melting, sinking past the point of waking. each fx has a distinct job: memory bloom is distance and nostalgia, mirror voice is identity, melting hours is time, and wakeless is total immersion.</p>
+<div class="cta"><a class="button primary" href="dream-eater/THE_DREAM_IS_WATCHING.zip?v=40764612" data-goatcounter-click="download-dream-is-watching" data-goatcounter-title="Download: The Dream Is Watching">download the dream is watching (774 kb) ↓</a><a class="button" href="dream-eater/the-dream-is-watching/config.json?v=b0c875f3" download="the-dream-is-watching-config.json">config.json ↓</a><a class="button" href="dream-eater/docs/The-Dream-Is-Watching.md">pack guide (md)</a></div>
+<p class="note" data-dlwrap hidden><b data-dl="dreamwatching">0</b> lifetime downloads</p></div></div></div>
+<h4>clean + the four fx · orange button</h4>
+<div class="callout"><span class="btn orange"></span><b>clean</b> is the orange button's built‑in no‑effect position: your completely unaffected mic. it's part of the hardware, so no config can colour it. fx 1–4 below are presets <code>pos 0–3</code>.</div>
+<div class="presets"><article class="preset" id="memory-bloom">
+<header><span class="slot"><span class="btn orange"></span>fx 1</span><span class="tag">the dream is watching</span></header>
+<h3>memory bloom</h3><p class="desc">a voice from an old memory: band‑limited, softly saturated, with focus that flickers.</p><dl>
+<dt>sound</dt><dd>thin, warm and slightly out of focus, as if the memory keeps sharpening and blurring on its own. a highpass thins the body like an old recording, with soft parallel saturation, quiet dark echoes and a reverb.</dd>
+<dt>handle</dt><dd>thickens the haze as the lowpass closes.<code>lowpass cutoff 0.85 → 0.4</code></dd>
+<dt>shake</dt><dd>releases a sudden bloom of soft echoes.<code>delay wet-level 0.1 → 0.8</code></dd>
+<dt>lfo</dt><dd>random flicker on the lowpass: the focus comes and goes.<code>lowpass cutoff ±0.08 · random · speed 0.5</code></dd>
+<dt>how</dt><dd>the handle and the lfo both move the same lowpass. the repo&#x27;s validator checks that their sum stays inside the legal range, on the assumption that modulators stack.</dd>
+<dt>try</dt><dd>speak a name or a line of a lullaby; shake on the last word.</dd>
+</dl><div class="chain"><span class="chip">0 sample</span><span class="arr">→</span><span class="chip">1 highpass</span><span class="arr">→</span><span class="chip">2 dist</span><span class="arr">→</span><span class="chip">3 lowpass</span><span class="arr">→</span><span class="chip">4 delay<span class="once">1×</span></span><span class="arr">→</span><span class="chip">5 reverb<span class="once">1×</span></span></div>
+<details><summary>technical · every parameter</summary><table class="mini"><tr><th>row</th><th>effect</th><th>settings</th></tr><tr><td>0</td><td>sample</td><td>defaults (plays the samples)</td></tr><tr><td>1</td><td>highpass</td><td>cutoff 0.1</td></tr><tr><td>2</td><td>dist</td><td>amount 1.5, lowpass-cutoff 0.55, highpass-cutoff 0, mix 0.2</td></tr><tr><td>3</td><td>lowpass</td><td>cutoff 0.85</td></tr><tr><td>4</td><td>delay</td><td>time 0.3, echo 0.35, wet-level 0.1, dry-level 1, lowpass-cutoff 0.45, highpass-cutoff 0.15, cross-feed 0.5, balance 0.5</td></tr><tr><td>5</td><td>reverb</td><td>dry-level 1, wet-level 0.3, time 0.55</td></tr></table>
+<p class="mute">preset <code>pos 0</code> · trigger row 0 · samples run through this chain (sample is row 0) · <a href="dream-eater/the-dream-is-watching/fx/01-memory-bloom.json?v=ec44428e" download>this fx as json ↓</a></p></details>
+</article>
+<article class="preset" id="mirror-voice">
+<header><span class="slot"><span class="btn orange"></span>fx 2</span><span class="tag">the dream is watching</span></header>
+<h3>mirror voice</h3><p class="desc">the reflection that isn&#x27;t quite you: a slightly‑wrong twin behind glass.</p><dl>
+<dt>sound</dt><dd>a twin about 53 cents flat sounds behind glass: a 7 ms resonant comb with heavy cross‑feed and a short reverb.</dd>
+<dt>handle</dt><dd>your own voice recedes until the reflection is the one singing.<code>harmony dry-level 1 → 0.4</code></dd>
+<dt>shake</dt><dd>the reflection drops an octave for a moment: a second presence answering back.<code>harmony pitch 0.97 → 0.5</code></dd>
+<dt>lfo</dt><dd>slow sweep of the comb between 5 and 9 ms: a glassy flange shimmer.<code>delay time ±0.002 · sine · speed 0.3</code></dd>
+<dt>how</dt><dd>there is no reverse, freeze or granular effect, so the mirror is a detuned harmony twin plus a short resonant comb (“glass”), with the handle trading your dry voice for the twin. like weightless, it may be a little louder than clean: lower harmony dry‑level by 0.1–0.2 if so.</dd>
+<dt>try</dt><dd>call‑and‑response: phrase at rest, answer with the handle up.</dd>
+</dl><div class="chain"><span class="chip">0 sample</span><span class="arr">→</span><span class="chip">1 highpass</span><span class="arr">→</span><span class="chip">2 harmony<span class="once">1×</span></span><span class="arr">→</span><span class="chip">3 delay<span class="once">1×</span></span><span class="arr">→</span><span class="chip">4 reverb<span class="once">1×</span></span></div>
+<details><summary>technical · every parameter</summary><table class="mini"><tr><th>row</th><th>effect</th><th>settings</th></tr><tr><td>0</td><td>sample</td><td>defaults (plays the samples)</td></tr><tr><td>1</td><td>highpass</td><td>cutoff 0.05</td></tr><tr><td>2</td><td>harmony</td><td>dry-level 1, pitch 0.97</td></tr><tr><td>3</td><td>delay</td><td>time 0.007, echo 0.55, wet-level 0.3, dry-level 1, lowpass-cutoff 0.9, highpass-cutoff 0.2, cross-feed 0.9, balance 0.5</td></tr><tr><td>4</td><td>reverb</td><td>dry-level 1, wet-level 0.15, time 0.3</td></tr></table>
+<p class="mute">preset <code>pos 1</code> · trigger row 0 · samples run through this chain (sample is row 0) · <a href="dream-eater/the-dream-is-watching/fx/02-mirror-voice.json?v=b54e48c0" download>this fx as json ↓</a></p></details>
+</article>
+<article class="preset" id="melting-hours">
+<header><span class="slot"><span class="btn orange"></span>fx 3</span><span class="tag">the dream is watching</span></header>
+<h3>melting hours</h3><p class="desc">time is melting: slow, seasick pitch drift over smeared repeats.</p><dl>
+<dt>sound</dt><dd>the whole voice drifts slowly sharp and flat (about ±50 cents) while 350 ms echoes smear behind it. harmony runs fully wet, so the entire voice bends, not a copy of it.</dd>
+<dt>handle</dt><dd>the voice sags downward like a tape slowing to a stop, up to about −5 semitones (a fourth).<code>harmony pitch 1 → 0.75</code></dd>
+<dt>shake</dt><dd>throws the echo time from 0.35 to 0.95 s, so the repeats stretch and dive.<code>delay time 0.35 → 0.95</code></dd>
+<dt>lfo</dt><dd>a very slow sine on the pitch: the seasick drift.<code>harmony pitch ±0.03 · sine · speed 0.12</code></dd>
+<dt>how</dt><dd>there is no time‑stretch effect. melting comes from a slow pitch lfo, handle‑controlled pitch sag, and a shake that moves delay time, which audibly stretches and pitch‑dives the repeats.</dd>
+<dt>try</dt><dd>sustained notes with the handle slowly pushed; shake when the note ends.</dd>
+</dl><div class="chain"><span class="chip">0 sample</span><span class="arr">→</span><span class="chip">1 highpass</span><span class="arr">→</span><span class="chip">2 harmony<span class="once">1×</span></span><span class="arr">→</span><span class="chip">3 delay<span class="once">1×</span></span><span class="arr">→</span><span class="chip">4 lowpass</span></div>
+<details><summary>technical · every parameter</summary><table class="mini"><tr><th>row</th><th>effect</th><th>settings</th></tr><tr><td>0</td><td>sample</td><td>defaults (plays the samples)</td></tr><tr><td>1</td><td>highpass</td><td>cutoff 0.04</td></tr><tr><td>2</td><td>harmony</td><td>dry-level 0, pitch 1</td></tr><tr><td>3</td><td>delay</td><td>time 0.35, echo 0.5, wet-level 0.35, dry-level 1, lowpass-cutoff 0.55, highpass-cutoff 0.1, cross-feed 0.3, balance 0.5</td></tr><tr><td>4</td><td>lowpass</td><td>cutoff 0.85</td></tr></table>
+<p class="mute">preset <code>pos 2</code> · trigger row 0 · samples run through this chain (sample is row 0) · <a href="dream-eater/the-dream-is-watching/fx/03-melting-hours.json?v=88788ec5" download>this fx as json ↓</a></p></details>
+</article>
+<article class="preset" id="wakeless">
+<header><span class="slot"><span class="btn orange"></span>fx 4</span><span class="tag">the dream is watching</span></header>
+<h3>wakeless</h3><p class="desc">drifting past the point of waking: bending echoes and a long hall around a voice that&#x27;s ever so slightly wrong.</p><dl>
+<dt>sound</dt><dd>your voice is frequency‑shifted by −3 hz (the world is very slightly wrong), then fed into bending 600 ms echoes and a long hall.</dd>
+<dt>handle</dt><dd>your direct voice dissolves, until only the dream of it remains.<code>reverb dry-level 1 → 0.25</code></dd>
+<dt>shake</dt><dd>the echoes swell until they envelop everything.<code>delay echo 0.5 → 0.85</code></dd>
+<dt>lfo</dt><dd>a slow wave on the delay time, so the echoes bend in pitch.<code>delay time ±0.02 · sine · speed 0.1</code></dd>
+<dt>how</dt><dd>the handle lowers the reverb&#x27;s dry‑level, so the direct signal fades while the reverb stays. this is one of the places where removing the dry voice is the point; elsewhere delay and reverb keep dry‑level at 1.0.</dd>
+<dt>try</dt><dd>end a set here: handle all the way up, shake, put the mic down and let it fade.</dd>
+</dl><div class="chain"><span class="chip">0 sample</span><span class="arr">→</span><span class="chip">1 highpass</span><span class="arr">→</span><span class="chip">2 ssb<span class="once">1×</span></span><span class="arr">→</span><span class="chip">3 delay<span class="once">1×</span></span><span class="arr">→</span><span class="chip">4 reverb<span class="once">1×</span></span><span class="arr">→</span><span class="chip">5 lowpass</span></div>
+<details><summary>technical · every parameter</summary><table class="mini"><tr><th>row</th><th>effect</th><th>settings</th></tr><tr><td>0</td><td>sample</td><td>defaults (plays the samples)</td></tr><tr><td>1</td><td>highpass</td><td>cutoff 0.05</td></tr><tr><td>2</td><td>ssb</td><td>frequency -3</td></tr><tr><td>3</td><td>delay</td><td>time 0.6, echo 0.5, wet-level 0.25, dry-level 1, lowpass-cutoff 0.45, highpass-cutoff 0.15, cross-feed 0.6, balance 0.5</td></tr><tr><td>4</td><td>reverb</td><td>dry-level 1, wet-level 0.35, time 0.85</td></tr><tr><td>5</td><td>lowpass</td><td>cutoff 0.9</td></tr></table>
+<p class="mute">preset <code>pos 3</code> · trigger row 0 · samples run through this chain (sample is row 0) · <a href="dream-eater/the-dream-is-watching/fx/04-wakeless.json?v=49bf32db" download>this fx as json ↓</a></p></details>
+</article></div>
+<h4>the four samples · white button picks, grey plays</h4>
+<div class="samples"><div class="sound smp" id="distant-lullaby"><button class="play" data-src="dream-eater/the-dream-is-watching/1.wav?v=0bc41ed1" aria-label="play distant lullaby"><span class="tri"></span></button>
+<div class="sinfo"><div class="sname"><span class="btn white"></span>1 · <b>distant lullaby</b><span class="mode">start/stop loop</span></div>
+<div class="sdesc">an original lullaby melody on a soft hummed tone, band‑limited like an old speaker, with slow wow. a seamless loop.</div><div class="sdesc"><span class="mute">use:</span> press grey to start the loop, again to stop.</div>
+<div class="bar"><i></i></div>
+<div class="spec">8.00 s · wav · 22.05 khz · 16‑bit · mono · 345 kb <a href="dream-eater/the-dream-is-watching/1.wav?v=0bc41ed1" download="the-dream-is-watching-1-distant-lullaby.wav">download ↓</a></div></div></div><div class="sound smp" id="melting-clock"><button class="play" data-src="dream-eater/the-dream-is-watching/2.wav?v=1c21a036" aria-label="play melting clock"><span class="tri"></span></button>
+<div class="sinfo"><div class="sname"><span class="btn white"></span>2 · <b>melting clock</b><span class="mode">start/stop loop</span></div>
+<div class="sdesc">a tick‑tock that slows and sinks in pitch, then catches itself. its reverb tail wraps into the loop.</div><div class="sdesc"><span class="mute">use:</span> press grey to start the loop, again to stop.</div>
+<div class="bar"><i></i></div>
+<div class="spec">3.00 s · wav · 22.05 khz · 16‑bit · mono · 129 kb <a href="dream-eater/the-dream-is-watching/2.wav?v=1c21a036" download="the-dream-is-watching-2-melting-clock.wav">download ↓</a></div></div></div><div class="sound smp" id="reversed-whisper"><button class="play" data-src="dream-eater/the-dream-is-watching/3.wav?v=9f094a35" aria-label="play reversed whisper"><span class="tri"></span></button>
+<div class="sinfo"><div class="sname"><span class="btn white"></span>3 · <b>reversed whisper</b><span class="mode">one‑shot</span></div>
+<div class="sdesc">a synthetic whispered “sleep” with a long reverb, played backwards.</div><div class="sdesc"><span class="mute">use:</span> press grey to fire it once.</div>
+<div class="bar"><i></i></div>
+<div class="spec">1.49 s · wav · 22.05 khz · 16‑bit · mono · 64 kb <a href="dream-eater/the-dream-is-watching/3.wav?v=9f094a35" download="the-dream-is-watching-3-reversed-whisper.wav">download ↓</a></div></div></div><div class="sound smp" id="wakeless-drone"><button class="play" data-src="dream-eater/the-dream-is-watching/4.wav?v=12f02d7e" aria-label="play wakeless drone"><span class="tri"></span></button>
+<div class="sinfo"><div class="sname"><span class="btn white"></span>4 · <b>wakeless drone</b><span class="mode">hold</span></div>
+<div class="sdesc">a d1/a1 sub with slowly beating detuned saws under a moving dark filter. plays while held.</div><div class="sdesc"><span class="mute">use:</span> plays while you hold grey; let go to cut it.</div>
+<div class="bar"><i></i></div>
+<div class="spec">7.00 s · wav · 22.05 khz · 16‑bit · mono · 302 kb <a href="dream-eater/the-dream-is-watching/4.wav?v=12f02d7e" download="the-dream-is-watching-4-wakeless-drone.wav">download ↓</a></div></div></div></div>
+<p class="note">every chain starts with <code>SAMPLE</code>, so each sound runs through whichever fx is active. mix and match.</p>
+</section>
+
+<section class="docs" id="docs"><div class="secnum">03</div><h2>documentation</h2>
+<p class="lead">everything below comes from the <a href="https://github.com/SammiBabe666/PROJECT-EP-2350-DREAM-EATER">source repository ↗</a>, built against teenage engineering's <a href="https://teenage.engineering/guides/ep-2350">official ep–2350 guide ↗</a>.</p>
+<h3 id="install">install a pack</h3>
+<ol class="steps">
+<li><b>update first.</b> get the latest ep–2350 firmware from teenage.engineering/downloads. reloading a config by ejecting needs firmware 1.0.5 or newer.</li>
+<li><b>download</b> a pack (or the whole collection) and unzip it. each pack zip is one folder with <span class="files">config.json</span> and <span class="files">1.wav</span>–<span class="files">4.wav</span>. in the whole collection, it's the pack's <span class="files">fx-mic-disk</span> folder.</li>
+<li><b>open the fx‑mic.</b> remove the lower lid, connect usb‑c to your computer and press the handle to power it on. the <span class="files">fx-mic disk</span> drive appears.</li>
+<li><b>back up</b> the files already on the drive by copying them to a folder on your computer.</li>
+<li><b>copy</b> the pack's five files to the <b>root</b> of the drive, replacing what's there. copy the files, not the folder.</li>
+<li><b>eject</b> the drive (finder → eject on macos, "safely remove" on windows). the mic restarts and loads the pack.</li>
+<li><b>play it.</b> orange: clean → 1 → 2 → 3 → 4. white picks a sound, grey plays it. push the handle, shake the mic.</li>
+</ol>
+<div class="callout">to switch packs, repeat with the other pack: both use the same file names on purpose, so switching is a straight replacement. only one pack fits on the mic at a time.</div>
+<h3>troubleshooting</h3>
+<div class="tablewrap"><table><tr><th>problem</th><th>fix</th></tr>
+<tr><td><b>won't start after copying</b></td><td>connect it and hold <b>white + grey</b> while it powers on. the unit skips the config so you can fix or replace the file. every config here passes a strict json check.</td></tr>
+<tr><td><b>white button plays nothing</b></td><td>every file named in config.json (<span class="files">1.wav</span>–<span class="files">4.wav</span>) must be on the drive.</td></tr>
+<tr><td><b>white button plays horn / applause</b></td><td>the wavs didn't copy: those are the internal sounds. copy all five files again.</td></tr>
+<tr><td><b>weightless or mirror voice louder than clean</b></td><td>lower that fx's harmony <code>dry-level</code> by 0.1–0.2.</td></tr>
+<tr><td><b>"not enough disk space" on an almost empty drive</b></td><td>hidden files can fill it. on a mac, run <code>dot_clean "/Volumes/fx-mic disk"</code> before ejecting, or reformat the drive as <b>fat</b> and copy again.</td></tr>
+<tr><td><b>very loud in headphones</b></td><td>the output is line level, meant for a ko ii or a mixer. turn down the volume knob under the lid.</td></tr></table></div>
+<h3 id="controls">load the fx, play the samples, use the controls</h3>
+<div class="tablewrap"><table><tr><th>control</th><th>what it does with these packs</th></tr>
+<tr><td><span class="btn orange"></span><b>orange button</b></td><td>cycles <b>clean (no effect)</b> → fx 1 → fx 2 → fx 3 → fx 4. clean is built into the hardware and always completely unaffected.</td></tr>
+<tr><td><span class="btn white"></span><b>white button</b></td><td>selects sample slot 1–4.</td></tr>
+<tr><td><span class="btn grey"></span><b>grey button</b></td><td>plays the selected sample. <b>one‑shot</b> plays once. <b>start/stop</b> starts a loop and a second press stops it. <b>hold</b> plays only while you hold the button.</td></tr>
+<tr><td><b>handle</b></td><td>continuous expression: moves one parameter from its resting value toward base + depth as you push, 0% to 100%. each fx above says exactly what it moves.</td></tr>
+<tr><td><b>shake</b></td><td>a momentary event: temporarily applies its depth to one parameter. different for every fx.</td></tr>
+<tr><td><b>lfo</b></td><td>moves one parameter automatically (sine, square, sawtooth or random).</td></tr></table></div>
+<p>every chain starts with the sample block, so <b>samples are processed by the active fx</b>. switching fx while a loop plays transforms it: start the dream pad or distant lullaby loop, then move through fx 1–4 as the dream changes.</p>
+<h3>how to perform these packs</h3>
+<ul>
+<li>sing or speak <b>close and soft</b>. these fx are tuned for intimate dream‑pop delivery; the handle adds the drama.</li>
+<li>treat the handle like a fader you <b>ride through a phrase</b>: rest for verses, push into the last word, release in the gap.</li>
+<li>shake is a punctuation mark. one wrist flick on the final syllable is enough; tails carry on after the shake ends.</li>
+<li>switch to clean between songs or for spoken intros. it's completely untouched.</li>
+</ul>
+<h3 id="compat">hardware compatibility</h3>
+<ul><li>teenage engineering <b>ep–2350 fx‑mic</b>, built against the official guide. latest firmware recommended; eject‑to‑reload needs 1.0.5+.</li>
+<li>uses only documented effects and parameters: <code>SAMPLE</code>, <code>HIGHPASS</code>, <code>LOWPASS</code>, <code>DIST</code>, <code>DELAY</code>, <code>REVERB</code>, <code>HARMONY</code>, <code>SSB</code>, <code>RING</code>. no <code>BUS</code> routing, filter <code>Q</code>, <code>duck</code> or other firmware‑specific keys.</li>
+<li>the ep–2350 doesn't run custom dsp: every sound comes from its fixed set of built‑in effects, arranged and modulated by one config.json. <code>DELAY</code>, <code>REVERB</code>, <code>HARMONY</code> and <code>SSB</code> can appear once per chain (marked <span class="once">1×</span> above).</li></ul>
+<h3 id="specs">technical specifications</h3>
+<div class="tablewrap"><table><tr><th>item</th><th>lucid dreams</th><th>the dream is watching</th></tr>
+<tr><td><b>samples</b></td><td colspan="2">wav pcm · 22,050 hz · 16‑bit · mono · synthesized from scratch (deterministic, fixed seed)</td></tr>
+<tr><td><b>levels</b></td><td colspan="2">peaks −3 to −4 dbfs, tpdf dither, no dc offset, loops crossfaded so they repeat without a click</td></tr>
+<tr><td><b>disk payload</b></td><td>883,812 bytes (88% of ≈1 mb)</td><td>863,687 bytes (86% of ≈1 mb)</td></tr>
+<tr><td><b>feedback</b></td><td colspan="2">no delay feedback can exceed 0.85, even with shake and lfo combined, so the echoes always decay.</td></tr>
+<tr><td><b>saturation</b></td><td colspan="2">dist is only ever gentle, parallel warmth: amount ≤ 1.5, mix ≤ 0.2, with its own lowpass at 0.55–0.6.</td></tr>
+<tr><td><b>dry signal</b></td><td colspan="2">delay and reverb keep dry‑level at 1.0 except where removing the dry voice is the point (mirror voice and wakeless handles; sleep paralysis at 0.9). a highpass in every chain keeps handling noise and low‑end build‑up out of long tails.</td></tr></table></div>
+<p>every parameter of every fx is in its "technical" panel above, generated from the configs. the full sheet, with the purpose of every row, is in <a href="dream-eater/docs/Technical-Specifications.md">technical‑specifications.md</a>.</p>
+<h3 id="limits">limitations &amp; compromises</h3>
+<div class="tablewrap"><table><tr><th>wanted</th><th>ep–2350 limitation</th><th>what this collection does instead</th></tr>
+<tr><td><b>shimmer reverb / delay</b> (lucid echo)</td><td>no pitch shifter inside a delay's feedback path; no shimmer algorithm</td><td>repeats are high‑passed (0.3), kept bright (lowpass 0.85), cross‑fed ping‑pong and auto‑panned by an lfo on balance, then into a soft hall. airy and suspended, but the repeats don't climb in pitch.</td></tr>
+<tr><td><b>chorus</b> (pillow talk)</td><td>no chorus effect</td><td>a 20 ms delay whose time is swept ±6 ms by a sine lfo: the classic chorus mechanism. the handle brings in its wet level.</td></tr>
+<tr><td><b>handle controlling two things</b></td><td>one handle mapping per preset</td><td>each fx picks the single most expressive parameter, chosen to move both qualities perceptually. in sleep paralysis, closing the lowpass darkens the sound <b>and</b> pushes the voice back. the second quality comes from the lfo.</td></tr>
+<tr><td><b>handle controlling modulation depth</b></td><td>the handle can target the lfo, but only <code>speed</code> is documented</td><td>no fx relies on lfo depth from the handle. depth is fixed; the handle moves a base value the lfo rides on.</td></tr>
+<tr><td><b>reverse, freeze, granular stretch</b> (melting hours, mirror voice)</td><td>none of these exist</td><td>melting hours: a slow pitch lfo, handle‑controlled pitch sag, and a shake that throws the delay time. mirror voice: a detuned harmony twin and a 7 ms resonant comb ("glass").</td></tr>
+<tr><td><b>parallel wet/dry paths</b></td><td><code>BUS</code> routing appears in the guide's example but isn't documented</td><td>not used. every chain is serial, with dry‑level kept at 1.0 on delay and reverb so the wet signal is added on top.</td></tr>
+<tr><td><b>separate level for the harmony voice</b></td><td>harmony only exposes dry‑level and pitch</td><td>weightless and mirror voice balance the twin against the dry voice with dry‑level. exact loudness to be confirmed on hardware.</td></tr>
+<tr><td><b>distortion "softness"</b></td><td>dist is the only saturator</td><td>used only at low amount (1.2–1.5) and low mix (0.15–0.2), with its own lowpass at 0.55–0.6, as warm parallel saturation.</td></tr></table></div>
+<h3 id="confirm">to confirm on hardware</h3>
+<p>the official guide doesn't specify these. values were picked to be safe under either reading.</p>
+<ul>
+<li><b>depth units</b> = the parameter's own units, matching the guide's examples.</li>
+<li><b>modulators stack.</b> where handle, shake and lfo touch the same parameter (mirror voice pitch/dry‑level, melting hours pitch, memory bloom cutoff), the repo's validator checks that the <b>sum</b> stays in range.</li>
+<li><b>lfo polarity</b> is treated as bipolar (worst case). if it's unipolar, sweeps are simply smaller.</li>
+<li><b>delay <code>time</code></b> is read as seconds (range 0–1.1). the chorus and comb settings (7–26 ms) depend on this.</li>
+<li><b>harmony loudness.</b> at dry‑level 0.85–1.0 plus the pitched voice, weightless and mirror voice may be a little louder than clean. if so, lower dry‑level by 0.1–0.2.</li>
+<li><b><code>trigger</code></b> points at the sample row, following teenage engineering's own example.</li>
+</ul>
+
+</section>
+
+<section id="downloads"><div class="secnum">04</div><h2>downloads</h2>
+<p class="lead">everything is hosted right here on the hub. licence: cc by 4.0 for sounds, presets and docs (credit "Nola Drift"), mit for scripts.</p>
+<div class="tablewrap"><table class="fileslist"><tr><th>file</th><th>what's inside</th><th></th></tr>
+<tr><td><b>whole collection</b></td><td>the full repository layout: both packs (fx-mic-disk, fx json, named samples, pack guides), readme, changelog, licence, documentation</td><td><a class="" href="dream-eater/DREAM_EATER_COLLECTION.zip?v=a9b50bb0" data-goatcounter-click="download-dream-eater" data-goatcounter-title="Download: Dream Eater">zip · 3,173 kb ↓</a></td></tr>
+<tr><td><b>lucid dreams</b></td><td>config.json, 1–4.wav, readme: ready to copy to the mic</td><td><a class="" href="dream-eater/LUCID_DREAMS.zip?v=920264e4" data-goatcounter-click="download-lucid-dreams" data-goatcounter-title="Download: Lucid Dreams">zip · 803 kb ↓</a></td></tr><tr><td><b>the dream is watching</b></td><td>config.json, 1–4.wav, readme: ready to copy to the mic</td><td><a class="" href="dream-eater/THE_DREAM_IS_WATCHING.zip?v=40764612" data-goatcounter-click="download-dream-is-watching" data-goatcounter-title="Download: The Dream Is Watching">zip · 774 kb ↓</a></td></tr><tr><td>lucid dreams config</td><td>the pack's config.json on its own</td><td><a href="dream-eater/lucid-dreams/config.json?v=87130adf" download="lucid-dreams-config.json">json ↓</a></td></tr><tr><td>the dream is watching config</td><td>the pack's config.json on its own</td><td><a href="dream-eater/the-dream-is-watching/config.json?v=b0c875f3" download="the-dream-is-watching-config.json">json ↓</a></td></tr><tr><td>installation</td><td>install, switching packs, troubleshooting</td><td><a href="dream-eater/docs/Installation.md?v=139a635f">md · 2 kb</a></td></tr><tr><td>performance guide</td><td>how to play every fx, handle and shake</td><td><a href="dream-eater/docs/Performance-Guide.md?v=43cbb5fa">md · 4 kb</a></td></tr><tr><td>technical specifications</td><td>every parameter, signal flow, hardware limits and compromises</td><td><a href="dream-eater/docs/Technical-Specifications.md?v=1a579b4d">md · 11 kb</a></td></tr><tr><td>sample inventory</td><td>the eight samples and how they were made</td><td><a href="dream-eater/docs/Sample-Inventory.md?v=f2e0d2ea">md · 2 kb</a></td></tr><tr><td>lucid dreams notes</td><td>pack notes from the repo</td><td><a href="dream-eater/docs/Lucid-Dreams.md?v=f85e5ee1">md · 1 kb</a></td></tr><tr><td>the dream is watching notes</td><td>pack notes from the repo</td><td><a href="dream-eater/docs/The-Dream-Is-Watching.md?v=6d999d2a">md · 1 kb</a></td></tr><tr><td>licence</td><td>cc by 4.0 + mit</td><td><a href="dream-eater/docs/LICENSE.txt?v=7aaf8155">txt · 2 kb</a></td></tr></table></div>
+<p class="note">single samples and single fx: use the download links on each sample and in each fx's "technical" panel above.</p>
+</section>
+
+<div class="support"><p><b>these packs are free, forever.</b> if they found a place in your music, you can say thanks with a coffee. 🖤</p><a class="button" href="https://buymeacoffee.com/sammibabe666" target="_blank" rel="noopener" data-goatcounter-click="buy-me-a-coffee" data-goatcounter-title="Buy me a coffee">☕ buy me a coffee</a></div>
+<div class="brandfoot"><img src="media/nola_drift_logo.png" alt="Nola Drift" width="900" height="569" loading="lazy"></div>
+<footer><span class="nd">Nola Drift</span> · <a href="./">fx‑mic hub</a> · <a href="https://github.com/SammiBabe666/PROJECT-EP-2350-DREAM-EATER">dream eater on github</a> · <a href="https://teenage.engineering/guides/ep-2350">official ep–2350 guide</a><br>
+unofficial fan project. ep–2350 and fx‑mic are products of teenage engineering. these packs are not made, endorsed or supported by them.<br><a href="https://buymeacoffee.com/sammibabe666" data-goatcounter-click="buy-me-a-coffee" data-goatcounter-title="Buy me a coffee">☕ buy me a coffee</a></footer>
+</main></div>
+<script>
+let cur=null;
+document.querySelectorAll('.play').forEach(b=>{
+  const a=new Audio();a.preload='none';const bar=b.parentElement.querySelector('.bar i');
+  a.addEventListener('timeupdate',()=>{if(a.duration)bar.style.width=(a.currentTime/a.duration*100)+'%'});
+  a.addEventListener('ended',()=>{b.classList.remove('on');bar.style.width='0'});
+  b.addEventListener('click',()=>{
+    if(cur&&cur.a!==a){cur.a.pause();cur.a.currentTime=0;cur.b.classList.remove('on');cur.bar.style.width='0'}
+    if(a.paused){if(!a.src)a.src=b.dataset.src;a.play();b.classList.add('on');cur={a,b,bar}}
+    else{a.pause();a.currentTime=0;b.classList.remove('on');bar.style.width='0'}
+  });
+});
+</script>
+<script id="dlcount">(()=>{const A='https://countapi.mileshilliard.com/api/v1/',P='noladrift_fxmic_dl_',
+M={'download-nola-drift-fx':'nola','download-witch-house-fx':'witch','download-medieval-fx':'medieval','download-lofi-fx':'lofi','download-tape-culture':'tapeculture','download-digital-decay':'digitaldecay','download-hollow-saint':'hollowsaint','download-bloodmoon':'bloodmoon','download-industrial-nightmare':'industrial','download-factory-of-the-damned':'factorydamned','download-industrial-warfare':'industrialwarfare','download-dream-eater':'dreameater','download-lucid-dreams':'luciddreams','download-dream-is-watching':'dreamwatching'},
+LOFI=['lofi','tapeculture','digitaldecay'],IND=['industrial','factorydamned','industrialwarfare'],DRM=['dreameater','luciddreams','dreamwatching'],SUM={total:[['nola','witch','medieval'],[...LOFI,...IND,...DRM]],lofiall:[[],LOFI],industrialall:[[],IND],dreamall:[[],DRM]};
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[data-goatcounter-click]');if(!a)return;const k=M[a.dataset.goatcounterClick];if(!k)return;try{fetch(A+'hit/'+P+k,{keepalive:true,mode:'cors'})}catch(_){}});
+const els=[...document.querySelectorAll('[data-dl]')];if(!els.length)return;
+const keys=new Set();els.forEach(e=>{const k=e.dataset.dl;(SUM[k]?SUM[k].flat():[k]).forEach(x=>keys.add(x))});
+Promise.all([...keys].map(k=>fetch(A+'get/'+P+k).then(r=>r.status===404?{value:0}:r.ok?r.json():Promise.reject()).then(j=>[k,+j.value||0]).catch(()=>[k,null]))).then(rs=>{
+const v=Object.fromEntries(rs);for(const s in SUM){const[req,opt]=SUM[s],r=req.map(k=>v[k]),o=opt.map(k=>v[k]).filter(n=>n!==null&&n!==undefined);v[s]=r.some(n=>n===null||n===undefined)||(!req.length&&!o.length)?null:[...r,...o].reduce((a,b)=>a+b,0)}
+els.forEach(e=>{const n=v[e.dataset.dl];if(n===null||n===undefined)return;e.textContent=n.toLocaleString();const w=e.closest('[data-dlwrap]');if(w)w.hidden=false})})})()</script></body></html>

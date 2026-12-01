@@ -1,0 +1,38 @@
+{
+  "pos": 0,
+  "name": "PRESSURE SYSTEM",
+  "comment": "Dense, clipped, pressurised voice (soft-clip compression). Handle builds pressure and drive, shake vents it: the low end blows out like a steam valve.",
+  "list": [
+    {
+      "effect": "SAMPLE"
+    },
+    {
+      "effect": "HIGHPASS",
+      "cutoff": 0.1
+    },
+    {
+      "effect": "DIST",
+      "amount": 6.0,
+      "lowpass-cutoff": 0.65,
+      "highpass-cutoff": 0.12,
+      "mix": 0.85
+    },
+    {
+      "effect": "LOWPASS",
+      "cutoff": 0.75
+    }
+  ],
+  "handle": {
+    "row": 2,
+    "param": "amount",
+    "depth": 26.0
+  },
+  "shake": {
+    "row": 1,
+    "param": "cutoff",
+    "depth": 0.7
+  },
+  "trigger": {
+    "row": 0
+  }
+}

@@ -1,0 +1,220 @@
+{
+  "name": "NOLA DRIFT - INDUSTRIAL WARFARE (TEST)",
+  "presets": [
+    {
+      "pos": 0,
+      "name": "PRESSURE SYSTEM",
+      "comment": "Dense, clipped, pressurised voice (soft-clip compression). Handle builds pressure and drive, shake vents it: the low end blows out like a steam valve.",
+      "list": [
+        {
+          "effect": "SAMPLE"
+        },
+        {
+          "effect": "HIGHPASS",
+          "cutoff": 0.1
+        },
+        {
+          "effect": "DIST",
+          "amount": 6.0,
+          "lowpass-cutoff": 0.65,
+          "highpass-cutoff": 0.12,
+          "mix": 0.85
+        },
+        {
+          "effect": "LOWPASS",
+          "cutoff": 0.75
+        }
+      ],
+      "handle": {
+        "row": 2,
+        "param": "amount",
+        "depth": 26.0
+      },
+      "shake": {
+        "row": 1,
+        "param": "cutoff",
+        "depth": 0.7
+      },
+      "trigger": {
+        "row": 0
+      }
+    },
+    {
+      "pos": 1,
+      "name": "STEEL PULSE",
+      "comment": "Ring-mod metal gated on and off by a square LFO, with 1/8-style repeats. Handle speeds up the pulse, shake piles up the repeats into a rolling escalation.",
+      "list": [
+        {
+          "effect": "SAMPLE"
+        },
+        {
+          "effect": "HIGHPASS",
+          "cutoff": 0.05
+        },
+        {
+          "effect": "RING",
+          "frequency": 320.0,
+          "mix": 0.45
+        },
+        {
+          "effect": "DELAY",
+          "time": 0.125,
+          "echo": 0.2,
+          "lowpass-cutoff": 0.7,
+          "highpass-cutoff": 0.2,
+          "wet-level": 0.35,
+          "dry-level": 1.0,
+          "cross-feed": 0.3,
+          "balance": 0.5
+        },
+        {
+          "effect": "LOWPASS",
+          "cutoff": 0.85
+        }
+      ],
+      "handle": {
+        "target": "lfo",
+        "param": "speed",
+        "depth": 12.0
+      },
+      "shake": {
+        "row": 3,
+        "param": "echo",
+        "depth": 0.6
+      },
+      "lfo": {
+        "row": 2,
+        "param": "mix",
+        "depth": 0.4,
+        "shape": "square",
+        "speed": 4.0,
+        "phase": 0
+      },
+      "trigger": {
+        "row": 0
+      }
+    },
+    {
+      "pos": 2,
+      "name": "EMERGENCY TRANSMISSION",
+      "comment": "Narrow-band distorted radio with crackling bandwidth. Handle turns clarity into corruption, shake cuts in an alarm-tone interference burst.",
+      "list": [
+        {
+          "effect": "SAMPLE"
+        },
+        {
+          "effect": "HIGHPASS",
+          "cutoff": 0.38
+        },
+        {
+          "effect": "DIST",
+          "amount": 18.0,
+          "lowpass-cutoff": 0.6,
+          "highpass-cutoff": 0.3,
+          "mix": 0.15
+        },
+        {
+          "effect": "RING",
+          "frequency": 1100.0,
+          "mix": 0.0
+        },
+        {
+          "effect": "LOWPASS",
+          "cutoff": 0.5
+        }
+      ],
+      "handle": {
+        "row": 2,
+        "param": "mix",
+        "depth": 0.8
+      },
+      "shake": {
+        "row": 3,
+        "param": "mix",
+        "depth": 0.75
+      },
+      "lfo": {
+        "row": 4,
+        "param": "cutoff",
+        "depth": 0.12,
+        "shape": "random",
+        "speed": 7.0,
+        "phase": 0
+      },
+      "trigger": {
+        "row": 0
+      }
+    },
+    {
+      "pos": 3,
+      "name": "COLLAPSE PROTOCOL",
+      "comment": "Distortion, low ring growl and warping feedback repeats into a reverb. Handle escalates the feedback toward runaway, shake drops the whole structure an octave.",
+      "list": [
+        {
+          "effect": "SAMPLE"
+        },
+        {
+          "effect": "HARMONY",
+          "pitch": 1.0,
+          "dry-level": 0.0
+        },
+        {
+          "effect": "DIST",
+          "amount": 14.0,
+          "lowpass-cutoff": 0.6,
+          "highpass-cutoff": 0.05,
+          "mix": 0.6
+        },
+        {
+          "effect": "RING",
+          "frequency": 90.0,
+          "mix": 0.3
+        },
+        {
+          "effect": "DELAY",
+          "time": 0.18,
+          "echo": 0.3,
+          "lowpass-cutoff": 0.55,
+          "highpass-cutoff": 0.1,
+          "wet-level": 0.45,
+          "dry-level": 0.9,
+          "cross-feed": 0.5,
+          "balance": 0.5
+        },
+        {
+          "effect": "REVERB",
+          "time": 0.7,
+          "wet-level": 0.3,
+          "dry-level": 1.0,
+          "spring-mix": 0.3,
+          "highpass-cutoff": 0.1
+        },
+        {
+          "effect": "LOWPASS",
+          "cutoff": 0.9
+        }
+      ],
+      "handle": {
+        "row": 4,
+        "param": "echo",
+        "depth": 0.62
+      },
+      "shake": {
+        "row": 1,
+        "param": "pitch",
+        "depth": -0.5
+      },
+      "lfo": {
+        "row": 4,
+        "param": "time",
+        "depth": 0.06,
+        "shape": "random",
+        "speed": 5.0,
+        "phase": 0
+      },
+      "trigger": {
+        "row": 0
+      }
+    }
+  ]
+}

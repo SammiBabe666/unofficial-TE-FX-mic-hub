@@ -1,0 +1,65 @@
+{
+  "pos": 2,
+  "name": "WEIGHTLESS",
+  "comment": "A pitched twin rises out of the voice while a slow frequency-shift drift unmoors it. Handle lifts the twin up to a fifth. Shake shifts the whole voice upward.",
+  "list": [
+    {
+      "effect": "SAMPLE"
+    },
+    {
+      "effect": "HIGHPASS",
+      "cutoff": 0.05
+    },
+    {
+      "effect": "HARMONY",
+      "dry-level": 0.85,
+      "pitch": 1.0
+    },
+    {
+      "effect": "SSB",
+      "frequency": 0.0
+    },
+    {
+      "effect": "DELAY",
+      "time": 0.06,
+      "echo": 0.25,
+      "wet-level": 0.2,
+      "dry-level": 1.0,
+      "lowpass-cutoff": 0.8,
+      "highpass-cutoff": 0.2,
+      "cross-feed": 0.8,
+      "balance": 0.5
+    },
+    {
+      "effect": "REVERB",
+      "dry-level": 1.0,
+      "wet-level": 0.3,
+      "time": 0.65
+    },
+    {
+      "effect": "LOWPASS",
+      "cutoff": 0.92
+    }
+  ],
+  "handle": {
+    "row": 2,
+    "param": "pitch",
+    "depth": 0.5
+  },
+  "shake": {
+    "row": 3,
+    "param": "frequency",
+    "depth": 90.0
+  },
+  "lfo": {
+    "row": 3,
+    "param": "frequency",
+    "depth": 5.0,
+    "shape": "sine",
+    "speed": 0.15,
+    "phase": 0
+  },
+  "trigger": {
+    "row": 0
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "pos": 2,
+  "name": "MELTING HOURS",
+  "comment": "Slow seasick pitch drift over smeared repeats. Handle sags the voice downward. Shake throws the delay time so the echoes stretch and dive.",
+  "list": [
+    {
+      "effect": "SAMPLE"
+    },
+    {
+      "effect": "HIGHPASS",
+      "cutoff": 0.04
+    },
+    {
+      "effect": "HARMONY",
+      "dry-level": 0.0,
+      "pitch": 1.0
+    },
+    {
+      "effect": "DELAY",
+      "time": 0.35,
+      "echo": 0.5,
+      "wet-level": 0.35,
+      "dry-level": 1.0,
+      "lowpass-cutoff": 0.55,
+      "highpass-cutoff": 0.1,
+      "cross-feed": 0.3,
+      "balance": 0.5
+    },
+    {
+      "effect": "LOWPASS",
+      "cutoff": 0.85
+    }
+  ],
+  "handle": {
+    "row": 2,
+    "param": "pitch",
+    "depth": -0.25
+  },
+  "shake": {
+    "row": 3,
+    "param": "time",
+    "depth": 0.6
+  },
+  "lfo": {
+    "row": 2,
+    "param": "pitch",
+    "depth": 0.03,
+    "shape": "sine",
+    "speed": 0.12,
+    "phase": 0
+  },
+  "trigger": {
+    "row": 0
+  }
+}

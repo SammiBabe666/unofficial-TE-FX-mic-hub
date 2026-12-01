@@ -1,0 +1,51 @@
+{
+  "pos": 0,
+  "name": "FACTORY FLOOR",
+  "comment": "Metallic ring grind into saturation. Handle drives the grit, shake slams the metal ring into the distortion, random LFO chatters like worn gears.",
+  "list": [
+    {
+      "effect": "SAMPLE"
+    },
+    {
+      "effect": "HIGHPASS",
+      "cutoff": 0.06
+    },
+    {
+      "effect": "RING",
+      "frequency": 440.0,
+      "mix": 0.12
+    },
+    {
+      "effect": "DIST",
+      "amount": 8.0,
+      "lowpass-cutoff": 0.7,
+      "highpass-cutoff": 0.1,
+      "mix": 0.55
+    },
+    {
+      "effect": "LOWPASS",
+      "cutoff": 0.8
+    }
+  ],
+  "handle": {
+    "row": 3,
+    "param": "amount",
+    "depth": 24.0
+  },
+  "shake": {
+    "row": 2,
+    "param": "mix",
+    "depth": 0.6
+  },
+  "lfo": {
+    "row": 2,
+    "param": "frequency",
+    "depth": 120.0,
+    "shape": "random",
+    "speed": 8.0,
+    "phase": 0
+  },
+  "trigger": {
+    "row": 0
+  }
+}

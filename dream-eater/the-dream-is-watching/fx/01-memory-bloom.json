@@ -1,0 +1,63 @@
+{
+  "pos": 0,
+  "name": "MEMORY BLOOM",
+  "comment": "Band-limited, softly saturated voice whose focus flickers like an old memory. Handle thickens the haze. Shake blooms a cloud of echoes.",
+  "list": [
+    {
+      "effect": "SAMPLE"
+    },
+    {
+      "effect": "HIGHPASS",
+      "cutoff": 0.1
+    },
+    {
+      "effect": "DIST",
+      "amount": 1.5,
+      "lowpass-cutoff": 0.55,
+      "highpass-cutoff": 0.0,
+      "mix": 0.2
+    },
+    {
+      "effect": "LOWPASS",
+      "cutoff": 0.85
+    },
+    {
+      "effect": "DELAY",
+      "time": 0.3,
+      "echo": 0.35,
+      "wet-level": 0.1,
+      "dry-level": 1.0,
+      "lowpass-cutoff": 0.45,
+      "highpass-cutoff": 0.15,
+      "cross-feed": 0.5,
+      "balance": 0.5
+    },
+    {
+      "effect": "REVERB",
+      "dry-level": 1.0,
+      "wet-level": 0.3,
+      "time": 0.55
+    }
+  ],
+  "handle": {
+    "row": 3,
+    "param": "cutoff",
+    "depth": -0.45
+  },
+  "shake": {
+    "row": 4,
+    "param": "wet-level",
+    "depth": 0.7
+  },
+  "lfo": {
+    "row": 3,
+    "param": "cutoff",
+    "depth": 0.08,
+    "shape": "random",
+    "speed": 0.5,
+    "phase": 0
+  },
+  "trigger": {
+    "row": 0
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "pos": 1,
+  "name": "HYDRAULIC VOICE",
+  "comment": "Pitched-down robot voice through a low ring buzz. Handle sinks the pitch toward an octave down, shake blows the robot buzz wide open, saw LFO pumps the filter like a piston.",
+  "list": [
+    {
+      "effect": "SAMPLE"
+    },
+    {
+      "effect": "HARMONY",
+      "pitch": 0.84,
+      "dry-level": 0.12
+    },
+    {
+      "effect": "RING",
+      "frequency": 55.0,
+      "mix": 0.25
+    },
+    {
+      "effect": "DIST",
+      "amount": 3.0,
+      "lowpass-cutoff": 0.5,
+      "highpass-cutoff": 0.0,
+      "mix": 0.25
+    },
+    {
+      "effect": "LOWPASS",
+      "cutoff": 0.6
+    }
+  ],
+  "handle": {
+    "row": 1,
+    "param": "pitch",
+    "depth": -0.34
+  },
+  "shake": {
+    "row": 2,
+    "param": "mix",
+    "depth": 0.6
+  },
+  "lfo": {
+    "row": 4,
+    "param": "cutoff",
+    "depth": 0.1,
+    "shape": "sawtooth",
+    "speed": 0.6,
+    "phase": 0
+  },
+  "trigger": {
+    "row": 0
+  }
+}

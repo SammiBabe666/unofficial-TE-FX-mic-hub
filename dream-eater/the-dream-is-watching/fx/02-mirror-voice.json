@@ -1,0 +1,57 @@
+{
+  "pos": 1,
+  "name": "MIRROR VOICE",
+  "comment": "A slightly-wrong twin behind glass: detuned double through a shimmering metallic comb. Handle lets the reflection replace you. Shake drops the reflection an octave.",
+  "list": [
+    {
+      "effect": "SAMPLE"
+    },
+    {
+      "effect": "HIGHPASS",
+      "cutoff": 0.05
+    },
+    {
+      "effect": "HARMONY",
+      "dry-level": 1.0,
+      "pitch": 0.97
+    },
+    {
+      "effect": "DELAY",
+      "time": 0.007,
+      "echo": 0.55,
+      "wet-level": 0.3,
+      "dry-level": 1.0,
+      "lowpass-cutoff": 0.9,
+      "highpass-cutoff": 0.2,
+      "cross-feed": 0.9,
+      "balance": 0.5
+    },
+    {
+      "effect": "REVERB",
+      "dry-level": 1.0,
+      "wet-level": 0.15,
+      "time": 0.3
+    }
+  ],
+  "handle": {
+    "row": 2,
+    "param": "dry-level",
+    "depth": -0.6
+  },
+  "shake": {
+    "row": 2,
+    "param": "pitch",
+    "depth": -0.47
+  },
+  "lfo": {
+    "row": 3,
+    "param": "time",
+    "depth": 0.002,
+    "shape": "sine",
+    "speed": 0.3,
+    "phase": 0
+  },
+  "trigger": {
+    "row": 0
+  }
+}

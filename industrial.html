@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>industrial nightmare · Nola Drift fx‑mic hub</title>
+<meta name="description" content="PROJECT EP-2350: INDUSTRIAL NIGHTMARE for the FX-MIC: Factory of the Damned and Industrial Warfare. 8 effects, 8 original samples, previews, downloads and full documentation. Unofficial.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23ff5a1f'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#f2f2ef;--paper:#fff;--ink:#111;--mute:#77776f;--line:#d7d7d2;--o:#ff5a1f;--mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;--sans:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}code{font-family:var(--mono)}
+.top{position:sticky;top:0;z-index:5;background:rgba(242,242,239,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:18px;padding:12px 28px;font:12px var(--mono);text-transform:lowercase}
+.top .logo{font-weight:700;letter-spacing:.02em;text-decoration:none;display:flex;align-items:center;gap:8px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--o);display:inline-block}
+.top nav{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap}.top nav a{text-decoration:none;color:var(--mute)}.top nav a:hover{color:var(--ink)}
+.dl{white-space:nowrap;background:var(--ink);color:#fff!important;padding:7px 12px;border-radius:999px;text-decoration:none}
+.wrap{display:grid;grid-template-columns:220px minmax(0,1fr);gap:48px;max-width:1240px;margin:0 auto;padding:0 28px}
+aside{position:sticky;top:70px;align-self:start;padding:36px 0;font:12px/2 var(--mono)}
+aside a{display:block;text-decoration:none;color:var(--mute)}aside a:hover{color:var(--ink)}
+aside .h{color:var(--ink);margin-top:14px}aside .n{display:inline-block;width:26px;color:var(--o)}
+main{padding:36px 0 80px;min-width:0}
+.hero{display:grid;grid-template-columns:1fr 220px;gap:40px;align-items:center;padding:30px 0 50px;border-bottom:1px solid var(--line)}
+.eyebrow{font:12px var(--mono);color:var(--mute);text-transform:lowercase;letter-spacing:.02em}
+h1{font-size:64px;line-height:.98;letter-spacing:-.035em;font-weight:600;margin:14px 0 18px;text-transform:lowercase}
+h1 em{font-style:normal;color:var(--o)}
+h2{font-size:40px;letter-spacing:-.03em;font-weight:600;margin:4px 0 10px;text-transform:lowercase;line-height:1.05}
+h3{font-size:21px;letter-spacing:-.015em;font-weight:600;margin:0}
+h4{font:12px var(--mono);color:var(--mute);margin:30px 0 10px;text-transform:lowercase}
+.lead{font-size:18px;max-width:640px;color:#333;margin:0 0 14px}
+.stats{display:flex;gap:28px;margin:26px 0;font:13px var(--mono)}.stats b{display:block;font:600 34px var(--sans);letter-spacing:-.03em}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.button{font:13px var(--mono);text-decoration:none;padding:12px 18px;border-radius:999px;border:1px solid var(--ink)}
+.button.primary{background:var(--o);border-color:var(--o);color:#fff}
+.note{font:12px var(--mono);color:var(--mute);margin-top:18px}
+.device{width:100%;max-width:220px}
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+.secnum{font:12px var(--mono);color:var(--o)}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+.pcard{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.pcard:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(0,0,0,.06)}
+.pglyph{width:38px;height:38px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:18px}
+.pglyph.big{width:64px;height:64px;font-size:30px;flex:none}
+.pnum{font:11px var(--mono);color:var(--mute);margin-top:14px}.ptitle{font-weight:600;font-size:18px;letter-spacing:-.01em;line-height:1.2}
+.proom{font:11px var(--mono);color:var(--o);margin:2px 0 10px}
+.pcard ul{list-style:none;padding:0;margin:0;font:12px/1.9 var(--mono);color:#444}.pcard li span{color:var(--mute);margin-right:8px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:20px 0;display:grid;gap:10px}
+.steps li{counter-increment:s;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px 14px 56px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:16px;top:13px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font:12px/26px var(--mono);text-align:center}
+.files{font:13px var(--mono);background:#e8e8e4;border-radius:8px;padding:2px 8px}
+.callout{border-left:3px solid var(--o);background:var(--paper);padding:12px 16px;border-radius:0 10px 10px 0;margin:14px 0;font-size:14px}
+.controls{display:grid;grid-template-columns:200px 1fr;gap:36px;align-items:start;margin-top:22px}
+table{width:100%;border-collapse:collapse;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14px}
+th{font:11px var(--mono);color:var(--mute);text-align:left;font-weight:400;padding:10px 14px;border-bottom:1px solid var(--line);text-transform:lowercase}
+td{padding:10px 14px;border-bottom:1px solid #ecece8;vertical-align:top}tr:last-child td{border-bottom:0}
+td.k{font-family:var(--mono);color:var(--o)}.tablewrap{overflow-x:auto}
+.btn{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+.btn.orange{background:var(--o)}.btn.white{background:#fff;border:1.5px solid #999}.btn.grey{background:#8c8c88}
+.phead{display:flex;gap:22px;align-items:flex-start}.meta{font:12px var(--mono);color:var(--mute);display:flex;gap:18px}
+.presets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.preset{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column}
+.preset header{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.slot{font:12px var(--mono);border:1px solid var(--line);border-radius:999px;padding:3px 10px 3px 8px}
+.desc{color:#333;margin:4px 0 12px;font-size:14px}
+.chain{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-bottom:12px}
+.chip{font:11px var(--mono);background:var(--ink);color:#fff;border-radius:6px;padding:3px 7px}.arr{color:var(--mute);font-size:11px}
+dl{display:grid;grid-template-columns:82px 1fr;gap:6px 10px;margin:0 0 14px;font-size:14px}
+dt{font:11px/1.9 var(--mono);color:var(--mute)}dd{margin:0}dd code{display:block;font-size:11px;color:var(--o);margin-top:1px}.mute{color:var(--mute)}
+.sound{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border-radius:12px;padding:12px;margin-top:auto}
+.play{flex:none;width:42px;height:42px;border-radius:50%;border:0;background:var(--o);cursor:pointer;display:grid;place-items:center}
+.play .tri{width:0;height:0;border-left:12px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
+.play.on .tri{width:12px;height:12px;border:0;background:#fff;margin:0}
+.sinfo{flex:1;min-width:0}.sname{font:12px var(--mono)}.mode{color:var(--mute);margin-left:8px}
+.sdesc{font-size:13px;color:#444;margin-top:3px}.bar{height:3px;background:var(--line);border-radius:3px;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--o)}
+details{margin-top:10px;font:12px var(--mono)}summary{cursor:pointer;color:var(--mute)}
+table.mini{margin-top:8px;font:12px var(--mono)}table.mini td,table.mini th{padding:6px 10px}
+.once{font:10px var(--mono);background:var(--o);color:#fff;border-radius:4px;padding:1px 5px;margin-left:4px}
+pre{background:var(--ink);color:#eee;border-radius:12px;padding:16px;overflow-x:auto;font:12.5px/1.6 var(--mono)}pre .c{color:#8a8a84}pre .o{color:var(--o)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.faq dt{font:600 15px var(--sans);color:var(--ink);margin-top:14px}.faq{display:block}.faq dd{color:#333;font-size:14px}
+footer{font:12px/1.8 var(--mono);color:var(--mute);padding:40px 0 60px}
+@media(max-width:980px){.wrap{grid-template-columns:1fr}aside{display:none}.grid4{grid-template-columns:repeat(2,1fr)}.presets,.two{grid-template-columns:1fr}h1{font-size:44px}.hero{grid-template-columns:1fr}.hero .device{display:none}.controls{grid-template-columns:1fr}.controls .device{display:none}.top nav a:not(.dl){display:none}}
+@media(max-width:560px){.grid4{grid-template-columns:1fr}.top{padding:12px 18px}.wrap{padding:0 18px}h1{font-size:40px}h2{font-size:32px}dl{grid-template-columns:70px 1fr}}
+</style><style>
+.colls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:26px}
+.coll{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column}
+.coll h2{font-size:30px;margin:16px 0 2px}.cline{font:13px var(--mono);color:var(--o);margin:0 0 10px}
+.ctop{display:flex;align-items:center;justify-content:space-between}.ctop .proom{margin:0}
+.stats.small{margin:12px 0}.stats.small b{font-size:26px}
+.plist{list-style:none;padding:0;margin:0 0 10px;font:12px/1.9 var(--mono);color:#444}.plist li::before{content:"— ";color:var(--mute)}
+.snd{font:11px var(--mono);color:var(--mute);margin:0 0 12px}
+.prevs{display:grid;gap:8px;margin-bottom:16px}.prevs .play{width:34px;height:34px}.prevs .play .tri{border-left-width:10px;border-top-width:6px;border-bottom-width:6px}
+.coll .cta{margin-top:auto;align-items:center}.coll .button{padding:10px 14px;font-size:12px}.link{font:12px var(--mono);color:var(--mute)}
+.wrap.single{grid-template-columns:minmax(0,1fr);max-width:1180px}
+.cmp td:not(:first-child){text-align:center}
+@media(max-width:980px){.colls{grid-template-columns:1fr}}
+</style><style>.coffee{white-space:nowrap;background:#ffdd00;color:#111!important;padding:7px 12px;border-radius:999px;text-decoration:none}.support{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin:40px 0 0}.support p{margin:0;font-size:15px;max-width:620px}.support .button{background:#ffdd00;border-color:#ffdd00;color:#111}@media(max-width:980px){.top nav a.coffee{display:inline-block}}@media(max-width:560px){.ctext{display:none}.top nav{flex-wrap:nowrap;gap:8px}}</style><style>.nd{text-transform:none}</style><style id="mobilefix">
+img,video,svg,iframe{max-width:100%}
+pre{max-width:100%;overflow-x:auto}
+td,th,dd,dt,p,li,h1,h2,h3,h4,.sdesc,.sname,.desc{overflow-wrap:break-word}
+td{overflow-wrap:break-word}
+td:first-child{word-break:keep-all;overflow-wrap:normal;hyphens:none}
+.hero>*,.two>*,.controls>*,.grid4>*,.presets>*,.colls>*,.vids>*,.splay>*,.phead>div,.sinfo,.preset,.pcard,.coll{min-width:0}
+.stats{flex-wrap:wrap;row-gap:14px}
+.cta{flex-wrap:wrap}
+.chain{min-width:0}
+@media(max-width:980px){
+ .wrap,.hero,.two,.controls,.presets,.colls,.vids,.vids.one,.splay{grid-template-columns:minmax(0,1fr)!important}
+ .tablewrap,table{max-width:100%}
+ table{display:block;overflow-x:auto}
+ table tbody{display:table;width:100%}
+}
+@media(max-width:560px){
+ .grid4{grid-template-columns:minmax(0,1fr)!important}
+ .top{gap:10px;padding:10px 14px}
+ .top .logo{min-width:0;font-size:11px;display:block;line-height:1.35}
+ .top .logo .dot{margin-right:6px;vertical-align:0}
+ .top nav{gap:6px;margin-left:auto}
+ .dl,.coffee{padding:6px 10px!important}
+ .wrap{padding:0 14px}
+ h1{font-size:36px}
+ h2{font-size:28px}
+ .stats{gap:12px 22px}
+ .stats b{font-size:28px}
+ .phead{flex-direction:column;gap:12px}
+ .pglyph.big{width:48px;height:48px;font-size:22px}
+ dl{grid-template-columns:64px minmax(0,1fr)}
+ .preset,.coll{padding:16px}
+ .steps li{padding:12px 12px 12px 48px}
+ .steps li::before{left:12px}
+ .meta{flex-wrap:wrap;gap:8px 14px}
+ table.facts,table.facts tbody,table.facts tr,table.facts td{display:block;width:100%}
+ table.facts tr{padding:12px 14px;border-bottom:1px solid #ecece8}
+ table.facts tr:last-child{border-bottom:0}
+ table.facts td{padding:0;border:0}
+ table.facts td:first-child{font:11px var(--mono);color:var(--mute);margin-bottom:3px;white-space:nowrap}
+ table.facts td:first-child b{font-weight:400}
+}
+html{overflow-x:clip}
+</style><style id="aboutcss">
+.about{display:grid;grid-template-columns:280px minmax(0,1fr);gap:36px;align-items:start;margin-top:22px}
+.aphoto{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:10px;position:sticky;top:80px}
+.aphoto img{display:block;width:100%;height:auto;border-radius:12px}
+.atext{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:26px 28px}
+.atext p{font-size:16px;line-height:1.7;color:#222;margin:0 0 16px;max-width:720px}.atext p:last-child{margin:0}
+
+@media(max-width:780px){.about{grid-template-columns:minmax(0,1fr);gap:16px}.aphoto{position:static;max-width:340px}.atext{padding:20px}}
+</style><style id="brandcss">.brand{display:block;width:min(360px,75%);height:auto;margin:40px auto 6px}.brandfoot{padding:40px 0 10px}.brandfoot img{display:block;width:180px;height:auto;opacity:.92;margin:0 auto}footer{text-align:center}@media(max-width:560px){.brand{width:min(260px,78%);margin:28px auto 0}.brandfoot img{width:150px}}</style><style id="listencss">.stream{display:flex;gap:14px;flex-wrap:wrap;margin-top:22px}
+.sbtn{display:flex;align-items:center;gap:14px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:12px 26px 12px 14px;text-decoration:none;transition:transform .15s,box-shadow .15s;min-width:220px}
+.sbtn:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(0,0,0,.07)}
+.sbtn img{width:34px;height:34px;flex:none}.sbtn span{display:flex;flex-direction:column;font:600 18px/1.15 var(--sans);letter-spacing:-.01em}
+.sbtn small{font:11px var(--mono);color:var(--mute);font-weight:400;letter-spacing:0}
+@media(max-width:560px){.stream{flex-direction:column}.sbtn{min-width:0}}.player{margin-top:22px;max-width:760px;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:10px}.player iframe{display:block;border:0;border-radius:12px;width:100%;height:352px}.player.yt iframe{height:auto;aspect-ratio:16/9}.hero{grid-template-columns:1fr 290px}.hero .device{max-width:290px;width:100%;justify-self:center}</style><style id="industrial">
+.pack{scroll-margin-top:70px}
+.packhead{border-radius:18px;padding:26px 26px 22px;margin-bottom:6px;position:relative;overflow:hidden}
+.tag{font:11px var(--mono);color:var(--o);margin-left:auto}
+.preset h3{margin:0 0 2px;text-transform:lowercase}
+.preset{scroll-margin-top:80px}
+.samples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:6px}
+.smp{margin:0;background:var(--paper);border:1px solid var(--line);scroll-margin-top:80px}
+.spec{font:11px var(--mono);color:var(--mute);margin-top:8px}.spec a{color:var(--o);margin-left:6px;white-space:nowrap}
+.ovw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}
+.ovw .card{border-radius:18px;padding:22px;text-decoration:none;display:block}
+.ovw .count{font:12px var(--mono);opacity:.75}
+.docs h3{margin-top:30px}.docs p,.docs li{font-size:14.5px;max-width:760px}
+.docs ul{padding-left:20px}.docs li{margin:4px 0}
+.fileslist td:last-child{white-space:nowrap}.fileslist a{color:var(--o)}
+@media(max-width:980px){.samples,.ovw{grid-template-columns:minmax(0,1fr)!important}}
+@media(max-width:560px){.packhead{padding:20px 16px 18px}.tag{display:none}}
+
+body{--o:#c4501f}.btn.orange{background:#ff5a1f!important}
+.fd{--o:#b4451f}.iw{--o:#b07800}
+.fd .packhead{background:#1d1814 radial-gradient(120% 90% at 100% 0,rgba(180,69,31,.45),transparent 60%);color:#efe6dd;border:1px solid #000}
+.fd .packhead::before{content:"";position:absolute;left:14px;right:14px;top:10px;height:6px;background:radial-gradient(circle,#6b4a36 2px,transparent 2.5px) 0 0/18px 6px}
+.fd .packhead .eyebrow,.fd .packhead .note{color:#b9a596}.fd .packhead .lead{color:#dccfc3}.fd .packhead .cline{color:#e0703f}
+.fd .pglyph{background:#b4451f;color:#1d1814}.fd .chip{background:#1d1814;color:#e0703f}.fd .preset{border-top:3px solid #b4451f}
+.iw .packhead{background:#3a3a37 repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 2px,transparent 2px 7px);color:#eeeeea;border:1px solid #1a1a1a;padding-top:34px}
+.iw .packhead::before{content:"";position:absolute;left:0;right:0;top:0;height:12px;background:repeating-linear-gradient(-45deg,#f2b400 0 14px,#111 14px 28px)}
+.iw .packhead .eyebrow,.iw .packhead .note{color:#b4b4ae}.iw .packhead .lead{color:#dcdcd6}.iw .packhead .cline{color:#f2b400}
+.iw .packhead h2{font-family:var(--mono);letter-spacing:-.04em;text-transform:uppercase}
+.iw .pglyph{background:#f2b400;color:#111}.iw .chip{background:#111;color:#f2b400}.iw .preset{border-top:3px solid #f2b400}
+.fd .packhead .button:not(.primary),.iw .packhead .button:not(.primary){border-color:#eee;color:#eee}
+.ovw .fd.card{background:#1d1814 radial-gradient(120% 90% at 100% 0,rgba(180,69,31,.45),transparent 60%);color:#efe6dd}
+.ovw .iw.card{background:#3a3a37;color:#eeeeea;border-top:10px solid;border-image:repeating-linear-gradient(-45deg,#f2b400 0 12px,#111 12px 24px) 10}
+.ovw .fd .cat,.ovw .fd li::before{color:#e0703f}.ovw .iw .cat,.ovw .iw li::before{color:#f2b400}.ovw .iw h3{font-family:var(--mono)}
+.art{width:100%;max-width:290px;justify-self:center;border-radius:18px;display:block}
+</style></head><body>
+<div class="top"><a class="logo" href="./"><span class="dot"></span><span class="nd">Nola Drift</span> · fx‑mic hub</a>
+<nav><a href="./">← all collections</a><a href="#factory-of-the-damned">factory</a><a href="#industrial-warfare">warfare</a><a href="#docs">docs</a><a class="dl" href="industrial/INDUSTRIAL_NIGHTMARE_COLLECTION.zip?v=61754133" data-goatcounter-click="download-industrial-nightmare" data-goatcounter-title="Download: Industrial Nightmare">download ↓</a><a class="coffee" href="https://buymeacoffee.com/sammibabe666" target="_blank" rel="noopener" aria-label="buy me a coffee" data-goatcounter-click="buy-me-a-coffee" data-goatcounter-title="Buy me a coffee">☕<span class="ctext"> buy me a coffee</span></a></nav></div>
+<div class="wrap"><aside>
+<a href="#overview"><span class="n">00</span>overview</a>
+<a class="h" href="#factory-of-the-damned"><span class="n">01</span>factory of the damned</a>
+<a href="#factory-floor">factory floor</a>
+<a href="#hydraulic-voice">hydraulic voice</a>
+<a href="#rust-cathedral">rust cathedral</a>
+<a href="#broken-machinery">broken machinery</a>
+<a class="h" href="#industrial-warfare"><span class="n">02</span>industrial warfare</a>
+<a href="#pressure-system">pressure system</a>
+<a href="#steel-pulse">steel pulse</a>
+<a href="#emergency-transmission">emergency transmission</a>
+<a href="#collapse-protocol">collapse protocol</a>
+<a class="h" href="#docs"><span class="n">03</span>documentation</a>
+<a href="#install">install</a>
+<a href="#controls">controls</a>
+<a href="#compat">compatibility</a>
+<a href="#specs">specifications</a>
+<a href="#limits">limitations &amp; compromises</a>
+<a href="#confirm">to confirm on hardware</a>
+<a class="h" href="#downloads"><span class="n">04</span>downloads</a>
+</aside><main>
+<div class="hero" id="overview"><div>
+<div class="eyebrow">collection 5 · unofficial fx packs for the ep–2350 fx‑mic</div>
+<h1>project ep–2350:<br><em>industrial nightmare.</em></h1>
+<p class="cline" style="font:14px var(--mono);color:var(--o);margin:0 0 12px">mechanical horror. beautiful destruction.</p>
+<p class="lead">two performance fx packs for the ep–2350 fx‑mic. mechanical horror, abandoned factories, hydraulic machinery, metal resonance and failing transmissions. playing them should feel like operating a haunted industrial machine.</p>
+<div class="stats"><div><b>2</b>packs</div><div><b>8</b>effects</div><div><b>8</b>original samples</div><div><b>free</b>cc by 4.0</div><div data-dlwrap hidden><b data-dl="industrialall">0</b>lifetime downloads</div></div>
+<div class="cta"><a class="button primary" href="industrial/INDUSTRIAL_NIGHTMARE_COLLECTION.zip?v=61754133" data-goatcounter-click="download-industrial-nightmare" data-goatcounter-title="Download: Industrial Nightmare">download the whole collection (2,129 kb) ↓</a><a class="button" href="#docs">install guide</a><a class="button" href="https://github.com/SammiBabe666/PROJECT-EP-2350-INDUSTRIAL-NIGHTMARE">github ↗</a></div>
+<p class="note">by <span class="nd">Nola Drift</span> · every sound synthesized from scratch in d minor, approved by Nola Drift, free for any music including commercial releases · unofficial, not made or endorsed by teenage engineering.</p>
+</div><svg class="art" viewBox="0 0 290 290" role="img" aria-label="Industrial Nightmare artwork: a rusted gear in front of smokestacks under a red sky"><defs><linearGradient id="isky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1a14"/><stop offset=".6" stop-color="#6e2a14"/><stop offset="1" stop-color="#b4451f"/></linearGradient><radialGradient id="irust" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#8a4a2a"/><stop offset="1" stop-color="#3a1f12"/></radialGradient></defs>
+<rect width="290" height="290" rx="18" fill="url(#isky)"/>
+<g fill="#140e0b"><rect x="22" y="70" width="22" height="150"/><rect x="54" y="40" width="18" height="180"/><rect x="232" y="88" width="24" height="132"/><path d="M0 220 L0 170 L30 150 L30 170 L60 150 L60 170 L90 150 L90 220 Z"/><path d="M200 220 L200 160 L230 140 L230 160 L260 140 L260 160 L290 140 L290 220Z"/></g>
+<g fill="#3d3530" opacity=".55"><ellipse cx="33" cy="58" rx="20" ry="10"/><ellipse cx="46" cy="40" rx="24" ry="11"/><ellipse cx="63" cy="26" rx="22" ry="10"/><ellipse cx="244" cy="76" rx="18" ry="9"/></g>
+<g transform="translate(145 160)"><g fill="url(#irust)" stroke="#1a0f0a" stroke-width="3">
+<path d="M-12 -88h24l4 18 15 6 16-10 17 17-10 16 6 15 18 4v24l-18 4-6 15 10 16-17 17-16-10-15 6-4 18h-24l-4-18-15-6-16 10-17-17 10-16-6-15-18-4v-24l18-4 6-15-10-16 17-17 16 10 15-6z" transform="scale(.95)"/></g>
+<circle r="30" fill="#1d1814" stroke="#6b4a36" stroke-width="4"/><circle r="10" fill="#b4451f"/>
+<g fill="#5a2e1a"><circle cx="-48" cy="-20" r="3"/><circle cx="40" cy="36" r="3"/><circle cx="20" cy="-50" r="2.5"/></g></g>
+<rect x="0" y="262" width="290" height="28" fill="#111"/><rect x="0" y="262" width="290" height="10" fill="url(#ihz)"/>
+<defs><pattern id="ihz" width="20" height="10" patternUnits="userSpaceOnUse" patternTransform="skewX(-45)"><rect width="10" height="10" fill="#f2b400"/></pattern></defs>
+</svg></div>
+
+<section style="padding-top:40px"><div class="secnum">00</div><h2>two packs, two ideas</h2>
+<p class="lead">one is haunted and slow. the other is pressurised, rhythmic and built to be played hard, ending in a climax effect. each pack has four fx and four samples. one pack lives on the mic at a time.</p>
+<div class="ovw"><a class="fd card" href="#factory-of-the-damned"><div class="cat">haunted · slow · cavernous</div><h3>⚙&#xFE0E; factory of the damned</h3><ul><li>metallic saturation</li><li>robotic pitch drop</li><li>steel‑hall reverb</li><li>mechanical stutter</li></ul><div class="count">4 fx · 4 samples · a building that won't stop →</div></a><a class="iw card" href="#industrial-warfare"><div class="cat">pressurised · rhythmic · aggressive</div><h3>▲ industrial warfare</h3><ul><li>compression‑style clipping</li><li>rhythmic metal pulse</li><li>broken radio</li><li>feedback climax</li></ul><div class="count">4 fx · 4 samples · ends in collapse →</div></a></div>
+<div class="tablewrap" style="margin-top:18px"><table class="cmp"><tr><th></th><th>factory of the damned</th><th>industrial warfare</th></tr>
+<tr><td><b>fx</b></td><td>factory floor · hydraulic voice · rust cathedral · broken machinery</td><td>pressure system · steel pulse · emergency transmission · collapse protocol</td></tr>
+<tr><td><b>samples</b></td><td>machine awakens · hydraulic press · factory ambience · malfunction</td><td>steam release · steel impact · emergency signal · war machine loop</td></tr>
+<tr><td><b>sample format</b></td><td colspan="2">22.05 khz · 16‑bit mono wav</td></tr>
+<tr><td><b>start here if…</b></td><td>you want rust, steam and echoing steel: haunted, slow, cavernous</td><td>you want pressure, rhythm and aggression, ending in a climax</td></tr></table></div>
+</section>
+
+<section class="pack fd" id="factory-of-the-damned">
+<div class="packhead"><div class="phead"><div class="pglyph big">⚙&#xFE0E;</div><div><div class="eyebrow">pack 1 of 2 · haunted · slow · cavernous</div><h2>factory of the damned</h2>
+<p class="cline">the factory runs by itself.</p><p class="lead">an abandoned factory that has started running by itself. rust, steam, worn gears and a voice that echoes off steel. the four effects move through the building: the shop floor, the hydraulic presses, the cathedral‑sized main hall, and the machine on the line that keeps jamming.</p>
+<div class="cta"><a class="button primary" href="industrial/FACTORY_OF_THE_DAMNED.zip?v=1ba68ac7" data-goatcounter-click="download-factory-of-the-damned" data-goatcounter-title="Download: Factory of the Damned">download factory of the damned (548 kb) ↓</a><a class="button" href="industrial/factory-of-the-damned/config.json?v=eabe45d6" download="factory-of-the-damned-config.json">config.json ↓</a> <a class="button" href="industrial/factory-of-the-damned/testing-config.json?v=df172847" download="factory-of-the-damned-testing-config.json">testing config ↓</a><a class="button" href="industrial/docs/Factory-of-the-Damned.md">pack guide (md)</a></div>
+<p class="note" data-dlwrap hidden><b data-dl="factorydamned">0</b> lifetime downloads</p></div></div></div>
+<h4>clean + the four fx · orange button</h4>
+<div class="callout"><span class="btn orange"></span><b>clean</b> is the orange button's built‑in no‑effect position: your completely unaffected mic. it's part of the hardware, so no config can colour it. fx 1–4 below are presets <code>pos 0–3</code>.</div>
+<div class="presets"><article class="preset" id="factory-floor">
+<header><span class="slot"><span class="btn orange"></span>fx 1</span><span class="tag">factory of the damned</span></header>
+<h3>factory floor</h3><p class="desc">gritty, mechanical saturation with a metallic ring grinding underneath.</p><dl>
+<dt>use on</dt><dd>verses that need bite, spoken word over industrial beats, aggressive hooks.</dd>
+<dt>handle</dt><dd>drives the saturation harder: from gritty to fully crushed iron.<code>dist amount 8 → 32</code></dd>
+<dt>shake</dt><dd>slams the metal ring into the distortion for a short, clanging burst.<code>ring mix 0.12 → 0.72</code></dd>
+<dt>lfo</dt><dd>random chatter on the ring frequency, like worn gear teeth.<code>ring frequency ±120 · random · speed 8</code></dd>
+<dt>how</dt><dd>ring at a low mix adds inharmonic metal partials; dist after it saturates them, so the metal and the grit are welded together instead of sitting side by side.</dd>
+<dt>its sound</dt><dd><a href="#machine-awakens"><span class="btn white"></span>white 1 · machine awakens</a></dd>
+</dl><div class="chain"><span class="chip">0 sample</span><span class="arr">→</span><span class="chip">1 highpass</span><span class="arr">→</span><span class="chip">2 ring</span><span class="arr">→</span><span class="chip">3 dist</span><span class="arr">→</span><span class="chip">4 lowpass</span></div>
+<details><summary>technical · every parameter</summary><table class="mini"><tr><th>row</th><th>effect</th><th>settings</th></tr><tr><td>0</td><td>sample</td><td>defaults (plays the samples)</td></tr><tr><td>1</td><td>highpass</td><td>cutoff 0.06</td></tr><tr><td>2</td><td>ring</td><td>frequency 440, mix 0.12</td></tr><tr><td>3</td><td>dist</td><td>amount 8, lowpass-cutoff 0.7, highpass-cutoff 0.1, mix 0.55</td></tr><tr><td>4</td><td>lowpass</td><td>cutoff 0.8</td></tr></table>
+<p class="mute">preset <code>pos 0</code> · trigger row 0 · samples run through this chain (sample is row 0) · <a href="industrial/factory-of-the-damned/fx/01-factory-floor.json?v=7b4e541e" download>this fx as json ↓</a></p></details>
+</article>
+<article class="preset" id="hydraulic-voice">
+<header><span class="slot"><span class="btn orange"></span>fx 2</span><span class="tag">factory of the damned</span></header>
+<h3>hydraulic voice</h3><p class="desc">the voice pitched down and buzzing, like it&#x27;s being pushed through an enormous machine.</p><dl>
+<dt>use on</dt><dd>monster and machine voices, drops, call‑and‑response with your clean voice.</dd>
+<dt>handle</dt><dd>sinks the pitch from a few semitones down to a full octave down.<code>harmony pitch 0.84 → 0.5</code></dd>
+<dt>shake</dt><dd>opens the low robot buzz wide: the voice turns fully mechanical for a moment.<code>ring mix 0.25 → 0.85</code></dd>
+<dt>lfo</dt><dd>slow sawtooth on the filter: a hydraulic piston pumping.<code>lowpass cutoff ±0.1 · sawtooth · speed 0.6</code></dd>
+<dt>how</dt><dd>harmony does the pitch drop. ring at 55 hz gives the robotic buzz (the classic robot sound is low‑frequency ring modulation; there is no vocoder). a dark lowpass keeps it heavy.</dd>
+<dt>its sound</dt><dd><a href="#hydraulic-press"><span class="btn white"></span>white 2 · hydraulic press</a></dd>
+</dl><div class="chain"><span class="chip">0 sample</span><span class="arr">→</span><span class="chip">1 harmony<span class="once">1×</span></span><span class="arr">→</span><span class="chip">2 ring</span><span class="arr">→</span><span class="chip">3 dist</span><span class="arr">→</span><span class="chip">4 lowpass</span></div>
+<details><summary>technical · every parameter</summary><table class="mini"><tr><th>row</th><th>effect</th><th>settings</th></tr><tr><td>0</td><td>sample</td><td>defaults (plays the samples)</td></tr><tr><td>1</td><td>harmony</td><td>pitch 0.84, dry-level 0.12</td></tr><tr><td>2</td><td>ring</td><td>frequency 55, mix 0.25</td></tr><tr><td>3</td><td>dist</td><td>amount 3, lowpass-cutoff 0.5, highpass-cutoff 0, mix 0.25</td></tr><tr><td>4</td><td>lowpass</td><td>cutoff 0.6</td></tr></table>
+<p class="mute">preset <code>pos 1</code> · trigger row 0 · samples run through this chain (sample is row 0) · <a href="industrial/factory-of-the-damned/fx/02-hydraulic-voice.json?v=5b9e2ddb" download>this fx as json ↓</a></p></details>
+</article>
+<article class="preset" id="rust-cathedral">
+<header><span class="slot"><span class="btn orange"></span>fx 3</span><span class="tag">factory of the damned</span></header>
+<h3>rust cathedral</h3><p class="desc">a huge, metallic space: steel‑girder slapback into a long reverb with a spring&#x27;s metal ring.</p><dl>
+<dt>use on</dt><dd>intros, outros, long held notes, ghostly lines between sections.</dd>
+<dt>handle</dt><dd>stretches the reverb decay from a big hall toward an endless steel cavern.<code>reverb time 0.6 → 0.98</code></dd>
+<dt>shake</dt><dd>floods the sound with reverb, a wall of wash that settles back.<code>reverb wet-level 0.4 → 1</code></dd>
+<dt>lfo</dt><dd>very slow drift on a faint high ring shimmer, like metal creaking in the cold.<code>ring frequency ±60 · sine · speed 0.15</code></dd>
+<dt>how</dt><dd>the reverb&#x27;s spring‑mix gives the metallic colour (there is no plate or convolution reverb). a cross‑fed delay in front acts as pre‑delay plus distant wall reflections, so it sounds enormous before the tail even starts.</dd>
+<dt>its sound</dt><dd><a href="#factory-ambience"><span class="btn white"></span>white 3 · factory ambience</a></dd>
+</dl><div class="chain"><span class="chip">0 sample</span><span class="arr">→</span><span class="chip">1 highpass</span><span class="arr">→</span><span class="chip">2 ring</span><span class="arr">→</span><span class="chip">3 delay<span class="once">1×</span></span><span class="arr">→</span><span class="chip">4 reverb<span class="once">1×</span></span></div>
+<details><summary>technical · every parameter</summary><table class="mini"><tr><th>row</th><th>effect</th><th>settings</th></tr><tr><td>0</td><td>sample</td><td>defaults (plays the samples)</td></tr><tr><td>1</td><td>highpass</td><td>cutoff 0.05</td></tr><tr><td>2</td><td>ring</td><td>frequency 2600, mix 0.08</td></tr><tr><td>3</td><td>delay</td><td>time 0.32, echo 0.3, lowpass-cutoff 0.4, highpass-cutoff 0.2, wet-level 0.22, dry-level 1, cross-feed 0.4, balance 0.5</td></tr><tr><td>4</td><td>reverb</td><td>time 0.6, wet-level 0.4, dry-level 0.85, spring-mix 0.55, highpass-cutoff 0.15</td></tr></table>
+<p class="mute">preset <code>pos 2</code> · trigger row 0 · samples run through this chain (sample is row 0) · <a href="industrial/factory-of-the-damned/fx/03-rust-cathedral.json?v=2ada98df" download>this fx as json ↓</a></p></details>
+</article>
+<article class="preset" id="broken-machinery">
+<header><span class="slot"><span class="btn orange"></span>fx 4</span><span class="tag">factory of the damned</span></header>
+<h3>broken machinery</h3><p class="desc">a machine catching on itself: the voice is chopped by a square‑wave filter and thrown into short repeats.</p><dl>
+<dt>use on</dt><dd>breakdowns, glitch transitions, rhythmic vocal chops.</dd>
+<dt>handle</dt><dd>speeds up the chopping, from a slow clank to a fast mechanical stutter.<code>lfo speed 3 → 15</code></dd>
+<dt>shake</dt><dd>jams the repeat time short: the echoes compress into a buzzing, chaotic malfunction.<code>delay time 0.14 → 0.04</code></dd>
+<dt>lfo</dt><dd>square wave on the lowpass cutoff. this is the stutter itself.<code>lowpass cutoff ±0.45 · square · speed 3</code></dd>
+<dt>how</dt><dd>there is no stutter or buffer effect, so a square lfo snaps the lowpass between nearly closed and wide open (a rhythmic gate), and a short delay repeats the pieces.</dd>
+<dt>its sound</dt><dd><a href="#malfunction"><span class="btn white"></span>white 4 · malfunction</a></dd>
+</dl><div class="chain"><span class="chip">0 sample</span><span class="arr">→</span><span class="chip">1 highpass</span><span class="arr">→</span><span class="chip">2 dist</span><span class="arr">→</span><span class="chip">3 delay<span class="once">1×</span></span><span class="arr">→</span><span class="chip">4 lowpass</span></div>
+<details><summary>technical · every parameter</summary><table class="mini"><tr><th>row</th><th>effect</th><th>settings</th></tr><tr><td>0</td><td>sample</td><td>defaults (plays the samples)</td></tr><tr><td>1</td><td>highpass</td><td>cutoff 0.08</td></tr><tr><td>2</td><td>dist</td><td>amount 6, lowpass-cutoff 0.7, highpass-cutoff 0.1, mix 0.3</td></tr><tr><td>3</td><td>delay</td><td>time 0.14, echo 0.55, lowpass-cutoff 0.6, highpass-cutoff 0.15, wet-level 0.45, dry-level 0.9, cross-feed 0, balance 0.5</td></tr><tr><td>4</td><td>lowpass</td><td>cutoff 0.5</td></tr></table>
+<p class="mute">preset <code>pos 3</code> · trigger row 0 · samples run through this chain (sample is row 0) · <a href="industrial/factory-of-the-damned/fx/04-broken-machinery.json?v=3ef42796" download>this fx as json ↓</a></p></details>
+</article></div>
+<h4>the four samples · white button picks, grey plays</h4>
+<div class="samples"><div class="sound smp" id="machine-awakens"><button class="play" data-src="industrial/factory-of-the-damned/1.wav?v=febeed15" aria-label="play machine awakens"><span class="tri"></span></button>
+<div class="sinfo"><div class="sname"><span class="btn white"></span>1 · <b>machine awakens</b><span class="mode">one‑shot</span></div>
+<div class="sdesc">a motor spins up with a gear whine, a relay clunks, and the metal housing rings out.</div><div class="sdesc"><span class="mute">use:</span> press grey to fire it once. made for <a href="#factory-floor">factory floor</a>.</div>
+<div class="bar"><i></i></div>
+<div class="spec">3.60 s · wav · 22.05 khz · 16‑bit · mono · 155 kb <a href="industrial/factory-of-the-damned/1.wav?v=febeed15" download="factory-of-the-damned-1-machine-awakens.wav">download ↓</a></div></div></div><div class="sound smp" id="hydraulic-press"><button class="play" data-src="industrial/factory-of-the-damned/2.wav?v=5929510f" aria-label="play hydraulic press"><span class="tri"></span></button>
+<div class="sinfo"><div class="sname"><span class="btn white"></span>2 · <b>hydraulic press</b><span class="mode">one‑shot</span></div>
+<div class="sdesc">hiss builds, a deep slam with a metal clang, then the piston breathes out.</div><div class="sdesc"><span class="mute">use:</span> press grey to fire it once. made for <a href="#hydraulic-voice">hydraulic voice</a>.</div>
+<div class="bar"><i></i></div>
+<div class="spec">2.60 s · wav · 22.05 khz · 16‑bit · mono · 112 kb <a href="industrial/factory-of-the-damned/2.wav?v=5929510f" download="factory-of-the-damned-2-hydraulic-press.wav">download ↓</a></div></div></div><div class="sound smp" id="factory-ambience"><button class="play" data-src="industrial/factory-of-the-damned/3.wav?v=a6609857" aria-label="play factory ambience"><span class="tri"></span></button>
+<div class="sinfo"><div class="sname"><span class="btn white"></span>3 · <b>factory ambience</b><span class="mode">start/stop loop</span></div>
+<div class="sdesc">seamless loop: a hum on d, low rumble, distant thuds every 1.25 s, creaking metal and drips.</div><div class="sdesc"><span class="mute">use:</span> press grey to start the loop, again to stop. made for <a href="#rust-cathedral">rust cathedral</a>.</div>
+<div class="bar"><i></i></div>
+<div class="spec">5.00 s · wav · 22.05 khz · 16‑bit · mono · 215 kb <a href="industrial/factory-of-the-damned/3.wav?v=a6609857" download="factory-of-the-damned-3-factory-ambience.wav">download ↓</a></div></div></div><div class="sound smp" id="malfunction"><button class="play" data-src="industrial/factory-of-the-damned/4.wav?v=40705f38" aria-label="play malfunction"><span class="tri"></span></button>
+<div class="sinfo"><div class="sname"><span class="btn white"></span>4 · <b>malfunction</b><span class="mode">hold</span></div>
+<div class="sdesc">a stalling, stuttering motor with grinding gears, clicking teeth, sparks and a final jammed knock. plays while held, so you can chop it.</div><div class="sdesc"><span class="mute">use:</span> plays while you hold grey; let go to cut it. made for <a href="#broken-machinery">broken machinery</a>.</div>
+<div class="bar"><i></i></div>
+<div class="spec">3.00 s · wav · 22.05 khz · 16‑bit · mono · 129 kb <a href="industrial/factory-of-the-damned/4.wav?v=40705f38" download="factory-of-the-damned-4-malfunction.wav">download ↓</a></div></div></div></div>
+<p class="note">every chain starts with <code>SAMPLE</code>, so each sound runs through whichever fx is active. mix and match.</p>
+</section>
+<section class="pack iw" id="industrial-warfare">
+<div class="packhead"><div class="phead"><div class="pglyph big">▲</div><div><div class="eyebrow">pack 2 of 2 · pressurised · rhythmic · aggressive</div><h2>industrial warfare</h2>
+<p class="cline">built to be played hard.</p><p class="lead">heavy machinery and underground industrial clubs. brutalist concrete, metal impacts, failing comms. where factory of the damned is haunted and slow, this pack is pressurised, rhythmic and built to be played hard, ending in a climax effect.</p>
+<div class="cta"><a class="button primary" href="industrial/INDUSTRIAL_WARFARE.zip?v=65efbe72" data-goatcounter-click="download-industrial-warfare" data-goatcounter-title="Download: Industrial Warfare">download industrial warfare (505 kb) ↓</a><a class="button" href="industrial/industrial-warfare/config.json?v=889abc9a" download="industrial-warfare-config.json">config.json ↓</a> <a class="button" href="industrial/industrial-warfare/testing-config.json?v=bc09557f" download="industrial-warfare-testing-config.json">testing config ↓</a><a class="button" href="industrial/docs/Industrial-Warfare.md">pack guide (md)</a></div>
+<p class="note" data-dlwrap hidden><b data-dl="industrialwarfare">0</b> lifetime downloads</p></div></div></div>
+<h4>clean + the four fx · orange button</h4>
+<div class="callout"><span class="btn orange"></span><b>clean</b> is the orange button's built‑in no‑effect position: your completely unaffected mic. it's part of the hardware, so no config can colour it. fx 1–4 below are presets <code>pos 0–3</code>.</div>
+<div class="presets"><article class="preset" id="pressure-system">
+<header><span class="slot"><span class="btn orange"></span>fx 1</span><span class="tag">industrial warfare</span></header>
+<h3>pressure system</h3><p class="desc">dense, squashed, pressurised. the voice pushed right up against the walls.</p><dl>
+<dt>use on</dt><dd>aggressive vocals, shouted lines, making a voice cut through loud beats.</dd>
+<dt>handle</dt><dd>builds pressure: drive rises from tight compression‑like clipping to full saturation.<code>dist amount 6 → 32</code></dd>
+<dt>shake</dt><dd>pressure release: the low end blows out and the voice vents thin and hissy, like a steam valve, then snaps back.<code>highpass cutoff 0.1 → 0.8</code></dd>
+<dt>lfo</dt><dd>none. kept steady so it sits under a mix like a compressor would.</dd>
+<dt>how</dt><dd>there&#x27;s no compressor, but dist at a low amount and high mix soft‑clips the peaks, which flattens the dynamics much like heavy compression. filters either side keep it tight.</dd>
+<dt>its sound</dt><dd><a href="#steam-release"><span class="btn white"></span>white 1 · steam release</a></dd>
+</dl><div class="chain"><span class="chip">0 sample</span><span class="arr">→</span><span class="chip">1 highpass</span><span class="arr">→</span><span class="chip">2 dist</span><span class="arr">→</span><span class="chip">3 lowpass</span></div>
+<details><summary>technical · every parameter</summary><table class="mini"><tr><th>row</th><th>effect</th><th>settings</th></tr><tr><td>0</td><td>sample</td><td>defaults (plays the samples)</td></tr><tr><td>1</td><td>highpass</td><td>cutoff 0.1</td></tr><tr><td>2</td><td>dist</td><td>amount 6, lowpass-cutoff 0.65, highpass-cutoff 0.12, mix 0.85</td></tr><tr><td>3</td><td>lowpass</td><td>cutoff 0.75</td></tr></table>
+<p class="mute">preset <code>pos 0</code> · trigger row 0 · samples run through this chain (sample is row 0) · <a href="industrial/industrial-warfare/fx/01-pressure-system.json?v=20faca64" download>this fx as json ↓</a></p></details>
+</article>
+<article class="preset" id="steel-pulse">
+<header><span class="slot"><span class="btn orange"></span>fx 2</span><span class="tag">industrial warfare</span></header>
+<h3>steel pulse</h3><p class="desc">ring‑mod metal pulsing on and off in rhythm, with short repeats following each pulse.</p><dl>
+<dt>use on</dt><dd>rhythmic vocal hooks, chants, layering over a beat.</dd>
+<dt>handle</dt><dd>speeds up the pulse, from a slow march to a fast industrial tremolo.<code>lfo speed 4 → 16</code></dd>
+<dt>shake</dt><dd>rapid escalation: the repeats pile up and roll into each other like a machine gun.<code>delay echo 0.2 → 0.8</code></dd>
+<dt>lfo</dt><dd>square wave on the ring mix. this is the pulse.<code>ring mix ±0.4 · square · speed 4</code></dd>
+<dt>how</dt><dd>a square lfo on ring mix switches the metal on and off. a 125 ms delay doubles each pulse; shake raises its feedback so the rhythm multiplies. only the handle can reach the lfo (and only its speed), so shake escalates through feedback instead.</dd>
+<dt>its sound</dt><dd><a href="#steel-impact"><span class="btn white"></span>white 2 · steel impact</a></dd>
+</dl><div class="chain"><span class="chip">0 sample</span><span class="arr">→</span><span class="chip">1 highpass</span><span class="arr">→</span><span class="chip">2 ring</span><span class="arr">→</span><span class="chip">3 delay<span class="once">1×</span></span><span class="arr">→</span><span class="chip">4 lowpass</span></div>
+<details><summary>technical · every parameter</summary><table class="mini"><tr><th>row</th><th>effect</th><th>settings</th></tr><tr><td>0</td><td>sample</td><td>defaults (plays the samples)</td></tr><tr><td>1</td><td>highpass</td><td>cutoff 0.05</td></tr><tr><td>2</td><td>ring</td><td>frequency 320, mix 0.45</td></tr><tr><td>3</td><td>delay</td><td>time 0.125, echo 0.2, lowpass-cutoff 0.7, highpass-cutoff 0.2, wet-level 0.35, dry-level 1, cross-feed 0.3, balance 0.5</td></tr><tr><td>4</td><td>lowpass</td><td>cutoff 0.85</td></tr></table>
+<p class="mute">preset <code>pos 1</code> · trigger row 0 · samples run through this chain (sample is row 0) · <a href="industrial/industrial-warfare/fx/02-steel-pulse.json?v=dad8b221" download>this fx as json ↓</a></p></details>
+</article>
+<article class="preset" id="emergency-transmission">
+<header><span class="slot"><span class="btn orange"></span>fx 3</span><span class="tag">industrial warfare</span></header>
+<h3>emergency transmission</h3><p class="desc">a narrow, broken radio. thin, crackling bandwidth, ready to fall apart.</p><dl>
+<dt>use on</dt><dd>announcements, spoken word, ‘voice from the bunker’ interludes.</dd>
+<dt>handle</dt><dd>clarity to corruption: from a clean narrow radio to fully distorted, shredded signal.<code>dist mix 0.15 → 0.95</code></dd>
+<dt>shake</dt><dd>emergency interference: an alarm‑like ring tone cuts across the signal.<code>ring mix 0 → 0.75</code></dd>
+<dt>lfo</dt><dd>random jumps in the bandwidth, like crackle and dropouts.<code>lowpass cutoff ±0.12 · random · speed 7</code></dd>
+<dt>how</dt><dd>highpass + lowpass make the narrow band. the handle raises dist mix so the signal degrades smoothly. ring at 1100 hz and zero mix waits silently until shake brings it in.</dd>
+<dt>its sound</dt><dd><a href="#emergency-signal"><span class="btn white"></span>white 3 · emergency signal</a></dd>
+</dl><div class="chain"><span class="chip">0 sample</span><span class="arr">→</span><span class="chip">1 highpass</span><span class="arr">→</span><span class="chip">2 dist</span><span class="arr">→</span><span class="chip">3 ring</span><span class="arr">→</span><span class="chip">4 lowpass</span></div>
+<details><summary>technical · every parameter</summary><table class="mini"><tr><th>row</th><th>effect</th><th>settings</th></tr><tr><td>0</td><td>sample</td><td>defaults (plays the samples)</td></tr><tr><td>1</td><td>highpass</td><td>cutoff 0.38</td></tr><tr><td>2</td><td>dist</td><td>amount 18, lowpass-cutoff 0.6, highpass-cutoff 0.3, mix 0.15</td></tr><tr><td>3</td><td>ring</td><td>frequency 1100, mix 0</td></tr><tr><td>4</td><td>lowpass</td><td>cutoff 0.5</td></tr></table>
+<p class="mute">preset <code>pos 2</code> · trigger row 0 · samples run through this chain (sample is row 0) · <a href="industrial/industrial-warfare/fx/03-emergency-transmission.json?v=6650ec6a" download>this fx as json ↓</a></p></details>
+</article>
+<article class="preset" id="collapse-protocol">
+<header><span class="slot"><span class="btn orange"></span>fx 4</span><span class="tag">industrial warfare</span></header>
+<h3>collapse protocol</h3><p class="desc">everything at once: distortion, a low ring growl, warping feedback repeats and a reverb behind it.</p><dl>
+<dt>use on</dt><dd>the climax of a set, final choruses, the last line before silence.</dd>
+<dt>handle</dt><dd>escalation: the delay feedback climbs toward runaway, so the repeats build into a wall.<code>delay echo 0.3 → 0.92</code></dd>
+<dt>shake</dt><dd>the final collapse: the whole structure drops an octave.<code>harmony pitch 1 → 0.5</code></dd>
+<dt>lfo</dt><dd>random wobble on the delay time, so the repeats warp and glitch in pitch.<code>delay time ±0.06 · random · speed 5</code></dd>
+<dt>how</dt><dd>there is no feedback effect, so high delay echo with a random lfo on its time gives the unstable, self‑feeding sound. feedback tops out at 0.92, kept below 1.0 so it can&#x27;t run away forever. harmony at the front sits at unison until shake drops it.</dd>
+<dt>its sound</dt><dd><a href="#war-machine-loop"><span class="btn white"></span>white 4 · war machine loop</a></dd>
+</dl><div class="chain"><span class="chip">0 sample</span><span class="arr">→</span><span class="chip">1 harmony<span class="once">1×</span></span><span class="arr">→</span><span class="chip">2 dist</span><span class="arr">→</span><span class="chip">3 ring</span><span class="arr">→</span><span class="chip">4 delay<span class="once">1×</span></span><span class="arr">→</span><span class="chip">5 reverb<span class="once">1×</span></span><span class="arr">→</span><span class="chip">6 lowpass</span></div>
+<details><summary>technical · every parameter</summary><table class="mini"><tr><th>row</th><th>effect</th><th>settings</th></tr><tr><td>0</td><td>sample</td><td>defaults (plays the samples)</td></tr><tr><td>1</td><td>harmony</td><td>pitch 1, dry-level 0</td></tr><tr><td>2</td><td>dist</td><td>amount 14, lowpass-cutoff 0.6, highpass-cutoff 0.05, mix 0.6</td></tr><tr><td>3</td><td>ring</td><td>frequency 90, mix 0.3</td></tr><tr><td>4</td><td>delay</td><td>time 0.18, echo 0.3, lowpass-cutoff 0.55, highpass-cutoff 0.1, wet-level 0.45, dry-level 0.9, cross-feed 0.5, balance 0.5</td></tr><tr><td>5</td><td>reverb</td><td>time 0.7, wet-level 0.3, dry-level 1, spring-mix 0.3, highpass-cutoff 0.1</td></tr><tr><td>6</td><td>lowpass</td><td>cutoff 0.9</td></tr></table>
+<p class="mute">preset <code>pos 3</code> · trigger row 0 · samples run through this chain (sample is row 0) · <a href="industrial/industrial-warfare/fx/04-collapse-protocol.json?v=7abb4cec" download>this fx as json ↓</a></p></details>
+</article></div>
+<h4>the four samples · white button picks, grey plays</h4>
+<div class="samples"><div class="sound smp" id="steam-release"><button class="play" data-src="industrial/industrial-warfare/1.wav?v=f87d15ef" aria-label="play steam release"><span class="tri"></span></button>
+<div class="sinfo"><div class="sname"><span class="btn white"></span>1 · <b>steam release</b><span class="mode">one‑shot</span></div>
+<div class="sdesc">a valve pops and a bright steam jet slowly dulls, with a pipe whistle falling d5 → a4.</div><div class="sdesc"><span class="mute">use:</span> press grey to fire it once. made for <a href="#pressure-system">pressure system</a>.</div>
+<div class="bar"><i></i></div>
+<div class="spec">2.30 s · wav · 22.05 khz · 16‑bit · mono · 99 kb <a href="industrial/industrial-warfare/1.wav?v=f87d15ef" download="industrial-warfare-1-steam-release.wav">download ↓</a></div></div></div><div class="sound smp" id="steel-impact"><button class="play" data-src="industrial/industrial-warfare/2.wav?v=acb30b88" aria-label="play steel impact"><span class="tri"></span></button>
+<div class="sinfo"><div class="sname"><span class="btn white"></span>2 · <b>steel impact</b><span class="mode">one‑shot</span></div>
+<div class="sdesc">a heavy girder strike with a long, beating ring and a sub thump.</div><div class="sdesc"><span class="mute">use:</span> press grey to fire it once. made for <a href="#steel-pulse">steel pulse</a>.</div>
+<div class="bar"><i></i></div>
+<div class="spec">2.00 s · wav · 22.05 khz · 16‑bit · mono · 86 kb <a href="industrial/industrial-warfare/2.wav?v=acb30b88" download="industrial-warfare-2-steel-impact.wav">download ↓</a></div></div></div><div class="sound smp" id="emergency-signal"><button class="play" data-src="industrial/industrial-warfare/3.wav?v=ffa130e6" aria-label="play emergency signal"><span class="tri"></span></button>
+<div class="sinfo"><div class="sname"><span class="btn white"></span>3 · <b>emergency signal</b><span class="mode">hold</span></div>
+<div class="sdesc">a two‑tone alarm (a4/d5) through distorted radio, with static, crackle and two dropouts. plays while held.</div><div class="sdesc"><span class="mute">use:</span> plays while you hold grey; let go to cut it. made for <a href="#emergency-transmission">emergency transmission</a>.</div>
+<div class="bar"><i></i></div>
+<div class="spec">4.20 s · wav · 22.05 khz · 16‑bit · mono · 181 kb <a href="industrial/industrial-warfare/3.wav?v=ffa130e6" download="industrial-warfare-3-emergency-signal.wav">download ↓</a></div></div></div><div class="sound smp" id="war-machine-loop"><button class="play" data-src="industrial/industrial-warfare/4.wav?v=661c0a0e" aria-label="play war machine loop"><span class="tri"></span></button>
+<div class="sinfo"><div class="sname"><span class="btn white"></span>4 · <b>war machine loop</b><span class="mode">start/stop loop</span></div>
+<div class="sdesc">seamless 2 bars at 128 bpm: distorted kick, metal‑clang snare, 16th hats, steam hits, pulsing d sub.</div><div class="sdesc"><span class="mute">use:</span> press grey to start the loop, again to stop. made for <a href="#collapse-protocol">collapse protocol</a>.</div>
+<div class="bar"><i></i></div>
+<div class="spec">3.75 s · wav · 22.05 khz · 16‑bit · mono · 162 kb <a href="industrial/industrial-warfare/4.wav?v=661c0a0e" download="industrial-warfare-4-war-machine-loop.wav">download ↓</a></div></div></div></div>
+<p class="note">every chain starts with <code>SAMPLE</code>, so each sound runs through whichever fx is active. mix and match.</p>
+</section>
+
+<section class="docs" id="docs"><div class="secnum">03</div><h2>documentation</h2>
+<p class="lead">everything below comes from the <a href="https://github.com/SammiBabe666/PROJECT-EP-2350-INDUSTRIAL-NIGHTMARE">source repository ↗</a>, built against teenage engineering's <a href="https://teenage.engineering/guides/ep-2350">official ep–2350 guide ↗</a>.</p>
+<h3 id="install">install a pack</h3>
+<ol class="steps">
+<li><b>update first.</b> get the latest ep–2350 firmware from teenage.engineering/downloads. reloading a config by ejecting needs firmware 1.0.5 or newer.</li>
+<li><b>download</b> a pack (or the whole collection) and unzip it. each pack zip is one folder with <span class="files">config.json</span> and <span class="files">1.wav</span>–<span class="files">4.wav</span>. in the whole collection, it's the pack's <span class="files">fx-mic-disk</span> folder.</li>
+<li><b>open the fx‑mic.</b> remove the lower lid, connect usb‑c to your computer and press the handle to power it on. the <span class="files">fx-mic disk</span> drive appears.</li>
+<li><b>back up</b> the files already on the drive by copying them to a folder on your computer.</li>
+<li><b>copy</b> the pack's five files to the <b>root</b> of the drive, replacing what's there. copy the files, not the folder.</li>
+<li><b>eject</b> the drive (finder → eject on macos, "safely remove" on windows). the mic restarts and loads the pack.</li>
+<li><b>play it.</b> orange: clean → 1 → 2 → 3 → 4. white picks a sound, grey plays it. push the handle, shake the mic.</li>
+</ol>
+<div class="callout">to switch packs, repeat with the other pack: both use the same file names on purpose, so switching is a straight replacement. only one pack fits on the mic at a time.</div>
+<h3>troubleshooting</h3>
+<div class="tablewrap"><table><tr><th>problem</th><th>fix</th></tr>
+<tr><td><b>won't start after copying</b></td><td>connect it and hold <b>white + grey</b> while it powers on. the unit skips the config so you can fix or replace the file. every config here passes a strict json check.</td></tr>
+<tr><td><b>white button plays nothing</b></td><td>every file named in config.json (<span class="files">1.wav</span>–<span class="files">4.wav</span>) must be on the drive.</td></tr>
+
+<tr><td><b>"not enough disk space" on an almost empty drive</b></td><td>hidden files can fill it. on a mac, run <code>dot_clean "/Volumes/fx-mic disk"</code> before ejecting, or reformat the drive as <b>fat</b> and copy again.</td></tr>
+<tr><td><b>very loud in headphones</b></td><td>the output is line level, meant for a ko ii or a mixer. turn down the volume knob under the lid.</td></tr></table></div>
+<h3 id="controls">load the fx, play the samples, use the controls</h3>
+<div class="tablewrap"><table><tr><th>control</th><th>what it does with these packs</th></tr>
+<tr><td><span class="btn orange"></span><b>orange button</b></td><td>cycles <b>clean (no effect)</b> → fx 1 → fx 2 → fx 3 → fx 4. clean is built into the hardware and always completely unaffected.</td></tr>
+<tr><td><span class="btn white"></span><b>white button</b></td><td>selects sample slot 1–4.</td></tr>
+<tr><td><span class="btn grey"></span><b>grey button</b></td><td>plays the selected sample. <b>one‑shot</b> plays once. <b>start/stop</b> starts a loop and a second press stops it. <b>hold</b> plays only while you hold the button.</td></tr>
+<tr><td><b>handle</b></td><td>continuous expression: moves one parameter from its resting value toward base + depth as you push, 0% to 100%. each fx above says exactly what it moves.</td></tr>
+<tr><td><b>shake</b></td><td>a momentary event: temporarily applies its depth to one parameter. different for every fx.</td></tr>
+<tr><td><b>lfo</b></td><td>moves one parameter automatically (sine, square, sawtooth or random).</td></tr></table></div>
+<p>every chain starts with the sample block, so <b>samples are processed by the active fx</b>. to try the effects with the mic's built‑in sounds instead, copy just a pack's <b>testing config</b> (the same four fx, no samples block) to the drive root and eject.</p>
+<h3 id="compat">hardware compatibility</h3>
+<ul><li>teenage engineering <b>ep–2350 fx‑mic</b>, built against the official guide ver 1.1.2. latest firmware recommended; eject‑to‑reload needs 1.0.5+.</li>
+<li>uses only documented effects and parameters: <code>SAMPLE</code>, <code>DIST</code>, <code>RING</code>, <code>HARMONY</code>, <code>DELAY</code>, <code>REVERB</code>, <code>LOWPASS</code>, <code>HIGHPASS</code>.</li>
+<li>not used: <code>SSB</code>, <code>EQUALISER</code> (the guide and on‑device readme disagree on its spelling) and <code>BUS</code> parallel routing (its behaviour isn't documented).</li>
+<li>each preset is a serial chain with one handle, one shake, one lfo and a trigger. <code>DELAY</code>, <code>REVERB</code>, <code>HARMONY</code> and <code>SSB</code> can appear once per chain (marked <span class="once">1×</span> above).</li></ul>
+<h3 id="specs">technical specifications</h3>
+<div class="tablewrap"><table><tr><th>item</th><th>factory of the damned</th><th>industrial warfare</th></tr>
+<tr><td><b>samples</b></td><td colspan="2">wav pcm · 22,050 hz · 16‑bit · mono · synthesized from scratch in d minor so they layer together</td></tr>
+<tr><td><b>levels</b></td><td colspan="2">peaks at −1 dbfs (the factory ambience loop at −1.5), no dc offset, loops crossfaded so they repeat without a click</td></tr>
+<tr><td><b>disk payload</b></td><td>631,719 bytes (≈63% of ≈1 mb)</td><td>545,610 bytes (≈55% of ≈1 mb)</td></tr>
+<tr><td><b>effect ranges</b></td><td colspan="2">dist amount 0–40 · ring frequency 0–20000 · harmony pitch 0.5–2.0 · delay time 0–1.1 · everything else 0–1. every base + depth stays inside the legal range.</td></tr>
+<tr><td><b>feedback</b></td><td colspan="2">the highest delay feedback anywhere is collapse protocol with the handle fully pushed: 0.92, deliberately below 1.0 so it can't run away forever. every shake target is safe to hold at its full value.</td></tr></table></div>
+<p>every parameter of every fx is in its "technical" panel above, generated from the configs. the full sheet is in <a href="industrial/docs/Technical-Specifications.md">technical‑specifications.md</a>.</p>
+<h3 id="limits">limitations &amp; compromises</h3>
+<p>the ep–2350 has no compressor, stutter, feedback or vocoder effect. these sounds are built from the effects it does have:</p>
+<div class="tablewrap"><table><tr><th>wanted</th><th>limitation</th><th>what these packs do instead</th></tr>
+<tr><td><b>slot 0 = clean</b></td><td>configs only define 4 presets (pos 0–3)</td><td>clean is the orange button's built‑in no‑effect position, a truly unprocessed mic signal. fx 1–4 are presets pos 0–3.</td></tr>
+<tr><td><b>compression</b> (pressure system)</td><td>no compressor</td><td>dist at a low amount and high mix soft‑clips the peaks, flattening dynamics like heavy compression.</td></tr>
+<tr><td><b>stutter / glitch</b> (broken machinery)</td><td>no buffer, looper or gate</td><td>a square lfo snaps a lowpass between nearly closed and wide open (a rhythmic gate), and a short delay repeats the pieces.</td></tr>
+<tr><td><b>feedback</b> (collapse protocol)</td><td>no feedback effect</td><td>high delay echo, raised further by the handle, with a random lfo on delay time for unstable, warping repeats. kept below 1.0.</td></tr>
+<tr><td><b>robot voice</b> (hydraulic voice)</td><td>no vocoder</td><td>harmony pitch drop plus low‑frequency ring (55 hz) for the robot buzz.</td></tr>
+<tr><td><b>metallic reverb</b> (rust cathedral)</td><td>no convolution or plate</td><td>reverb spring‑mix, a faint high ring shimmer and cross‑fed delay reflections before the reverb.</td></tr>
+<tr><td><b>shake controlling lfo rate</b> (steel pulse)</td><td>only the handle can target the lfo, and only its speed</td><td>the handle sets pulse speed. shake raises delay feedback instead, so the pulses multiply into a rolling escalation.</td></tr>
+<tr><td><b>one control doing two things</b></td><td>one handle and one shake per preset</td><td>each fx uses its single most musical parameter. secondary motion comes from the lfo.</td></tr>
+<tr><td><b>a short "burst" on shake</b></td><td>shake behaviour (envelope, decay) isn't documented</td><td>every shake target is safe to hold at full value, so a longer‑than‑expected burst still sounds right.</td></tr></table></div>
+<h3 id="confirm">to confirm on hardware</h3>
+<p>the official guide doesn't specify these. values were chosen to stay safe under either reading.</p>
+<ul>
+<li><b>depth units</b> are treated as the parameter's own units, as in the guide's examples.</li>
+<li><b>lfo polarity</b> is validated as bipolar (± depth), the worst case. if the lfo turns out to be unipolar (0 to +depth), the two square‑wave effects will be gentler than intended. the documented fix: broken machinery lowpass cutoff 0.05 with lfo depth 0.9; steel pulse ring mix 0.05 with lfo depth 0.8.</li>
+<li><b>handle + lfo on the same preset:</b> broken machinery and steel pulse use the handle on lfo speed, exactly as in the guide's example.</li>
+<li><b>harmony at pitch 1.0</b> (collapse protocol) is assumed to pass the voice at its own pitch. if it colours the sound at rest, raise <code>dry-level</code> slightly.</li>
+<li><b><code>trigger</code></b> isn't explained in the guide. it's set to the sample row, as in teenage engineering's own example.</li>
+</ul>
+
+</section>
+
+<section id="downloads"><div class="secnum">04</div><h2>downloads</h2>
+<p class="lead">everything is hosted right here on the hub. licence: cc by 4.0 for sounds, presets and docs (credit "Nola Drift"), mit for scripts.</p>
+<div class="tablewrap"><table class="fileslist"><tr><th>file</th><th>what's inside</th><th></th></tr>
+<tr><td><b>whole collection</b></td><td>the full repository layout: both packs (fx-mic-disk, fx json, named samples, pack guides, testing configs), readme, changelog, licence, documentation</td><td><a class="" href="industrial/INDUSTRIAL_NIGHTMARE_COLLECTION.zip?v=61754133" data-goatcounter-click="download-industrial-nightmare" data-goatcounter-title="Download: Industrial Nightmare">zip · 2,129 kb ↓</a></td></tr>
+<tr><td><b>factory of the damned</b></td><td>config.json, 1–4.wav, readme: ready to copy to the mic</td><td><a class="" href="industrial/FACTORY_OF_THE_DAMNED.zip?v=1ba68ac7" data-goatcounter-click="download-factory-of-the-damned" data-goatcounter-title="Download: Factory of the Damned">zip · 548 kb ↓</a></td></tr><tr><td><b>industrial warfare</b></td><td>config.json, 1–4.wav, readme: ready to copy to the mic</td><td><a class="" href="industrial/INDUSTRIAL_WARFARE.zip?v=65efbe72" data-goatcounter-click="download-industrial-warfare" data-goatcounter-title="Download: Industrial Warfare">zip · 505 kb ↓</a></td></tr><tr><td>factory of the damned config</td><td>the pack's config.json on its own</td><td><a href="industrial/factory-of-the-damned/config.json?v=eabe45d6" download="factory-of-the-damned-config.json">json ↓</a></td></tr><tr><td>industrial warfare config</td><td>the pack's config.json on its own</td><td><a href="industrial/industrial-warfare/config.json?v=889abc9a" download="industrial-warfare-config.json">json ↓</a></td></tr><tr><td>factory of the damned testing config</td><td>the same four fx with no samples block: the white button plays the mic's built‑in sounds</td><td><a href="industrial/factory-of-the-damned/testing-config.json?v=df172847" download="factory-of-the-damned-testing-config.json">json ↓</a></td></tr><tr><td>industrial warfare testing config</td><td>the same four fx with no samples block: the white button plays the mic's built‑in sounds</td><td><a href="industrial/industrial-warfare/testing-config.json?v=bc09557f" download="industrial-warfare-testing-config.json">json ↓</a></td></tr><tr><td>installation</td><td>install, testing without samples, switching, troubleshooting</td><td><a href="industrial/docs/Installation.md?v=8b5cca3e">md · 2 kb</a></td></tr><tr><td>technical specifications</td><td>hardware capabilities, compromises, assumptions, full parameter sheet</td><td><a href="industrial/docs/Technical-Specifications.md?v=7b7bf093">md · 10 kb</a></td></tr><tr><td>sample inventory</td><td>all 8 samples, specs, what each was made for</td><td><a href="industrial/docs/Sample-Inventory.md?v=be368b6d">md · 3 kb</a></td></tr><tr><td>factory of the damned guide</td><td>the pack guide from the repo</td><td><a href="industrial/docs/Factory-of-the-Damned.md?v=74b8172e">md · 7 kb</a></td></tr><tr><td>industrial warfare guide</td><td>the pack guide from the repo</td><td><a href="industrial/docs/Industrial-Warfare.md?v=6bfa57a2">md · 7 kb</a></td></tr><tr><td>licence</td><td>cc by 4.0 + mit</td><td><a href="industrial/docs/LICENSE.txt?v=8866973f">txt · 2 kb</a></td></tr></table></div>
+<p class="note">single samples and single fx: use the download links on each sample and in each fx's "technical" panel above.</p>
+</section>
+
+<div class="support"><p><b>these packs are free, forever.</b> if they found a place in your music, you can say thanks with a coffee. 🖤</p><a class="button" href="https://buymeacoffee.com/sammibabe666" target="_blank" rel="noopener" data-goatcounter-click="buy-me-a-coffee" data-goatcounter-title="Buy me a coffee">☕ buy me a coffee</a></div>
+<div class="brandfoot"><img src="media/nola_drift_logo.png" alt="Nola Drift" width="900" height="569" loading="lazy"></div>
+<footer><span class="nd">Nola Drift</span> · <a href="./">fx‑mic hub</a> · <a href="https://github.com/SammiBabe666/PROJECT-EP-2350-INDUSTRIAL-NIGHTMARE">industrial nightmare on github</a> · <a href="https://teenage.engineering/guides/ep-2350">official ep–2350 guide</a><br>
+unofficial fan project. ep–2350 and fx‑mic are products of teenage engineering. these packs are not made, endorsed or supported by them.<br><a href="https://buymeacoffee.com/sammibabe666" data-goatcounter-click="buy-me-a-coffee" data-goatcounter-title="Buy me a coffee">☕ buy me a coffee</a></footer>
+</main></div>
+<script>
+let cur=null;
+document.querySelectorAll('.play').forEach(b=>{
+  const a=new Audio();a.preload='none';const bar=b.parentElement.querySelector('.bar i');
+  a.addEventListener('timeupdate',()=>{if(a.duration)bar.style.width=(a.currentTime/a.duration*100)+'%'});
+  a.addEventListener('ended',()=>{b.classList.remove('on');bar.style.width='0'});
+  b.addEventListener('click',()=>{
+    if(cur&&cur.a!==a){cur.a.pause();cur.a.currentTime=0;cur.b.classList.remove('on');cur.bar.style.width='0'}
+    if(a.paused){if(!a.src)a.src=b.dataset.src;a.play();b.classList.add('on');cur={a,b,bar}}
+    else{a.pause();a.currentTime=0;b.classList.remove('on');bar.style.width='0'}
+  });
+});
+</script>
+<script id="dlcount">(()=>{const A='https://countapi.mileshilliard.com/api/v1/',P='noladrift_fxmic_dl_',
+M={'download-nola-drift-fx':'nola','download-witch-house-fx':'witch','download-medieval-fx':'medieval','download-lofi-fx':'lofi','download-tape-culture':'tapeculture','download-digital-decay':'digitaldecay','download-hollow-saint':'hollowsaint','download-bloodmoon':'bloodmoon','download-industrial-nightmare':'industrial','download-factory-of-the-damned':'factorydamned','download-industrial-warfare':'industrialwarfare','download-dream-eater':'dreameater','download-lucid-dreams':'luciddreams','download-dream-is-watching':'dreamwatching'},
+LOFI=['lofi','tapeculture','digitaldecay'],IND=['industrial','factorydamned','industrialwarfare'],DRM=['dreameater','luciddreams','dreamwatching'],SUM={total:[['nola','witch','medieval'],[...LOFI,...IND,...DRM]],lofiall:[[],LOFI],industrialall:[[],IND],dreamall:[[],DRM]};
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[data-goatcounter-click]');if(!a)return;const k=M[a.dataset.goatcounterClick];if(!k)return;try{fetch(A+'hit/'+P+k,{keepalive:true,mode:'cors'})}catch(_){}});
+const els=[...document.querySelectorAll('[data-dl]')];if(!els.length)return;
+const keys=new Set();els.forEach(e=>{const k=e.dataset.dl;(SUM[k]?SUM[k].flat():[k]).forEach(x=>keys.add(x))});
+Promise.all([...keys].map(k=>fetch(A+'get/'+P+k).then(r=>r.status===404?{value:0}:r.ok?r.json():Promise.reject()).then(j=>[k,+j.value||0]).catch(()=>[k,null]))).then(rs=>{
+const v=Object.fromEntries(rs);for(const s in SUM){const[req,opt]=SUM[s],r=req.map(k=>v[k]),o=opt.map(k=>v[k]).filter(n=>n!==null&&n!==undefined);v[s]=r.some(n=>n===null||n===undefined)||(!req.length&&!o.length)?null:[...r,...o].reduce((a,b)=>a+b,0)}
+els.forEach(e=>{const n=v[e.dataset.dl];if(n===null||n===undefined)return;e.textContent=n.toLocaleString();const w=e.closest('[data-dlwrap]');if(w)w.hidden=false})})})()</script></body></html>

@@ -1,0 +1,57 @@
+{
+  "pos": 3,
+  "name": "BROKEN MACHINERY",
+  "comment": "Square-wave filter chop and short repeats, a machine catching on itself. Handle speeds up the chop, shake jams the repeat time into a buzzing malfunction.",
+  "list": [
+    {
+      "effect": "SAMPLE"
+    },
+    {
+      "effect": "HIGHPASS",
+      "cutoff": 0.08
+    },
+    {
+      "effect": "DIST",
+      "amount": 6.0,
+      "lowpass-cutoff": 0.7,
+      "highpass-cutoff": 0.1,
+      "mix": 0.3
+    },
+    {
+      "effect": "DELAY",
+      "time": 0.14,
+      "echo": 0.55,
+      "lowpass-cutoff": 0.6,
+      "highpass-cutoff": 0.15,
+      "wet-level": 0.45,
+      "dry-level": 0.9,
+      "cross-feed": 0.0,
+      "balance": 0.5
+    },
+    {
+      "effect": "LOWPASS",
+      "cutoff": 0.5
+    }
+  ],
+  "handle": {
+    "target": "lfo",
+    "param": "speed",
+    "depth": 12.0
+  },
+  "shake": {
+    "row": 3,
+    "param": "time",
+    "depth": -0.1
+  },
+  "lfo": {
+    "row": 4,
+    "param": "cutoff",
+    "depth": 0.45,
+    "shape": "square",
+    "speed": 3.0,
+    "phase": 0
+  },
+  "trigger": {
+    "row": 0
+  }
+}

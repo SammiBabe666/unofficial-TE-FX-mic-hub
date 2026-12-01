@@ -1,0 +1,246 @@
+{
+  "name": "NOLA DRIFT - FACTORY OF THE DAMNED",
+  "samples": [
+    {
+      "pos": 0,
+      "file": "1.wav",
+      "playmode": "oneshot"
+    },
+    {
+      "pos": 1,
+      "file": "2.wav",
+      "playmode": "oneshot"
+    },
+    {
+      "pos": 2,
+      "file": "3.wav",
+      "playmode": "startstop"
+    },
+    {
+      "pos": 3,
+      "file": "4.wav",
+      "playmode": "hold"
+    }
+  ],
+  "presets": [
+    {
+      "pos": 0,
+      "name": "FACTORY FLOOR",
+      "comment": "Metallic ring grind into saturation. Handle drives the grit, shake slams the metal ring into the distortion, random LFO chatters like worn gears.",
+      "list": [
+        {
+          "effect": "SAMPLE"
+        },
+        {
+          "effect": "HIGHPASS",
+          "cutoff": 0.06
+        },
+        {
+          "effect": "RING",
+          "frequency": 440.0,
+          "mix": 0.12
+        },
+        {
+          "effect": "DIST",
+          "amount": 8.0,
+          "lowpass-cutoff": 0.7,
+          "highpass-cutoff": 0.1,
+          "mix": 0.55
+        },
+        {
+          "effect": "LOWPASS",
+          "cutoff": 0.8
+        }
+      ],
+      "handle": {
+        "row": 3,
+        "param": "amount",
+        "depth": 24.0
+      },
+      "shake": {
+        "row": 2,
+        "param": "mix",
+        "depth": 0.6
+      },
+      "lfo": {
+        "row": 2,
+        "param": "frequency",
+        "depth": 120.0,
+        "shape": "random",
+        "speed": 8.0,
+        "phase": 0
+      },
+      "trigger": {
+        "row": 0
+      }
+    },
+    {
+      "pos": 1,
+      "name": "HYDRAULIC VOICE",
+      "comment": "Pitched-down robot voice through a low ring buzz. Handle sinks the pitch toward an octave down, shake blows the robot buzz wide open, saw LFO pumps the filter like a piston.",
+      "list": [
+        {
+          "effect": "SAMPLE"
+        },
+        {
+          "effect": "HARMONY",
+          "pitch": 0.84,
+          "dry-level": 0.12
+        },
+        {
+          "effect": "RING",
+          "frequency": 55.0,
+          "mix": 0.25
+        },
+        {
+          "effect": "DIST",
+          "amount": 3.0,
+          "lowpass-cutoff": 0.5,
+          "highpass-cutoff": 0.0,
+          "mix": 0.25
+        },
+        {
+          "effect": "LOWPASS",
+          "cutoff": 0.6
+        }
+      ],
+      "handle": {
+        "row": 1,
+        "param": "pitch",
+        "depth": -0.34
+      },
+      "shake": {
+        "row": 2,
+        "param": "mix",
+        "depth": 0.6
+      },
+      "lfo": {
+        "row": 4,
+        "param": "cutoff",
+        "depth": 0.1,
+        "shape": "sawtooth",
+        "speed": 0.6,
+        "phase": 0
+      },
+      "trigger": {
+        "row": 0
+      }
+    },
+    {
+      "pos": 2,
+      "name": "RUST CATHEDRAL",
+      "comment": "Steel-girder slapback into a long spring-coloured reverb. Handle stretches the decay, shake floods the reverb, slow LFO creaks the metal shimmer.",
+      "list": [
+        {
+          "effect": "SAMPLE"
+        },
+        {
+          "effect": "HIGHPASS",
+          "cutoff": 0.05
+        },
+        {
+          "effect": "RING",
+          "frequency": 2600.0,
+          "mix": 0.08
+        },
+        {
+          "effect": "DELAY",
+          "time": 0.32,
+          "echo": 0.3,
+          "lowpass-cutoff": 0.4,
+          "highpass-cutoff": 0.2,
+          "wet-level": 0.22,
+          "dry-level": 1.0,
+          "cross-feed": 0.4,
+          "balance": 0.5
+        },
+        {
+          "effect": "REVERB",
+          "time": 0.6,
+          "wet-level": 0.4,
+          "dry-level": 0.85,
+          "spring-mix": 0.55,
+          "highpass-cutoff": 0.15
+        }
+      ],
+      "handle": {
+        "row": 4,
+        "param": "time",
+        "depth": 0.38
+      },
+      "shake": {
+        "row": 4,
+        "param": "wet-level",
+        "depth": 0.6
+      },
+      "lfo": {
+        "row": 2,
+        "param": "frequency",
+        "depth": 60.0,
+        "shape": "sine",
+        "speed": 0.15,
+        "phase": 0
+      },
+      "trigger": {
+        "row": 0
+      }
+    },
+    {
+      "pos": 3,
+      "name": "BROKEN MACHINERY",
+      "comment": "Square-wave filter chop and short repeats, a machine catching on itself. Handle speeds up the chop, shake jams the repeat time into a buzzing malfunction.",
+      "list": [
+        {
+          "effect": "SAMPLE"
+        },
+        {
+          "effect": "HIGHPASS",
+          "cutoff": 0.08
+        },
+        {
+          "effect": "DIST",
+          "amount": 6.0,
+          "lowpass-cutoff": 0.7,
+          "highpass-cutoff": 0.1,
+          "mix": 0.3
+        },
+        {
+          "effect": "DELAY",
+          "time": 0.14,
+          "echo": 0.55,
+          "lowpass-cutoff": 0.6,
+          "highpass-cutoff": 0.15,
+          "wet-level": 0.45,
+          "dry-level": 0.9,
+          "cross-feed": 0.0,
+          "balance": 0.5
+        },
+        {
+          "effect": "LOWPASS",
+          "cutoff": 0.5
+        }
+      ],
+      "handle": {
+        "target": "lfo",
+        "param": "speed",
+        "depth": 12.0
+      },
+      "shake": {
+        "row": 3,
+        "param": "time",
+        "depth": -0.1
+      },
+      "lfo": {
+        "row": 4,
+        "param": "cutoff",
+        "depth": 0.45,
+        "shape": "square",
+        "speed": 3.0,
+        "phase": 0
+      },
+      "trigger": {
+        "row": 0
+      }
+    }
+  ]
+}

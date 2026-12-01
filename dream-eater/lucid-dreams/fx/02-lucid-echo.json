@@ -1,0 +1,52 @@
+{
+  "pos": 1,
+  "name": "LUCID ECHO",
+  "comment": "Airy ping-pong repeats drifting across the stereo field into a soft hall. Handle brings the echoes forward. Shake cascades the feedback.",
+  "list": [
+    {
+      "effect": "SAMPLE"
+    },
+    {
+      "effect": "HIGHPASS",
+      "cutoff": 0.04
+    },
+    {
+      "effect": "DELAY",
+      "time": 0.42,
+      "echo": 0.45,
+      "wet-level": 0.2,
+      "dry-level": 1.0,
+      "lowpass-cutoff": 0.85,
+      "highpass-cutoff": 0.3,
+      "cross-feed": 0.7,
+      "balance": 0.5
+    },
+    {
+      "effect": "REVERB",
+      "dry-level": 1.0,
+      "wet-level": 0.22,
+      "time": 0.6
+    }
+  ],
+  "handle": {
+    "row": 2,
+    "param": "wet-level",
+    "depth": 0.55
+  },
+  "shake": {
+    "row": 2,
+    "param": "echo",
+    "depth": 0.38
+  },
+  "lfo": {
+    "row": 2,
+    "param": "balance",
+    "depth": 0.35,
+    "shape": "sine",
+    "speed": 0.25,
+    "phase": 0
+  },
+  "trigger": {
+    "row": 0
+  }
+}

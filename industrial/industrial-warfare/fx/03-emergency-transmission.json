@@ -1,0 +1,51 @@
+{
+  "pos": 2,
+  "name": "EMERGENCY TRANSMISSION",
+  "comment": "Narrow-band distorted radio with crackling bandwidth. Handle turns clarity into corruption, shake cuts in an alarm-tone interference burst.",
+  "list": [
+    {
+      "effect": "SAMPLE"
+    },
+    {
+      "effect": "HIGHPASS",
+      "cutoff": 0.38
+    },
+    {
+      "effect": "DIST",
+      "amount": 18.0,
+      "lowpass-cutoff": 0.6,
+      "highpass-cutoff": 0.3,
+      "mix": 0.15
+    },
+    {
+      "effect": "RING",
+      "frequency": 1100.0,
+      "mix": 0.0
+    },
+    {
+      "effect": "LOWPASS",
+      "cutoff": 0.5
+    }
+  ],
+  "handle": {
+    "row": 2,
+    "param": "mix",
+    "depth": 0.8
+  },
+  "shake": {
+    "row": 3,
+    "param": "mix",
+    "depth": 0.75
+  },
+  "lfo": {
+    "row": 4,
+    "param": "cutoff",
+    "depth": 0.12,
+    "shape": "random",
+    "speed": 7.0,
+    "phase": 0
+  },
+  "trigger": {
+    "row": 0
+  }
+}

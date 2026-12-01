@@ -1,0 +1,63 @@
+{
+  "pos": 0,
+  "name": "PILLOW TALK",
+  "comment": "Close, warm, softly chorused voice in a small airy room. Handle blurs natural voice into dreamy softness. Shake blooms the room.",
+  "list": [
+    {
+      "effect": "SAMPLE"
+    },
+    {
+      "effect": "HIGHPASS",
+      "cutoff": 0.03
+    },
+    {
+      "effect": "DIST",
+      "amount": 1.2,
+      "lowpass-cutoff": 0.6,
+      "highpass-cutoff": 0.0,
+      "mix": 0.15
+    },
+    {
+      "effect": "DELAY",
+      "time": 0.02,
+      "echo": 0.1,
+      "wet-level": 0.0,
+      "dry-level": 1.0,
+      "lowpass-cutoff": 0.75,
+      "highpass-cutoff": 0.05,
+      "cross-feed": 0.5,
+      "balance": 0.5
+    },
+    {
+      "effect": "REVERB",
+      "dry-level": 1.0,
+      "wet-level": 0.12,
+      "time": 0.35
+    },
+    {
+      "effect": "LOWPASS",
+      "cutoff": 0.92
+    }
+  ],
+  "handle": {
+    "row": 3,
+    "param": "wet-level",
+    "depth": 0.6
+  },
+  "shake": {
+    "row": 4,
+    "param": "wet-level",
+    "depth": 0.6
+  },
+  "lfo": {
+    "row": 3,
+    "param": "time",
+    "depth": 0.006,
+    "shape": "sine",
+    "speed": 0.7,
+    "phase": 0
+  },
+  "trigger": {
+    "row": 0
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "pos": 3,
+  "name": "COLLAPSE PROTOCOL",
+  "comment": "Distortion, low ring growl and warping feedback repeats into a reverb. Handle escalates the feedback toward runaway, shake drops the whole structure an octave.",
+  "list": [
+    {
+      "effect": "SAMPLE"
+    },
+    {
+      "effect": "HARMONY",
+      "pitch": 1.0,
+      "dry-level": 0.0
+    },
+    {
+      "effect": "DIST",
+      "amount": 14.0,
+      "lowpass-cutoff": 0.6,
+      "highpass-cutoff": 0.05,
+      "mix": 0.6
+    },
+    {
+      "effect": "RING",
+      "frequency": 90.0,
+      "mix": 0.3
+    },
+    {
+      "effect": "DELAY",
+      "time": 0.18,
+      "echo": 0.3,
+      "lowpass-cutoff": 0.55,
+      "highpass-cutoff": 0.1,
+      "wet-level": 0.45,
+      "dry-level": 0.9,
+      "cross-feed": 0.5,
+      "balance": 0.5
+    },
+    {
+      "effect": "REVERB",
+      "time": 0.7,
+      "wet-level": 0.3,
+      "dry-level": 1.0,
+      "spring-mix": 0.3,
+      "highpass-cutoff": 0.1
+    },
+    {
+      "effect": "LOWPASS",
+      "cutoff": 0.9
+    }
+  ],
+  "handle": {
+    "row": 4,
+    "param": "echo",
+    "depth": 0.62
+  },
+  "shake": {
+    "row": 1,
+    "param": "pitch",
+    "depth": -0.5
+  },
+  "lfo": {
+    "row": 4,
+    "param": "time",
+    "depth": 0.06,
+    "shape": "random",
+    "speed": 5.0,
+    "phase": 0
+  },
+  "trigger": {
+    "row": 0
+  }
+}

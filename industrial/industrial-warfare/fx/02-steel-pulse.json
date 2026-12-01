@@ -1,0 +1,55 @@
+{
+  "pos": 1,
+  "name": "STEEL PULSE",
+  "comment": "Ring-mod metal gated on and off by a square LFO, with 1/8-style repeats. Handle speeds up the pulse, shake piles up the repeats into a rolling escalation.",
+  "list": [
+    {
+      "effect": "SAMPLE"
+    },
+    {
+      "effect": "HIGHPASS",
+      "cutoff": 0.05
+    },
+    {
+      "effect": "RING",
+      "frequency": 320.0,
+      "mix": 0.45
+    },
+    {
+      "effect": "DELAY",
+      "time": 0.125,
+      "echo": 0.2,
+      "lowpass-cutoff": 0.7,
+      "highpass-cutoff": 0.2,
+      "wet-level": 0.35,
+      "dry-level": 1.0,
+      "cross-feed": 0.3,
+      "balance": 0.5
+    },
+    {
+      "effect": "LOWPASS",
+      "cutoff": 0.85
+    }
+  ],
+  "handle": {
+    "target": "lfo",
+    "param": "speed",
+    "depth": 12.0
+  },
+  "shake": {
+    "row": 3,
+    "param": "echo",
+    "depth": 0.6
+  },
+  "lfo": {
+    "row": 2,
+    "param": "mix",
+    "depth": 0.4,
+    "shape": "square",
+    "speed": 4.0,
+    "phase": 0
+  },
+  "trigger": {
+    "row": 0
+  }
+}

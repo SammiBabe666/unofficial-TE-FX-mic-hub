@@ -2,7 +2,7 @@
 
 📖 **[Open the hub](https://sammibabe666.github.io/unofficial-TE-FX-mic-hub/)**
 
-Free custom FX and sample packs for the Teenage Engineering **EP-2350 FX-MIC**, by **Nola Drift**. Four collections, ten packs, 40 effects.
+Free custom FX and sample packs for the Teenage Engineering **EP-2350 FX-MIC**, by **Nola Drift**. Six collections, 14 packs, 56 effects. New packs are added often, so check back.
 
 | Collection | What it is | Guide | Repo |
 |---|---|---|---|
@@ -10,6 +10,8 @@ Free custom FX and sample packs for the Teenage Engineering **EP-2350 FX-MIC**, 
 | **Witch House FX** | 2 packs, 8 effects, 8 original samples. Where it started. | [guide](https://sammibabe666.github.io/WitchHouseFXforep2350/) | [repo](https://github.com/SammiBabe666/WitchHouseFXforep2350) |
 | **Medieval FX Collection** | 2 packs, 8 effects, 8 samples from the EP-1320 Medieval (non-commercial). | [guide](https://sammibabe666.github.io/Ep2350-Medieval-FX-packs-/) | [repo](https://github.com/SammiBabe666/Ep2350-Medieval-FX-packs-) |
 | **EP-2350 Lo-Fi Collection** | 2 packs (Tape Culture, Digital Decay), 8 effects, 8 original samples. Hosted on the hub with previews and downloads. | [guide](https://sammibabe666.github.io/unofficial-TE-FX-mic-hub/lofi.html) | [repo](https://github.com/SammiBabe666/ep2350-lofi-FX-set-by-Nola-Drift) |
+| **Industrial Nightmare** | 2 packs (Factory of the Damned, Industrial Warfare), 8 effects, 8 original samples. Mechanical horror. Hosted on the hub with previews and downloads. | [guide](https://sammibabe666.github.io/unofficial-TE-FX-mic-hub/industrial.html) | [repo](https://github.com/SammiBabe666/PROJECT-EP-2350-INDUSTRIAL-NIGHTMARE) |
+| **Dream Eater** | 2 packs (Lucid Dreams, The Dream Is Watching), 8 effects, 8 original samples. Dreamlike, then uncanny. Hosted on the hub with previews and downloads. | [guide](https://sammibabe666.github.io/unofficial-TE-FX-mic-hub/dream-eater.html) | [repo](https://github.com/SammiBabe666/PROJECT-EP-2350-DREAM-EATER) |
 
 ## Install any pack
 
