@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>other works · nola drift</title>
+<meta name="description" content="Other works by Nola Drift: Cathedral of the Hollow Saint and BLOODMOON, synth plugins for the original OP-1.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23ff5a1f'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#f2f2ef;--paper:#fff;--ink:#111;--mute:#77776f;--line:#d7d7d2;--o:#ff5a1f;--mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;--sans:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}code{font-family:var(--mono)}
+.top{position:sticky;top:0;z-index:5;background:rgba(242,242,239,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:18px;padding:12px 28px;font:12px var(--mono);text-transform:lowercase}
+.top .logo{font-weight:700;letter-spacing:.02em;text-decoration:none;display:flex;align-items:center;gap:8px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--o);display:inline-block}
+.top nav{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap}.top nav a{text-decoration:none;color:var(--mute)}.top nav a:hover{color:var(--ink)}
+.dl{white-space:nowrap;background:var(--ink);color:#fff!important;padding:7px 12px;border-radius:999px;text-decoration:none}
+.wrap{display:grid;grid-template-columns:220px minmax(0,1fr);gap:48px;max-width:1240px;margin:0 auto;padding:0 28px}
+aside{position:sticky;top:70px;align-self:start;padding:36px 0;font:12px/2 var(--mono)}
+aside a{display:block;text-decoration:none;color:var(--mute)}aside a:hover{color:var(--ink)}
+aside .h{color:var(--ink);margin-top:14px}aside .n{display:inline-block;width:26px;color:var(--o)}
+main{padding:36px 0 80px;min-width:0}
+.hero{display:grid;grid-template-columns:1fr 220px;gap:40px;align-items:center;padding:30px 0 50px;border-bottom:1px solid var(--line)}
+.eyebrow{font:12px var(--mono);color:var(--mute);text-transform:lowercase;letter-spacing:.02em}
+h1{font-size:64px;line-height:.98;letter-spacing:-.035em;font-weight:600;margin:14px 0 18px;text-transform:lowercase}
+h1 em{font-style:normal;color:var(--o)}
+h2{font-size:40px;letter-spacing:-.03em;font-weight:600;margin:4px 0 10px;text-transform:lowercase;line-height:1.05}
+h3{font-size:21px;letter-spacing:-.015em;font-weight:600;margin:0}
+h4{font:12px var(--mono);color:var(--mute);margin:30px 0 10px;text-transform:lowercase}
+.lead{font-size:18px;max-width:640px;color:#333;margin:0 0 14px}
+.stats{display:flex;gap:28px;margin:26px 0;font:13px var(--mono)}.stats b{display:block;font:600 34px var(--sans);letter-spacing:-.03em}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.button{font:13px var(--mono);text-decoration:none;padding:12px 18px;border-radius:999px;border:1px solid var(--ink)}
+.button.primary{background:var(--o);border-color:var(--o);color:#fff}
+.note{font:12px var(--mono);color:var(--mute);margin-top:18px}
+.device{width:100%;max-width:220px}
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+.secnum{font:12px var(--mono);color:var(--o)}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+.pcard{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.pcard:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(0,0,0,.06)}
+.pglyph{width:38px;height:38px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:18px}
+.pglyph.big{width:64px;height:64px;font-size:30px;flex:none}
+.pnum{font:11px var(--mono);color:var(--mute);margin-top:14px}.ptitle{font-weight:600;font-size:18px;letter-spacing:-.01em;line-height:1.2}
+.proom{font:11px var(--mono);color:var(--o);margin:2px 0 10px}
+.pcard ul{list-style:none;padding:0;margin:0;font:12px/1.9 var(--mono);color:#444}.pcard li span{color:var(--mute);margin-right:8px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:20px 0;display:grid;gap:10px}
+.steps li{counter-increment:s;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px 14px 56px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:16px;top:13px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font:12px/26px var(--mono);text-align:center}
+.files{font:13px var(--mono);background:#e8e8e4;border-radius:8px;padding:2px 8px}
+.callout{border-left:3px solid var(--o);background:var(--paper);padding:12px 16px;border-radius:0 10px 10px 0;margin:14px 0;font-size:14px}
+.controls{display:grid;grid-template-columns:200px 1fr;gap:36px;align-items:start;margin-top:22px}
+table{width:100%;border-collapse:collapse;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14px}
+th{font:11px var(--mono);color:var(--mute);text-align:left;font-weight:400;padding:10px 14px;border-bottom:1px solid var(--line);text-transform:lowercase}
+td{padding:10px 14px;border-bottom:1px solid #ecece8;vertical-align:top}tr:last-child td{border-bottom:0}
+td.k{font-family:var(--mono);color:var(--o)}.tablewrap{overflow-x:auto}
+.btn{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+.btn.orange{background:var(--o)}.btn.white{background:#fff;border:1.5px solid #999}.btn.grey{background:#8c8c88}
+.phead{display:flex;gap:22px;align-items:flex-start}.meta{font:12px var(--mono);color:var(--mute);display:flex;gap:18px}
+.presets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.preset{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column}
+.preset header{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.slot{font:12px var(--mono);border:1px solid var(--line);border-radius:999px;padding:3px 10px 3px 8px}
+.desc{color:#333;margin:4px 0 12px;font-size:14px}
+.chain{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-bottom:12px}
+.chip{font:11px var(--mono);background:var(--ink);color:#fff;border-radius:6px;padding:3px 7px}.arr{color:var(--mute);font-size:11px}
+dl{display:grid;grid-template-columns:82px 1fr;gap:6px 10px;margin:0 0 14px;font-size:14px}
+dt{font:11px/1.9 var(--mono);color:var(--mute)}dd{margin:0}dd code{display:block;font-size:11px;color:var(--o);margin-top:1px}.mute{color:var(--mute)}
+.sound{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border-radius:12px;padding:12px;margin-top:auto}
+.play{flex:none;width:42px;height:42px;border-radius:50%;border:0;background:var(--o);cursor:pointer;display:grid;place-items:center}
+.play .tri{width:0;height:0;border-left:12px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
+.play.on .tri{width:12px;height:12px;border:0;background:#fff;margin:0}
+.sinfo{flex:1;min-width:0}.sname{font:12px var(--mono)}.mode{color:var(--mute);margin-left:8px}
+.sdesc{font-size:13px;color:#444;margin-top:3px}.bar{height:3px;background:var(--line);border-radius:3px;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--o)}
+details{margin-top:10px;font:12px var(--mono)}summary{cursor:pointer;color:var(--mute)}
+table.mini{margin-top:8px;font:12px var(--mono)}table.mini td,table.mini th{padding:6px 10px}
+.once{font:10px var(--mono);background:var(--o);color:#fff;border-radius:4px;padding:1px 5px;margin-left:4px}
+pre{background:var(--ink);color:#eee;border-radius:12px;padding:16px;overflow-x:auto;font:12.5px/1.6 var(--mono)}pre .c{color:#8a8a84}pre .o{color:var(--o)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.faq dt{font:600 15px var(--sans);color:var(--ink);margin-top:14px}.faq{display:block}.faq dd{color:#333;font-size:14px}
+footer{font:12px/1.8 var(--mono);color:var(--mute);padding:40px 0 60px}
+@media(max-width:980px){.wrap{grid-template-columns:1fr}aside{display:none}.grid4{grid-template-columns:repeat(2,1fr)}.presets,.two{grid-template-columns:1fr}h1{font-size:44px}.hero{grid-template-columns:1fr}.hero .device{display:none}.controls{grid-template-columns:1fr}.controls .device{display:none}.top nav a:not(.dl){display:none}}
+@media(max-width:560px){.grid4{grid-template-columns:1fr}.top{padding:12px 18px}.wrap{padding:0 18px}h1{font-size:40px}h2{font-size:32px}dl{grid-template-columns:70px 1fr}}
+</style><style>
+.cline{font:13px var(--mono);color:var(--o);margin:0 0 12px}
+.vids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.vids.one{grid-template-columns:minmax(0,760px)}
+.vid{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:10px}
+.vid video{width:100%;display:block;border-radius:10px;background:#000;aspect-ratio:16/9}
+.vid figcaption{font:12px var(--mono);color:var(--mute);padding:8px 4px 2px}.vid figcaption b{color:var(--ink)}
+.phead .cta{margin-top:6px}.top nav a.here{color:var(--ink)}
+.wrap.single{grid-template-columns:minmax(0,1fr);max-width:1180px}
+@media(max-width:980px){.vids{grid-template-columns:1fr}}
+</style><style>.coffee{white-space:nowrap;background:#ffdd00;color:#111!important;padding:7px 12px;border-radius:999px;text-decoration:none}.support{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin:40px 0 0}.support p{margin:0;font-size:15px;max-width:620px}.support .button{background:#ffdd00;border-color:#ffdd00;color:#111}@media(max-width:980px){.top nav a.coffee{display:inline-block}}@media(max-width:560px){.ctext{display:none}.top nav{flex-wrap:nowrap;gap:8px}}</style></head><body>
+<div class="top"><a class="logo" href="./"><span class="dot"></span>nola drift · fx‑mic hub</a>
+<nav><a href="./">← fx‑mic packs</a><a href="#hollow-saint">hollow saint</a><a href="#bloodmoon">bloodmoon</a><a class="coffee" href="https://buymeacoffee.com/sammibabe666" target="_blank" rel="noopener" aria-label="buy me a coffee">☕<span class="ctext"> buy me a coffee</span></a></nav></div>
+<div class="wrap single"><main>
+<div style="padding:40px 0 30px;border-bottom:1px solid var(--line)">
+<div class="eyebrow">other works · op‑1 synth plugins</div>
+<h1>more from<br><em>the cathedral.</em></h1>
+<p class="lead">beyond the fx‑mic: two dark synth engines for the original teenage engineering op‑1. built from scratch, free to download.</p>
+<p class="note">unofficial community plugins. they need a modded op‑1 and are not made or endorsed by teenage engineering.</p>
+</div>
+<section class="pack" id="hollow-saint">
+<div class="phead"><div class="pglyph big">†</div><div><div class="eyebrow">op‑1 synth plugin · v0.7.8</div><h2>cathedral of the hollow saint</h2>
+<p class="cline">a haunted hurdy‑gurdy for the original op‑1.</p><p class="lead">bowed melody strings, a drone that can hold a key like real bourdons, a buzzing bridge that kicks in on tempo‑locked wheel strokes, and a cathedral that darkens, rings and tolls a distant bell. pure synthesis, no samples.</p>
+<div class="cta"><a class="button primary" href="https://github.com/SammiBabe666/Project_Hollow_Saint/raw/main/release/hollow_saint-0.7.8.zip">download 0.7.8 (75 kb) ↓</a><a class="button" href="https://github.com/SammiBabe666/Project_Hollow_Saint">view on github ↗</a></div></div></div>
+<h4>watch</h4><div class="vids one"><figure class="vid"><video controls preload="metadata" playsinline poster="media/hollow_saint_poster.png" src="media/hollow_saint_demo.mp4"></video>
+<figcaption><b>demo · 4 min</b> · the default sound, every encoder turned and pushed, the lo‑fi relic, crank &amp; tremor, then the 8 presets.</figcaption></figure></div>
+<p class="note">rendered on a computer by the plugin&#x27;s own c code (audio and screen), not recorded on an op‑1.</p>
+<div class="two" style="margin-top:22px"><div><h4>the controls</h4><table><tr><th>encoder</th><th>turn</th><th>push (page 2)</th></tr><tr><td><span class='btn' style='background:#2f6bff'></span><b>drone</b></td><td>drone strings' level and colour, from off to dense with a sub‑octave</td><td>the drone's key: follow, or a fixed key</td></tr><tr><td><span class='btn' style='background:#2bb34a'></span><b>strings</b></td><td>melody string tone: flute‑like, nasal hurdy‑gurdy, bright and cutting</td><td><b>lo‑fi relic</b>: an old tape in a forgotten room</td></tr><tr><td><span class='btn white'></span><b>wheel buzz</b></td><td>the buzz and the wheel's pulse, from smooth to aggressive rattle</td><td>stroke rate, locked to the op‑1 tempo</td></tr><tr><td><span class='btn' style='background:#e2312b'></span><b>cathedral</b></td><td>the room: dry, then old‑world, then dark with a distant bell on each note</td><td>—</td></tr></table></div><div><h4>details</h4><table><tr><td><b>runs on</b></td><td>hundekraft op‑1 workshop 3.0.x (kennel) · opus 2, core 2.6+</td></tr><tr><td><b>presets</b></td><td>8: ash procession, bone flute, crypt drone, drowned bell, hollow saint, howling dog, midnight vigil, plague dance</td></tr><tr><td><b>tested</b></td><td>the 0.7.8 opus build works on a real op‑1 with opus 2</td></tr></table>
+<div class="callout">needs a modded original op‑1. full install steps are in the github readme.</div></div></div>
+</section>
+<section class="pack" id="bloodmoon">
+<div class="phead"><div class="pglyph big">☾</div><div><div class="eyebrow">op‑1 synth engine · v1.5.2</div><h2>bloodmoon</h2>
+<p class="cline">a dark organ with a haunted bell.</p><p class="lead">every note is an organ with its harmonics, with a bell struck on top that never quite agrees with it. a slow vibrato fades in so held notes drift out of tune like old pipes. a black cathedral under a blood‑red moon moves with every knob.</p>
+<div class="cta"><a class="button primary" href="https://github.com/SammiBabe666/Project_Bloodmoon/raw/main/download/bloodmoon-1.5.2.zip">download 1.5.2 ↓</a><a class="button" href="https://github.com/SammiBabe666/Project_Bloodmoon">view on github ↗</a></div></div></div>
+<h4>watch</h4><div class="vids "><figure class="vid"><video controls preload="metadata" playsinline poster="media/bloodmoon_poster.webp" src="media/bloodmoon_demo.mp4"></video>
+<figcaption><b>30‑second demo</b> · the sound and the moving cathedral screen.</figcaption></figure><figure class="vid"><video controls preload="metadata" playsinline poster="media/bloodmoon_poster.webp" src="media/bloodmoon_preset_tour.mp4"></video>
+<figcaption><b>preset tour</b> · a walk through the presets.</figcaption></figure></div>
+<p class="note">rendered on a computer from the plugin&#x27;s own sound and screen code.</p>
+<div class="two" style="margin-top:22px"><div><h4>the controls</h4><table><tr><th>knob</th><th>sound</th><th>on screen</th></tr><tr><td><span class='btn' style='background:#2f6bff'></span><b>blood</b></td><td>harmonic richness: hollow and thin, up to thick and dark</td><td>the rose window turns</td></tr><tr><td><span class='btn' style='background:#2bb34a'></span><b>eclipse</b></td><td>the bell strike: how loud and how long it rings</td><td>the tower bells swing</td></tr><tr><td><span class='btn white'></span><b>haunting</b></td><td>vibrato depth plus a steady pitch instability</td><td>the stars flicker</td></tr><tr><td><span class='btn' style='background:#ff5a1f'></span><b>moonrise</b></td><td>vibrato and wobble speed, mostly in the slow end</td><td>the moon rises</td></tr></table></div><div><h4>details</h4><table><tr><td><b>runs on</b></td><td>opus 2, core 2.6+ · hundekraft 3.0+ · op1r plugin loader</td></tr><tr><td><b>presets</b></td><td>8, including cathedral, funeral bell, crypt drone, witch choir, hollow saint and moon tremor</td></tr><tr><td><b>tested</b></td><td>v1.3 (op1r) plays well on a real op‑1; the 1.5.2 builds aren&#x27;t confirmed on hardware yet</td></tr></table>
+<div class="callout">needs a modded original op‑1. full install steps are in the github readme.</div></div></div>
+</section>
+<div class="support"><p><b>everything here is free, forever.</b> if they found a place in your music, you can say thanks with a coffee. it keeps the dark sounds coming. 🖤</p><a class="button" href="https://buymeacoffee.com/sammibabe666" target="_blank" rel="noopener">☕ buy me a coffee</a></div>
+<footer>nola drift · <a href="./">fx‑mic hub</a> · <a href="https://github.com/SammiBabe666/Project_Hollow_Saint">hollow saint</a> · <a href="https://github.com/SammiBabe666/Project_Bloodmoon">bloodmoon</a><br>
+unofficial fan projects. op‑1 is a product of teenage engineering; these plugins are not made, endorsed or supported by them.<br><a href="https://buymeacoffee.com/sammibabe666">☕ buy me a coffee</a></footer>
+</main></div>
+</body></html>
