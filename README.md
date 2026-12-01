@@ -13,6 +13,8 @@ Free custom FX and sample packs for the Teenage Engineering **EP-2350 FX-MIC**, 
 | **Industrial Nightmare** | 2 packs (Factory of the Damned, Industrial Warfare), 8 effects, 8 original samples. Mechanical horror. Hosted on the hub with previews and downloads. | [guide](https://sammibabe666.github.io/unofficial-TE-FX-mic-hub/industrial.html) | [repo](https://github.com/SammiBabe666/PROJECT-EP-2350-INDUSTRIAL-NIGHTMARE) |
 | **Dream Eater** | 2 packs (Lucid Dreams, The Dream Is Watching), 8 effects, 8 original samples. Dreamlike, then uncanny. Hosted on the hub with previews and downloads. | [guide](https://sammibabe666.github.io/unofficial-TE-FX-mic-hub/dream-eater.html) | [repo](https://github.com/SammiBabe666/PROJECT-EP-2350-DREAM-EATER) |
 
+**[Make your own pack](https://sammibabe666.github.io/unofficial-TE-FX-mic-hub/build.html)**: mix any 4 effects and 4 sounds from all six collections and download a ready-to-copy pack.
+
 ## Install any pack
 
 1. Download a collection and unzip it.
