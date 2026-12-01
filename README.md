@@ -1,0 +1,20 @@
+# Unofficial TE FX-MIC Hub
+
+📖 **[Open the hub](https://sammibabe666.github.io/unofficial-TE-FX-mic-hub/)**
+
+Free custom FX and sample packs for the Teenage Engineering **EP-2350 FX-MIC**, by **Nola Drift**. Three collections, eight packs, 32 effects.
+
+| Collection | What it is | Guide | Repo |
+|---|---|---|---|
+| **Nola Drift FX Collection** | 4 packs, 16 effects, 16 original sounds made one per effect. Gothic witch house. | [guide](https://sammibabe666.github.io/ep-2350-fx-pack-by-Nola-Drift/) | [repo](https://github.com/SammiBabe666/ep-2350-fx-pack-by-Nola-Drift) |
+| **Witch House FX** | 2 packs, 8 effects, 8 original samples. Where it started. | [guide](https://sammibabe666.github.io/WitchHouseFXforep2350/) | [repo](https://github.com/SammiBabe666/WitchHouseFXforep2350) |
+| **Medieval FX Collection** | 2 packs, 8 effects, 8 samples from the EP-1320 Medieval (non-commercial). | [guide](https://sammibabe666.github.io/Ep2350-Medieval-FX-packs-/) | [repo](https://github.com/SammiBabe666/Ep2350-Medieval-FX-packs-) |
+
+## Install any pack
+
+1. Download a collection and unzip it.
+2. Connect the FX-MIC with USB-C and power it on. The **fx-mic** disk appears.
+3. Copy the pack's `config.json` and `1.wav`–`4.wav` to the **root** of the disk.
+4. Eject. The mic restarts with the pack loaded.
+
+Unofficial fan project. EP-2350, EP-1320 and FX-MIC are products of Teenage Engineering; these packs are not made, endorsed or supported by them.
