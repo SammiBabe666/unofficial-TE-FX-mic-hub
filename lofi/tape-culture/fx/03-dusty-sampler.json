@@ -1,0 +1,43 @@
+{
+  "pos": 2,
+  "name": "DUSTY SAMPLER",
+  "comment": "Band-limited vintage sampler tone. Handle adds aliasing-style grit. Shake crunches.",
+  "list": [
+    {
+      "effect": "SAMPLE"
+    },
+    {
+      "effect": "HIGHPASS",
+      "cutoff": 0.06
+    },
+    {
+      "effect": "LOWPASS",
+      "cutoff": 0.6
+    },
+    {
+      "effect": "DIST",
+      "amount": 4.0,
+      "lowpass-cutoff": 0.7,
+      "highpass-cutoff": 0.0,
+      "mix": 0.4
+    },
+    {
+      "effect": "RING",
+      "frequency": 6500.0,
+      "mix": 0.0
+    }
+  ],
+  "handle": {
+    "row": 4,
+    "param": "mix",
+    "depth": 0.35
+  },
+  "shake": {
+    "row": 3,
+    "param": "amount",
+    "depth": 15.0
+  },
+  "trigger": {
+    "row": 0
+  }
+}

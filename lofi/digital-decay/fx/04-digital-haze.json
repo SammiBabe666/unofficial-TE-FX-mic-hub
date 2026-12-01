@@ -1,0 +1,56 @@
+{
+  "pos": 3,
+  "name": "DIGITAL HAZE",
+  "comment": "Dark filtered delay into reverb with drifting tone. Handle opens the space. Shake blooms the feedback.",
+  "list": [
+    {
+      "effect": "SAMPLE"
+    },
+    {
+      "effect": "HIGHPASS",
+      "cutoff": 0.05
+    },
+    {
+      "effect": "DELAY",
+      "time": 0.33,
+      "echo": 0.45,
+      "wet-level": 0.25,
+      "dry-level": 1.0,
+      "lowpass-cutoff": 0.45,
+      "highpass-cutoff": 0.15,
+      "cross-feed": 0.4,
+      "balance": 0.5
+    },
+    {
+      "effect": "REVERB",
+      "dry-level": 1.0,
+      "wet-level": 0.2,
+      "time": 0.7
+    },
+    {
+      "effect": "LOWPASS",
+      "cutoff": 0.8
+    }
+  ],
+  "handle": {
+    "row": 3,
+    "param": "wet-level",
+    "depth": 0.6
+  },
+  "shake": {
+    "row": 2,
+    "param": "echo",
+    "depth": 0.4
+  },
+  "lfo": {
+    "row": 2,
+    "param": "lowpass-cutoff",
+    "depth": 0.15,
+    "shape": "random",
+    "speed": 0.4,
+    "phase": 0
+  },
+  "trigger": {
+    "row": 0
+  }
+}

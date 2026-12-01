@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ep–2350 lo‑fi collection · Nola Drift fx‑mic hub</title>
+<meta name="description" content="EP-2350 Lo-Fi Collection for the FX-MIC: Tape Culture and Digital Decay. 8 effects, 8 original samples, previews, downloads and full documentation. Unofficial.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23ff5a1f'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#f2f2ef;--paper:#fff;--ink:#111;--mute:#77776f;--line:#d7d7d2;--o:#ff5a1f;--mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;--sans:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}code{font-family:var(--mono)}
+.top{position:sticky;top:0;z-index:5;background:rgba(242,242,239,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:18px;padding:12px 28px;font:12px var(--mono);text-transform:lowercase}
+.top .logo{font-weight:700;letter-spacing:.02em;text-decoration:none;display:flex;align-items:center;gap:8px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--o);display:inline-block}
+.top nav{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap}.top nav a{text-decoration:none;color:var(--mute)}.top nav a:hover{color:var(--ink)}
+.dl{white-space:nowrap;background:var(--ink);color:#fff!important;padding:7px 12px;border-radius:999px;text-decoration:none}
+.wrap{display:grid;grid-template-columns:220px minmax(0,1fr);gap:48px;max-width:1240px;margin:0 auto;padding:0 28px}
+aside{position:sticky;top:70px;align-self:start;padding:36px 0;font:12px/2 var(--mono)}
+aside a{display:block;text-decoration:none;color:var(--mute)}aside a:hover{color:var(--ink)}
+aside .h{color:var(--ink);margin-top:14px}aside .n{display:inline-block;width:26px;color:var(--o)}
+main{padding:36px 0 80px;min-width:0}
+.hero{display:grid;grid-template-columns:1fr 220px;gap:40px;align-items:center;padding:30px 0 50px;border-bottom:1px solid var(--line)}
+.eyebrow{font:12px var(--mono);color:var(--mute);text-transform:lowercase;letter-spacing:.02em}
+h1{font-size:64px;line-height:.98;letter-spacing:-.035em;font-weight:600;margin:14px 0 18px;text-transform:lowercase}
+h1 em{font-style:normal;color:var(--o)}
+h2{font-size:40px;letter-spacing:-.03em;font-weight:600;margin:4px 0 10px;text-transform:lowercase;line-height:1.05}
+h3{font-size:21px;letter-spacing:-.015em;font-weight:600;margin:0}
+h4{font:12px var(--mono);color:var(--mute);margin:30px 0 10px;text-transform:lowercase}
+.lead{font-size:18px;max-width:640px;color:#333;margin:0 0 14px}
+.stats{display:flex;gap:28px;margin:26px 0;font:13px var(--mono)}.stats b{display:block;font:600 34px var(--sans);letter-spacing:-.03em}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.button{font:13px var(--mono);text-decoration:none;padding:12px 18px;border-radius:999px;border:1px solid var(--ink)}
+.button.primary{background:var(--o);border-color:var(--o);color:#fff}
+.note{font:12px var(--mono);color:var(--mute);margin-top:18px}
+.device{width:100%;max-width:220px}
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+.secnum{font:12px var(--mono);color:var(--o)}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+.pcard{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.pcard:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(0,0,0,.06)}
+.pglyph{width:38px;height:38px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:18px}
+.pglyph.big{width:64px;height:64px;font-size:30px;flex:none}
+.pnum{font:11px var(--mono);color:var(--mute);margin-top:14px}.ptitle{font-weight:600;font-size:18px;letter-spacing:-.01em;line-height:1.2}
+.proom{font:11px var(--mono);color:var(--o);margin:2px 0 10px}
+.pcard ul{list-style:none;padding:0;margin:0;font:12px/1.9 var(--mono);color:#444}.pcard li span{color:var(--mute);margin-right:8px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:20px 0;display:grid;gap:10px}
+.steps li{counter-increment:s;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px 14px 56px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:16px;top:13px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font:12px/26px var(--mono);text-align:center}
+.files{font:13px var(--mono);background:#e8e8e4;border-radius:8px;padding:2px 8px}
+.callout{border-left:3px solid var(--o);background:var(--paper);padding:12px 16px;border-radius:0 10px 10px 0;margin:14px 0;font-size:14px}
+.controls{display:grid;grid-template-columns:200px 1fr;gap:36px;align-items:start;margin-top:22px}
+table{width:100%;border-collapse:collapse;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14px}
+th{font:11px var(--mono);color:var(--mute);text-align:left;font-weight:400;padding:10px 14px;border-bottom:1px solid var(--line);text-transform:lowercase}
+td{padding:10px 14px;border-bottom:1px solid #ecece8;vertical-align:top}tr:last-child td{border-bottom:0}
+td.k{font-family:var(--mono);color:var(--o)}.tablewrap{overflow-x:auto}
+.btn{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+.btn.orange{background:var(--o)}.btn.white{background:#fff;border:1.5px solid #999}.btn.grey{background:#8c8c88}
+.phead{display:flex;gap:22px;align-items:flex-start}.meta{font:12px var(--mono);color:var(--mute);display:flex;gap:18px}
+.presets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.preset{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column}
+.preset header{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.slot{font:12px var(--mono);border:1px solid var(--line);border-radius:999px;padding:3px 10px 3px 8px}
+.desc{color:#333;margin:4px 0 12px;font-size:14px}
+.chain{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-bottom:12px}
+.chip{font:11px var(--mono);background:var(--ink);color:#fff;border-radius:6px;padding:3px 7px}.arr{color:var(--mute);font-size:11px}
+dl{display:grid;grid-template-columns:82px 1fr;gap:6px 10px;margin:0 0 14px;font-size:14px}
+dt{font:11px/1.9 var(--mono);color:var(--mute)}dd{margin:0}dd code{display:block;font-size:11px;color:var(--o);margin-top:1px}.mute{color:var(--mute)}
+.sound{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border-radius:12px;padding:12px;margin-top:auto}
+.play{flex:none;width:42px;height:42px;border-radius:50%;border:0;background:var(--o);cursor:pointer;display:grid;place-items:center}
+.play .tri{width:0;height:0;border-left:12px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
+.play.on .tri{width:12px;height:12px;border:0;background:#fff;margin:0}
+.sinfo{flex:1;min-width:0}.sname{font:12px var(--mono)}.mode{color:var(--mute);margin-left:8px}
+.sdesc{font-size:13px;color:#444;margin-top:3px}.bar{height:3px;background:var(--line);border-radius:3px;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--o)}
+details{margin-top:10px;font:12px var(--mono)}summary{cursor:pointer;color:var(--mute)}
+table.mini{margin-top:8px;font:12px var(--mono)}table.mini td,table.mini th{padding:6px 10px}
+.once{font:10px var(--mono);background:var(--o);color:#fff;border-radius:4px;padding:1px 5px;margin-left:4px}
+pre{background:var(--ink);color:#eee;border-radius:12px;padding:16px;overflow-x:auto;font:12.5px/1.6 var(--mono)}pre .c{color:#8a8a84}pre .o{color:var(--o)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.faq dt{font:600 15px var(--sans);color:var(--ink);margin-top:14px}.faq{display:block}.faq dd{color:#333;font-size:14px}
+footer{font:12px/1.8 var(--mono);color:var(--mute);padding:40px 0 60px}
+@media(max-width:980px){.wrap{grid-template-columns:1fr}aside{display:none}.grid4{grid-template-columns:repeat(2,1fr)}.presets,.two{grid-template-columns:1fr}h1{font-size:44px}.hero{grid-template-columns:1fr}.hero .device{display:none}.controls{grid-template-columns:1fr}.controls .device{display:none}.top nav a:not(.dl){display:none}}
+@media(max-width:560px){.grid4{grid-template-columns:1fr}.top{padding:12px 18px}.wrap{padding:0 18px}h1{font-size:40px}h2{font-size:32px}dl{grid-template-columns:70px 1fr}}
+</style><style>
+.colls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:26px}
+.coll{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column}
+.coll h2{font-size:30px;margin:16px 0 2px}.cline{font:13px var(--mono);color:var(--o);margin:0 0 10px}
+.ctop{display:flex;align-items:center;justify-content:space-between}.ctop .proom{margin:0}
+.stats.small{margin:12px 0}.stats.small b{font-size:26px}
+.plist{list-style:none;padding:0;margin:0 0 10px;font:12px/1.9 var(--mono);color:#444}.plist li::before{content:"— ";color:var(--mute)}
+.snd{font:11px var(--mono);color:var(--mute);margin:0 0 12px}
+.prevs{display:grid;gap:8px;margin-bottom:16px}.prevs .play{width:34px;height:34px}.prevs .play .tri{border-left-width:10px;border-top-width:6px;border-bottom-width:6px}
+.coll .cta{margin-top:auto;align-items:center}.coll .button{padding:10px 14px;font-size:12px}.link{font:12px var(--mono);color:var(--mute)}
+.wrap.single{grid-template-columns:minmax(0,1fr);max-width:1180px}
+.cmp td:not(:first-child){text-align:center}
+@media(max-width:980px){.colls{grid-template-columns:1fr}}
+</style><style>.coffee{white-space:nowrap;background:#ffdd00;color:#111!important;padding:7px 12px;border-radius:999px;text-decoration:none}.support{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin:40px 0 0}.support p{margin:0;font-size:15px;max-width:620px}.support .button{background:#ffdd00;border-color:#ffdd00;color:#111}@media(max-width:980px){.top nav a.coffee{display:inline-block}}@media(max-width:560px){.ctext{display:none}.top nav{flex-wrap:nowrap;gap:8px}}</style><style>.nd{text-transform:none}</style><style id="mobilefix">
+img,video,svg,iframe{max-width:100%}
+pre{max-width:100%;overflow-x:auto}
+td,th,dd,dt,p,li,h1,h2,h3,h4,.sdesc,.sname,.desc{overflow-wrap:break-word}
+td{overflow-wrap:break-word}
+td:first-child{word-break:keep-all;overflow-wrap:normal;hyphens:none}
+.hero>*,.two>*,.controls>*,.grid4>*,.presets>*,.colls>*,.vids>*,.splay>*,.phead>div,.sinfo,.preset,.pcard,.coll{min-width:0}
+.stats{flex-wrap:wrap;row-gap:14px}
+.cta{flex-wrap:wrap}
+.chain{min-width:0}
+@media(max-width:980px){
+ .wrap,.hero,.two,.controls,.presets,.colls,.vids,.vids.one,.splay{grid-template-columns:minmax(0,1fr)!important}
+ .tablewrap,table{max-width:100%}
+ table{display:block;overflow-x:auto}
+ table tbody{display:table;width:100%}
+}
+@media(max-width:560px){
+ .grid4{grid-template-columns:minmax(0,1fr)!important}
+ .top{gap:10px;padding:10px 14px}
+ .top .logo{min-width:0;font-size:11px;display:block;line-height:1.35}
+ .top .logo .dot{margin-right:6px;vertical-align:0}
+ .top nav{gap:6px;margin-left:auto}
+ .dl,.coffee{padding:6px 10px!important}
+ .wrap{padding:0 14px}
+ h1{font-size:36px}
+ h2{font-size:28px}
+ .stats{gap:12px 22px}
+ .stats b{font-size:28px}
+ .phead{flex-direction:column;gap:12px}
+ .pglyph.big{width:48px;height:48px;font-size:22px}
+ dl{grid-template-columns:64px minmax(0,1fr)}
+ .preset,.coll{padding:16px}
+ .steps li{padding:12px 12px 12px 48px}
+ .steps li::before{left:12px}
+ .meta{flex-wrap:wrap;gap:8px 14px}
+ table.facts,table.facts tbody,table.facts tr,table.facts td{display:block;width:100%}
+ table.facts tr{padding:12px 14px;border-bottom:1px solid #ecece8}
+ table.facts tr:last-child{border-bottom:0}
+ table.facts td{padding:0;border:0}
+ table.facts td:first-child{font:11px var(--mono);color:var(--mute);margin-bottom:3px;white-space:nowrap}
+ table.facts td:first-child b{font-weight:400}
+}
+html{overflow-x:clip}
+</style><style id="aboutcss">
+.about{display:grid;grid-template-columns:280px minmax(0,1fr);gap:36px;align-items:start;margin-top:22px}
+.aphoto{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:10px;position:sticky;top:80px}
+.aphoto img{display:block;width:100%;height:auto;border-radius:12px}
+.atext{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:26px 28px}
+.atext p{font-size:16px;line-height:1.7;color:#222;margin:0 0 16px;max-width:720px}.atext p:last-child{margin:0}
+
+@media(max-width:780px){.about{grid-template-columns:minmax(0,1fr);gap:16px}.aphoto{position:static;max-width:340px}.atext{padding:20px}}
+</style><style id="brandcss">.brand{display:block;width:min(360px,75%);height:auto;margin:40px auto 6px}.brandfoot{padding:40px 0 10px}.brandfoot img{display:block;width:180px;height:auto;opacity:.92;margin:0 auto}footer{text-align:center}@media(max-width:560px){.brand{width:min(260px,78%);margin:28px auto 0}.brandfoot img{width:150px}}</style><style id="listencss">.stream{display:flex;gap:14px;flex-wrap:wrap;margin-top:22px}
+.sbtn{display:flex;align-items:center;gap:14px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:12px 26px 12px 14px;text-decoration:none;transition:transform .15s,box-shadow .15s;min-width:220px}
+.sbtn:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(0,0,0,.07)}
+.sbtn img{width:34px;height:34px;flex:none}.sbtn span{display:flex;flex-direction:column;font:600 18px/1.15 var(--sans);letter-spacing:-.01em}
+.sbtn small{font:11px var(--mono);color:var(--mute);font-weight:400;letter-spacing:0}
+@media(max-width:560px){.stream{flex-direction:column}.sbtn{min-width:0}}.player{margin-top:22px;max-width:760px;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:10px}.player iframe{display:block;border:0;border-radius:12px;width:100%;height:352px}.player.yt iframe{height:auto;aspect-ratio:16/9}.hero{grid-template-columns:1fr 290px}.hero .device{max-width:290px;width:100%;justify-self:center}</style><style id="lofi">
+.tc{--o:#b8581a;--tc-cream:#f7eedd;--tc-brown:#5a3a22}
+.dd{--o:#0a8f86;--dd-ink:#0f1214}
+.pack{scroll-margin-top:70px}
+.packhead{border-radius:18px;padding:26px 26px 22px;margin-bottom:6px;position:relative;overflow:hidden}
+.tc .packhead{background:var(--tc-cream);border:1px solid #e6d3b3}
+.tc .packhead::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:linear-gradient(90deg,#b8581a 0 33%,#d99a3e 33% 66%,#5a3a22 66%)}
+.tc .pglyph{background:var(--tc-brown);color:#f7eedd;font-size:22px;letter-spacing:-4px}
+.tc .packhead .lead{color:#4a3424}
+.dd .packhead{background:var(--dd-ink) repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px);color:#e9f2f1;border:1px solid #000}
+.dd .packhead .eyebrow,.dd .packhead .note{color:#8fb3ae}.dd .packhead .lead{color:#cfe0dd}.dd .packhead .cline{color:#35e0c9}
+.dd .packhead .button:not(.primary){border-color:#e9f2f1;color:#e9f2f1}
+.dd .pglyph{background:#35e0c9;color:var(--dd-ink)}
+.dd .packhead h2{font-family:var(--mono);letter-spacing:-.04em}
+.tag{font:11px var(--mono);color:var(--o);margin-left:auto}
+.preset h3{margin:0 0 2px;text-transform:lowercase}
+.preset{scroll-margin-top:80px}
+.tc .preset{border-top:3px solid #d99a3e}.dd .preset{border-top:3px solid #35e0c9}
+.dd .chip{background:var(--dd-ink);color:#35e0c9}
+.tc .chip{background:var(--tc-brown);color:#f7eedd}
+.samples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:6px}
+.smp{margin:0;background:var(--paper);border:1px solid var(--line);scroll-margin-top:80px}
+.spec{font:11px var(--mono);color:var(--mute);margin-top:8px}.spec a{color:var(--o);margin-left:6px;white-space:nowrap}
+.ovw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}
+.ovw .card{border-radius:18px;padding:22px;text-decoration:none;display:block}
+.ovw .tc.card{background:var(--tc-cream);border:1px solid #e6d3b3}
+.ovw .dd.card{background:var(--dd-ink) repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px);color:#e9f2f1}
+.ovw h3{font-size:26px;text-transform:lowercase}.ovw .dd h3{font-family:var(--mono)}
+.ovw ul{list-style:none;padding:0;margin:12px 0;font:13px/1.9 var(--mono)}.ovw li::before{content:"— ";color:var(--o)}.ovw .dd li::before{color:#35e0c9}
+.ovw .cat{font:11px var(--mono);color:var(--o)}.ovw .dd .cat{color:#35e0c9}
+.ovw .count{font:12px var(--mono);opacity:.75}
+.docs h3{margin-top:30px}.docs p,.docs li{font-size:14.5px;max-width:760px}
+.docs ul{padding-left:20px}.docs li{margin:4px 0}
+.fileslist td:last-child{white-space:nowrap}.fileslist a{color:var(--o)}
+@media(max-width:980px){.samples,.ovw{grid-template-columns:minmax(0,1fr)!important}}
+@media(max-width:560px){.packhead{padding:20px 16px 18px}.tag{display:none}}
+</style></head><body>
+<div class="top"><a class="logo" href="./"><span class="dot"></span><span class="nd">Nola Drift</span> · fx‑mic hub</a>
+<nav><a href="./">← all collections</a><a href="#tape-culture">tape culture</a><a href="#digital-decay">digital decay</a><a href="#docs">docs</a><a class="dl" href="lofi/EP2350_LOFI_FX_COLLECTION.zip" data-goatcounter-click="download-lofi-fx" data-goatcounter-title="Download: Lo-Fi FX Collection">download ↓</a><a class="coffee" href="https://buymeacoffee.com/sammibabe666" target="_blank" rel="noopener" aria-label="buy me a coffee" data-goatcounter-click="buy-me-a-coffee" data-goatcounter-title="Buy me a coffee">☕<span class="ctext"> buy me a coffee</span></a></nav></div>
+<div class="wrap"><aside>
+<a href="#overview"><span class="n">00</span>overview</a>
+<a class="h" href="#tape-culture"><span class="n">01</span>tape culture</a>
+<a href="#tape-machine">tape machine</a>
+<a href="#wow-flutter">wow & flutter</a>
+<a href="#dusty-sampler">dusty sampler</a>
+<a href="#slapback-memory">slapback memory</a>
+<a class="h" href="#digital-decay"><span class="n">02</span>digital decay</a>
+<a href="#bit-crusher">bit crusher</a>
+<a href="#glitch-repeat">glitch repeat</a>
+<a href="#broken-stereo">broken stereo</a>
+<a href="#digital-haze">digital haze</a>
+<a class="h" href="#docs"><span class="n">03</span>documentation</a>
+<a href="#install">install</a>
+<a href="#controls">controls</a>
+<a href="#compat">compatibility</a>
+<a href="#specs">specifications</a>
+<a href="#limits">known limitations</a>
+<a class="h" href="#downloads"><span class="n">04</span>downloads</a>
+</aside><main>
+<div class="hero" id="overview" style="grid-template-columns:1fr"><div>
+<div class="eyebrow">collection 4 · unofficial fx packs for the ep–2350 fx‑mic</div>
+<h1>ep–2350<br><em>lo‑fi collection.</em></h1>
+<p class="lead">An exploration of lo-fi sound design, analog warmth, vintage recording imperfections and modern digital degradation. This collection brings together two complementary FX and sample packs designed for musicians, producers and experimental artists.</p>
+<div class="stats"><div><b>2</b>packs</div><div><b>8</b>effects</div><div><b>8</b>original samples</div><div><b>free</b>cc by 4.0</div><div data-dlwrap hidden><b data-dl="lofiall">0</b>lifetime downloads</div></div>
+<div class="cta"><a class="button primary" href="lofi/EP2350_LOFI_FX_COLLECTION.zip" data-goatcounter-click="download-lofi-fx" data-goatcounter-title="Download: Lo-Fi FX Collection">download the whole collection (864 kb) ↓</a><a class="button" href="#docs">install guide</a><a class="button" href="https://github.com/SammiBabe666/ep2350-lofi-FX-set-by-Nola-Drift">github ↗</a></div>
+<p class="note">by <span class="nd">Nola Drift</span> · every sound synthesized from scratch, free for any music, including commercial releases · unofficial, not made or endorsed by teenage engineering.</p>
+</div></div>
+
+<section style="padding-top:40px"><div class="secnum">00</div><h2>two packs, two ideas</h2>
+<p class="lead">one is about the beautiful imperfections of analog recording. the other is about the creative possibilities of digital imperfection. each pack has four fx and four samples. one pack lives on the mic at a time.</p>
+<div class="ovw">
+<a class="tc card" href="#tape-culture"><div class="cat">analog lo‑fi · vintage processing</div><h3>◉◉ tape culture</h3><ul><li>analog warmth</li><li>tape saturation</li><li>vintage sampling</li><li>organic pitch instability</li><li>classic recording textures</li></ul><div class="count">4 fx · 4 samples · effects to leave on →</div></a>
+<a class="dd card" href="#digital-decay"><div class="cat">digital lo‑fi · glitch processing</div><h3>▚ digital decay</h3><ul><li>digital degradation</li><li>bit crushing</li><li>rhythmic glitch</li><li>experimental stereo</li><li>atmospheric processing</li></ul><div class="count">4 fx · 4 samples · tools to break sound →</div></a>
+</div>
+<div class="tablewrap" style="margin-top:18px"><table class="cmp"><tr><th></th><th>tape culture</th><th>digital decay</th></tr>
+<tr><td><b>fx</b></td><td>tape machine · wow &amp; flutter · dusty sampler · slapback memory</td><td>bit crusher · glitch repeat · broken stereo · digital haze</td></tr>
+<tr><td><b>samples</b></td><td>vinyl crackle · tape start · dusty drum loop · vintage chord</td><td>digital glitch · reverse impact · sub drop · noise sweep</td></tr>
+<tr><td><b>sample format</b></td><td>22.05 khz · 16‑bit mono</td><td>32 khz · 16‑bit mono</td></tr>
+<tr><td><b>start here if…</b></td><td>you want warmth and glue that stays on</td><td>you want to mangle, stutter and transform</td></tr></table></div>
+</section>
+
+<section class="pack tc" id="tape-culture">
+<div class="packhead"><div class="phead"><div class="pglyph big">◉◉</div><div><div class="eyebrow">pack 1 of 2 · analog lo‑fi · vintage processing</div><h2>tape culture</h2>
+<p class="cline">leave it on.</p><p class="lead">classic analog warmth, vintage sampling, cassette wobble and imperfect recordings. four effects built to stay switched on because they add warmth, character and glue.</p>
+<div class="cta"><a class="button primary" href="lofi/TAPE_CULTURE.zip" data-goatcounter-click="download-tape-culture" data-goatcounter-title="Download: Tape Culture">download tape culture (514 kb) ↓</a><a class="button" href="lofi/tape-culture/config.json" download="tape-culture-config.json">config.json ↓</a></div>
+<p class="note" data-dlwrap hidden><b data-dl="tapeculture">0</b> lifetime downloads</p></div></div></div>
+<h4>the four fx · orange button</h4>
+<div class="presets"><article class="preset" id="tape-machine">
+<header><span class="slot"><span class="btn orange"></span>fx 1</span><span class="tag">tape culture</span></header>
+<h3>tape machine</h3><p class="desc">warm tape saturation you can leave on all night.</p>
+<dl><dt>sound</dt><dd>soft, rounded saturation with a gentle high‑frequency rolloff and a very slow tonal drift. peaks get rounded off the way tape compresses them.</dd><dt>use on</dt><dd>vocals, rap, keys, drum machines, di guitar. anything that sounds too clean or too digital.</dd>
+<dt>handle</dt><dd>drives the tape. at rest it stays clear with a little glue, halfway it is obviously warm, fully pushed it is saturated.<code>dist amount 2 → 12</code></dd>
+<dt>shake</dt><dd>a momentary muffle like a worn tape head: the top end dips, then comes back.<code>lowpass cutoff 0.85 → 0.55</code></dd><dt>lfo</dt><dd>always moving<code>lowpass cutoff ±0.03 · sine · speed 0.3</code></dd></dl>
+<div class="chain"><span class="chip">0 sample</span><span class="arr">→</span><span class="chip">1 highpass</span><span class="arr">→</span><span class="chip">2 dist</span><span class="arr">→</span><span class="chip">3 lowpass</span></div>
+<details><summary>technical · every parameter</summary><table class="mini"><tr><th>row</th><th>effect</th><th>settings</th></tr><tr><td>0</td><td>sample</td><td>defaults (plays the samples)</td></tr><tr><td>1</td><td>highpass</td><td>cutoff 0.02</td></tr><tr><td>2</td><td>dist</td><td>amount 2, lowpass-cutoff 0.75, highpass-cutoff 0, mix 0.35</td></tr><tr><td>3</td><td>lowpass</td><td>cutoff 0.85</td></tr></table>
+<p class="mute">preset <code>pos 0</code> · samples run through this chain (sample is row 0) · <a href="lofi/tape-culture/fx/01-tape-machine.json" download>this fx as json ↓</a></p></details>
+</article><article class="preset" id="wow-flutter">
+<header><span class="slot"><span class="btn orange"></span>fx 2</span><span class="tag">tape culture</span></header>
+<h3>wow &amp; flutter</h3><p class="desc">cassette pitch drift that stays musical.</p>
+<dl><dt>sound</dt><dd>a fully wet pitch path that drifts about ±14 cents, darkened like an old cassette. noticeable, never seasick.</dd><dt>use on</dt><dd>pads, chords, sung notes, and the vintage chord sample.</dd>
+<dt>handle</dt><dd>sets the wobble <b>speed</b>: slow wow at rest, fast nervous flutter fully pushed. the depth stays fixed, because the fx‑mic can only map the handle to an lfo's speed.<code>lfo speed +5</code></dd>
+<dt>shake</dt><dd>tape drag: the pitch sags about 70 cents and springs back.<code>harmony pitch 1 → 0.96</code></dd><dt>lfo</dt><dd>always moving<code>harmony pitch ±0.008 · sine · speed 0.6</code></dd></dl>
+<div class="chain"><span class="chip">0 sample</span><span class="arr">→</span><span class="chip">1 harmony<span class="once">1×</span></span><span class="arr">→</span><span class="chip">2 lowpass</span></div>
+<details><summary>technical · every parameter</summary><table class="mini"><tr><th>row</th><th>effect</th><th>settings</th></tr><tr><td>0</td><td>sample</td><td>defaults (plays the samples)</td></tr><tr><td>1</td><td>harmony</td><td>dry-level 0, pitch 1</td></tr><tr><td>2</td><td>lowpass</td><td>cutoff 0.8</td></tr></table>
+<p class="mute">preset <code>pos 1</code> · samples run through this chain (sample is row 0) · <a href="lofi/tape-culture/fx/02-wow-flutter.json" download>this fx as json ↓</a></p></details>
+</article><article class="preset" id="dusty-sampler">
+<header><span class="slot"><span class="btn orange"></span>fx 3</span><span class="tag">tape culture</span></header>
+<h3>dusty sampler</h3><p class="desc">the band‑limited crunch of an old sampler.</p>
+<dl><dt>sound</dt><dd>narrowed bandwidth and light grit, like a vintage 12‑bit sampler's filter. pushing it adds ring‑mod sidebands that sound like aliasing.</dd><dt>use on</dt><dd>drums, vocal chops, beat‑making. try it on the dusty drum loop.</dd>
+<dt>handle</dt><dd>adds aliasing‑style digital grit, from none to clearly gritty.<code>ring mix 0 → 0.35</code></dd>
+<dt>shake</dt><dd>a crunch burst: the distortion jumps for a moment.<code>dist amount 4 → 19</code></dd></dl>
+<div class="chain"><span class="chip">0 sample</span><span class="arr">→</span><span class="chip">1 highpass</span><span class="arr">→</span><span class="chip">2 lowpass</span><span class="arr">→</span><span class="chip">3 dist</span><span class="arr">→</span><span class="chip">4 ring</span></div>
+<details><summary>technical · every parameter</summary><table class="mini"><tr><th>row</th><th>effect</th><th>settings</th></tr><tr><td>0</td><td>sample</td><td>defaults (plays the samples)</td></tr><tr><td>1</td><td>highpass</td><td>cutoff 0.06</td></tr><tr><td>2</td><td>lowpass</td><td>cutoff 0.6</td></tr><tr><td>3</td><td>dist</td><td>amount 4, lowpass-cutoff 0.7, highpass-cutoff 0, mix 0.4</td></tr><tr><td>4</td><td>ring</td><td>frequency 6500, mix 0</td></tr></table>
+<p class="mute">preset <code>pos 2</code> · samples run through this chain (sample is row 0) · <a href="lofi/tape-culture/fx/03-dusty-sampler.json" download>this fx as json ↓</a></p></details>
+</article><article class="preset" id="slapback-memory">
+<header><span class="slot"><span class="btn orange"></span>fx 4</span><span class="tag">tape culture</span></header>
+<h3>slapback memory</h3><p class="desc">one short, tape‑coloured echo.</p>
+<dl><dt>sound</dt><dd>a single 120 ms repeat, darkened and slightly saturated. the classic slap of 50s records and boom‑bap vocals.</dd><dt>use on</dt><dd>vocals, percussion, snares, guitar.</dd>
+<dt>handle</dt><dd>brings the repeat from tucked behind the voice up to upfront.<code>delay wet-level 0.2 → 0.75</code></dd>
+<dt>shake</dt><dd>throws feedback: a short trail of repeats that dies away by itself.<code>delay echo 0.15 → 0.65</code></dd></dl>
+<div class="chain"><span class="chip">0 sample</span><span class="arr">→</span><span class="chip">1 dist</span><span class="arr">→</span><span class="chip">2 delay<span class="once">1×</span></span></div>
+<details><summary>technical · every parameter</summary><table class="mini"><tr><th>row</th><th>effect</th><th>settings</th></tr><tr><td>0</td><td>sample</td><td>defaults (plays the samples)</td></tr><tr><td>1</td><td>dist</td><td>amount 1.5, lowpass-cutoff 0.8, highpass-cutoff 0, mix 0.25</td></tr><tr><td>2</td><td>delay</td><td>time 0.12, echo 0.15, wet-level 0.2, dry-level 1, lowpass-cutoff 0.55, highpass-cutoff 0.1, cross-feed 0, balance 0.5</td></tr></table>
+<p class="mute">preset <code>pos 3</code> · samples run through this chain (sample is row 0) · <a href="lofi/tape-culture/fx/04-slapback-memory.json" download>this fx as json ↓</a></p></details>
+</article></div>
+<h4>the four samples · white button picks, grey plays</h4>
+<div class="samples"><div class="sound smp" id="vinyl-crackle"><button class="play" data-src="lofi/tape-culture/1.wav" aria-label="play vinyl crackle"><span class="tri"></span></button>
+<div class="sinfo"><div class="sname"><span class="btn white"></span>1 · <b>vinyl crackle</b><span class="mode">start/stop loop</span></div>
+<div class="sdesc">warm surface noise, small ticks and a few soft pops. a seamless loop.</div><div class="sdesc"><span class="mute">use:</span> a texture bed under vocals or beats. press once to start, again to stop.</div>
+<div class="bar"><i></i></div>
+<div class="spec">4.00 s · wav · 22.05 khz · 16‑bit · mono · 172 kb <a href="lofi/tape-culture/1.wav" download="tape-culture-1-vinyl-crackle.wav">download ↓</a></div></div></div><div class="sound smp" id="tape-start"><button class="play" data-src="lofi/tape-culture/2.wav" aria-label="play tape start"><span class="tri"></span></button>
+<div class="sinfo"><div class="sname"><span class="btn white"></span>2 · <b>tape start</b><span class="mode">one‑shot</span></div>
+<div class="sdesc">a transport clunk, then a tape machine spinning up to speed with motor hum and hiss.</div><div class="sdesc"><span class="mute">use:</span> intros, transitions, ‘press play’ moments.</div>
+<div class="bar"><i></i></div>
+<div class="spec">1.40 s · wav · 22.05 khz · 16‑bit · mono · 60 kb <a href="lofi/tape-culture/2.wav" download="tape-culture-2-tape-start.wav">download ↓</a></div></div></div><div class="sound smp" id="dusty-drum-loop"><button class="play" data-src="lofi/tape-culture/3.wav" aria-label="play dusty drum loop"><span class="tri"></span></button>
+<div class="sinfo"><div class="sname"><span class="btn white"></span>3 · <b>dusty drum loop</b><span class="mode">start/stop loop</span></div>
+<div class="sdesc">two swung bars at 90 bpm: kick, snare, ghost note, hats. saturated and band‑limited.</div><div class="sdesc"><span class="mute">use:</span> a beat to perform over, or a test signal for the effects.</div>
+<div class="bar"><i></i></div>
+<div class="spec">5.33 s · wav · 22.05 khz · 16‑bit · mono · 230 kb <a href="lofi/tape-culture/3.wav" download="tape-culture-3-dusty-drum-loop.wav">download ↓</a></div></div></div><div class="sound smp" id="vintage-chord"><button class="play" data-src="lofi/tape-culture/4.wav" aria-label="play vintage chord"><span class="tri"></span></button>
+<div class="sinfo"><div class="sname"><span class="btn white"></span>4 · <b>vintage chord</b><span class="mode">one‑shot</span></div>
+<div class="sdesc">a warm, slightly detuned electric‑piano fmaj9 with soft tremolo.</div><div class="sdesc"><span class="mute">use:</span> a chord stab, pad hit or intro.</div>
+<div class="bar"><i></i></div>
+<div class="spec">3.00 s · wav · 22.05 khz · 16‑bit · mono · 129 kb <a href="lofi/tape-culture/4.wav" download="tape-culture-4-vintage-chord.wav">download ↓</a></div></div></div></div>
+</section>
+<section class="pack dd" id="digital-decay">
+<div class="packhead"><div class="phead"><div class="pglyph big">▚</div><div><div class="eyebrow">pack 2 of 2 · digital lo‑fi · glitch processing</div><h2>digital decay</h2>
+<p class="cline">break it on purpose.</p><p class="lead">modern digital lo‑fi, glitch and experimental processing. four effects for transforming, manipulating and breaking sound on purpose.</p>
+<div class="cta"><a class="button primary" href="lofi/DIGITAL_DECAY.zip" data-goatcounter-click="download-digital-decay" data-goatcounter-title="Download: Digital Decay">download digital decay (330 kb) ↓</a><a class="button" href="lofi/digital-decay/config.json" download="digital-decay-config.json">config.json ↓</a></div>
+<p class="note" data-dlwrap hidden><b data-dl="digitaldecay">0</b> lifetime downloads</p></div></div></div>
+<h4>the four fx · orange button</h4>
+<div class="presets"><article class="preset" id="bit-crusher">
+<header><span class="slot"><span class="btn orange"></span>fx 1</span><span class="tag">digital decay</span></header>
+<h3>bit crusher</h3><p class="desc">bright digital fizz, all the way to full destruction.</p>
+<dl><dt>sound</dt><dd>parallel distortion plus a high ring‑mod carrier that jitters at random, so it sounds like aliasing and sample‑rate errors. the fx‑mic has no true bitcrusher, so this is the closest sound built from its own effects.</dd><dt>use on</dt><dd>drums, synth bass, vocals in hard electronic sections, build‑ups.</dd>
+<dt>handle</dt><dd>destruction amount: a light digital edge at rest, full fizz when pushed.<code>dist amount 3 → 30</code></dd>
+<dt>shake</dt><dd>an aliasing blast: the ring‑mod jumps forward for a moment.<code>ring mix 0.1 → 0.6</code></dd><dt>lfo</dt><dd>always moving<code>ring frequency ±3000 · random · speed 8</code></dd></dl>
+<div class="chain"><span class="chip">0 sample</span><span class="arr">→</span><span class="chip">1 highpass</span><span class="arr">→</span><span class="chip">2 dist</span><span class="arr">→</span><span class="chip">3 ring</span></div>
+<details><summary>technical · every parameter</summary><table class="mini"><tr><th>row</th><th>effect</th><th>settings</th></tr><tr><td>0</td><td>sample</td><td>defaults (plays the samples)</td></tr><tr><td>1</td><td>highpass</td><td>cutoff 0.04</td></tr><tr><td>2</td><td>dist</td><td>amount 3, lowpass-cutoff 1, highpass-cutoff 0.1, mix 0.55</td></tr><tr><td>3</td><td>ring</td><td>frequency 9000, mix 0.1</td></tr></table>
+<p class="mute">preset <code>pos 0</code> · samples run through this chain (sample is row 0) · <a href="lofi/digital-decay/fx/01-bit-crusher.json" download>this fx as json ↓</a></p></details>
+</article><article class="preset" id="glitch-repeat">
+<header><span class="slot"><span class="btn orange"></span>fx 2</span><span class="tag">digital decay</span></header>
+<h3>glitch repeat</h3><p class="desc">tight repeats that catch and release in rhythm.</p>
+<dl><dt>sound</dt><dd>a 90 ms delay whose feedback a square lfo switches on and off, so the repeats stutter in time.</dd><dt>use on</dt><dd>vocals, beatbox, short syllables, percussion.</dd>
+<dt>handle</dt><dd>repeat intensity, from a ghost behind the dry sound to full stutter.<code>delay wet-level 0.05 → 0.9</code></dd>
+<dt>shake</dt><dd>a buffer scrub: the repeat time jumps to 30 ms with a pitch hiccup.<code>delay time 0.09 → 0.03</code></dd><dt>lfo</dt><dd>always moving<code>delay echo ±0.4 · square · speed 4</code></dd></dl>
+<div class="chain"><span class="chip">0 sample</span><span class="arr">→</span><span class="chip">1 highpass</span><span class="arr">→</span><span class="chip">2 delay<span class="once">1×</span></span></div>
+<details><summary>technical · every parameter</summary><table class="mini"><tr><th>row</th><th>effect</th><th>settings</th></tr><tr><td>0</td><td>sample</td><td>defaults (plays the samples)</td></tr><tr><td>1</td><td>highpass</td><td>cutoff 0.08</td></tr><tr><td>2</td><td>delay</td><td>time 0.09, echo 0.45, wet-level 0.05, dry-level 1, lowpass-cutoff 0.9, highpass-cutoff 0.1, cross-feed 0, balance 0.5</td></tr></table>
+<p class="mute">preset <code>pos 1</code> · samples run through this chain (sample is row 0) · <a href="lofi/digital-decay/fx/02-glitch-repeat.json" download>this fx as json ↓</a></p></details>
+</article><article class="preset" id="broken-stereo">
+<header><span class="slot"><span class="btn orange"></span>fx 3</span><span class="tag">digital decay</span></header>
+<h3>broken stereo</h3><p class="desc">a comb filter wandering across the stereo field.</p>
+<dl><dt>sound</dt><dd>a 12 ms comb with cross‑fed repeats, auto‑panned by an lfo. metallic, phasey movement. the wet stays quieter than the dry, so it still works on a mono speaker.</dd><dt>use on</dt><dd>synths, vocals, hats, dj transitions.</dd>
+<dt>handle</dt><dd>movement speed: slow drift at rest, fast warble pushed.<code>lfo speed +6</code></dd>
+<dt>shake</dt><dd>comb warp: the delay jumps from 12 to 32 ms and the metallic colour changes.<code>delay time 0.012 → 0.032</code></dd><dt>lfo</dt><dd>always moving<code>delay balance ±0.3 · sine · speed 0.5</code></dd></dl>
+<div class="chain"><span class="chip">0 sample</span><span class="arr">→</span><span class="chip">1 delay<span class="once">1×</span></span></div>
+<details><summary>technical · every parameter</summary><table class="mini"><tr><th>row</th><th>effect</th><th>settings</th></tr><tr><td>0</td><td>sample</td><td>defaults (plays the samples)</td></tr><tr><td>1</td><td>delay</td><td>time 0.012, echo 0.35, wet-level 0.45, dry-level 0.85, lowpass-cutoff 0.9, highpass-cutoff 0.05, cross-feed 0.6, balance 0.5</td></tr></table>
+<p class="mute">preset <code>pos 2</code> · samples run through this chain (sample is row 0) · <a href="lofi/digital-decay/fx/03-broken-stereo.json" download>this fx as json ↓</a></p></details>
+</article><article class="preset" id="digital-haze">
+<header><span class="slot"><span class="btn orange"></span>fx 4</span><span class="tag">digital decay</span></header>
+<h3>digital haze</h3><p class="desc">a dark, drifting delay into reverb.</p>
+<dl><dt>sound</dt><dd>a filtered 330 ms delay whose tone drifts at random, feeding a reverb. spacious and slightly degraded.</dd><dt>use on</dt><dd>vocals, synths, sparse percussion, ambient beds.</dd>
+<dt>handle</dt><dd>opens the space, from a touch of room to a deep cloud.<code>reverb wet-level 0.2 → 0.8</code></dd>
+<dt>shake</dt><dd>a feedback bloom: the echoes swell, then decay on their own.<code>delay echo 0.45 → 0.85</code></dd><dt>lfo</dt><dd>always moving<code>delay lowpass-cutoff ±0.15 · random · speed 0.4</code></dd></dl>
+<div class="chain"><span class="chip">0 sample</span><span class="arr">→</span><span class="chip">1 highpass</span><span class="arr">→</span><span class="chip">2 delay<span class="once">1×</span></span><span class="arr">→</span><span class="chip">3 reverb<span class="once">1×</span></span><span class="arr">→</span><span class="chip">4 lowpass</span></div>
+<details><summary>technical · every parameter</summary><table class="mini"><tr><th>row</th><th>effect</th><th>settings</th></tr><tr><td>0</td><td>sample</td><td>defaults (plays the samples)</td></tr><tr><td>1</td><td>highpass</td><td>cutoff 0.05</td></tr><tr><td>2</td><td>delay</td><td>time 0.33, echo 0.45, wet-level 0.25, dry-level 1, lowpass-cutoff 0.45, highpass-cutoff 0.15, cross-feed 0.4, balance 0.5</td></tr><tr><td>3</td><td>reverb</td><td>dry-level 1, wet-level 0.2, time 0.7</td></tr><tr><td>4</td><td>lowpass</td><td>cutoff 0.8</td></tr></table>
+<p class="mute">preset <code>pos 3</code> · samples run through this chain (sample is row 0) · <a href="lofi/digital-decay/fx/04-digital-haze.json" download>this fx as json ↓</a></p></details>
+</article></div>
+<h4>the four samples · white button picks, grey plays</h4>
+<div class="samples"><div class="sound smp" id="digital-glitch"><button class="play" data-src="lofi/digital-decay/1.wav" aria-label="play digital glitch"><span class="tri"></span></button>
+<div class="sinfo"><div class="sname"><span class="btn white"></span>1 · <b>digital glitch</b><span class="mode">one‑shot</span></div>
+<div class="sdesc">six 16th‑note slices at 120 bpm: crushed square, decimated blip, noise tick, buffer stutter, 2‑bit tone, crushed chirp.</div><div class="sdesc"><span class="mute">use:</span> fills, phrase endings, rhythmic punctuation.</div>
+<div class="bar"><i></i></div>
+<div class="spec">0.75 s · wav · 32 khz · 16‑bit · mono · 47 kb <a href="lofi/digital-decay/1.wav" download="digital-decay-1-digital-glitch.wav">download ↓</a></div></div></div><div class="sound smp" id="reverse-impact"><button class="play" data-src="lofi/digital-decay/2.wav" aria-label="play reverse impact"><span class="tri"></span></button>
+<div class="sinfo"><div class="sname"><span class="btn white"></span>2 · <b>reverse impact</b><span class="mode">one‑shot</span></div>
+<div class="sdesc">a synthetic hit through a hall tail, reversed so it swells into a hard stop.</div><div class="sdesc"><span class="mute">use:</span> time the stop to land on the downbeat for transitions and drops.</div>
+<div class="bar"><i></i></div>
+<div class="spec">1.74 s · wav · 32 khz · 16‑bit · mono · 109 kb <a href="lofi/digital-decay/2.wav" download="digital-decay-2-reverse-impact.wav">download ↓</a></div></div></div><div class="sound smp" id="sub-drop"><button class="play" data-src="lofi/digital-decay/3.wav" aria-label="play sub drop"><span class="tri"></span></button>
+<div class="sinfo"><div class="sname"><span class="btn white"></span>3 · <b>sub drop</b><span class="mode">one‑shot</span></div>
+<div class="sdesc">a clean sine falling from 120 to 32 hz, with a touch of 2nd harmonic for small speakers.</div><div class="sdesc"><span class="mute">use:</span> the moment after a build. needs a system with real low end.</div>
+<div class="bar"><i></i></div>
+<div class="spec">1.50 s · wav · 32 khz · 16‑bit · mono · 94 kb <a href="lofi/digital-decay/3.wav" download="digital-decay-3-sub-drop.wav">download ↓</a></div></div></div><div class="sound smp" id="noise-sweep"><button class="play" data-src="lofi/digital-decay/4.wav" aria-label="play noise sweep"><span class="tri"></span></button>
+<div class="sinfo"><div class="sname"><span class="btn white"></span>4 · <b>noise sweep</b><span class="mode">one‑shot</span></div>
+<div class="sdesc">filtered white noise rising from 200 hz to 9 khz as it swells.</div><div class="sdesc"><span class="mute">use:</span> risers and build‑ups. pairs with the sub drop.</div>
+<div class="bar"><i></i></div>
+<div class="spec">2.60 s · wav · 32 khz · 16‑bit · mono · 162 kb <a href="lofi/digital-decay/4.wav" download="digital-decay-4-noise-sweep.wav">download ↓</a></div></div></div></div>
+</section>
+
+<section class="docs" id="docs"><div class="secnum">03</div><h2>documentation</h2>
+<p class="lead">everything below follows teenage engineering's <a href="https://teenage.engineering/guides/ep-2350">official ep–2350 guide ↗</a> and the pack files themselves.</p>
+
+<h3 id="install">install a pack</h3>
+<ol class="steps">
+<li><b>download</b> a pack (or the whole collection) and unzip it. each pack is one folder with <span class="files">config.json</span> and <span class="files">1.wav</span>–<span class="files">4.wav</span>.</li>
+<li><b>open the fx‑mic.</b> remove the lower lid, connect usb‑c to your computer and press the handle to make sure it is on. the <span class="files">fx-mic disk</span> drive appears.</li>
+<li><b>back up</b> the files already on the drive by copying them to your computer.</li>
+<li><b>copy</b> the pack's five files to the <b>root</b> of the drive, replacing what is there. copy the files, not the folder.</li>
+<li><b>eject</b> the drive. the mic restarts with the pack loaded (firmware 1.0.5 or newer).</li>
+</ol>
+<div class="callout">to switch packs, repeat with the other folder: both packs use the same file names. if a config ever stops the mic from starting, <b>hold white + grey while it powers on</b> (some on‑device readmes say green + white, so try both), then copy a good <span class="files">config.json</span> back. "not enough disk space" on an empty drive: reformat it as <b>fat</b> and copy again.</div>
+
+<h3 id="controls">load the fx, play the samples, use the controls</h3>
+<div class="tablewrap"><table><tr><th>control</th><th>what it does with these packs</th></tr>
+<tr><td><span class="btn orange"></span><b>orange button</b></td><td>cycles <b>no effect (clean)</b> → fx 1 → fx 2 → fx 3 → fx 4. the clean position is built into the hardware and is always unaffected.</td></tr>
+<tr><td><span class="btn white"></span><b>white button</b></td><td>selects sample slot 1–4.</td></tr>
+<tr><td><span class="btn grey"></span><b>grey button</b></td><td>plays the selected sample. <b>one‑shot</b> plays once. <b>start/stop</b> (vinyl crackle, dusty drum loop) starts a loop, and a second press stops it.</td></tr>
+<tr><td><b>handle</b></td><td>moves one parameter from its resting value toward its maximum as you push, from 0% to 100%. each fx entry above says exactly what it does.</td></tr>
+<tr><td><b>shake</b></td><td>temporarily pushes one parameter while you shake the mic. it's different for every fx.</td></tr>
+<tr><td><b>lfo</b></td><td>six of the eight fx have an lfo that moves a parameter automatically (drift, wobble, jitter, auto‑pan).</td></tr></table></div>
+<p>in every preset the sample block is the first row of the chain, so <b>samples are processed by the active fx</b>. the guide doesn't say whether samples play in the no‑effect position. if they're silent there on your unit, use tape machine with the handle at rest as a near‑clean option.</p>
+
+<h3 id="compat">hardware compatibility</h3>
+<ul><li>teenage engineering <b>ep–2350 fx‑mic</b> (ting). built against the official guide v1.1.2. latest firmware recommended. eject‑to‑reload needs 1.0.5+.</li>
+<li>uses only documented effects: <code>SAMPLE</code>, <code>DIST</code>, <code>LOWPASS</code>, <code>HIGHPASS</code>, <code>RING</code>, <code>HARMONY</code>, <code>DELAY</code>, <code>REVERB</code>. no keys from other te devices, and no firmware‑specific keys (filter <code>Q</code>, <code>duck</code>).</li>
+<li>the output is line level (up to 2 vrms), meant for a ko ii or a mixer. turn the orange volume knob under the lid down before using headphones.</li></ul>
+
+<h3 id="specs">technical specifications</h3>
+<div class="tablewrap"><table><tr><th>item</th><th>tape culture</th><th>digital decay</th></tr>
+<tr><td><b>samples</b></td><td>wav pcm · 22,050 hz · 16‑bit · mono</td><td>wav pcm · 32,000 hz · 16‑bit · mono</td></tr>
+<tr><td><b>levels</b></td><td colspan="2">peaks −1 to −4 dbfs, tpdf dither, no dc offset, no clipping, loops sample‑accurate</td></tr>
+<tr><td><b>disk payload</b></td><td>608,737 bytes (58% of ≈1 mb)</td><td>425,091 bytes (41% of ≈1 mb)</td></tr>
+<tr><td><b>safety</b></td><td colspan="2">no feedback ever exceeds 0.85, even with shake and lfo combined. heavy distortion is always parallel‑blended. dry signal stays near full level in every chain.</td></tr></table></div>
+<p>every parameter of every fx is listed in its "technical" panel above. the full sheet, with design notes, is in <a href="lofi/docs/Technical-Specifications.md">technical‑specifications.md</a>. all configs pass a validator that checks every effect name, parameter, range, modulation sweep and sample against the guide.</p>
+
+<h3 id="limits">known limitations</h3>
+<ul>
+<li><b>no true bitcrusher, compressor, phaser or buffer‑repeat exists on the fx‑mic.</b> bit crusher and dusty sampler fake aliasing with filters, distortion and ring modulation. tape machine's "compression" is soft saturation. glitch repeat uses a delay with a gated feedback lfo. broken stereo's phasing comes from a modulated comb delay.</li>
+<li><b>wow &amp; flutter:</b> the handle controls wobble <b>speed</b>, not depth. the guide only documents handle‑to‑lfo control for <code>speed</code>.</li>
+<li><b>unconfirmed units.</b> the guide doesn't define the units of modulation depth, lfo speed or delay time. values were chosen to stay safe under any reading, and real units may make some sweeps a little stronger or gentler than described.</li>
+<li><b>one pack at a time.</b> the mic holds one config.json and four samples.</li>
+<li><b>not yet heard on hardware.</b> the packs are built and validated against the official spec, but haven't been auditioned on an ep–2350 yet. feedback is welcome on <a href="https://github.com/SammiBabe666/ep2350-lofi-FX-set-by-Nola-Drift">github</a>.</li>
+</ul>
+</section>
+
+<section id="downloads"><div class="secnum">04</div><h2>downloads</h2>
+<p class="lead">everything is hosted right here on the hub. licence: cc by 4.0 for sounds, presets and docs (credit "Nola Drift"), mit for scripts.</p>
+<div class="tablewrap"><table class="fileslist"><tr><th>file</th><th>what's inside</th><th></th></tr>
+<tr><td><b>whole collection</b></td><td>both packs, every fx as json, readme, changelog, licence, documentation</td><td><a href="lofi/EP2350_LOFI_FX_COLLECTION.zip" data-goatcounter-click="download-lofi-fx" data-goatcounter-title="Download: Lo-Fi FX Collection">zip · 864 kb ↓</a></td></tr>
+<tr><td><b>tape culture</b></td><td>config.json, 1–4.wav, readme: ready to copy to the mic</td><td><a href="lofi/TAPE_CULTURE.zip" data-goatcounter-click="download-tape-culture" data-goatcounter-title="Download: Tape Culture">zip · 514 kb ↓</a></td></tr>
+<tr><td><b>digital decay</b></td><td>config.json, 1–4.wav, readme: ready to copy to the mic</td><td><a href="lofi/DIGITAL_DECAY.zip" data-goatcounter-click="download-digital-decay" data-goatcounter-title="Download: Digital Decay">zip · 330 kb ↓</a></td></tr>
+<tr><td>tape culture config</td><td>the pack's config.json on its own</td><td><a href="lofi/tape-culture/config.json" download="tape-culture-config.json">json ↓</a></td></tr>
+<tr><td>digital decay config</td><td>the pack's config.json on its own</td><td><a href="lofi/digital-decay/config.json" download="digital-decay-config.json">json ↓</a></td></tr>
+<tr><td>installation</td><td>install, switch packs, troubleshooting</td><td><a href="lofi/docs/Installation.md">md · 2 kb</a></td></tr>
+<tr><td>technical specifications</td><td>every parameter, the hardware limits, design notes</td><td><a href="lofi/docs/Technical-Specifications.md">md · 8 kb</a></td></tr>
+<tr><td>performance guide</td><td>how to play every fx</td><td><a href="lofi/docs/Performance-Guide.md">md · 4 kb</a></td></tr>
+<tr><td>sample guide</td><td>every sample's specs and uses</td><td><a href="lofi/docs/Sample-Guide.md">md · 4 kb</a></td></tr>
+<tr><td>licence</td><td>cc by 4.0 + mit</td><td><a href="lofi/docs/LICENSE.txt">txt · 2 kb</a></td></tr></table></div>
+<p class="note">single samples and single fx: use the download links on each sample and in each fx's "technical" panel above.</p>
+</section>
+
+<div class="support"><p><b>these packs are free, forever.</b> if they found a place in your music, you can say thanks with a coffee. 🖤</p><a class="button" href="https://buymeacoffee.com/sammibabe666" target="_blank" rel="noopener" data-goatcounter-click="buy-me-a-coffee" data-goatcounter-title="Buy me a coffee">☕ buy me a coffee</a></div>
+<div class="brandfoot"><img src="media/nola_drift_logo.png" alt="Nola Drift" width="900" height="569" loading="lazy"></div>
+<footer><span class="nd">Nola Drift</span> · <a href="./">fx‑mic hub</a> · <a href="https://github.com/SammiBabe666/ep2350-lofi-FX-set-by-Nola-Drift">lo‑fi collection on github</a> · <a href="https://teenage.engineering/guides/ep-2350">official ep–2350 guide</a><br>
+unofficial fan project. ep–2350 and fx‑mic are products of teenage engineering. these packs are not made, endorsed or supported by them.<br><a href="https://buymeacoffee.com/sammibabe666" data-goatcounter-click="buy-me-a-coffee" data-goatcounter-title="Buy me a coffee">☕ buy me a coffee</a></footer>
+</main></div>
+<script>
+let cur=null;
+document.querySelectorAll('.play').forEach(b=>{
+  const a=new Audio();a.preload='none';const bar=b.parentElement.querySelector('.bar i');
+  a.addEventListener('timeupdate',()=>{if(a.duration)bar.style.width=(a.currentTime/a.duration*100)+'%'});
+  a.addEventListener('ended',()=>{b.classList.remove('on');bar.style.width='0'});
+  b.addEventListener('click',()=>{
+    if(cur&&cur.a!==a){cur.a.pause();cur.a.currentTime=0;cur.b.classList.remove('on');cur.bar.style.width='0'}
+    if(a.paused){if(!a.src)a.src=b.dataset.src;a.play();b.classList.add('on');cur={a,b,bar}}
+    else{a.pause();a.currentTime=0;b.classList.remove('on');bar.style.width='0'}
+  });
+});
+</script>
+<script id="dlcount">(()=>{const A='https://countapi.mileshilliard.com/api/v1/',P='noladrift_fxmic_dl_',
+M={'download-nola-drift-fx':'nola','download-witch-house-fx':'witch','download-medieval-fx':'medieval','download-lofi-fx':'lofi','download-tape-culture':'tapeculture','download-digital-decay':'digitaldecay','download-hollow-saint':'hollowsaint','download-bloodmoon':'bloodmoon'},
+LOFI=['lofi','tapeculture','digitaldecay'],SUM={total:[['nola','witch','medieval'],LOFI],lofiall:[[],LOFI]};
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[data-goatcounter-click]');if(!a)return;const k=M[a.dataset.goatcounterClick];if(!k)return;try{fetch(A+'hit/'+P+k,{keepalive:true,mode:'cors'})}catch(_){}});
+const els=[...document.querySelectorAll('[data-dl]')];if(!els.length)return;
+const keys=new Set();els.forEach(e=>{const k=e.dataset.dl;(SUM[k]?SUM[k].flat():[k]).forEach(x=>keys.add(x))});
+Promise.all([...keys].map(k=>fetch(A+'get/'+P+k).then(r=>r.status===404?{value:0}:r.ok?r.json():Promise.reject()).then(j=>[k,+j.value||0]).catch(()=>[k,null]))).then(rs=>{
+const v=Object.fromEntries(rs);for(const s in SUM){const[req,opt]=SUM[s],r=req.map(k=>v[k]),o=opt.map(k=>v[k]).filter(n=>n!==null&&n!==undefined);v[s]=r.some(n=>n===null||n===undefined)||(!req.length&&!o.length)?null:[...r,...o].reduce((a,b)=>a+b,0)}
+els.forEach(e=>{const n=v[e.dataset.dl];if(n===null||n===undefined)return;e.textContent=n.toLocaleString();const w=e.closest('[data-dlwrap]');if(w)w.hidden=false})})})()</script></body></html>

@@ -1,0 +1,46 @@
+{
+  "pos": 1,
+  "name": "GLITCH REPEAT",
+  "comment": "Tight rhythmic repeats that catch and release on a square LFO. Handle sets repeat intensity. Shake scrubs the buffer.",
+  "list": [
+    {
+      "effect": "SAMPLE"
+    },
+    {
+      "effect": "HIGHPASS",
+      "cutoff": 0.08
+    },
+    {
+      "effect": "DELAY",
+      "time": 0.09,
+      "echo": 0.45,
+      "wet-level": 0.05,
+      "dry-level": 1.0,
+      "lowpass-cutoff": 0.9,
+      "highpass-cutoff": 0.1,
+      "cross-feed": 0.0,
+      "balance": 0.5
+    }
+  ],
+  "handle": {
+    "row": 2,
+    "param": "wet-level",
+    "depth": 0.85
+  },
+  "shake": {
+    "row": 2,
+    "param": "time",
+    "depth": -0.06
+  },
+  "lfo": {
+    "row": 2,
+    "param": "echo",
+    "depth": 0.4,
+    "shape": "square",
+    "speed": 4.0,
+    "phase": 0
+  },
+  "trigger": {
+    "row": 0
+  }
+}

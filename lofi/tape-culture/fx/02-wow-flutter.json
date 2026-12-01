@@ -1,0 +1,40 @@
+{
+  "pos": 1,
+  "name": "WOW & FLUTTER",
+  "comment": "Tape-speed pitch drift. Handle sweeps from slow wow to fast flutter. Shake drags the tape.",
+  "list": [
+    {
+      "effect": "SAMPLE"
+    },
+    {
+      "effect": "HARMONY",
+      "dry-level": 0.0,
+      "pitch": 1.0
+    },
+    {
+      "effect": "LOWPASS",
+      "cutoff": 0.8
+    }
+  ],
+  "handle": {
+    "target": "lfo",
+    "param": "speed",
+    "depth": 5.0
+  },
+  "shake": {
+    "row": 1,
+    "param": "pitch",
+    "depth": -0.04
+  },
+  "lfo": {
+    "row": 1,
+    "param": "pitch",
+    "depth": 0.008,
+    "shape": "sine",
+    "speed": 0.6,
+    "phase": 0
+  },
+  "trigger": {
+    "row": 0
+  }
+}

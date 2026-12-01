@@ -2,13 +2,14 @@
 
 📖 **[Open the hub](https://sammibabe666.github.io/unofficial-TE-FX-mic-hub/)**
 
-Free custom FX and sample packs for the Teenage Engineering **EP-2350 FX-MIC**, by **Nola Drift**. Three collections, eight packs, 32 effects.
+Free custom FX and sample packs for the Teenage Engineering **EP-2350 FX-MIC**, by **Nola Drift**. Four collections, ten packs, 40 effects.
 
 | Collection | What it is | Guide | Repo |
 |---|---|---|---|
 | **Nola Drift FX Collection** | 4 packs, 16 effects, 16 original sounds made one per effect. Gothic witch house. | [guide](https://sammibabe666.github.io/ep-2350-fx-pack-by-Nola-Drift/) | [repo](https://github.com/SammiBabe666/ep-2350-fx-pack-by-Nola-Drift) |
 | **Witch House FX** | 2 packs, 8 effects, 8 original samples. Where it started. | [guide](https://sammibabe666.github.io/WitchHouseFXforep2350/) | [repo](https://github.com/SammiBabe666/WitchHouseFXforep2350) |
 | **Medieval FX Collection** | 2 packs, 8 effects, 8 samples from the EP-1320 Medieval (non-commercial). | [guide](https://sammibabe666.github.io/Ep2350-Medieval-FX-packs-/) | [repo](https://github.com/SammiBabe666/Ep2350-Medieval-FX-packs-) |
+| **EP-2350 Lo-Fi Collection** | 2 packs (Tape Culture, Digital Decay), 8 effects, 8 original samples. Hosted on the hub with previews and downloads. | [guide](https://sammibabe666.github.io/unofficial-TE-FX-mic-hub/lofi.html) | [repo](https://github.com/SammiBabe666/ep2350-lofi-FX-set-by-Nola-Drift) |
 
 ## Install any pack
 

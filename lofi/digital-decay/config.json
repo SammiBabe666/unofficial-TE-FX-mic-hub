@@ -1,0 +1,69 @@
+{
+  "name": "DIGITAL DECAY",
+  "samples": [
+    { "pos": 0, "file": "1.wav", "playmode": "oneshot" },
+    { "pos": 1, "file": "2.wav", "playmode": "oneshot" },
+    { "pos": 2, "file": "3.wav", "playmode": "oneshot" },
+    { "pos": 3, "file": "4.wav", "playmode": "oneshot" }
+  ],
+  "presets": [
+    {
+      "pos": 0,
+      "name": "BIT CRUSHER",
+      "comment": "Bright digital fizz. Handle drives the destruction. Random stepped carrier fakes sample-rate jitter. Shake blasts aliasing.",
+      "list": [
+        { "effect": "SAMPLE" },
+        { "effect": "HIGHPASS", "cutoff": 0.04 },
+        { "effect": "DIST", "amount": 3.0, "lowpass-cutoff": 1.0, "highpass-cutoff": 0.1, "mix": 0.55 },
+        { "effect": "RING", "frequency": 9000.0, "mix": 0.1 }
+      ],
+      "handle": { "row": 2, "param": "amount", "depth": 27.0 },
+      "shake": { "row": 3, "param": "mix", "depth": 0.5 },
+      "lfo": { "row": 3, "param": "frequency", "depth": 3000.0, "shape": "random", "speed": 8.0, "phase": 0 },
+      "trigger": { "row": 0 }
+    },
+    {
+      "pos": 1,
+      "name": "GLITCH REPEAT",
+      "comment": "Tight rhythmic repeats that catch and release on a square LFO. Handle sets repeat intensity. Shake scrubs the buffer.",
+      "list": [
+        { "effect": "SAMPLE" },
+        { "effect": "HIGHPASS", "cutoff": 0.08 },
+        { "effect": "DELAY", "time": 0.09, "echo": 0.45, "wet-level": 0.05, "dry-level": 1.0, "lowpass-cutoff": 0.9, "highpass-cutoff": 0.1, "cross-feed": 0.0, "balance": 0.5 }
+      ],
+      "handle": { "row": 2, "param": "wet-level", "depth": 0.85 },
+      "shake": { "row": 2, "param": "time", "depth": -0.06 },
+      "lfo": { "row": 2, "param": "echo", "depth": 0.4, "shape": "square", "speed": 4.0, "phase": 0 },
+      "trigger": { "row": 0 }
+    },
+    {
+      "pos": 2,
+      "name": "BROKEN STEREO",
+      "comment": "Short modulated comb with cross-fed, auto-panned repeats. Handle speeds up the movement. Shake warps the comb.",
+      "list": [
+        { "effect": "SAMPLE" },
+        { "effect": "DELAY", "time": 0.012, "echo": 0.35, "wet-level": 0.45, "dry-level": 0.85, "lowpass-cutoff": 0.9, "highpass-cutoff": 0.05, "cross-feed": 0.6, "balance": 0.5 }
+      ],
+      "handle": { "target": "lfo", "param": "speed", "depth": 6.0 },
+      "shake": { "row": 1, "param": "time", "depth": 0.02 },
+      "lfo": { "row": 1, "param": "balance", "depth": 0.3, "shape": "sine", "speed": 0.5, "phase": 0 },
+      "trigger": { "row": 0 }
+    },
+    {
+      "pos": 3,
+      "name": "DIGITAL HAZE",
+      "comment": "Dark filtered delay into reverb with drifting tone. Handle opens the space. Shake blooms the feedback.",
+      "list": [
+        { "effect": "SAMPLE" },
+        { "effect": "HIGHPASS", "cutoff": 0.05 },
+        { "effect": "DELAY", "time": 0.33, "echo": 0.45, "wet-level": 0.25, "dry-level": 1.0, "lowpass-cutoff": 0.45, "highpass-cutoff": 0.15, "cross-feed": 0.4, "balance": 0.5 },
+        { "effect": "REVERB", "dry-level": 1.0, "wet-level": 0.2, "time": 0.7 },
+        { "effect": "LOWPASS", "cutoff": 0.8 }
+      ],
+      "handle": { "row": 3, "param": "wet-level", "depth": 0.6 },
+      "shake": { "row": 2, "param": "echo", "depth": 0.4 },
+      "lfo": { "row": 2, "param": "lowpass-cutoff", "depth": 0.15, "shape": "random", "speed": 0.4, "phase": 0 },
+      "trigger": { "row": 0 }
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "pos": 3,
+  "name": "SLAPBACK MEMORY",
+  "comment": "Short tape-coloured slapback. Handle brings the repeats forward. Shake throws extra feedback.",
+  "list": [
+    {
+      "effect": "SAMPLE"
+    },
+    {
+      "effect": "DIST",
+      "amount": 1.5,
+      "lowpass-cutoff": 0.8,
+      "highpass-cutoff": 0.0,
+      "mix": 0.25
+    },
+    {
+      "effect": "DELAY",
+      "time": 0.12,
+      "echo": 0.15,
+      "wet-level": 0.2,
+      "dry-level": 1.0,
+      "lowpass-cutoff": 0.55,
+      "highpass-cutoff": 0.1,
+      "cross-feed": 0.0,
+      "balance": 0.5
+    }
+  ],
+  "handle": {
+    "row": 2,
+    "param": "wet-level",
+    "depth": 0.55
+  },
+  "shake": {
+    "row": 2,
+    "param": "echo",
+    "depth": 0.5
+  },
+  "trigger": {
+    "row": 0
+  }
+}

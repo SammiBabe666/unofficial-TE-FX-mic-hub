@@ -1,0 +1,47 @@
+{
+  "pos": 0,
+  "name": "BIT CRUSHER",
+  "comment": "Bright digital fizz. Handle drives the destruction. Random stepped carrier fakes sample-rate jitter. Shake blasts aliasing.",
+  "list": [
+    {
+      "effect": "SAMPLE"
+    },
+    {
+      "effect": "HIGHPASS",
+      "cutoff": 0.04
+    },
+    {
+      "effect": "DIST",
+      "amount": 3.0,
+      "lowpass-cutoff": 1.0,
+      "highpass-cutoff": 0.1,
+      "mix": 0.55
+    },
+    {
+      "effect": "RING",
+      "frequency": 9000.0,
+      "mix": 0.1
+    }
+  ],
+  "handle": {
+    "row": 2,
+    "param": "amount",
+    "depth": 27.0
+  },
+  "shake": {
+    "row": 3,
+    "param": "mix",
+    "depth": 0.5
+  },
+  "lfo": {
+    "row": 3,
+    "param": "frequency",
+    "depth": 3000.0,
+    "shape": "random",
+    "speed": 8.0,
+    "phase": 0
+  },
+  "trigger": {
+    "row": 0
+  }
+}

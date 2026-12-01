@@ -1,0 +1,46 @@
+{
+  "pos": 0,
+  "name": "TAPE MACHINE",
+  "comment": "Warm saturation and high-frequency rolloff. Handle drives the tape. Shake muffles like a worn head.",
+  "list": [
+    {
+      "effect": "SAMPLE"
+    },
+    {
+      "effect": "HIGHPASS",
+      "cutoff": 0.02
+    },
+    {
+      "effect": "DIST",
+      "amount": 2.0,
+      "lowpass-cutoff": 0.75,
+      "highpass-cutoff": 0.0,
+      "mix": 0.35
+    },
+    {
+      "effect": "LOWPASS",
+      "cutoff": 0.85
+    }
+  ],
+  "handle": {
+    "row": 2,
+    "param": "amount",
+    "depth": 10.0
+  },
+  "shake": {
+    "row": 3,
+    "param": "cutoff",
+    "depth": -0.3
+  },
+  "lfo": {
+    "row": 3,
+    "param": "cutoff",
+    "depth": 0.03,
+    "shape": "sine",
+    "speed": 0.3,
+    "phase": 0
+  },
+  "trigger": {
+    "row": 0
+  }
+}
