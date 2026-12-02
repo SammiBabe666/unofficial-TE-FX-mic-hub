@@ -102,11 +102,22 @@
     }
   };
   const ORDER = ['DELAY', 'REVERB', 'DIST', 'HARMONY', 'EQUALISER', 'LOWPASS', 'HIGHPASS', 'SAMPLE', 'RING', 'SSB'];
+  // Grouped the way a sound designer thinks about them. Every block is one of the ten above:
+  // the EP-2350 has no separate chorus, bit-crusher, glitch or stutter block (see MISSING).
   const CATEGORIES = [
-    ['time', 'time', ['DELAY', 'REVERB']],
-    ['character', 'dynamics / character', ['DIST', 'HARMONY']],
-    ['filtering', 'filtering', ['EQUALISER', 'LOWPASS', 'HIGHPASS']],
-    ['sample', 'sample / modulation', ['SAMPLE', 'RING', 'SSB']]
+    ['space', 'space', ['REVERB', 'DELAY']],
+    ['character', 'character', ['DIST']],
+    ['filter', 'filter', ['LOWPASS', 'HIGHPASS', 'EQUALISER']],
+    ['movement', 'movement · pitch', ['HARMONY']],
+    ['experimental', 'experimental', ['RING', 'SSB']],
+    ['source', 'source', ['SAMPLE']]
+  ];
+  // Things people look for that the hardware doesn't have as a block, and the honest way to get close.
+  const MISSING = [
+    ['chorus', 'HARMONY at pitch 1.0 with a slow, small LFO on its pitch: a detuned double.'],
+    ['bit-crushing / lo-fi', 'heavy DIST with a low lowpass cutoff, or a high RING frequency at low mix.'],
+    ['glitch / stutter', 'a fast square or random LFO on a filter cutoff or a wet level.'],
+    ['tremolo / pump', 'a square or sawtooth LFO on a DELAY or REVERB dry level.']
   ];
   // The guide names these four shapes, lowercase (7.8).
   const LFO_SHAPES = ['sine', 'square', 'sawtooth', 'random'];
@@ -502,6 +513,30 @@
       [{ effect: 'HIGHPASS', cutoff: 0.35 }, { effect: 'DIST', amount: 8.0, 'lowpass-cutoff': 0.5, 'highpass-cutoff': 0.2, mix: 0.7 }, { effect: 'LOWPASS', cutoff: 0.4 }, { effect: 'SAMPLE' }],
       { row: 2, param: 'cutoff', depth: 0.5 }, { row: 1, param: 'amount', depth: 25.0 }, { row: 0, param: 'cutoff', depth: 0.1, shape: 'random', speed: 6.0, phase: 0 })
   };
+  // Starter architectures: a signal-path idea to build on. Same format as TEMPLATES.
+  const ARCHITECTURES = {
+    'vocal space': T('VOCAL SPACE', 'Filter, then a room, then a soft echo. Handle opens the room, shake throws the echo.',
+      [{ effect: 'SAMPLE' }, { effect: 'HIGHPASS', cutoff: 0.06 }, { effect: 'LOWPASS', cutoff: 0.75 }, { effect: 'REVERB', 'dry-level': 0.9, 'wet-level': 0.4, time: 0.75, 'spring-mix': 0.0, 'highpass-cutoff': 0.1 }, { effect: 'DELAY', time: 0.32, 'lowpass-cutoff': 0.55, 'highpass-cutoff': 0.15, 'wet-level': 0.22, 'dry-level': 1.0, echo: 0.3, 'cross-feed': 0.2, balance: 0.5 }],
+      { row: 3, param: 'wet-level', depth: 0.4 }, { row: 4, param: 'echo', depth: 0.4 }, null),
+    'dark transmission': T('DARK TRANSMISSION', 'Drive into a closed filter and a long echo. Handle opens the filter, shake overloads it.',
+      [{ effect: 'SAMPLE' }, { effect: 'DIST', amount: 10.0, 'lowpass-cutoff': 0.5, 'highpass-cutoff': 0.15, mix: 0.55 }, { effect: 'LOWPASS', cutoff: 0.35 }, { effect: 'DELAY', time: 0.38, 'lowpass-cutoff': 0.4, 'highpass-cutoff': 0.2, 'wet-level': 0.3, 'dry-level': 1.0, echo: 0.45, 'cross-feed': 0.4, balance: 0.5 }],
+      { row: 2, param: 'cutoff', depth: 0.45 }, { row: 1, param: 'amount', depth: 20.0 }, { row: 2, param: 'cutoff', depth: 0.06, shape: 'sine', speed: 0.25, phase: 0 }),
+    'dub chamber': T('DUB CHAMBER', 'Dark echoes into a springy room, warmed by a touch of drive. Handle feeds the echo, shake floods the room.',
+      [{ effect: 'SAMPLE' }, { effect: 'DELAY', time: 0.5, 'lowpass-cutoff': 0.35, 'highpass-cutoff': 0.25, 'wet-level': 0.35, 'dry-level': 1.0, echo: 0.6, 'cross-feed': 0.5, balance: 0.5 }, { effect: 'REVERB', 'dry-level': 0.9, 'wet-level': 0.35, time: 0.8, 'spring-mix': 0.4, 'highpass-cutoff': 0.2 }, { effect: 'DIST', amount: 2.5, 'lowpass-cutoff': 0.65, 'highpass-cutoff': 0.05, mix: 0.3 }],
+      { row: 1, param: 'echo', depth: 0.3 }, { row: 2, param: 'wet-level', depth: 0.5 }, { row: 1, param: 'lowpass-cutoff', depth: 0.1, shape: 'sine', speed: 0.2, phase: 0 }),
+    'industrial voice': T('INDUSTRIAL VOICE', 'Heavy drive, band-limited, then a pulsing ring mod. Handle cranks the drive, shake slams the ring mod in.',
+      [{ effect: 'SAMPLE' }, { effect: 'DIST', amount: 18.0, 'lowpass-cutoff': 0.6, 'highpass-cutoff': 0.1, mix: 0.65 }, { effect: 'HIGHPASS', cutoff: 0.12 }, { effect: 'LOWPASS', cutoff: 0.6 }, { effect: 'RING', frequency: 90.0, mix: 0.25 }],
+      { row: 1, param: 'amount', depth: 20.0 }, { row: 4, param: 'mix', depth: 0.5 }, { row: 4, param: 'frequency', depth: 40.0, shape: 'square', speed: 2.0, phase: 0 }),
+    'dream eater': T('DREAM EATER', 'A slowly detuned double (the mic\'s closest thing to chorus), a wide room, soft echoes. Handle opens the room, shake throws the echo.',
+      [{ effect: 'SAMPLE' }, { effect: 'HARMONY', 'dry-level': 0.85, pitch: 1.0 }, { effect: 'REVERB', 'dry-level': 0.85, 'wet-level': 0.45, time: 0.9, 'spring-mix': 0.0, 'highpass-cutoff': 0.15 }, { effect: 'DELAY', time: 0.42, 'lowpass-cutoff': 0.45, 'highpass-cutoff': 0.2, 'wet-level': 0.28, 'dry-level': 1.0, echo: 0.4, 'cross-feed': 0.5, balance: 0.5 }],
+      { row: 2, param: 'wet-level', depth: 0.4 }, { row: 3, param: 'echo', depth: 0.4 }, { row: 1, param: 'pitch', depth: 0.015, shape: 'sine', speed: 0.4, phase: 0 })
+  };
+  function architecturePreset(key) {
+    const t = ARCHITECTURES[key]; if (!t) return null;
+    const p = { name: t.name, comment: t.comment, list: clone(t.list) };
+    if (t.handle) p.handle = clone(t.handle); if (t.shake) p.shake = clone(t.shake); if (t.lfo) p.lfo = clone(t.lfo);
+    return p;
+  }
   function templatePreset(key) {
     const t = TEMPLATES[key]; if (!t) return null;
     const p = { name: t.name, comment: t.comment, list: clone(t.list) };
@@ -523,6 +558,6 @@
     NAME_MAX, PRESET_NAME_MAX, COMMENT_MAX,
     newPack, newSlot, newBlock, canAdd, liveChain, rowOf, blockOf, emitsParam, modTargets, modRoom, settle,
     buildPreset, buildConfig, serialize, validate, storage, parseWav, zip, crc32,
-    slotFromPreset, TEMPLATES, templatePreset, copySlot, ascii, roundTo
+    slotFromPreset, TEMPLATES, templatePreset, ARCHITECTURES, architecturePreset, MISSING, copySlot, ascii, roundTo, clone, uid
   };
 });

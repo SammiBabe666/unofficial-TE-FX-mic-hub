@@ -86,7 +86,7 @@
     if (S.type === 'auto') return '<div class="a-ctx">🔍 installing: <b>whatever you\'ve got</b> · the checker will work out what it is</div>';
     let t = TYPES[S.type].ico + ' ';
     if (S.type === 'collection') t += c ? `installing: <b>${esc(p ? p.name : c.name)}</b>${p ? ' · ' + esc(c.name) : ''}` : 'installing: <b>an fx collection</b>';
-    else if (S.type === 'config') t += `installing: <b>your ${esc(SOURCES[S.source] || 'custom fx')} build</b>`;
+    else if (S.type === 'config') t += `installing: <b>your ${esc(SOURCES[S.source] || 'custom fx')} build</b>${live.handoff ? ` · <b>${esc(live.handoff.name)}</b> · sent from the forge` : ''}`;
     else if (S.type === 'samples') t += `installing: <b>a sample pack</b>${S.source ? ' from ' + esc(SOURCES[S.source]) : ''}`;
     else t += 'installing: <b>a custom build</b>';
     return `<div class="a-ctx">${t}</div>`;
@@ -240,11 +240,11 @@
       <div class="a-bar"><button type="button" class="a-btn pri" data-go="3" ${done === items.length ? '' : 'disabled'}>prepare to install →</button><button type="button" class="a-btn ghost" data-act="files">check real files instead</button><button type="button" class="a-link" data-go="1">← back</button></div>`;
   }
 
-  async function takeFiles(files) {
-    if (!files || !files.length) return;
-    live = Object.assign(live, { busy: true, err: null, report: null }); render();
+  async function takeFiles(files, given) {
+    if (!given && (!files || !files.length)) return;
+    live = Object.assign(live, { busy: true, err: null, report: null }); if (!given) live.handoff = null; render();
     try {
-      const { entries, zips } = await A.entriesFromFiles([...files]);
+      const { entries, zips } = given || await A.entriesFromFiles([...files]);
       if (!entries.length) throw new Error('there were no files in that.');
       const sets = await A.locate(entries);
       for (const s of sets) if (s.config) { try { s.cfgName = JSON.parse(new TextDecoder().decode(await s.config.bytes())).name; } catch (_) {} }
@@ -542,6 +542,7 @@
     else if (kind === 'sampleforge') { S = Object.assign(fresh(), { ticks: S.ticks, type: 'samples', source: 'sampleforge', step: 2, max: 2 }); }
     else if (kind === 'custom') { S = Object.assign(fresh(), { ticks: S.ticks, type: 'custom', step: 2, max: 2 }); }
     else if (kind === 'check') { S = Object.assign(fresh(), { ticks: S.ticks, type: 'auto', step: 2, max: 2 }); }
+    else if (kind === 'handoff') { receiveHandoff(scroll); return true; }
     else return false;
     if (c && S.pack) { S.step = 2; S.max = Math.max(S.max, 2); }
     live.report = null; live.entries = null; live.drive = null;
@@ -549,6 +550,18 @@
     if (scroll) document.getElementById('assistant').scrollIntoView({ behavior: 'smooth', block: 'start' });
     return true;
   }
+  // a build handed over by ND Custom FX Forge (or another hub tool) through assistant/handoff.js
+  async function receiveHandoff(scroll) {
+    const item = window.NDHandoff ? await window.NDHandoff.get() : null;
+    if (!item) { S = Object.assign(fresh(), { ticks: S.ticks, type: 'config', source: 'forge', step: 2, max: 2 }); save(); render(); live.err = 'nothing was handed over (it may have expired, or this browser blocks storage). download the zip from the forge and drop it in here.'; render(); return; }
+    S = Object.assign(fresh(), { ticks: S.ticks, type: item.source === 'sampleforge' ? 'samples' : 'config', source: item.source || 'forge', step: 2, max: 2 });
+    live = Object.assign(live, { handoff: { name: item.name, source: item.source }, drive: null });
+    const folder = (item.folder || 'FORGE_PACK');
+    const entries = item.files.map(f => ({ path: folder + '/' + f.name, size: f.bytes.length, bytes: async () => f.bytes }));
+    save(); await takeFiles(null, { entries, zips: [] });
+    if (scroll !== false) requestAnimationFrame(() => document.getElementById('assistant').scrollIntoView({ block: 'start' }));
+  }
+
   // "install / check" on every collection card that has data
   CAT.forEach(c => {
     const cta = document.querySelector(`article.coll#${CSS.escape(c.id)} .cta`);
