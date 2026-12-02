@@ -1,0 +1,46 @@
+{
+  "pos": 1,
+  "name": "DUB FILTER",
+  "comment": "Dotted-8th dub delay into a closing low-pass. Handle opens the filter, shake throws more feedback.",
+  "list": [
+    {
+      "effect": "SAMPLE"
+    },
+    {
+      "effect": "DELAY",
+      "time": 0.363,
+      "echo": 0.55,
+      "wet-level": 0.55,
+      "dry-level": 1.0,
+      "cross-feed": 0.3,
+      "lowpass-cutoff": 0.35,
+      "highpass-cutoff": 0.25,
+      "balance": 0.5
+    },
+    {
+      "effect": "LOWPASS",
+      "cutoff": 0.25
+    }
+  ],
+  "handle": {
+    "row": 2,
+    "param": "cutoff",
+    "depth": 0.7
+  },
+  "shake": {
+    "row": 1,
+    "param": "echo",
+    "depth": 0.25
+  },
+  "lfo": {
+    "row": 2,
+    "param": "cutoff",
+    "depth": 0.05,
+    "shape": "sine",
+    "speed": 0.12,
+    "phase": 0
+  },
+  "trigger": {
+    "row": 0
+  }
+}

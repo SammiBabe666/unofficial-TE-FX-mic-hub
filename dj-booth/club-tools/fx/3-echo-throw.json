@@ -1,0 +1,38 @@
+{
+  "pos": 2,
+  "name": "ECHO THROW",
+  "comment": "Dotted-8th echo throw. Rests dry; push the handle to throw into the delay. Shake spikes the feedback.",
+  "list": [
+    {
+      "effect": "SAMPLE"
+    },
+    {
+      "effect": "HIGHPASS",
+      "cutoff": 0.03
+    },
+    {
+      "effect": "DELAY",
+      "time": 0.363,
+      "echo": 0.35,
+      "wet-level": 0.0,
+      "dry-level": 1.0,
+      "cross-feed": 0.2,
+      "lowpass-cutoff": 0.6,
+      "highpass-cutoff": 0.25,
+      "balance": 0.5
+    }
+  ],
+  "handle": {
+    "row": 2,
+    "param": "wet-level",
+    "depth": 0.75
+  },
+  "shake": {
+    "row": 2,
+    "param": "echo",
+    "depth": 0.4
+  },
+  "trigger": {
+    "row": 0
+  }
+}

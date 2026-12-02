@@ -2,7 +2,7 @@
 
 📖 **[Open the hub](https://sammibabe666.github.io/unofficial-TE-FX-mic-hub/)**
 
-Free custom FX and sample packs for the Teenage Engineering **EP-2350 FX-MIC**, by **Nola Drift**. Seven collections, 16 packs, 64 effects. New packs are added often, so check back.
+Free custom FX and sample packs for the Teenage Engineering **EP-2350 FX-MIC**, by **Nola Drift**. Eight collections, 18 packs, 72 effects. New packs are added often, so check back.
 
 | Collection | What it is | Guide | Repo |
 |---|---|---|---|
@@ -13,8 +13,9 @@ Free custom FX and sample packs for the Teenage Engineering **EP-2350 FX-MIC**, 
 | **Industrial Nightmare** | 2 packs (Factory of the Damned, Industrial Warfare), 8 effects, 8 original samples. Mechanical horror. Hosted on the hub with previews and downloads. | [guide](https://sammibabe666.github.io/unofficial-TE-FX-mic-hub/industrial.html) | [repo](https://github.com/SammiBabe666/PROJECT-EP-2350-INDUSTRIAL-NIGHTMARE) |
 | **Dream Eater** | 2 packs (Lucid Dreams, The Dream Is Watching), 8 effects, 8 original samples. Dreamlike, then uncanny. Hosted on the hub with previews and downloads. | [guide](https://sammibabe666.github.io/unofficial-TE-FX-mic-hub/dream-eater.html) | [repo](https://github.com/SammiBabe666/PROJECT-EP-2350-DREAM-EATER) |
 | **House Music** | 2 packs (House of Motion, Afterhours Transmission), 8 effects, 8 original samples. The dance floor, then the underground. Hosted on the hub with previews and downloads. | [guide](https://sammibabe666.github.io/unofficial-TE-FX-mic-hub/house-music.html) | [repo](https://github.com/SammiBabe666/EP2350-HOUSE-MUSIC-FX-COLLECTION) |
+| **DJ Booth FX** | 2 packs (Club Tools, Late Transmission), 8 effects, 8 original samples. Practical DJ performance tools: filter sweeps, echo throws, sample-speed braking, dub delay, distortion and spring reverb. Hosted on the hub with previews; downloads from the repo. | [guide](https://sammibabe666.github.io/unofficial-TE-FX-mic-hub/dj-booth.html) | [repo](https://github.com/SammiBabe666/EP2350-DJ-booth-FX-pack) |
 
-**[ND FX Maker](https://sammibabe666.github.io/unofficial-TE-FX-mic-hub/build.html)**: mix any 4 effects and 4 sounds from all seven collections and download a ready-to-copy pack.
+**[ND FX Maker](https://sammibabe666.github.io/unofficial-TE-FX-mic-hub/build.html)**: mix any 4 effects and 4 sounds from all eight collections and download a ready-to-copy pack.
 
 ## Install any pack
 

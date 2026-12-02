@@ -1,0 +1,35 @@
+{
+  "pos": 3,
+  "name": "SPRING EXIT",
+  "comment": "Spring reverb transition. Handle raises the wet level, shake adds the metallic boing.",
+  "list": [
+    {
+      "effect": "SAMPLE"
+    },
+    {
+      "effect": "HIGHPASS",
+      "cutoff": 0.06
+    },
+    {
+      "effect": "REVERB",
+      "time": 0.55,
+      "wet-level": 0.2,
+      "dry-level": 1.0,
+      "spring-mix": 0.5,
+      "highpass-cutoff": 0.2
+    }
+  ],
+  "handle": {
+    "row": 2,
+    "param": "wet-level",
+    "depth": 0.65
+  },
+  "shake": {
+    "row": 2,
+    "param": "spring-mix",
+    "depth": 0.45
+  },
+  "trigger": {
+    "row": 0
+  }
+}

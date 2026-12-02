@@ -1,0 +1,33 @@
+{
+  "pos": 0,
+  "name": "FILTER DROP",
+  "comment": "DJ low-pass sweep. Rests open; push the handle to drop the filter. Shake bumps the resonance peak.",
+  "list": [
+    {
+      "effect": "SAMPLE"
+    },
+    {
+      "effect": "EQUALISER",
+      "CUTOFF": 0.35,
+      "Q": 0.7,
+      "GAIN": 0.1
+    },
+    {
+      "effect": "LOWPASS",
+      "cutoff": 0.95
+    }
+  ],
+  "handle": {
+    "row": 2,
+    "param": "cutoff",
+    "depth": -0.8
+  },
+  "shake": {
+    "row": 1,
+    "param": "GAIN",
+    "depth": 0.5
+  },
+  "trigger": {
+    "row": 0
+  }
+}

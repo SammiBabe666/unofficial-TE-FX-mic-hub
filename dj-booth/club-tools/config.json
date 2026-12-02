@@ -1,0 +1,160 @@
+{
+  "name": "CLUB TOOLS",
+  "samples": [
+    {
+      "pos": 0,
+      "file": "1.wav",
+      "playmode": "startstop"
+    },
+    {
+      "pos": 1,
+      "file": "2.wav",
+      "playmode": "oneshot"
+    },
+    {
+      "pos": 2,
+      "file": "3.wav",
+      "playmode": "oneshot"
+    },
+    {
+      "pos": 3,
+      "file": "4.wav",
+      "playmode": "startstop"
+    }
+  ],
+  "presets": [
+    {
+      "pos": 0,
+      "name": "FILTER DROP",
+      "comment": "DJ low-pass sweep. Rests open; push the handle to drop the filter. Shake bumps the resonance peak.",
+      "list": [
+        {
+          "effect": "SAMPLE"
+        },
+        {
+          "effect": "EQUALISER",
+          "CUTOFF": 0.35,
+          "Q": 0.7,
+          "GAIN": 0.1
+        },
+        {
+          "effect": "LOWPASS",
+          "cutoff": 0.95
+        }
+      ],
+      "handle": {
+        "row": 2,
+        "param": "cutoff",
+        "depth": -0.8
+      },
+      "shake": {
+        "row": 1,
+        "param": "GAIN",
+        "depth": 0.5
+      },
+      "trigger": {
+        "row": 0
+      }
+    },
+    {
+      "pos": 1,
+      "name": "HIGH CUT",
+      "comment": "High-pass thin-out for transitions. Handle removes the lows, shake snaps the filter higher for a moment.",
+      "list": [
+        {
+          "effect": "SAMPLE"
+        },
+        {
+          "effect": "HIGHPASS",
+          "cutoff": 0.0
+        },
+        {
+          "effect": "EQUALISER",
+          "CUTOFF": 0.75,
+          "Q": 0.4,
+          "GAIN": 0.15
+        }
+      ],
+      "handle": {
+        "row": 1,
+        "param": "cutoff",
+        "depth": 0.7
+      },
+      "shake": {
+        "row": 1,
+        "param": "cutoff",
+        "depth": 0.25
+      },
+      "trigger": {
+        "row": 0
+      }
+    },
+    {
+      "pos": 2,
+      "name": "ECHO THROW",
+      "comment": "Dotted-8th echo throw. Rests dry; push the handle to throw into the delay. Shake spikes the feedback.",
+      "list": [
+        {
+          "effect": "SAMPLE"
+        },
+        {
+          "effect": "HIGHPASS",
+          "cutoff": 0.03
+        },
+        {
+          "effect": "DELAY",
+          "time": 0.363,
+          "echo": 0.35,
+          "wet-level": 0.0,
+          "dry-level": 1.0,
+          "cross-feed": 0.2,
+          "lowpass-cutoff": 0.6,
+          "highpass-cutoff": 0.25,
+          "balance": 0.5
+        }
+      ],
+      "handle": {
+        "row": 2,
+        "param": "wet-level",
+        "depth": 0.75
+      },
+      "shake": {
+        "row": 2,
+        "param": "echo",
+        "depth": 0.4
+      },
+      "trigger": {
+        "row": 0
+      }
+    },
+    {
+      "pos": 3,
+      "name": "BRAKE DOWN",
+      "comment": "Slows the triggered sample's playback. Handle drops the speed, shake dips the pitch. Samples only, not the live mic.",
+      "list": [
+        {
+          "effect": "SAMPLE",
+          "speed": 1.0,
+          "pitch": 0.0
+        },
+        {
+          "effect": "LOWPASS",
+          "cutoff": 0.9
+        }
+      ],
+      "handle": {
+        "row": 0,
+        "param": "speed",
+        "depth": -0.85
+      },
+      "shake": {
+        "row": 0,
+        "param": "pitch",
+        "depth": -12.0
+      },
+      "trigger": {
+        "row": 0
+      }
+    }
+  ]
+}

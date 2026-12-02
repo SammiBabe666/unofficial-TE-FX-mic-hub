@@ -1,0 +1,44 @@
+{
+  "pos": 2,
+  "name": "DIRTY CHANNEL",
+  "comment": "Mid-pushed EQ into distortion. Handle raises the distortion mix, shake slams the drive. Dry always blended in.",
+  "list": [
+    {
+      "effect": "SAMPLE"
+    },
+    {
+      "effect": "HIGHPASS",
+      "cutoff": 0.04
+    },
+    {
+      "effect": "EQUALISER",
+      "CUTOFF": 0.55,
+      "Q": 0.5,
+      "GAIN": 0.3
+    },
+    {
+      "effect": "DIST",
+      "amount": 14.0,
+      "mix": 0.15,
+      "lowpass-cutoff": 0.65,
+      "highpass-cutoff": 0.1
+    },
+    {
+      "effect": "LOWPASS",
+      "cutoff": 0.85
+    }
+  ],
+  "handle": {
+    "row": 3,
+    "param": "mix",
+    "depth": 0.6
+  },
+  "shake": {
+    "row": 3,
+    "param": "amount",
+    "depth": 16.0
+  },
+  "trigger": {
+    "row": 0
+  }
+}

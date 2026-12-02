@@ -1,0 +1,29 @@
+{
+  "pos": 3,
+  "name": "BRAKE DOWN",
+  "comment": "Slows the triggered sample's playback. Handle drops the speed, shake dips the pitch. Samples only, not the live mic.",
+  "list": [
+    {
+      "effect": "SAMPLE",
+      "speed": 1.0,
+      "pitch": 0.0
+    },
+    {
+      "effect": "LOWPASS",
+      "cutoff": 0.9
+    }
+  ],
+  "handle": {
+    "row": 0,
+    "param": "speed",
+    "depth": -0.85
+  },
+  "shake": {
+    "row": 0,
+    "param": "pitch",
+    "depth": -12.0
+  },
+  "trigger": {
+    "row": 0
+  }
+}

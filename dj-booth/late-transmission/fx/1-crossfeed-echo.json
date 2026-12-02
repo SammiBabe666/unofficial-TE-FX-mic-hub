@@ -1,0 +1,46 @@
+{
+  "pos": 0,
+  "name": "CROSSFEED ECHO",
+  "comment": "8th-note echoes fed between the two delay lines. Handle raises cross-feed, shake spikes the feedback.",
+  "list": [
+    {
+      "effect": "SAMPLE"
+    },
+    {
+      "effect": "HIGHPASS",
+      "cutoff": 0.05
+    },
+    {
+      "effect": "DELAY",
+      "time": 0.242,
+      "echo": 0.45,
+      "wet-level": 0.5,
+      "dry-level": 1.0,
+      "cross-feed": 0.15,
+      "lowpass-cutoff": 0.5,
+      "highpass-cutoff": 0.2,
+      "balance": 0.5
+    }
+  ],
+  "handle": {
+    "row": 2,
+    "param": "cross-feed",
+    "depth": 0.75
+  },
+  "shake": {
+    "row": 2,
+    "param": "echo",
+    "depth": 0.35
+  },
+  "lfo": {
+    "row": 2,
+    "param": "lowpass-cutoff",
+    "depth": 0.12,
+    "shape": "sine",
+    "speed": 0.2,
+    "phase": 0
+  },
+  "trigger": {
+    "row": 0
+  }
+}

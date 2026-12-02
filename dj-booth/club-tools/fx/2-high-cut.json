@@ -1,0 +1,33 @@
+{
+  "pos": 1,
+  "name": "HIGH CUT",
+  "comment": "High-pass thin-out for transitions. Handle removes the lows, shake snaps the filter higher for a moment.",
+  "list": [
+    {
+      "effect": "SAMPLE"
+    },
+    {
+      "effect": "HIGHPASS",
+      "cutoff": 0.0
+    },
+    {
+      "effect": "EQUALISER",
+      "CUTOFF": 0.75,
+      "Q": 0.4,
+      "GAIN": 0.15
+    }
+  ],
+  "handle": {
+    "row": 1,
+    "param": "cutoff",
+    "depth": 0.7
+  },
+  "shake": {
+    "row": 1,
+    "param": "cutoff",
+    "depth": 0.25
+  },
+  "trigger": {
+    "row": 0
+  }
+}
