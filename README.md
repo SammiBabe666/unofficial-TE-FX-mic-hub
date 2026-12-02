@@ -21,6 +21,8 @@ Free custom FX and sample packs for the Teenage Engineering **EP-2350 FX-MIC**, 
 
 **[Sample Forge](https://sammibabe666.github.io/unofficial-TE-FX-mic-hub/sample-forge.html)**: bring four sounds of your own (WAV, MP3, AIFF, FLAC, M4A, OGG) and get 1.wav–4.wav converted, size-fitted to the ~1 MB limit and validated for the EP-2350. Runs entirely in your browser.
 
+**[Installation Assistant](https://sammibabe666.github.io/unofficial-TE-FX-mic-hub/#assistant)**: on the hub page, right below the collections. Pick what you're installing, drop in your download and get a compatibility report (file structure verified in your browser, nothing uploaded), a backup reminder, install steps for just your pack and a quick test. Every collection card has an **install / check** button, and the three tools link to it after you download. Collection data lives in `assistant/collections.js`: add a collection there (same id as its card) and the assistant picks it up.
+
 ## Install any pack
 
 1. Download a collection and unzip it.

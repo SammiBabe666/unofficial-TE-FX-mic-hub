@@ -1,0 +1,122 @@
+/* FX-MIC INSTALLATION ASSISTANT · collection data
+ *
+ * One entry per collection on the hub. The assistant, the compatibility checker and the
+ * "install / check" buttons on the collection cards all read from this list, so adding a
+ * collection means adding one entry here (and its card in index.html, with the same id).
+ *
+ * Every value below was read from the published zips and config.json files of each
+ * collection. Nothing here is a hardware rule: those live in assistant-core.js and come
+ * from teenage engineering's EP-2350 guide.
+ *
+ *   id            matches the collection card's <article class="coll" id="…"> on the hub
+ *   name          display name
+ *   tagline       the card's one-liner
+ *   page          the collection's page on the hub
+ *   repository    GitHub repo
+ *   download      the whole-collection zip (same link as the card's download button)
+ *   layout        how the whole-collection zip is laid out (see LAYOUTS in assistant.js):
+ *                   'flat'        each pack folder holds config.json + 1.wav–4.wav
+ *                   'disk-folder' each pack has an fx-mic-disk/ folder holding the five files
+ *                   'samples-sub' each pack folder holds config.json, the wavs sit in samples/
+ *   packs         one entry per pack (only one pack fits on the mic at a time)
+ *     id          short id, used in links: ?assist=<collection>&pack=<id>#assistant
+ *     name        display name
+ *     configName  the "name" inside the pack's config.json, used to recognise it
+ *     presets     the four orange-button effects, in order
+ *     playmodes   how 1.wav–4.wav play (oneshot / hold / startstop), in order
+ *     download    the single-pack zip if the hub links one, otherwise omit it
+ *   notes         short, collection-specific install notes (optional)
+ */
+(function (root) {
+  'use strict';
+  const C = [
+    {
+      id: 'nola', name: 'Nola Drift fx collection', tagline: 'your voice, possessed.',
+      page: 'nola-drift.html', repository: 'https://github.com/SammiBabe666/ep-2350-fx-pack-by-Nola-Drift',
+      download: 'https://sammibabe666.github.io/ep-2350-fx-pack-by-Nola-Drift/NOLA_DRIFT_FX_COLLECTION.zip',
+      layout: 'samples-sub',
+      packs: [
+        { id: 'hollow-saint', name: 'the hollow saint', configName: 'NOLA DRIFT - THE HOLLOW SAINT', presets: ['CATHEDRAL MOUTH', 'THE CHOIR BELOW', 'CONFESSIONAL', 'SAINT IN RUINS'], playmodes: ['oneshot', 'hold', 'oneshot', 'startstop'] },
+        { id: 'dead-frequency', name: 'dead frequency', configName: 'NOLA DRIFT - DEAD FREQUENCY', presets: ['POSSESSED RECEIVER', 'BROKEN TRANSMISSION', 'DIGITAL EXORCISM', 'THE SIGNAL DIES'], playmodes: ['oneshot', 'oneshot', 'hold', 'startstop'] },
+        { id: 'dreams-beneath', name: 'dreams beneath the skin', configName: 'NOLA DRIFT - DREAMS BENEATH THE SKIN', presets: ['VELVET GHOST', 'OTHER SELF', 'SLEEPWALKING', 'MOONWATER'], playmodes: ['oneshot', 'hold', 'hold', 'startstop'] },
+        { id: 'black-altar', name: 'the black altar', configName: 'NOLA DRIFT - THE BLACK ALTAR', presets: ['IRON TONGUE', 'RITUAL STUTTER', 'FLESH MACHINE', 'FINAL INVOCATION'], playmodes: ['oneshot', 'oneshot', 'oneshot', 'startstop'] }
+      ],
+      notes: ['in this collection the four wavs sit in each pack\'s <b>samples</b> folder, next to its config.json. copy config.json from the pack folder and 1.wav–4.wav from its samples folder.']
+    },
+    {
+      id: 'witch', name: 'witch house fx', tagline: 'drag your voice down below.',
+      page: 'witch-house.html', repository: 'https://github.com/SammiBabe666/WitchHouseFXforep2350',
+      download: 'https://sammibabe666.github.io/WitchHouseFXforep2350/WITCH_HOUSE_FX.zip',
+      layout: 'flat',
+      packs: [
+        { id: 'vol-1', name: 'vol. i · witch house', configName: 'witch house', presets: ['dragged demon', 'cavernous ghost', 'haunted radio', 'spectral choir'], playmodes: ['oneshot', 'oneshot', 'hold', 'oneshot'] },
+        { id: 'vol-2', name: 'vol. ii · the static oracle', configName: 'nola drift - witch house fx vol. ii', presets: ['black sacrament', 'cathedral collapse', 'flesh transmission', 'the hollow twin'], playmodes: ['startstop', 'oneshot', 'oneshot', 'oneshot'] }
+      ]
+    },
+    {
+      id: 'medieval', name: 'medieval fx collection', tagline: 'an ancient cathedral in your hand.',
+      page: 'medieval.html', repository: 'https://github.com/SammiBabe666/Ep2350-Medieval-FX-packs-',
+      download: 'https://sammibabe666.github.io/Ep2350-Medieval-FX-packs-/MEDIEVAL_FX_COLLECTION.zip',
+      layout: 'flat',
+      packs: [
+        { id: 'bell-tower', name: 'i · the bell tower', configName: 'THE BELL TOWER', presets: ['CATHEDRAL OF ASH', 'THE IRON BELL', 'THE CHOIR BENEATH', 'THE TORTURE CHAMBER'], playmodes: ['oneshot', 'startstop', 'startstop', 'oneshot'], download: 'https://sammibabe666.github.io/Ep2350-Medieval-FX-packs-/downloads/THE_BELL_TOWER.zip' },
+        { id: 'void-chapel', name: 'ii · the void chapel', configName: 'THE VOID CHAPEL', presets: ['THE STATIC ORACLE', 'THE DROWNED SIGNAL', 'WITCH BLOOD', 'THE GREAT BELOW'], playmodes: ['startstop', 'hold', 'oneshot', 'oneshot'], download: 'https://sammibabe666.github.io/Ep2350-Medieval-FX-packs-/downloads/THE_VOID_CHAPEL.zip' }
+      ],
+      notes: ['medieval samples come from the ep–1320 and are for non-commercial use only.']
+    },
+    {
+      id: 'lofi', name: 'ep–2350 lo‑fi collection', tagline: 'warm tape, broken bits.',
+      page: 'lofi.html', repository: 'https://github.com/SammiBabe666/ep2350-lofi-FX-set-by-Nola-Drift',
+      download: 'lofi/EP2350_LOFI_FX_COLLECTION.zip?v=1305c854',
+      layout: 'flat',
+      packs: [
+        { id: 'tape-culture', name: 'tape culture', configName: 'TAPE CULTURE', presets: ['TAPE MACHINE', 'WOW & FLUTTER', 'DUSTY SAMPLER', 'SLAPBACK MEMORY'], playmodes: ['startstop', 'oneshot', 'startstop', 'oneshot'], download: 'lofi/TAPE_CULTURE.zip?v=f27ab0af' },
+        { id: 'digital-decay', name: 'digital decay', configName: 'DIGITAL DECAY', presets: ['BIT CRUSHER', 'GLITCH REPEAT', 'BROKEN STEREO', 'DIGITAL HAZE'], playmodes: ['oneshot', 'oneshot', 'oneshot', 'oneshot'], download: 'lofi/DIGITAL_DECAY.zip?v=5ed0197f' }
+      ]
+    },
+    {
+      id: 'industrial', name: 'industrial nightmare', tagline: 'mechanical horror. beautiful destruction.',
+      page: 'industrial.html', repository: 'https://github.com/SammiBabe666/PROJECT-EP-2350-INDUSTRIAL-NIGHTMARE',
+      download: 'industrial/INDUSTRIAL_NIGHTMARE_COLLECTION.zip?v=61754133',
+      layout: 'disk-folder',
+      packs: [
+        { id: 'factory', name: 'factory of the damned', configName: 'NOLA DRIFT - FACTORY OF THE DAMNED', presets: ['FACTORY FLOOR', 'HYDRAULIC VOICE', 'RUST CATHEDRAL', 'BROKEN MACHINERY'], playmodes: ['oneshot', 'oneshot', 'startstop', 'hold'], download: 'industrial/FACTORY_OF_THE_DAMNED.zip?v=1ba68ac7' },
+        { id: 'warfare', name: 'industrial warfare', configName: 'NOLA DRIFT - INDUSTRIAL WARFARE', presets: ['PRESSURE SYSTEM', 'STEEL PULSE', 'EMERGENCY TRANSMISSION', 'COLLAPSE PROTOCOL'], playmodes: ['oneshot', 'oneshot', 'hold', 'startstop'], download: 'industrial/INDUSTRIAL_WARFARE.zip?v=65efbe72' }
+      ],
+      notes: ['the whole-collection zip also has a <b>Testing</b> folder per pack with a config that uses the mic\'s built-in sounds. it\'s for testing, not the one to install.']
+    },
+    {
+      id: 'dream-eater', name: 'dream eater', tagline: 'beautiful dreams. unsettling realities.',
+      page: 'dream-eater.html', repository: 'https://github.com/SammiBabe666/PROJECT-EP-2350-DREAM-EATER',
+      download: 'dream-eater/DREAM_EATER_COLLECTION.zip?v=a9b50bb0',
+      layout: 'disk-folder',
+      packs: [
+        { id: 'lucid-dreams', name: 'lucid dreams', configName: 'LUCID DREAMS', presets: ['PILLOW TALK', 'LUCID ECHO', 'WEIGHTLESS', 'SLEEP PARALYSIS'], playmodes: ['startstop', 'oneshot', 'oneshot', 'hold'], download: 'dream-eater/LUCID_DREAMS.zip?v=920264e4' },
+        { id: 'dream-is-watching', name: 'the dream is watching', configName: 'THE DREAM IS WATCHING', presets: ['MEMORY BLOOM', 'MIRROR VOICE', 'MELTING HOURS', 'WAKELESS'], playmodes: ['startstop', 'startstop', 'oneshot', 'hold'], download: 'dream-eater/THE_DREAM_IS_WATCHING.zip?v=40764612' }
+      ]
+    },
+    {
+      id: 'house-music', name: 'house music', tagline: 'two approaches to the dance floor.',
+      page: 'house-music.html', repository: 'https://github.com/SammiBabe666/EP2350-HOUSE-MUSIC-FX-COLLECTION',
+      download: 'house-music/HOUSE_MUSIC_COLLECTION.zip?v=18a80d93',
+      layout: 'disk-folder',
+      packs: [
+        { id: 'house-of-motion', name: 'house of motion', configName: 'HOUSE OF MOTION', presets: ['CLUB PUMP', 'DISCO FEVER', 'VOCAL CHOPPER', 'HANDS UP'], playmodes: ['startstop', 'oneshot', 'hold', 'oneshot'], download: 'house-music/HOUSE_OF_MOTION.zip?v=fca0f368' },
+        { id: 'afterhours', name: 'afterhours transmission', configName: 'AFTERHOURS TRANSMISSION', presets: ['SUB PRESSURE', 'ACID CIRCUIT', 'MIDNIGHT DUB', 'BLACKOUT'], playmodes: ['startstop', 'oneshot', 'oneshot', 'hold'], download: 'house-music/AFTERHOURS_TRANSMISSION.zip?v=214f17b1' }
+      ],
+      notes: ['the house pumps and chops are set for about 124 bpm and run freely: the fx‑mic has no tempo sync.']
+    },
+    {
+      id: 'dj-booth', name: 'dj booth fx', tagline: 'control the room. shape the moment.',
+      page: 'dj-booth.html', repository: 'https://github.com/SammiBabe666/EP2350-DJ-booth-FX-pack',
+      download: 'https://github.com/SammiBabe666/EP2350-DJ-booth-FX-pack/raw/main/releases/EP2350-DJ-Booth-Complete-Collection.zip',
+      layout: 'flat',
+      packs: [
+        { id: 'club-tools', name: 'club tools', configName: 'CLUB TOOLS', presets: ['FILTER DROP', 'HIGH CUT', 'ECHO THROW', 'BRAKE DOWN'], playmodes: ['startstop', 'oneshot', 'oneshot', 'startstop'], download: 'https://github.com/SammiBabe666/EP2350-DJ-booth-FX-pack/raw/main/releases/EP2350-DJ-Booth-Club-Tools.zip' },
+        { id: 'late-transmission', name: 'late transmission', configName: 'LATE TRANSMISSION', presets: ['CROSSFEED ECHO', 'DUB FILTER', 'DIRTY CHANNEL', 'SPRING EXIT'], playmodes: ['oneshot', 'startstop', 'oneshot', 'oneshot'], download: 'https://github.com/SammiBabe666/EP2350-DJ-booth-FX-pack/raw/main/releases/EP2350-DJ-Booth-Late-Transmission.zip' }
+      ]
+    }
+  ];
+  root.ND_COLLECTIONS = C;
+  if (typeof module === 'object' && module.exports) module.exports = C;
+})(typeof self !== 'undefined' ? self : this);
