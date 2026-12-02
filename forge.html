@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ND Custom FX Forge · Nola Drift fx‑mic hub</title>
+<meta name="description" content="ND Custom FX Forge: build your own EP-2350 FX-MIC effects. Choose your signal chain, shape every parameter, assign the handle and shake controls, and export your own custom pack. Unofficial.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23ff5a1f'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#121212;--s1:#1b1b1a;--s2:#242423;--s3:#2e2e2c;--line:#343432;--ink:#ecebe6;--mute:#8d8b84;--o:#ff5a1f;--ok:#3fbf7f;--bad:#ff4d3d;--warn:#e0a800;--mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;--sans:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:64px;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
+.top{position:sticky;top:0;z-index:10;background:rgba(18,18,18,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:18px;padding:12px 28px;font:12px var(--mono);text-transform:lowercase}
+.top .logo{font-weight:700;text-decoration:none;display:flex;align-items:center;gap:8px}.dot{width:10px;height:10px;border-radius:50%;background:var(--o);display:inline-block}
+.top nav{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap}.top nav a{text-decoration:none;color:var(--mute)}.top nav a:hover{color:var(--ink)}
+.coffee{white-space:nowrap;background:#ffdd00;color:#111!important;padding:7px 12px;border-radius:999px}
+.nd{text-transform:none}
+.wrap{max-width:1320px;margin:0 auto;padding:0 24px}
+.hero{padding:44px 0 30px;border-bottom:1px solid var(--line)}
+.eyebrow{font:12px var(--mono);color:var(--mute);text-transform:lowercase}
+h1{font-size:60px;line-height:.98;letter-spacing:-.035em;font-weight:600;margin:12px 0 14px;text-transform:lowercase}h1 em{font-style:normal;color:var(--o)}
+.tag{font:13px var(--mono);color:var(--o);letter-spacing:.04em;text-transform:uppercase;margin:0 0 12px}
+.lead{font-size:17px;max-width:720px;color:#c9c7c0;margin:0}
+.how{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding:0;list-style:none;font:11px var(--mono);color:var(--mute);text-transform:uppercase;letter-spacing:.05em}.how li{border:1px solid var(--line);border-radius:999px;padding:5px 10px}.how li b{color:var(--o);font-weight:400}
+h2{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;margin:0;color:var(--ink)}
+.panel{background:var(--s1);border:1px solid var(--line);border-radius:14px}
+.ph{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.pb{padding:12px 14px}
+.mute{color:var(--mute)}.small{font:11px var(--mono);color:var(--mute)}
+.btn{font:11px var(--mono);text-transform:uppercase;letter-spacing:.05em;background:var(--s2);border:1px solid var(--line);border-radius:8px;padding:7px 10px;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--mute)}.btn:disabled{opacity:.35;cursor:default}
+.btn.o{background:var(--o);border-color:var(--o);color:#111;font-weight:700}
+.ib{width:26px;height:26px;border-radius:6px;border:1px solid var(--line);background:var(--s2);cursor:pointer;font:12px var(--mono);display:inline-grid;place-items:center;padding:0;flex:none}.ib:hover{border-color:var(--mute)}.ib:disabled{opacity:.3}
+input[type=text],textarea,select{background:var(--s2);border:1px solid var(--line);border-radius:8px;padding:7px 9px;outline:none;width:100%}
+input[type=text]:focus,textarea:focus,select:focus{border-color:var(--o)}
+input[type=number]{width:84px;background:var(--s2);border:1px solid var(--line);border-radius:6px;padding:3px 6px;font:12px var(--mono);text-align:right}
+input[type=checkbox]{accent-color:var(--o);width:16px;height:16px;margin:0;flex:none}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:4px;background:var(--s3);border-radius:4px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--o);margin-top:-7px;border:3px solid var(--bg)}
+input[type=range]::-moz-range-track{height:4px;background:var(--s3);border-radius:4px}input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--o);border:3px solid var(--bg)}
+input[type=range]:disabled{opacity:.35}
+/* pack bar + slots */
+.packbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:end;margin:26px 0 14px}
+input.pname{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;font:600 28px/1.2 var(--sans);letter-spacing:-.02em;text-transform:uppercase;padding:4px 0}
+.slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.scard{background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;min-width:0;position:relative}
+.scard.on{border-color:var(--o);box-shadow:0 0 0 1px var(--o) inset}
+.scard .n{font:11px var(--mono);color:var(--o)}.scard b{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-transform:uppercase}
+.scard .ch{font:10px var(--mono);color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:2px}
+.scard .st{position:absolute;top:10px;right:10px;width:8px;height:8px;border-radius:50%;background:var(--ok)}.scard .st.bad{background:var(--bad)}
+.slotedit{display:grid;grid-template-columns:220px minmax(0,1fr) auto;gap:10px;align-items:start;margin:14px 0}
+.slotedit textarea{height:36px;resize:vertical}
+.tools{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.tools select{width:auto;font:11px var(--mono)}
+/* main grid */
+.grid{display:grid;grid-template-columns:260px minmax(0,1fr) 340px;gap:14px;align-items:start}
+.cat{border-bottom:1px solid var(--line)}.cat:last-child{border:0}
+.cat summary{cursor:pointer;font:11px var(--mono);color:var(--mute);text-transform:uppercase;letter-spacing:.06em;padding:10px 14px;list-style:none}.cat summary::before{content:"▸ ";color:var(--o)}.cat[open] summary::before{content:"▾ "}
+.fx{display:flex;gap:10px;padding:8px 14px;align-items:flex-start}.fx:hover{background:var(--s2)}
+.fx label{flex:1;min-width:0;cursor:pointer}.fx b{font:12px var(--mono);letter-spacing:.04em}.fx p{margin:2px 0 0;font-size:12px;color:var(--mute);line-height:1.35}
+.once{font:9px var(--mono);border:1px solid var(--o);color:var(--o);border-radius:4px;padding:0 4px;margin-left:4px;vertical-align:1px}
+.chainwrap{padding:14px}
+.io{font:11px var(--mono);color:var(--mute);text-align:center;letter-spacing:.1em;padding:6px;border:1px dashed var(--line);border-radius:8px}
+.arrow{text-align:center;color:var(--mute);font-size:12px;line-height:18px}
+.blk{display:flex;align-items:center;gap:8px;background:var(--s2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;cursor:pointer}
+.blk.sel{border-color:var(--o)}.blk.off{opacity:.45}.blk.drag{opacity:.3}.blk.over{box-shadow:0 -3px 0 var(--o)}
+.blk .grip{cursor:grab;color:var(--mute);font-size:14px;user-select:none}
+.blk .row{font:10px var(--mono);color:var(--mute);width:22px}
+.blk .nm{flex:1;min-width:0}.blk .nm b{font:600 13px var(--mono);letter-spacing:.05em}.blk .nm small{display:block;font:10px var(--mono);color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.badge{font:9px var(--mono);border-radius:4px;padding:1px 4px;background:var(--o);color:#111;margin-left:3px}
+.blk select{width:auto;font:10px var(--mono);padding:3px}
+.hint{font:11px var(--mono);color:var(--mute);margin:12px 0 0}
+.prm{padding:6px 0;border-bottom:1px solid var(--s3)}.prm:last-child{border:0}
+.prm .t{display:flex;align-items:center;gap:8px;font:11px var(--mono)}.prm .t span{flex:1}
+.prm .r{display:flex;justify-content:space-between;font:10px var(--mono);color:var(--mute);margin-top:-4px}
+.modded{color:var(--o)}
+/* mods */
+.mods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:14px}
+.field{margin:8px 0}.field>label,.lab{display:block;font:10px var(--mono);color:var(--mute);text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}
+.chk{display:flex;gap:8px;align-items:center;font:12px var(--mono);cursor:pointer}
+.ind{font:11px var(--mono);background:var(--s2);border-radius:8px;padding:8px;margin-top:8px;border-left:3px solid var(--line)}.ind.live{border-color:var(--o)}
+.ind b{color:var(--o);font-weight:400}
+.vh{position:absolute;width:12px;height:150px;}
+.handleviz{display:flex;gap:12px;align-items:center}.handleviz input{flex:1}
+.shapes{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.shapes .btn{padding:6px 2px;text-align:center}.shapes .btn.on{border-color:var(--o);color:var(--o)}
+canvas{width:100%;height:70px;background:var(--s2);border-radius:8px;display:block}
+@keyframes shk{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px) rotate(-3deg)}75%{transform:translateX(3px) rotate(3deg)}}.shaking{animation:shk .12s linear 6}
+.ico{display:inline-block}
+/* samples + export */
+.lower{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:14px}
+.seg2{display:flex;gap:4px;margin-bottom:10px}.seg2 .btn.on{border-color:var(--o);color:var(--o)}
+.samp{display:flex;align-items:center;gap:8px;background:var(--s2);border-radius:10px;padding:8px;margin-bottom:6px}
+.samp .k{font:11px var(--mono);color:var(--o);width:44px}.samp .nm{flex:1;min-width:0;font:12px var(--mono);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.samp .nm small{display:block;color:var(--mute);font-size:10px}
+.samp select{width:auto;font:11px var(--mono);padding:4px}
+.meter{height:8px;background:var(--s3);border-radius:8px;overflow:hidden;margin:8px 0 4px}.meter i{display:block;height:100%;background:var(--o)}.meter.over i{background:var(--bad)}
+.libsnd{max-height:280px;overflow:auto;border:1px solid var(--line);border-radius:10px;margin-top:8px}
+.libsnd div{display:flex;gap:8px;align-items:center;padding:6px 10px;border-bottom:1px solid var(--s3);font:11px var(--mono)}.libsnd div span{flex:1;min-width:0}
+.status{font:700 15px var(--mono);letter-spacing:.06em;padding:12px;border-radius:10px;text-align:center;border:1px solid var(--bad);color:var(--bad)}
+.status.ready{border-color:var(--ok);color:var(--ok);background:rgba(63,191,127,.07)}
+.errs{list-style:none;padding:0;margin:10px 0;font:11px/1.5 var(--mono);max-height:200px;overflow:auto}.errs li{padding:3px 0 3px 14px;position:relative}.errs li::before{content:"×";position:absolute;left:0;color:var(--bad)}.errs li.w::before{content:"!";color:var(--warn)}.errs li i{color:var(--mute);font-style:normal}
+.build{width:100%;padding:16px;font-size:14px;margin:8px 0}
+.row2{display:flex;gap:6px;flex-wrap:wrap}
+pre{background:#0c0c0c;border:1px solid var(--line);border-radius:10px;padding:14px;overflow:auto;max-height:520px;font:12px/1.55 var(--mono);margin:10px 0 0}
+pre .k{color:#c9c7c0}pre .s{color:#9fd39f}pre .n{color:var(--o)}pre .p{color:#666}
+.json summary{cursor:pointer;list-style:none}
+.note{font-size:13px;color:#c9c7c0;max-width:780px}.note h3{font:12px var(--mono);color:var(--o);text-transform:uppercase;letter-spacing:.06em;margin:22px 0 6px}
+footer{font:12px/1.8 var(--mono);color:var(--mute);padding:40px 0 90px;text-align:center}
+.callout{border-left:3px solid var(--o);background:var(--s1);padding:10px 14px;border-radius:0 10px 10px 0}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(140px);background:var(--ink);color:#111;font:12px var(--mono);padding:10px 16px;border-radius:999px;transition:transform .25s;z-index:30;max-width:90vw;text-align:center}.toast.show{transform:translateX(-50%) translateY(0)}
+.dock{display:none}
+@media(max-width:1180px){.grid{grid-template-columns:240px minmax(0,1fr)}.grid>.ctl{grid-column:1/-1}.mods{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.top{padding:10px 14px;gap:10px}.top nav a:not(.coffee){display:none}.wrap{padding:0 14px}h1{font-size:40px}
+.grid,.lower,.packbar,.slotedit{grid-template-columns:minmax(0,1fr)}.slots{grid-template-columns:repeat(2,minmax(0,1fr))}.mods{grid-template-columns:minmax(0,1fr)}
+input[type=range]{height:36px}input[type=range]::-webkit-slider-thumb{width:24px;height:24px;margin-top:-10px}
+.dock{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:12;gap:8px;align-items:center;padding:10px 14px;background:rgba(18,18,18,.95);border-top:1px solid var(--line);font:11px var(--mono)}.dock span{flex:1}.toast{bottom:76px}}
+</style></head><body>
+<div class="top"><a class="logo" href="./"><span class="dot"></span><span class="nd">Nola Drift</span> · fx‑mic hub</a>
+<nav><a href="./">← all collections</a><a href="build.html"><span class="nd">ND FX Maker</span></a><a href="#forge">forge</a><a href="#export">export</a><a href="#notes">how it works</a><a href="./#help">not working?</a><a class="coffee" href="https://buymeacoffee.com/sammibabe666" target="_blank" rel="noopener" aria-label="buy me a coffee">☕<span class="ctext"> buy me a coffee</span></a></nav></div>
+<div class="wrap"><main>
+<div class="hero"><div class="eyebrow">tool · unofficial fx packs for the ep–2350 fx‑mic</div>
+<h1><span class="nd">ND</span> custom <em>fx forge</em></h1>
+<p class="tag">Build your own sound. Control your own chaos.</p>
+<p class="lead">design your own fx‑mic effects without touching json. check a box, move a slider, change a filter, add a reverb, assign the handle, shake the mic, build something strange. then download a pack that's ready to copy onto your <span class="nd">EP‑2350</span>.</p>
+<ol class="how"><li><b>01</b> name your pack</li><li><b>02</b> pick a slot</li><li><b>03</b> check effects</li><li><b>04</b> order the chain</li><li><b>05</b> shape the sliders</li><li><b>06</b> handle · shake · lfo</li><li><b>07</b> build the pack</li></ol></div>
+
+<section id="forge">
+<div class="packbar"><div><div class="lab">pack name</div><input type="text" class="pname" id="pname" maxlength="32" placeholder="MY FORGE PACK" aria-label="pack name"></div>
+<div class="tools"><button class="btn" id="undo" disabled>undo</button><button class="btn" id="resetAll">new pack</button></div></div>
+<div class="slots" id="slots" role="tablist" aria-label="orange button slots"></div>
+<div class="slotedit"><div><div class="lab">preset name</div><input type="text" id="sname" maxlength="24"></div>
+<div><div class="lab">description / comment</div><textarea id="scomment" maxlength="200" placeholder="what this effect does, and what the handle and shake do"></textarea></div>
+<div><div class="lab">start from</div><div class="tools"><select id="tpl" aria-label="starter template"><option value="">template…</option></select><select id="ndfx" aria-label="nola drift effect"><option value="">a <span>Nola Drift</span> effect…</option></select></div>
+<div class="tools" style="margin-top:6px"><select id="copyto" aria-label="copy to slot"><option value="">copy this slot to…</option></select><select id="chainto" aria-label="copy chain"><option value="">copy chain only to…</option></select><button class="btn" id="clearSlot">clear slot</button></div></div></div>
+
+<div class="grid">
+<div class="panel lib"><div class="ph"><h2>effect library</h2><span class="small">check to add</span></div><div id="lib"></div></div>
+<div class="panel"><div class="ph"><h2>processing chain</h2><label class="chk small"><input type="checkbox" id="routing"> advanced routing</label></div>
+<div class="chainwrap"><div class="io">MIC INPUT</div><div id="chain"></div><div class="arrow">↓</div><div class="io">OUTPUT</div>
+<p class="hint">effects are processed from top to bottom. moving an effect changes how the entire chain sounds. drag ⋮⋮ or use ↑ ↓.</p>
+<p class="hint" id="routehint" hidden>BUS routing sends an effect down a parallel path instead of the main serial chain, e.g. distort a copy while the dry voice stays clean. pick BUS 1 or BUS 2 on any effect except SAMPLE. it's documented in the official guide, but no tested <span class="nd">Nola Drift</span> pack uses it yet.</p></div></div>
+<div class="panel ctl"><div class="ph"><h2 id="ctlh">controls</h2><button class="btn" id="resetBlk" hidden>reset effect</button></div><div class="pb" id="params"></div></div>
+</div>
+
+<div class="mods">
+<div class="panel"><div class="ph"><h2>handle control</h2><label class="chk small"><input type="checkbox" data-mon="handle"> on</label></div><div class="pb" id="m-handle"></div></div>
+<div class="panel"><div class="ph"><h2>shake control <span class="ico" id="shakeico">≋</span></h2><label class="chk small"><input type="checkbox" data-mon="shake"> on</label></div><div class="pb" id="m-shake"></div></div>
+<div class="panel"><div class="ph"><h2>lfo</h2><label class="chk small"><input type="checkbox" data-mon="lfo"> on</label></div><div class="pb" id="m-lfo"></div></div>
+<div class="panel"><div class="ph"><h2>slot overview</h2></div><div class="pb" id="overview"></div></div>
+</div>
+
+<div class="lower">
+<div class="panel" id="samples"><div class="ph"><h2>sounds · white button</h2><span class="small">grey button plays</span></div><div class="pb" id="samp"></div></div>
+<div class="panel" id="export"><div class="ph"><h2>validate &amp; export</h2></div><div class="pb">
+<div class="status" id="status">checking…</div><ul class="errs" id="errs"></ul>
+<button class="btn o build" id="buildzip">BUILD MY CUSTOM FX PACK</button>
+<div class="row2"><button class="btn" id="dlzip">download zip</button><button class="btn" id="dljson">download config.json</button><button class="btn" id="copyjson">copy configuration</button><button class="btn" id="validate">validate json</button></div>
+<p class="small" id="expmsg"></p></div></div>
+</div>
+
+<details class="panel json" style="margin-top:14px" id="jsonp"><summary class="ph"><h2>live config.json</h2><span class="small" id="jsize"></span></summary><div class="pb"><pre id="json"></pre></div></details>
+</section>
+
+<section class="note" id="notes">
+<h3>how it works</h3>
+<p>each orange-button slot is one preset: a list of effects processed top to bottom, plus optional handle, shake and lfo control. the forge writes exactly four presets and checks every value against the official <a href="https://teenage.engineering/guides/ep-2350">ep–2350 guide</a> before it lets you download. "READY FOR EP‑2350" only appears when every check passes.</p>
+<h3>the rules it enforces</h3>
+<p>only the ten documented effect blocks and their documented parameters and ranges. delay, reverb, harmony, sample and ssb once per chain (the guide marks delay, reverb, harmony and ssb "use once per effect chain"; one sample block per slot keeps the grey button simple). every slot needs a SAMPLE block or the grey button makes no sound there. handle and shake can never push a parameter outside its range, and an lfo can never swing outside it. lfo speed stays at 0.1–8 and phase at 0, handle → lfo depth at up to 12: the guide gives no ranges for these, so the forge sticks to values proven in the <span class="nd">Nola Drift</span> packs. modulation always follows its effect when you reorder the chain.</p>
+<h3>sounds</h3>
+<p>built-in: the pack leaves out the samples section and the mic uses its own sounds. custom: fill all four white-button slots with your own WAVs (mono or stereo, 8/16/24-bit or 32-bit float, up to 96 kHz) or any sound from the <span class="nd">Nola Drift</span> collections. everything has to fit in about 1 MB.</p>
+<h3>install</h3>
+<p>unzip, then copy config.json (and 1.wav–4.wav if you used custom sounds) to the root of the "fx‑mic disk" drive, replacing what's there. back up the old files first. if the mic won't start, hold white + grey while it powers on and copy a good config.json back.</p>
+<div class="callout small" style="margin-top:14px">a forged pack hasn't been played on hardware by anyone but you. the forge only writes what the guide documents, but a strange combination can still sound strange. that's the point.</div>
+</section>
+<footer><span class="nd">Nola Drift</span> · <a href="./">fx‑mic hub</a> · <a href="build.html"><span class="nd">ND FX Maker</span></a> · <a href="https://teenage.engineering/guides/ep-2350">official ep–2350 guide</a><br>unofficial fan project. ep–2350 and fx‑mic are products of teenage engineering. these tools are not made, endorsed or supported by them.<br><a href="https://buymeacoffee.com/sammibabe666">☕ buy me a coffee</a></footer>
+</main></div>
+<div class="dock"><span id="dockst">…</span><button class="btn o" id="dockbuild">build pack</button></div>
+<div class="toast" id="toast" role="status"></div>
+<input type="file" id="file" accept=".wav,audio/wav,audio/x-wav" hidden>
+<script src="forge/forge-core.js"></script>
+<script>
+(()=>{
+const F=NDForge,R=F.REGISTRY,$=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KEY='nd-forge-v1';
+let pack,cur=0,sel={},undoStack=[],LIB=null,libOpen=null,lastV=null;
+const wavData=[null,null,null,null]; // runtime bytes for uploads / forge samples
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),2800)}
+const S=()=>pack.slots[cur];
+function snap(){undoStack.push(JSON.stringify(pack));if(undoStack.length>30)undoStack.shift();$('undo').disabled=false}
+// ---------- persistence ----------
+let saveT;function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify({pack,cur}))}catch(_){}},250)}
+function idb(){return new Promise((ok,no)=>{try{const r=indexedDB.open('nd-forge',1);r.onupgradeneeded=()=>r.result.createObjectStore('wav');r.onsuccess=()=>ok(r.result);r.onerror=()=>no()}catch(e){no(e)}})}
+async function idbSet(i,v){try{const d=await idb();const t=d.transaction('wav','readwrite');v?t.objectStore('wav').put(v,i):t.objectStore('wav').delete(i)}catch(_){}}
+async function idbGet(i){try{const d=await idb();return await new Promise(ok=>{const r=d.transaction('wav').objectStore('wav').get(i);r.onsuccess=()=>ok(r.result||null);r.onerror=()=>ok(null)})}catch(_){return null}}
+function load(){try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.pack&&j.pack.slots&&j.pack.slots.length===4){pack=j.pack;cur=j.cur|0;pack.slots.forEach(F.settle);return}}catch(_){}pack=F.newPack()}
+// ---------- render: slots ----------
+const chainText=s=>F.liveChain(s).map(b=>b.effect).join(' → ')||'empty';
+function renderSlots(){
+  const v=lastV;
+  $('slots').innerHTML=pack.slots.map((s,i)=>{const bad=v&&v.errors.some(e=>e.where.startsWith('slot 0'+(i+1)));
+    return `<div class="scard ${i===cur?'on':''}" role="tab" tabindex="0" aria-selected="${i===cur}" data-slot="${i}"><span class="st ${bad?'bad':''}"></span><div class="n">SLOT 0${i+1}</div><b>${esc(s.name||'untitled')}</b><div class="ch">${esc(chainText(s))}</div></div>`}).join('');
+  $('overview').innerHTML=pack.slots.map((s,i)=>`<div style="margin-bottom:8px"><div class="small"><span style="color:var(--o)">SLOT 0${i+1}</span> — ${esc(s.name)}</div><div style="font:11px var(--mono)">${esc(chainText(s))}</div><div class="small">${[s.handle.on?'handle':'',s.shake.on?'shake':'',s.lfo.on?'lfo':''].filter(Boolean).join(' · ')||'no modulation'}</div></div>`).join('');
+  const opts=pack.slots.map((s,i)=>i===cur?'':`<option value="${i}">SLOT 0${i+1} · ${esc(s.name)}</option>`).join('');
+  $('copyto').innerHTML='<option value="">copy this slot to…</option>'+opts;$('chainto').innerHTML='<option value="">copy chain only to…</option>'+opts;
+  if(document.activeElement!==$('sname'))$('sname').value=S().name;if(document.activeElement!==$('scomment'))$('scomment').value=S().comment;
+}
+// ---------- render: library ----------
+function renderLib(){const s=S();
+  $('lib').innerHTML=F.CATEGORIES.map(([id,label,list])=>`<details class="cat" open><summary>${label}</summary>${list.map(e=>{const r=R[e],has=s.chain.some(b=>b.effect===e),ca=F.canAdd(s,e);
+    return `<div class="fx"><input type="checkbox" id="cb-${e}" data-fx="${e}" ${has?'checked':''}><label for="cb-${e}"><b>${e}</b>${r.once?'<span class="once">1×</span>':''}<p>${esc(r.desc)}</p></label>${!r.once&&has?`<button class="ib" data-addmore="${e}" title="add another ${e}" aria-label="add another ${e}">+</button>`:''}</div>`}).join('')}</details>`).join('');
+}
+// ---------- render: chain ----------
+function modBadges(s,b){return['handle','shake','lfo'].filter(k=>s[k].on&&s[k].ref===b.id&&!(k==='handle'&&s.handle.target==='lfo')).map(k=>`<span class="badge">${k[0].toUpperCase()}</span>`).join('')}
+function renderChain(){const s=S();let row=0;
+  if(!sel[cur]||!F.blockOf(s,sel[cur]))sel[cur]=s.chain[0]&&s.chain[0].id;
+  $('chain').innerHTML=s.chain.map((b,i)=>{const r=b.on?row++:null;const sum=F.emitsParam(b,Object.keys(R[b.effect].params)[0])?Object.entries(b.params).map(([k,v])=>`${k} ${v}`).join(' · '):'plays the selected sound';
+    return `<div class="arrow">↓</div><div class="blk ${b.id===sel[cur]?'sel':''} ${b.on?'':'off'}" draggable="true" data-blk="${b.id}" data-i="${i}">
+    <span class="grip" aria-hidden="true">⋮⋮</span><span class="row">${b.on?'r'+r:'off'}</span><div class="nm"><b>${b.effect}</b>${modBadges(s,b)}${s.routing&&b.bus?`<span class="badge" style="background:#7d55c7;color:#fff">BUS ${b.bus}</span>`:''}<small>${esc(sum)}</small></div>
+    ${s.routing&&!R[b.effect].sample?`<select data-bus="${b.id}" aria-label="routing for ${b.effect}"><option value="0">serial</option><option value="1" ${b.bus===1?'selected':''}>BUS 1</option><option value="2" ${b.bus===2?'selected':''}>BUS 2</option></select>`:''}
+    <input type="checkbox" data-on="${b.id}" ${b.on?'checked':''} title="enable / disable" aria-label="enable ${b.effect}">
+    <button class="ib" data-mv="${i},-1" ${i?'':'disabled'} aria-label="move ${b.effect} up">↑</button><button class="ib" data-mv="${i},1" ${i<s.chain.length-1?'':'disabled'} aria-label="move ${b.effect} down">↓</button><button class="ib" data-rm="${b.id}" aria-label="remove ${b.effect}">×</button></div>`}).join('')||'<div class="arrow">↓</div><div class="io" style="border-style:solid">check an effect in the library</div>';
+  $('routing').checked=!!s.routing;$('routehint').hidden=!s.routing;
+}
+// ---------- render: params ----------
+function renderParams(){const s=S(),b=F.blockOf(s,sel[cur]);$('resetBlk').hidden=!b;
+  if(!b){$('ctlh').textContent='controls';$('params').innerHTML='<p class="small">select an effect in the chain to shape it.</p>';return}
+  $('ctlh').textContent=b.effect+' controls';const r=R[b.effect];let h=`<p class="small" style="margin:0 0 6px">${esc(r.desc)}</p>`;
+  if(r.sample)h+=`<label class="chk" style="margin:8px 0"><input type="checkbox" id="tone" ${b.tone?'checked':''}> set sample tone</label><p class="small">off: a bare SAMPLE block, the way every <span class="nd">Nola Drift</span> pack ships it. on: write speed, pitch, level and balance.</p>`;
+  const dis=r.sample&&!b.tone;
+  h+=Object.entries(r.params).map(([k,p])=>{const mod=['handle','shake','lfo'].filter(m=>s[m].on&&s[m].ref===b.id&&s[m].param===k);
+    return `<div class="prm"><div class="t"><span class="${mod.length?'modded':''}">${esc(p.label)}${mod.length?' ← '+mod.join(', '):''}</span><input type="number" data-pn="${k}" min="${p.min}" max="${p.max}" step="${p.step}" value="${b.params[k]}" ${dis?'disabled':''} aria-label="${esc(p.label)} value"><button class="ib" data-preset="${k}" title="reset" aria-label="reset ${esc(p.label)}" ${dis?'disabled':''}>↺</button></div>
+    <input type="range" data-p="${k}" min="${p.min}" max="${p.max}" step="${p.step}" value="${b.params[k]}" ${dis?'disabled':''} aria-label="${esc(p.label)}"><div class="r"><span>${p.min}</span><span>${k}</span><span>${p.max}</span></div></div>`}).join('');
+  $('params').innerHTML=h;
+}
+// ---------- render: modulation ----------
+function targetOpts(s,m){const T=F.modTargets(s);return `<option value="">choose…</option>`+T.map(t=>`<option value="${t.ref}|${t.param}" ${m.ref===t.ref&&m.param===t.param?'selected':''}>row ${t.row} · ${t.effect} · ${t.param}</option>`).join('')}
+function baseOf(s,m){const b=F.blockOf(s,m.ref);return b&&m.param?{b,p:R[b.effect].params[m.param],v:b.params[m.param]}:null}
+const fmt=v=>+(+v).toFixed(3);
+function renderMods(){const s=S();
+  document.querySelectorAll('[data-mon]').forEach(c=>c.checked=!!s[c.dataset.mon].on);
+  // handle
+  const h=s.handle,hr=F.modRoom(s,'handle'),hl=h.target==='lfo';
+  $('m-handle').innerHTML=`<div class="field"><label>controls</label><div class="seg2"><button class="btn ${hl?'':'on'}" data-htgt="row">an effect</button><button class="btn ${hl?'on':''}" data-htgt="lfo">lfo speed (advanced)</button></div></div>
+  ${hl?`<p class="small">pushing the handle changes how fast the lfo moves. needs the lfo switched on.</p>`:`<div class="field"><label>target</label><select data-mt="handle">${targetOpts(s,h)}</select></div>`}
+  <div class="field"><label>depth <span id="hd">${hl?'':(h.invert?'−':'+')}${fmt(h.amount)}</span> <span class="mute">(max ${hr.max})</span></label><input type="range" data-md="handle" min="0" max="${hr.max||0}" step="${hr.step}" value="${h.amount}" ${hr.max?'':'disabled'} aria-label="handle depth"></div>
+  ${hl?'':`<label class="chk"><input type="checkbox" data-inv="handle" ${h.invert?'checked':''}> invert (pushing lowers it)</label>`}
+  <div class="field"><label>handle position · try it</label><div class="handleviz"><span class="small">0%</span><input type="range" id="hpos" min="0" max="100" value="${(renderMods.hp??100)}" aria-label="handle position preview"><span class="small">100%</span></div></div>
+  <div class="ind ${h.on?'live':''}" id="hind"></div>`;
+  hindUpdate();
+  // shake
+  const k=s.shake,kr=F.modRoom(s,'shake');
+  $('m-shake').innerHTML=`<p class="small" style="margin:0">shake the fx‑mic to temporarily change the selected parameter.</p><div class="field"><label>target</label><select data-mt="shake">${targetOpts(s,k)}</select></div>
+  <div class="field"><label>depth <span id="kd">${k.invert?'−':'+'}${fmt(k.amount)}</span> <span class="mute">(max ${kr.max})</span></label><input type="range" data-md="shake" min="0" max="${kr.max||0}" step="${kr.step}" value="${k.amount}" ${kr.max?'':'disabled'} aria-label="shake depth"></div>
+  <label class="chk"><input type="checkbox" data-inv="shake" ${k.invert?'checked':''}> negative (shaking lowers it)</label>
+  <div class="ind ${k.on?'live':''}" id="kind"></div><button class="btn" id="testshake" style="margin-top:8px">test shake</button>`;
+  kindUpdate();
+  // lfo
+  const l=s.lfo,lr=F.modRoom(s,'lfo');
+  $('m-lfo').innerHTML=`<div class="field"><label>target</label><select data-mt="lfo">${targetOpts(s,l)}</select></div>
+  <div class="field"><label>shape</label><div class="shapes">${F.LFO_SHAPES.map(x=>`<button class="btn ${l.shape===x?'on':''}" data-shape="${x}">${x}</button>`).join('')}</div></div>
+  <div class="field"><label>speed <span id="ls">${l.speed}</span> <span class="mute">(${F.LFO_SPEED.min}–${F.LFO_SPEED.max})</span></label><input type="range" id="lspeed" min="${F.LFO_SPEED.min}" max="${F.LFO_SPEED.max}" step="${F.LFO_SPEED.step}" value="${l.speed}" aria-label="lfo speed"></div>
+  <div class="field"><label>depth ± <span id="ldp">${fmt(l.depth)}</span> <span class="mute">(max ${lr.max})</span></label><input type="range" data-md="lfo" min="0" max="${lr.max||0}" step="${lr.step}" value="${l.depth}" ${lr.max?'':'disabled'} aria-label="lfo depth"></div>
+  <div class="field"><label>phase 0</label><p class="small" style="margin:0">fixed at 0: the guide shows no other value and none is proven on hardware.</p></div>
+  <canvas id="wave" width="600" height="140" aria-label="lfo waveform preview"></canvas><div class="ind ${l.on?'live':''}" id="lind"></div>`;
+  lindUpdate();
+}
+function hindUpdate(){const s=S(),h=s.handle,pos=(+($('hpos')||{}).value||0)/100;renderMods.hp=pos*100;const e=$('hind');if(!e)return;
+  if(!h.on)return e.innerHTML='handle is off in this slot.';
+  if(h.target==='lfo')return e.innerHTML=s.lfo.on?`HANDLE → <b>LFO speed</b> · at ${Math.round(pos*100)}%: speed ${fmt(s.lfo.speed+h.amount*pos)}`:'switch the lfo on: the handle has nothing to speed up.';
+  const x=baseOf(s,h);if(!x)return e.innerHTML='choose what the handle controls.';
+  const d=(h.invert?-1:1)*h.amount;e.innerHTML=`HANDLE → <b>${x.b.effect} ${h.param}</b> (row ${F.rowOf(s,h.ref)}) · ${fmt(x.v)} → ${fmt(x.v+d)}<br>at ${Math.round(pos*100)}%: <b>${fmt(x.v+d*pos)}</b>`}
+function kindUpdate(){const s=S(),k=s.shake,e=$('kind');if(!e)return;if(!k.on)return e.innerHTML='shake is off in this slot.';const x=baseOf(s,k);if(!x)return e.innerHTML='choose what shaking changes.';
+  const d=(k.invert?-1:1)*k.amount;e.innerHTML=`SHAKE → <b>${x.b.effect} ${k.param}</b> (row ${F.rowOf(s,k.ref)}) · jumps ${fmt(x.v)} → ${fmt(x.v+d)}`}
+function lindUpdate(){const s=S(),l=s.lfo,e=$('lind');if(!e)return;if(!l.on)return e.innerHTML='lfo is off in this slot.';const x=baseOf(s,l);if(!x)return e.innerHTML='choose what the lfo moves.';
+  e.innerHTML=`LFO → <b>${x.b.effect} ${l.param}</b> (row ${F.rowOf(s,l.ref)}) · ${l.shape} between ${fmt(x.v-l.depth)} and ${fmt(x.v+l.depth)}`}
+// waveform animation
+let t0=performance.now(),rndv=[0,0];
+function drawWave(now){const c=$('wave');if(c){const g=c.getContext('2d'),W=c.width,H=c.height,s=S(),l=s.lfo,on=l.on&&l.depth>0;g.clearRect(0,0,W,H);
+  g.strokeStyle='#343432';g.beginPath();g.moveTo(0,H/2);g.lineTo(W,H/2);g.stroke();
+  const sp=Math.max(l.speed,.1)*(s.handle.on&&s.handle.target==='lfo'?1+(renderMods.hp||0)/100*s.handle.amount/Math.max(l.speed,.1):1),ph=(now-t0)/1000*Math.min(sp,8)*.5;
+  const f=x=>{const p=((x%1)+1)%1;switch(l.shape){case'square':return p<.5?1:-1;case'sawtooth':return 1-2*p;case'random':{const i=Math.floor(x*2);return(((Math.sin(i*127.1+3.7)*43758.5453)%1)+1)%1*2-1}default:return Math.sin(p*2*Math.PI)}};
+  g.strokeStyle=on?'#ff5a1f':'#555';g.lineWidth=3;g.beginPath();for(let x=0;x<=W;x+=2){const y=H/2-f(x/W*3+ph)*(H/2-10);x?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()}
+  requestAnimationFrame(drawWave)}
+requestAnimationFrame(drawWave);
+// ---------- samples ----------
+const MODES={oneshot:'one-shot',hold:'hold',startstop:'start/stop'};
+const kb=b=>Math.round(b/1024).toLocaleString()+' kb';
+function wavList(){return pack.samples.map((x,i)=>x?{name:x.name,bytes:x.bytes,info:x.info||{ok:true}}:null)}
+function renderSamp(){const c=pack.sampleMode==='custom';
+  let h=`<div class="seg2"><button class="btn ${c?'':'on'}" data-smode="builtin">built-in sounds</button><button class="btn ${c?'on':''}" data-smode="custom">custom sounds</button></div>`;
+  if(!c)h+=`<p class="small">the pack leaves out the samples section, so the white button picks the mic's own built-in sounds. every slot still needs its SAMPLE block for the grey button to play.</p>`;
+  else{h+=pack.samples.map((x,i)=>`<div class="samp"><span class="k">${i+1}.wav</span><div class="nm">${x?esc(x.name):'<span class="mute">empty</span>'}<small>${x?(x.src==='library'?'nola drift library':x.src==='forge'?'sample forge':'your upload')+' · '+kb(x.bytes)+(x.info&&x.info.ok&&x.info.duration?' · '+x.info.duration.toFixed(1)+' s':''):'upload a wav or pick a sound'}</small></div>
+    ${x?`<select data-pm="${i}" aria-label="play mode ${i+1}">${F.PLAYMODES.map(m=>`<option value="${m}" ${x.mode===m?'selected':''}>${MODES[m]}</option>`).join('')}</select><button class="ib" data-sp="${i}" aria-label="play sound ${i+1}">▶</button><button class="ib" data-sdl="${i}" aria-label="download ${i+1}.wav">↓</button><button class="ib" data-sx="${i}" aria-label="remove sound ${i+1}">×</button>`:`<button class="btn" data-up="${i}">upload</button><button class="btn" data-lib="${i}">library</button>`}</div>
+    ${libOpen===i?libPicker(i):''}`).join('');
+    const sp=lastV&&lastV.checks.storage;if(sp){const pct=Math.min(100,sp.used/sp.limit*100);h+=`<div class="meter ${sp.free<0?'over':''}"><i style="width:${pct}%"></i></div><div class="small">${kb(sp.used)} of ${kb(sp.limit)} used · ${sp.free<0?'<b style="color:var(--bad)">'+kb(-sp.free)+' too big</b>':kb(sp.free)+' free'}</div>`}
+    if(pack.samples.some(x=>x&&x.c==='medieval'))h+=`<p class="small" style="color:var(--warn)">medieval fx sounds are teenage engineering's ep–1320 sounds: non‑commercial use only.</p>`;
+    h+=`<p class="small">sample forge isn't on the hub yet. when it is, its sounds drop straight into these four slots.</p>`}
+  $('samp').innerHTML=h}
+function libPicker(i){if(!LIB)return `<div class="small" style="margin:6px 0 10px">${LIB===false?'the sound library only loads on the live site.':'loading sounds…'}</div>`;
+  return `<div class="libsnd">${LIB.sounds.map(x=>`<div><button class="ib" data-lp="${esc(x.url)}" aria-label="play ${esc(x.name)}">▶</button><span>${esc(x.name)} <i class="mute">· ${esc(x.pack)} · ${kb(x.bytes)}</i></span><button class="btn" data-pick="${i}|${x.id}">use</button></div>`).join('')}</div>`}
+async function loadLib(){if(LIB)return;try{const r=await fetch('build.html');const t=await r.text();const m=t.match(/<script id="catalog" type="application\/json">([\s\S]*?)<\/script>/);LIB=JSON.parse(m[1]);
+  const sel=$('ndfx');LIB.fx.forEach(f=>{if(f.preset.list.every(x=>R[x.effect]))sel.insertAdjacentHTML('beforeend',`<option value="${f.id}">${esc(f.pack)} · ${esc(f.name)}</option>`)})}catch(_){LIB=false}renderSamp()}
+let audio=null;function play(src){if(audio){audio.pause();if(audio._u)URL.revokeObjectURL(audio.src)}const a=new Audio(src);audio=a;a.play().catch(()=>toast('couldn\'t play that sound'));return a}
+async function sampleBytes(i){const x=pack.samples[i];if(!x)return null;
+  if(x.src==='library'){const r=await fetch(x.url);if(!r.ok)throw new Error(x.name);return new Uint8Array(await r.arrayBuffer())}
+  return wavData[i]||(wavData[i]=await idbGet(i))}
+async function setUpload(i,name,u8,src){const info=F.parseWav(u8);if(!info.ok){toast(name+': '+info.err);return false}
+  snap();wavData[i]=u8;pack.samples[i]={src:src||'upload',name:F.ascii(name,48),bytes:u8.length,mode:'oneshot',info};await idbSet(i,u8);update();toast(`${name} → ${i+1}.wav`);return true}
+// ---------- output ----------
+function hl(t){return esc(t).replace(/(&quot;[^&]*?&quot;)(\s*:)?|(-?\d+\.?\d*)|([{}\[\],])/g,(m,s,c,n,p)=>s?(c?`<span class="k">${s}</span>${c}`:`<span class="s">${s}</span>`):n?`<span class="n">${n}</span>`:`<span class="p">${p}</span>`)}
+let text='';
+function renderOut(){
+  try{text=F.serialize(F.buildConfig(pack))}catch(e){text='';lastV={ok:false,errors:[{where:'config',msg:e.message}],warnings:[],checks:{}}}
+  if(text)lastV=F.validate(text,{wavs:wavList()});
+  const v=lastV,ok=v.ok;
+  $('status').className='status'+(ok?' ready':'');$('status').textContent=ok?'READY FOR EP‑2350':`NOT READY · ${v.errors.length} issue${v.errors.length>1?'s':''}`;
+  $('errs').innerHTML=v.errors.map(e=>`<li><i>${esc(e.where)}:</i> ${esc(e.msg)}</li>`).join('')+v.warnings.map(e=>`<li class="w"><i>${esc(e.where)}:</i> ${esc(e.msg)}</li>`).join('');
+  ['buildzip','dlzip','dljson','dockbuild'].forEach(id=>$(id).disabled=!ok);
+  $('dockst').textContent=ok?'READY FOR EP‑2350':`${v.errors.length} issue${v.errors.length>1?'s':''} to fix`;
+  if($('jsonp').open)$('json').innerHTML=hl(text);$('jsize').textContent=text?kb(new Blob([text]).size):'';
+  renderSlots();
+}
+let outT;function update(full=true){pack.slots.forEach(F.settle);if(full){renderLib();renderChain();renderParams();renderMods()}renderOut();renderSamp();save()}
+const light=()=>{clearTimeout(outT);outT=setTimeout(()=>{renderOut();renderSamp();renderChainSoft()},60);save()};
+function renderChainSoft(){const s=S();s.chain.forEach(b=>{const el=document.querySelector(`[data-blk="${b.id}"] small`);if(el&&F.emitsParam(b,Object.keys(R[b.effect].params)[0]))el.textContent=Object.entries(b.params).map(([k,v])=>`${k} ${v}`).join(' · ')})}
+// ---------- export ----------
+const folder=()=>JSON.parse(text).name.replace(/[^A-Z0-9]+/g,'_').replace(/^_|_$/g,'')||'MY_FORGE_PACK';
+function dl(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+function readme(cfg){const L=['YOUR CUSTOM FX PACK: '+cfg.name,'Forged with ND Custom FX Forge on the Nola Drift FX-MIC hub:','https://sammibabe666.github.io/unofficial-TE-FX-mic-hub/forge.html','',
+  'INSTALL','1. Remove the lower lid, connect USB-C and press the handle to power on. The "fx-mic disk" drive appears.','2. Back up the files already on the drive.',
+  `3. Copy config.json${cfg.samples?' and 1.wav-4.wav':''} to the ROOT of the drive, replacing what is there. Copy the files, not the folder.`,'4. Eject. The mic restarts with your pack.',
+  'Won\'t start? Hold white + grey while it powers on, then copy a good config.json back.','','ORANGE BUTTON:'];
+  cfg.presets.forEach((p,i)=>{L.push(`  ${i+1}. ${p.name}: ${p.list.map(x=>x.effect).join(' -> ')}`);if(p.comment)L.push('     '+p.comment);
+    if(p.handle)L.push('     handle: '+(p.handle.target?'lfo speed':`${p.list[p.handle.row].effect} ${p.handle.param} ${p.handle.depth>0?'+':''}${p.handle.depth}`));
+    if(p.shake)L.push(`     shake: ${p.list[p.shake.row].effect} ${p.shake.param} ${p.shake.depth>0?'+':''}${p.shake.depth}`);if(p.lfo)L.push(`     lfo: ${p.lfo.shape} on ${p.list[p.lfo.row].effect} ${p.lfo.param}`)});
+  L.push('',cfg.samples?'WHITE BUTTON picks a sound, GREY plays it:':'SOUNDS: the mic\'s built-in sounds (no samples section).');
+  if(cfg.samples)pack.samples.forEach((x,i)=>L.push(`  ${i+1}. ${x.name} - ${x.mode}${x.src==='library'?' (Nola Drift, CC BY 4.0'+(x.c==='medieval'?'; (c) teenage engineering, non-commercial only':'')+')':''}`));
+  L.push('','Unofficial fan project. EP-2350 and FX MIC are products of teenage engineering; this pack is','not made, endorsed or supported by them.','');return L.join('\n')}
+async function buildZip(){renderOut();if(!lastV.ok){toast('fix the issues first');$('export').scrollIntoView({behavior:'smooth'});return}
+  $('expmsg').textContent='gathering files…';
+  try{const cfg=JSON.parse(text),enc=new TextEncoder(),f=folder(),files=[[f+'/config.json',enc.encode(text)]];
+    if(cfg.samples)for(let i=0;i<4;i++){const b=await sampleBytes(i);if(!b)throw new Error(`sound ${i+1} is missing, add it again`);files.push([`${f}/${i+1}.wav`,b])}
+    files.push([f+'/README.txt',enc.encode(readme(cfg))]);const z=F.zip(files);dl(new Blob([z],{type:'application/zip'}),f+'.zip');
+    $('expmsg').textContent=`downloaded ${f}.zip (${kb(z.length)}). copy the files inside to the root of your mic.`;toast('your pack is forged ✦');
+    try{fetch('https://countapi.mileshilliard.com/api/v1/hit/noladrift_fxmic_dl_forgepack',{keepalive:true,mode:'cors'}).catch(()=>{})}catch(_){}
+  }catch(e){$('expmsg').textContent='couldn\'t build the zip: '+e.message}}
+// ---------- events ----------
+function moveBlock(from,to){const c=S().chain;if(to<0||to>=c.length||from===to)return;snap();const [b]=c.splice(from,1);c.splice(to,0,b);update()}
+function addFx(e){const s=S(),ca=F.canAdd(s,e);if(!ca.ok){toast(ca.why);return update()}snap();const b=F.newBlock(e);s.chain.push(b);sel[cur]=b.id;update();toast(e+' added to the chain')}
+function removeBlk(id){const s=S();snap();s.chain=s.chain.filter(b=>b.id!==id);const n=F.settle(s);update();n.forEach(toast)}
+function setMod(kind,val){const s=S(),m=s[kind];snap();const[ref,param]=val.split('|');m.ref=ref||null;m.param=param||null;
+  if(kind==='lfo'){const r=F.modRoom(s,'lfo');m.depth=Math.min(r.max,+(r.max/3).toFixed(4))}else{m.invert=false;const r=F.modRoom(s,kind);m.amount=Math.min(r.max,+(r.max/2).toFixed(4))}
+  if(ref)m.on=true;update()}
+document.addEventListener('click',e=>{const t=e.target;let x;
+  if(x=t.closest('[data-slot]')){cur=+x.dataset.slot;libOpen=null;return update()}
+  if(x=t.closest('[data-addmore]'))return addFx(x.dataset.addmore);
+  if(x=t.closest('[data-mv]')){const[i,d]=x.dataset.mv.split(',').map(Number);return moveBlock(i,i+d)}
+  if(x=t.closest('[data-rm]'))return removeBlk(x.dataset.rm);
+  if(x=t.closest('[data-preset]')){const b=F.blockOf(S(),sel[cur]),k=x.dataset.preset;snap();b.params[k]=R[b.effect].params[k].def;return update()}
+  if(x=t.closest('[data-htgt]')){snap();S().handle.target=x.dataset.htgt;if(x.dataset.htgt==='lfo')S().handle.amount=F.LFO_TARGET_DEPTH.def;else S().handle.amount=0;return update()}
+  if(x=t.closest('[data-shape]')){snap();S().lfo.shape=x.dataset.shape;return update()}
+  if(x=t.closest('[data-smode]')){snap();pack.sampleMode=x.dataset.smode;if(pack.sampleMode==='custom')loadLib();return update(false)}
+  if(x=t.closest('[data-up]')){$('file').dataset.i=x.dataset.up;$('file').value='';return $('file').click()}
+  if(x=t.closest('[data-lib]')){libOpen=libOpen===+x.dataset.lib?null:+x.dataset.lib;loadLib();return renderSamp()}
+  if(x=t.closest('[data-lp]'))return play(x.dataset.lp);
+  if(x=t.closest('[data-pick]')){const[i,id]=x.dataset.pick.split('|'),s=LIB.sounds.find(y=>y.id===id);snap();pack.samples[+i]={src:'library',name:s.name,bytes:s.bytes,url:s.url,mode:s.mode,c:s.c,info:{ok:true,duration:s.dur}};wavData[+i]=null;idbSet(+i,null);libOpen=null;return update(false)}
+  if(x=t.closest('[data-sx]')){const i=+x.dataset.sx;snap();pack.samples[i]=null;wavData[i]=null;idbSet(i,null);return update(false)}
+  if(x=t.closest('[data-sp]')){const i=+x.dataset.sp,s=pack.samples[i];if(s.src==='library')return play(s.url);sampleBytes(i).then(b=>{if(!b)return toast('upload this sound again');const a=play(URL.createObjectURL(new Blob([b],{type:'audio/wav'})));a._u=1});return}
+  if(x=t.closest('[data-sdl]')){const i=+x.dataset.sdl;sampleBytes(i).then(b=>b?dl(new Blob([b],{type:'audio/wav'}),`${i+1}.wav`):toast('upload this sound again')).catch(er=>toast('couldn\'t fetch '+er.message));return}
+  if(t.id==='testshake'){const s=S();$('shakeico').classList.remove('shaking');void $('shakeico').offsetWidth;$('shakeico').classList.add('shaking');if(s.shake.on&&baseOf(s,s.shake))toast(`shake: ${s.shake.param} jumps by ${s.shake.invert?'−':'+'}${s.shake.amount}`);else toast('switch shake on and pick a target');return}
+  if(x=t.closest('.blk')){if(t.closest('button,input,select'))return;sel[cur]=x.dataset.blk;renderChain();renderParams();return}
+});
+document.addEventListener('change',e=>{const t=e.target,d=t.dataset;
+  if(d.fx){const s=S();if(t.checked)return addFx(d.fx);snap();const ids=s.chain.filter(b=>b.effect===d.fx).map(b=>b.id);s.chain=s.chain.filter(b=>b.effect!==d.fx);const n=F.settle(s);update();n.forEach(toast);return toast(d.fx+' removed')}
+  if(d.on){const b=F.blockOf(S(),d.on);snap();b.on=t.checked;return update()}
+  if(d.bus){const b=F.blockOf(S(),d.bus);snap();b.bus=+t.value;return update()}
+  if(d.mon){const s=S();snap();s[d.mon].on=t.checked;if(t.checked&&d.mon!=='lfo'&&!(d.mon==='handle'&&s.handle.target==='lfo')&&!s[d.mon].ref)toast('now pick a target');return update()}
+  if(d.mt)return setMod(d.mt,t.value);
+  if(d.inv){const s=S(),m=s[d.inv];snap();m.invert=t.checked;m.amount=Math.min(m.amount,F.modRoom(s,d.inv).max);return update()}
+  if(d.pm){pack.samples[+d.pm].mode=t.value;return update(false)}
+  if(t.id==='tone'){const b=F.blockOf(S(),sel[cur]);snap();b.tone=t.checked;return update()}
+  if(t.id==='routing'){snap();S().routing=t.checked;return update()}
+  if(t.id==='tpl'&&t.value){applyPreset(F.templatePreset(t.value),'template');t.value='';return}
+  if(t.id==='ndfx'&&t.value){const f=LIB.fx.find(y=>y.id===t.value);applyPreset(Object.assign({},f.preset,{comment:f.desc}),'Nola Drift effect');t.value='';return}
+  if((t.id==='copyto'||t.id==='chainto')&&t.value!==''){const j=+t.value;snap();const c=F.copySlot(S(),j,t.id==='chainto');if(t.id==='chainto'){const tgt=pack.slots[j];tgt.chain=c.chain;tgt.routing=c.routing;F.settle(tgt)}else pack.slots[j]=c;toast(`copied to SLOT 0${j+1}`);t.value='';return update()}
+  if(t.id==='file'){const f=t.files[0],i=+t.dataset.i;if(!f)return;f.arrayBuffer().then(b=>setUpload(i,f.name.replace(/\.wav$/i,''),new Uint8Array(b)))}
+  if(d.pn!==undefined)return paramInput(t);
+});
+function applyPreset(pr,what){const s=F.slotFromPreset(pr,cur);if(!s)return toast('that effect uses a block the forge doesn\'t offer');snap();pack.slots[cur]=s;sel[cur]=null;update();toast(`${what} loaded into SLOT 0${cur+1}. make it yours.`)}
+function paramInput(t){const s=S(),b=F.blockOf(s,sel[cur]),k=t.dataset.p||t.dataset.pn,p=R[b.effect].params[k];let v=parseFloat(t.value);if(!Number.isFinite(v))return;v=F.roundTo(Math.min(p.max,Math.max(p.min,v)),p.step);
+  if(!paramInput.snapped){snap();paramInput.snapped=1;setTimeout(()=>paramInput.snapped=0,800)}b.params[k]=v;
+  const sib=document.querySelector(t.dataset.p?`[data-pn="${k}"]`:`[data-p="${k}"]`);if(sib)sib.value=v;
+  const before=JSON.stringify([s.handle,s.shake,s.lfo]);F.settle(s);renderMods();if(before!==JSON.stringify([s.handle,s.shake,s.lfo]))toast('modulation depth trimmed to stay in range');light()}
+document.addEventListener('input',e=>{const t=e.target,d=t.dataset,s=S();
+  if(d.p!==undefined)return paramInput(t);
+  if(d.md){const m=s[d.md];if(d.md==='lfo'){m.depth=+t.value;$('ldp').textContent=fmt(m.depth);lindUpdate()}else{m.amount=+t.value;const lb=$(d.md==='handle'?'hd':'kd');if(lb)lb.textContent=(d.md==='handle'&&m.target==='lfo'?'':(m.invert?'−':'+'))+fmt(m.amount);hindUpdate();kindUpdate()}return light()}
+  if(t.id==='lspeed'){s.lfo.speed=+t.value;$('ls').textContent=t.value;hindUpdate();return light()}
+  if(t.id==='hpos')return hindUpdate();
+  if(t.id==='pname'){const v=t.value.replace(/[^\x20-\x7E]/g,'').slice(0,32);if(v!==t.value)t.value=v;pack.name=v;return light()}
+  if(t.id==='sname'){s.name=t.value;return light()}
+  if(t.id==='scomment'){s.comment=t.value;return light()}
+});
+// drag and drop
+let dragI=null;
+document.addEventListener('dragstart',e=>{const b=e.target.closest&&e.target.closest('.blk');if(!b)return;dragI=+b.dataset.i;b.classList.add('drag');e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',dragI)});
+document.addEventListener('dragover',e=>{const b=e.target.closest&&e.target.closest('.blk');if(dragI===null||!b)return;e.preventDefault();document.querySelectorAll('.blk.over').forEach(x=>x.classList.remove('over'));b.classList.add('over')});
+document.addEventListener('drop',e=>{const b=e.target.closest&&e.target.closest('.blk');if(dragI===null||!b)return;e.preventDefault();const to=+b.dataset.i,from=dragI;dragI=null;moveBlock(from,to)});
+document.addEventListener('dragend',()=>{dragI=null;document.querySelectorAll('.blk.drag,.blk.over').forEach(x=>x.classList.remove('drag','over'))});
+document.addEventListener('keydown',e=>{const x=e.target.closest&&e.target.closest('[data-slot]');if(x&&(e.key==='Enter'||e.key===' ')){e.preventDefault();x.click()}});
+$('jsonp').addEventListener('toggle',()=>{if($('jsonp').open)$('json').innerHTML=hl(text)});
+$('undo').onclick=()=>{const p=undoStack.pop();if(!p)return;pack=JSON.parse(p);$('undo').disabled=!undoStack.length;$('pname').value=pack.name;update();toast('undone')};
+$('resetAll').onclick=()=>{if(!confirm('start a new pack? all four slots will be cleared.'))return;snap();pack=F.newPack();cur=0;$('pname').value='';update()};
+$('clearSlot').onclick=()=>{snap();pack.slots[cur]=F.newSlot(cur);update();toast(`SLOT 0${cur+1} cleared`)};
+$('resetBlk').onclick=()=>{const b=F.blockOf(S(),sel[cur]);if(!b)return;snap();for(const[k,p]of Object.entries(R[b.effect].params))b.params[k]=p.def;update()};
+$('dljson').onclick=()=>{renderOut();if(!lastV.ok)return toast('fix the issues first');dl(new Blob([text],{type:'application/json'}),'config.json')};
+$('copyjson').onclick=()=>{renderOut();(navigator.clipboard?navigator.clipboard.writeText(text):Promise.reject()).then(()=>toast(lastV.ok?'config copied':'copied, but it isn\'t ready yet'),()=>toast('open the live config.json and copy it there'))};
+$('validate').onclick=()=>{renderOut();toast(lastV.ok?'valid ✓ READY FOR EP‑2350':`${lastV.errors.length} issue${lastV.errors.length>1?'s':''} found`);$('export').scrollIntoView({behavior:'smooth',block:'center'})};
+$('buildzip').onclick=$('dlzip').onclick=$('dockbuild').onclick=buildZip;
+// ---------- boot ----------
+$('tpl').innerHTML+=Object.keys(F.TEMPLATES).map(k=>`<option value="${k}">${k}</option>`).join('');
+$('ndfx').innerHTML='<option value="">a Nola Drift effect…</option>';
+load();$('pname').value=pack.name;update();loadLib();
+// restore uploaded wavs
+pack.samples.forEach((x,i)=>{if(x&&x.src!=='library')idbGet(i).then(b=>{if(b)wavData[i]=b})});
+// Hook for Sample Forge: NDFXForge.importSample(slot 0-3, name, Uint8Array)
+window.NDFXForge={importSample:(i,name,u8)=>{pack.sampleMode='custom';return setUpload(i,name,u8,'forge')},state:()=>pack,config:()=>text,validate:()=>lastV};
+})();
+</script>
+</body></html>
