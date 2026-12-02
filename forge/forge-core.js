@@ -512,6 +512,12 @@
     'hip-hop': T('VINYL SOUL', 'Warm record voice: low-mid warmth, light saturation and a soft top. Handle ages the record, shake swells the warmth.',
       [{ effect: 'SAMPLE' }, { effect: 'HIGHPASS', cutoff: 0.05 }, { effect: 'EQUALISER', CUTOFF: 0.3, Q: 0.3, GAIN: 0.25 }, { effect: 'DIST', amount: 6.0, 'lowpass-cutoff': 0.55, 'highpass-cutoff': 0.1, mix: 0.15 }, { effect: 'LOWPASS', cutoff: 0.8 }],
       { row: 4, param: 'cutoff', depth: -0.4 }, { row: 2, param: 'GAIN', depth: 0.4 }, { row: 4, param: 'cutoff', depth: 0.02, shape: 'sine', speed: 0.56, phase: 0 }),
+    'techno': T('PRESSURE DROP', 'Heavy low end and controlled saturation with a beat-rate filter pulse (130 bpm). Handle drives the saturation, shake slams it.',
+      [{ effect: 'SAMPLE' }, { effect: 'HIGHPASS', cutoff: 0.04 }, { effect: 'EQUALISER', CUTOFF: 0.2, Q: 0.4, GAIN: 0.3 }, { effect: 'DIST', amount: 10.0, 'lowpass-cutoff': 0.6, 'highpass-cutoff': 0.08, mix: 0.25 }, { effect: 'LOWPASS', cutoff: 0.85 }],
+      { row: 3, param: 'mix', depth: 0.55 }, { row: 3, param: 'amount', depth: 25.0 }, { row: 4, param: 'cutoff', depth: 0.08, shape: 'sine', speed: 2.17, phase: 0 }),
+    'eurodance': T('HANDS UP', 'A body that pumps on every beat (140 bpm), presence and a little drive. Handle brings in 8th echoes, shake fires up the drive.',
+      [{ effect: 'SAMPLE' }, { effect: 'HIGHPASS', cutoff: 0.1 }, { effect: 'EQUALISER', CUTOFF: 0.35, Q: 0.25, GAIN: 0.0 }, { effect: 'EQUALISER', CUTOFF: 0.7, Q: 0.4, GAIN: 0.25 }, { effect: 'DIST', amount: 4.0, 'lowpass-cutoff': 0.8, 'highpass-cutoff': 0.2, mix: 0.1 }, { effect: 'DELAY', time: 0.214, 'lowpass-cutoff': 0.6, 'highpass-cutoff': 0.35, 'wet-level': 0.18, 'dry-level': 1.0, echo: 0.3, 'cross-feed': 0.4, balance: 0.5 }],
+      { row: 5, param: 'wet-level', depth: 0.45 }, { row: 4, param: 'mix', depth: 0.4 }, { row: 2, param: 'GAIN', depth: 0.35, shape: 'sawtooth', speed: 2.33, phase: 0 }),
     'broken radio': T('BROKEN RADIO', 'Thin, distorted and filtered, with the sample left clean at the end like the guide\'s example. Handle tunes the filter, shake overloads it.',
       [{ effect: 'HIGHPASS', cutoff: 0.35 }, { effect: 'DIST', amount: 8.0, 'lowpass-cutoff': 0.5, 'highpass-cutoff': 0.2, mix: 0.7 }, { effect: 'LOWPASS', cutoff: 0.4 }, { effect: 'SAMPLE' }],
       { row: 2, param: 'cutoff', depth: 0.5 }, { row: 1, param: 'amount', depth: 25.0 }, { row: 0, param: 'cutoff', depth: 0.1, shape: 'random', speed: 6.0, phase: 0 })

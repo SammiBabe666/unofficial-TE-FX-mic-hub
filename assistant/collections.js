@@ -126,6 +126,17 @@
         { id: 'trap-signal', name: 'trap signal', configName: 'TRAP SIGNAL', presets: ['NIGHT RIDER', '808 PRESSURE', 'GLITCH TALK', 'AFTER HOURS'], playmodes: ['startstop', 'oneshot', 'startstop', 'oneshot'], download: 'https://github.com/SammiBabe666/PROJECT-EP-2350-HIP-HOP-BEAT-CULTURE/raw/main/releases/EP2350-HipHop-Trap-Signal.zip' }
       ],
       notes: ['in a single-pack zip the five files sit in the pack folder next to its readme. leave the readme off the mic.', 'slot 0 is the mic\'s own clean position: fx 1–4 are the custom effects.', 'boom bap laboratory is set for 90 bpm and trap signal for 140 bpm, free-running: the fx-mic has no tempo sync.']
+    },
+    {
+      id: 'techno', name: 'techno collection', tagline: 'two worlds of electronic movement. one microphone.',
+      page: 'techno.html', repository: 'https://github.com/SammiBabe666/ep2350-techno-pack-',
+      download: 'https://github.com/SammiBabe666/ep2350-techno-pack-/raw/main/releases/EP2350-Techno-Collection-Complete.zip',
+      layout: 'disk-folder',
+      packs: [
+        { id: 'concrete-pulse', name: 'concrete pulse', configName: 'CONCRETE PULSE', presets: ['CLEAN SIGNAL', 'PRESSURE DROP', 'STEEL ROTOR', 'TUNNEL FEEDBACK'], playmodes: ['startstop', 'startstop', 'startstop', 'oneshot'], download: 'https://github.com/SammiBabe666/ep2350-techno-pack-/raw/main/releases/EP2350-Techno-Concrete-Pulse.zip' },
+        { id: 'neon-euphoria', name: 'neon euphoria', configName: 'NEON EUPHORIA', presets: ['CLEAN SIGNAL', 'STARLIGHT LIFT', 'HANDS UP', 'CANDY RAVE'], playmodes: ['startstop', 'oneshot', 'startstop', 'oneshot'], download: 'https://github.com/SammiBabe666/ep2350-techno-pack-/raw/main/releases/EP2350-Techno-Neon-Euphoria.zip' }
+      ],
+      notes: ['in a single-pack zip the five files sit in the pack folder next to its readme. leave the readme off the mic.', 'position 0 (the first preset after the mic\'s own no-effect position) is clean signal: no effect, samples still play. positions 1–3 are the effects.', 'concrete pulse is set for 130 bpm and neon euphoria for 140 bpm, free-running: the fx-mic has no tempo sync.']
     }
   ];
   root.ND_COLLECTIONS = C;

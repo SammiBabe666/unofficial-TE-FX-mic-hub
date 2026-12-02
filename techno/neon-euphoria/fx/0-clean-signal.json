@@ -1,0 +1,13 @@
+{
+  "pos": 0,
+  "name": "CLEAN SIGNAL",
+  "comment": "Completely clean. The voice passes untouched; samples play dry.",
+  "list": [
+    {
+      "effect": "SAMPLE"
+    }
+  ],
+  "trigger": {
+    "row": 0
+  }
+}

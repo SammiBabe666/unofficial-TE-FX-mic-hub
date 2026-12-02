@@ -1,0 +1,59 @@
+{
+  "pos": 3,
+  "name": "CANDY RAVE",
+  "comment": "A harmony voice a fifth up that slides to an octave, sparkling ping-pong echoes. Handle bends the harmony, shake builds the echoes.",
+  "list": [
+    {
+      "effect": "SAMPLE"
+    },
+    {
+      "effect": "HIGHPASS",
+      "cutoff": 0.12
+    },
+    {
+      "effect": "HARMONY",
+      "dry-level": 0.7,
+      "pitch": 1.5
+    },
+    {
+      "effect": "DELAY",
+      "time": 0.322,
+      "echo": 0.45,
+      "wet-level": 0.3,
+      "dry-level": 1.0,
+      "cross-feed": 0.85,
+      "lowpass-cutoff": 0.7,
+      "highpass-cutoff": 0.3,
+      "balance": 0.5
+    },
+    {
+      "effect": "REVERB",
+      "time": 0.55,
+      "wet-level": 0.18,
+      "dry-level": 1.0,
+      "spring-mix": 0.0,
+      "highpass-cutoff": 0.4
+    }
+  ],
+  "handle": {
+    "row": 2,
+    "param": "pitch",
+    "depth": 0.5
+  },
+  "shake": {
+    "row": 3,
+    "param": "echo",
+    "depth": 0.35
+  },
+  "lfo": {
+    "row": 3,
+    "param": "lowpass-cutoff",
+    "depth": 0.2,
+    "shape": "random",
+    "speed": 4.67,
+    "phase": 0
+  },
+  "trigger": {
+    "row": 0
+  }
+}

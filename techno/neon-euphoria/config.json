@@ -1,0 +1,229 @@
+{
+  "name": "NEON EUPHORIA",
+  "samples": [
+    {
+      "pos": 0,
+      "file": "1.wav",
+      "playmode": "startstop"
+    },
+    {
+      "pos": 1,
+      "file": "2.wav",
+      "playmode": "oneshot"
+    },
+    {
+      "pos": 2,
+      "file": "3.wav",
+      "playmode": "startstop"
+    },
+    {
+      "pos": 3,
+      "file": "4.wav",
+      "playmode": "oneshot"
+    }
+  ],
+  "presets": [
+    {
+      "pos": 0,
+      "name": "CLEAN SIGNAL",
+      "comment": "Completely clean. The voice passes untouched; samples play dry.",
+      "list": [
+        {
+          "effect": "SAMPLE"
+        }
+      ],
+      "trigger": {
+        "row": 0
+      }
+    },
+    {
+      "pos": 1,
+      "name": "STARLIGHT LIFT",
+      "comment": "Bright air, a quiet octave-up shimmer and a big hall. Handle lifts into the reverb, shake stretches it.",
+      "list": [
+        {
+          "effect": "SAMPLE"
+        },
+        {
+          "effect": "HIGHPASS",
+          "cutoff": 0.12
+        },
+        {
+          "effect": "EQUALISER",
+          "CUTOFF": 0.85,
+          "Q": 0.3,
+          "GAIN": 0.3
+        },
+        {
+          "effect": "HARMONY",
+          "dry-level": 0.8,
+          "pitch": 2.0
+        },
+        {
+          "effect": "DELAY",
+          "time": 0.429,
+          "echo": 0.35,
+          "wet-level": 0.15,
+          "dry-level": 1.0,
+          "cross-feed": 0.5,
+          "lowpass-cutoff": 0.7,
+          "highpass-cutoff": 0.4,
+          "balance": 0.5
+        },
+        {
+          "effect": "REVERB",
+          "time": 0.8,
+          "wet-level": 0.3,
+          "dry-level": 1.0,
+          "spring-mix": 0.0,
+          "highpass-cutoff": 0.45
+        }
+      ],
+      "handle": {
+        "row": 5,
+        "param": "wet-level",
+        "depth": 0.5
+      },
+      "shake": {
+        "row": 5,
+        "param": "time",
+        "depth": 0.15
+      },
+      "lfo": {
+        "row": 2,
+        "param": "GAIN",
+        "depth": 0.12,
+        "shape": "sine",
+        "speed": 0.25,
+        "phase": 0
+      },
+      "trigger": {
+        "row": 0
+      }
+    },
+    {
+      "pos": 2,
+      "name": "HANDS UP",
+      "comment": "A body that pumps on every beat, presence and a little excitement. Handle brings in 8th echoes, shake fires up the drive.",
+      "list": [
+        {
+          "effect": "SAMPLE"
+        },
+        {
+          "effect": "HIGHPASS",
+          "cutoff": 0.1
+        },
+        {
+          "effect": "EQUALISER",
+          "CUTOFF": 0.35,
+          "Q": 0.25,
+          "GAIN": 0.0
+        },
+        {
+          "effect": "EQUALISER",
+          "CUTOFF": 0.7,
+          "Q": 0.4,
+          "GAIN": 0.25
+        },
+        {
+          "effect": "DIST",
+          "amount": 4.0,
+          "mix": 0.1,
+          "lowpass-cutoff": 0.8,
+          "highpass-cutoff": 0.2
+        },
+        {
+          "effect": "DELAY",
+          "time": 0.214,
+          "echo": 0.3,
+          "wet-level": 0.18,
+          "dry-level": 1.0,
+          "cross-feed": 0.4,
+          "lowpass-cutoff": 0.6,
+          "highpass-cutoff": 0.35,
+          "balance": 0.5
+        }
+      ],
+      "handle": {
+        "row": 5,
+        "param": "wet-level",
+        "depth": 0.45
+      },
+      "shake": {
+        "row": 4,
+        "param": "mix",
+        "depth": 0.4
+      },
+      "lfo": {
+        "row": 2,
+        "param": "GAIN",
+        "depth": 0.35,
+        "shape": "sawtooth",
+        "speed": 2.33,
+        "phase": 0
+      },
+      "trigger": {
+        "row": 0
+      }
+    },
+    {
+      "pos": 3,
+      "name": "CANDY RAVE",
+      "comment": "A harmony voice a fifth up that slides to an octave, sparkling ping-pong echoes. Handle bends the harmony, shake builds the echoes.",
+      "list": [
+        {
+          "effect": "SAMPLE"
+        },
+        {
+          "effect": "HIGHPASS",
+          "cutoff": 0.12
+        },
+        {
+          "effect": "HARMONY",
+          "dry-level": 0.7,
+          "pitch": 1.5
+        },
+        {
+          "effect": "DELAY",
+          "time": 0.322,
+          "echo": 0.45,
+          "wet-level": 0.3,
+          "dry-level": 1.0,
+          "cross-feed": 0.85,
+          "lowpass-cutoff": 0.7,
+          "highpass-cutoff": 0.3,
+          "balance": 0.5
+        },
+        {
+          "effect": "REVERB",
+          "time": 0.55,
+          "wet-level": 0.18,
+          "dry-level": 1.0,
+          "spring-mix": 0.0,
+          "highpass-cutoff": 0.4
+        }
+      ],
+      "handle": {
+        "row": 2,
+        "param": "pitch",
+        "depth": 0.5
+      },
+      "shake": {
+        "row": 3,
+        "param": "echo",
+        "depth": 0.35
+      },
+      "lfo": {
+        "row": 3,
+        "param": "lowpass-cutoff",
+        "depth": 0.2,
+        "shape": "random",
+        "speed": 4.67,
+        "phase": 0
+      },
+      "trigger": {
+        "row": 0
+      }
+    }
+  ]
+}

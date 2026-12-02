@@ -181,7 +181,7 @@
     { h: 'Mechanical textures', fx: ['ring/ssb'], list: ['RING with a random LFO on `frequency` for unstable machinery.'] },
     { h: 'Rhythmic modulation', fx: ['modulation'], list: ['Square LFO on a filter or `wet-level` for pulsing; set speed by ear to tempo.'] },
     { h: 'Noise and atmosphere', fx: ['reverb', 'samples'], list: ['Factory noise as a startstop loop under a filtered reverb voice.'] }
-  ], ['Factory Floor and Steel Pulse (Industrial Nightmare)', 'Acid Circuit (House Music)'], ['Speak only in rhythm with a square-LFO slot for 2 minutes.']),
+  ], ['Factory Floor and Steel Pulse (Industrial Nightmare)', 'Acid Circuit (House Music)', 'Pressure Drop, Steel Rotor and Tunnel Feedback (Techno Collection: Concrete Pulse)'], ['Speak only in rhythm with a square-LFO slot for 2 minutes.']),
   G('genre-hiphop-trap', 'Hip-hop and trap', ['hip-hop', 'trap'], 'Vocal character, ad-libs, radio voices and sample play.', [
     { h: 'Vocal character', fx: ['eq', 'distortion'], list: ['Keep the verse clear: light EQ and a touch of DIST for presence.'] },
     { h: 'Ad-libs', fx: ['delay', 'pitch'], list: ['A separate slot for ad-libs: HARMONY octave down, or echo throws.'] },
@@ -209,7 +209,7 @@
     { h: 'Delay accents', fx: ['delay'], list: ['Echo throws on the end of hook lines.'] },
     { h: 'Smooth modulation', fx: ['modulation'], list: ['Slow sine LFO on filter cutoff, very small depth.'] },
     { h: 'Character effects', list: ['One special slot for a bridge or intro.'] }
-  ], ['Hands Up (House Music)', 'Pillow Talk (Dream Eater)'], ['Sing a hook three times: dry, with throws, with a doubled HARMONY.']),
+  ], ['Hands Up (House Music)', 'Pillow Talk (Dream Eater)', 'Starlight Lift and Candy Rave (Techno Collection: Neon Euphoria)'], ['Sing a hook three times: dry, with throws, with a doubled HARMONY.']),
   G('genre-witch-house-experimental', 'Witch house and experimental', ['witch house', 'experimental'], 'Dark texture, lo-fi decay and unusual modulation.', [
     { h: 'Dark vocal textures', fx: ['pitch', 'reverb'], list: ['HARMONY down, huge reverb, whisper.'] },
     { h: 'Lo-fi processing', fx: ['distortion', 'filter'], list: ['Low-passed DIST, slow pitch wobble.'] },

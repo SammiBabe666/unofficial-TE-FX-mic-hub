@@ -76,7 +76,7 @@
     distortion: ['dist', 'grit', 'saturation', 'drive', 'crunch', 'overdrive'], grit: ['distortion'], saturation: ['distortion'],
     filter: ['lowpass', 'highpass', 'cutoff', 'sweep'], sweep: ['filter'], eq: ['equaliser', 'equalizer'], equalizer: ['equaliser'],
     pitch: ['harmony', 'octave', 'shift'], octave: ['harmony', 'pitch'], robot: ['ring', 'ssb', 'metallic'], metallic: ['ring'],
-    vocal: ['vocals', 'voice', 'singing'], vocals: ['vocal', 'voice'], voice: ['vocal'], singing: ['vocal', 'sing'], rap: ['rapping', 'hip-hop'],
+    vocal: ['vocals', 'voice', 'singing'], vocals: ['vocal', 'voice'], voice: ['vocal'], singing: ['vocal', 'sing'], rap: ['rapping', 'hip-hop'], rave: ['techno', 'eurodance', 'dance'], eurodance: ['rave', 'dance', 'trance'], trance: ['eurodance', 'rave'], warehouse: ['techno'],
     beatbox: ['vocal percussion'], guitar: ['amp'], synth: ['synthesizer', 'synthesiser', 'keys'], synthesizer: ['synth'],
     sample: ['samples', 'playback', 'wav'], samples: ['sample'], loop: ['startstop', 'samples'],
     install: ['installation', 'config.json', 'load'], backup: ['back up', 'copy'], broken: ['troubleshooting', 'not working'],
@@ -189,5 +189,5 @@
     }
   };
 
-  A.genres = ['house', 'disco', 'techno', 'industrial', 'hip-hop', 'trap', 'pop', 'r&b', 'rock', 'metal', 'punk', 'ambient', 'drone', 'witch house', 'experimental', 'acoustic', 'folk', 'electronic', 'sound art', 'all genres'];
+  A.genres = ['house', 'disco', 'techno', 'industrial', 'hip-hop', 'trap', 'pop', 'r&b', 'rock', 'metal', 'punk', 'ambient', 'drone', 'witch house', 'experimental', 'acoustic', 'folk', 'electronic', 'eurodance', 'sound art', 'all genres'];
 })();

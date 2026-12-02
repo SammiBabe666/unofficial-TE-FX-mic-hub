@@ -1,0 +1,58 @@
+{
+  "pos": 3,
+  "name": "TUNNEL FEEDBACK",
+  "comment": "Dark dotted-8th echoes, filtered feedback and warehouse reverb. Handle floods the tunnel, shake builds feedback.",
+  "list": [
+    {
+      "effect": "SAMPLE"
+    },
+    {
+      "effect": "HIGHPASS",
+      "cutoff": 0.08
+    },
+    {
+      "effect": "LOWPASS",
+      "cutoff": 0.6
+    },
+    {
+      "effect": "DELAY",
+      "time": 0.347,
+      "echo": 0.6,
+      "wet-level": 0.3,
+      "dry-level": 1.0,
+      "cross-feed": 0.6,
+      "lowpass-cutoff": 0.25,
+      "highpass-cutoff": 0.3,
+      "balance": 0.5
+    },
+    {
+      "effect": "REVERB",
+      "time": 0.9,
+      "wet-level": 0.22,
+      "dry-level": 1.0,
+      "spring-mix": 0.0,
+      "highpass-cutoff": 0.3
+    }
+  ],
+  "handle": {
+    "row": 3,
+    "param": "wet-level",
+    "depth": 0.55
+  },
+  "shake": {
+    "row": 3,
+    "param": "echo",
+    "depth": 0.22
+  },
+  "lfo": {
+    "row": 3,
+    "param": "lowpass-cutoff",
+    "depth": 0.1,
+    "shape": "sine",
+    "speed": 0.1,
+    "phase": 0
+  },
+  "trigger": {
+    "row": 0
+  }
+}

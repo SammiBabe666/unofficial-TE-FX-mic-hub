@@ -1,0 +1,65 @@
+{
+  "pos": 2,
+  "name": "HANDS UP",
+  "comment": "A body that pumps on every beat, presence and a little excitement. Handle brings in 8th echoes, shake fires up the drive.",
+  "list": [
+    {
+      "effect": "SAMPLE"
+    },
+    {
+      "effect": "HIGHPASS",
+      "cutoff": 0.1
+    },
+    {
+      "effect": "EQUALISER",
+      "CUTOFF": 0.35,
+      "Q": 0.25,
+      "GAIN": 0.0
+    },
+    {
+      "effect": "EQUALISER",
+      "CUTOFF": 0.7,
+      "Q": 0.4,
+      "GAIN": 0.25
+    },
+    {
+      "effect": "DIST",
+      "amount": 4.0,
+      "mix": 0.1,
+      "lowpass-cutoff": 0.8,
+      "highpass-cutoff": 0.2
+    },
+    {
+      "effect": "DELAY",
+      "time": 0.214,
+      "echo": 0.3,
+      "wet-level": 0.18,
+      "dry-level": 1.0,
+      "cross-feed": 0.4,
+      "lowpass-cutoff": 0.6,
+      "highpass-cutoff": 0.35,
+      "balance": 0.5
+    }
+  ],
+  "handle": {
+    "row": 5,
+    "param": "wet-level",
+    "depth": 0.45
+  },
+  "shake": {
+    "row": 4,
+    "param": "mix",
+    "depth": 0.4
+  },
+  "lfo": {
+    "row": 2,
+    "param": "GAIN",
+    "depth": 0.35,
+    "shape": "sawtooth",
+    "speed": 2.33,
+    "phase": 0
+  },
+  "trigger": {
+    "row": 0
+  }
+}

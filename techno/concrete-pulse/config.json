@@ -1,0 +1,211 @@
+{
+  "name": "CONCRETE PULSE",
+  "samples": [
+    {
+      "pos": 0,
+      "file": "1.wav",
+      "playmode": "startstop"
+    },
+    {
+      "pos": 1,
+      "file": "2.wav",
+      "playmode": "startstop"
+    },
+    {
+      "pos": 2,
+      "file": "3.wav",
+      "playmode": "startstop"
+    },
+    {
+      "pos": 3,
+      "file": "4.wav",
+      "playmode": "oneshot"
+    }
+  ],
+  "presets": [
+    {
+      "pos": 0,
+      "name": "CLEAN SIGNAL",
+      "comment": "Completely clean. The voice passes untouched; samples play dry.",
+      "list": [
+        {
+          "effect": "SAMPLE"
+        }
+      ],
+      "trigger": {
+        "row": 0
+      }
+    },
+    {
+      "pos": 1,
+      "name": "PRESSURE DROP",
+      "comment": "Heavy low end and controlled saturation with a beat-rate filter pulse. Handle drives the saturation, shake slams it.",
+      "list": [
+        {
+          "effect": "SAMPLE"
+        },
+        {
+          "effect": "HIGHPASS",
+          "cutoff": 0.04
+        },
+        {
+          "effect": "EQUALISER",
+          "CUTOFF": 0.2,
+          "Q": 0.4,
+          "GAIN": 0.3
+        },
+        {
+          "effect": "DIST",
+          "amount": 10.0,
+          "mix": 0.25,
+          "lowpass-cutoff": 0.6,
+          "highpass-cutoff": 0.08
+        },
+        {
+          "effect": "LOWPASS",
+          "cutoff": 0.85
+        }
+      ],
+      "handle": {
+        "row": 3,
+        "param": "mix",
+        "depth": 0.55
+      },
+      "shake": {
+        "row": 3,
+        "param": "amount",
+        "depth": 25.0
+      },
+      "lfo": {
+        "row": 4,
+        "param": "cutoff",
+        "depth": 0.08,
+        "shape": "sine",
+        "speed": 2.17,
+        "phase": 0
+      },
+      "trigger": {
+        "row": 0
+      }
+    },
+    {
+      "pos": 2,
+      "name": "STEEL ROTOR",
+      "comment": "Metallic ring modulation, a resonant band that rotates in 8th notes and short 16th echoes. Handle adds steel, shake makes it rattle.",
+      "list": [
+        {
+          "effect": "SAMPLE"
+        },
+        {
+          "effect": "HIGHPASS",
+          "cutoff": 0.15
+        },
+        {
+          "effect": "RING",
+          "frequency": 330.0,
+          "mix": 0.12
+        },
+        {
+          "effect": "EQUALISER",
+          "CUTOFF": 0.62,
+          "Q": 0.75,
+          "GAIN": 0.3
+        },
+        {
+          "effect": "DELAY",
+          "time": 0.116,
+          "echo": 0.35,
+          "wet-level": 0.2,
+          "dry-level": 1.0,
+          "cross-feed": 0.3,
+          "lowpass-cutoff": 0.75,
+          "highpass-cutoff": 0.35,
+          "balance": 0.5
+        },
+        {
+          "effect": "LOWPASS",
+          "cutoff": 0.9
+        }
+      ],
+      "handle": {
+        "row": 2,
+        "param": "mix",
+        "depth": 0.5
+      },
+      "shake": {
+        "row": 4,
+        "param": "echo",
+        "depth": 0.4
+      },
+      "lfo": {
+        "row": 3,
+        "param": "CUTOFF",
+        "depth": 0.15,
+        "shape": "sine",
+        "speed": 4.33,
+        "phase": 0
+      },
+      "trigger": {
+        "row": 0
+      }
+    },
+    {
+      "pos": 3,
+      "name": "TUNNEL FEEDBACK",
+      "comment": "Dark dotted-8th echoes, filtered feedback and warehouse reverb. Handle floods the tunnel, shake builds feedback.",
+      "list": [
+        {
+          "effect": "SAMPLE"
+        },
+        {
+          "effect": "HIGHPASS",
+          "cutoff": 0.08
+        },
+        {
+          "effect": "LOWPASS",
+          "cutoff": 0.6
+        },
+        {
+          "effect": "DELAY",
+          "time": 0.347,
+          "echo": 0.6,
+          "wet-level": 0.3,
+          "dry-level": 1.0,
+          "cross-feed": 0.6,
+          "lowpass-cutoff": 0.25,
+          "highpass-cutoff": 0.3,
+          "balance": 0.5
+        },
+        {
+          "effect": "REVERB",
+          "time": 0.9,
+          "wet-level": 0.22,
+          "dry-level": 1.0,
+          "spring-mix": 0.0,
+          "highpass-cutoff": 0.3
+        }
+      ],
+      "handle": {
+        "row": 3,
+        "param": "wet-level",
+        "depth": 0.55
+      },
+      "shake": {
+        "row": 3,
+        "param": "echo",
+        "depth": 0.22
+      },
+      "lfo": {
+        "row": 3,
+        "param": "lowpass-cutoff",
+        "depth": 0.1,
+        "shape": "sine",
+        "speed": 0.1,
+        "phase": 0
+      },
+      "trigger": {
+        "row": 0
+      }
+    }
+  ]
+}

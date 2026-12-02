@@ -1,0 +1,61 @@
+{
+  "pos": 2,
+  "name": "STEEL ROTOR",
+  "comment": "Metallic ring modulation, a resonant band that rotates in 8th notes and short 16th echoes. Handle adds steel, shake makes it rattle.",
+  "list": [
+    {
+      "effect": "SAMPLE"
+    },
+    {
+      "effect": "HIGHPASS",
+      "cutoff": 0.15
+    },
+    {
+      "effect": "RING",
+      "frequency": 330.0,
+      "mix": 0.12
+    },
+    {
+      "effect": "EQUALISER",
+      "CUTOFF": 0.62,
+      "Q": 0.75,
+      "GAIN": 0.3
+    },
+    {
+      "effect": "DELAY",
+      "time": 0.116,
+      "echo": 0.35,
+      "wet-level": 0.2,
+      "dry-level": 1.0,
+      "cross-feed": 0.3,
+      "lowpass-cutoff": 0.75,
+      "highpass-cutoff": 0.35,
+      "balance": 0.5
+    },
+    {
+      "effect": "LOWPASS",
+      "cutoff": 0.9
+    }
+  ],
+  "handle": {
+    "row": 2,
+    "param": "mix",
+    "depth": 0.5
+  },
+  "shake": {
+    "row": 4,
+    "param": "echo",
+    "depth": 0.4
+  },
+  "lfo": {
+    "row": 3,
+    "param": "CUTOFF",
+    "depth": 0.15,
+    "shape": "sine",
+    "speed": 4.33,
+    "phase": 0
+  },
+  "trigger": {
+    "row": 0
+  }
+}
