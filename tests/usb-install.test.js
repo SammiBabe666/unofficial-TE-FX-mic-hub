@@ -109,9 +109,9 @@ test('capabilities: chrome on a computer offers usb direct install', () => {
   const c = U.capabilities(env);
   assert.strictEqual(c.direct, true); assert.deepStrictEqual(U.methods(c), ['usb', 'manual']);
 });
-test('capabilities: browser without the File System Access API gets manual / mobile only', () => {
+test('capabilities: browser without the File System Access API gets zip install + manual', () => {
   const ff = { navigator: { userAgent: 'Firefox/130', platform: 'Win32' }, isSecureContext: true }; ff.self = ff.top = ff;
-  assert.deepStrictEqual(U.methods(U.capabilities(ff)), ['manual']);
+  assert.deepStrictEqual(U.methods(U.capabilities(ff)), ['mobile', 'manual']); // zip install on safari / firefox desktop
   const ios = { navigator: { userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0) Safari', platform: 'iPhone', maxTouchPoints: 5 }, isSecureContext: true }; ios.self = ios.top = ios;
   const c = U.capabilities(ios); assert.strictEqual(c.direct, false); assert.strictEqual(c.os, 'ios'); assert.deepStrictEqual(U.methods(c), ['mobile', 'manual']);
   const ipad = { navigator: { userAgent: 'Macintosh Safari', platform: 'MacIntel', maxTouchPoints: 5 } }; ipad.self = ipad.top = ipad;

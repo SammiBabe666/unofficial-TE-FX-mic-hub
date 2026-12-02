@@ -119,7 +119,8 @@
   }
   const MDESC = {
     usb: ['🔌', 'usb direct install', 'connect your fx‑mic. choose your pack. send it straight to your microphone.'],
-    mobile: ['📱', 'mobile zip install', 'get a zip with only the files the mic needs, then copy them across in your files app.'],
+    mobile: CAPS.mobile ? ['📱', 'mobile zip install', 'get a zip with only the files the mic needs, then copy them across in your files app.']
+      : ['🗜️', 'zip install', 'get a zip with only the files the mic needs, back up and check the drive from this page, and drag the files across.'],
     manual: ['🗂️', 'manual install', 'download your pack, unzip it, and copy the files to the root of the fx‑mic disk.']
   };
   function methodBar() {
@@ -491,7 +492,7 @@
         : CAPS.why === 'frame' ? 'this page is open inside another page, which blocks drive access. open the hub on its own to use usb direct install.'
         : CAPS.why === 'insecure' ? 'drive access only works on a secure (https) page. open the hub at its normal address to use usb direct install.'
         : CAPS.os === 'android' ? 'this browser can\'t write to a usb drive from a web page, so mobile zip install is the way: the files app does the copying.'
-        : 'usb direct install needs a browser that can save straight into a folder you choose: chrome or edge on a computer. this browser can\'t, so manual install is the way here. it\'s four drag-and-drops.';
+        : 'usb direct install needs a browser that can save straight into a folder you choose (chrome or edge). this one can\'t write to drives, so <b>zip install</b> does everything else for you: it reads your fx‑mic disk to back it up, checks the pack, gives you just the files to drag across, then checks the drive again. switch to chrome or edge any time for one-click installs.';
       h += `<div class="a-rec"><b>why there's no usb direct install here</b>${why}</div>`;
     }
     return h;
@@ -771,8 +772,27 @@
   }
 
   // ============================================================= mobile
-  const OSN = () => CAPS.os === 'ios' ? 'ios' : 'android';
+  const OSN = () => CAPS.os;
+  const PLAT = (navigator.platform || '') + ' ' + navigator.userAgent;
+  const FM = () => /Mac/.test(PLAT) ? 'finder' : /Win/.test(PLAT) ? 'file explorer' : 'your file manager';
+  const canFolder = 'webkitdirectory' in document.createElement('input');
+  // a computer: pick the whole fx-mic disk folder (safari, firefox, chrome and edge all allow it)
+  const drivePick = (id, label, pri) => canFolder && OSN() === 'desktop' ? `<div class="a-pick"><label class="a-btn ${pri ? 'pri' : 'ghost'}"><input class="a-vh" type="file" id="${id}-dir" webkitdirectory multiple>${label}</label><label class="a-btn ghost small"><input class="a-vh" type="file" id="${id}" multiple>or choose the files</label></div><p class="a-mute" style="font-size:13px;margin-top:8px">your browser may ask you to confirm sharing the folder: nothing is uploaded, the page only reads it.</p>` : `<label class="a-btn ${pri ? 'pri' : 'ghost'}"><input class="a-vh" type="file" id="${id}" multiple>${label.replace('the fx‑mic disk', 'the files on the fx‑mic')}</label>`;
+  function desktopConnect() {
+    const fm = FM();
+    let h = head('01 · connect', 'connect your fx‑mic', `${fm} does the copying. first, check your computer can see the mic.`);
+    h += `<ol class="a-guide">
+      <li><span class="n">1</span><span>remove the <b>lower cover</b> from the ep‑2350.</span></li>
+      <li><span class="n">2</span><span>connect <b>usb‑c</b> to your computer (a data cable, not charge‑only).</span></li>
+      <li><span class="n">3</span><span><b>hold the handle</b> to power the fx‑mic on.</span></li>
+      <li><span class="n">4</span><span>the <span class="files">fx-mic disk</span> appears ${/Mac/.test(PLAT) ? 'on the desktop and in finder\'s sidebar' : /Win/.test(PLAT) ? 'in file explorer under <b>this pc</b>' : 'in your file manager (it mounts like a usb stick)'}.</span></li></ol>`;
+    h += `<details class="a-more"><summary>the drive doesn't show up</summary><p>try another cable (some only charge) and another usb port, and press the handle so the mic is awake. it switches itself off after a while without use. still nothing? the <a href="recovery.html?from=assistant#wizard">recovery center</a> walks through it.</p></details>`;
+    const t = S.mticks;
+    h += `<ul class="a-check" style="margin-top:14px"><li class="${t.seen ? 'on' : ''}"><label><input type="checkbox" data-mtick="seen" ${t.seen ? 'checked' : ''}><span><span class="t">i can see the fx‑mic disk on my computer</span><small>${tagU} this browser can't see usb devices, so you check this.</small></span></label></li></ul>`;
+    return h + bar(`<button type="button" class="a-btn pri" data-go="2">choose your pack →</button>`, true);
+  }
   function mConnect() {
+    if (OSN() === 'desktop') return desktopConnect();
     const ios = OSN() === 'ios';
     let h = head('01 · connect', 'connect your fx‑mic', 'your phone\'s files app does the copying. first, check it can see the mic.');
     h += `<ol class="a-guide">
@@ -799,12 +819,14 @@
   function mBackup() {
     const ios = OSN() === 'ios', t = S.mticks;
     let h = head('04 · backup', 'create a backup', 'copy what\'s on the fx‑mic now, so you can always go back.');
+    const desk = OSN() === 'desktop';
     h += `<div class="a-sub" style="border:0;padding-top:0"><p class="a-label">easiest: let this page make a backup zip</p>
-      <p class="a-mute" style="font-size:14px">tap below, ${ios ? 'go to <b>browse</b>, open the fx‑mic drive' : 'open the usb drive'} and select <span class="files">config.json</span> and <span class="files">1.wav</span>–<span class="files">4.wav</span>. the page copies them into a zip, checks it and saves it.</p>
-      <label class="a-btn pri"><input class="a-vh" type="file" id="a-bkfiles" multiple>choose the files on the fx‑mic</label></div>`;
+      <p class="a-mute" style="font-size:14px">${desk ? 'choose the <span class="files">fx-mic disk</span> itself. the page reads' : `tap below, ${ios ? 'go to <b>browse</b>, open the fx‑mic drive' : 'open the usb drive'} and select`} <span class="files">config.json</span> and <span class="files">1.wav</span>–<span class="files">4.wav</span>${desk ? ' from its top level' : ''}. the page copies them into a zip, checks it and saves it.</p>
+      ${drivePick('a-bkfiles', 'choose the fx‑mic disk', true)}</div>`;
     h += backupResult();
-    h += `<details class="a-more"><summary>where does the backup go?</summary><p>${ios ? 'safari saves downloads to <b>files › downloads</b> (on my iphone or icloud drive, whichever safari is set to). chrome on iphone asks where to save it.' : 'into your <b>downloads</b> folder: files app › downloads.'} keep it there, or move it into a folder like <span class="files">fx-mic backups</span>.</p></details>`;
-    h += `<details class="a-more"><summary>or back up by hand in the files app</summary><ol><li>open the fx‑mic drive, tap ${ios ? '<b>select</b>' : 'and hold a file, then select all'}.</li><li>select config.json and 1.wav–4.wav, then <b>copy</b>.</li><li>make a folder on your phone called <span class="files">fx-mic backup ${today}</span> and paste them in.</li></ol></details>`;
+    h += `<details class="a-more"><summary>where does the backup go?</summary><p>${desk ? 'into your <b>downloads</b> folder, like any download.' : ios ? 'safari saves downloads to <b>files › downloads</b> (on my iphone or icloud drive, whichever safari is set to). chrome on iphone asks where to save it.' : 'into your <b>downloads</b> folder: files app › downloads.'} keep it there, or move it into a folder like <span class="files">fx-mic backups</span>.</p></details>`;
+    h += desk ? `<details class="a-more"><summary>or back up by hand in ${FM()}</summary><ol><li>open the fx‑mic disk and select config.json and 1.wav–4.wav.</li><li>copy them (${/Mac/.test(PLAT) ? '⌘C' : 'ctrl+C'}).</li><li>make a folder on your computer called <span class="files">fx-mic backup ${today}</span> and paste them in.</li></ol></details>`
+      : `<details class="a-more"><summary>or back up by hand in the files app</summary><ol><li>open the fx‑mic drive, tap ${ios ? '<b>select</b>' : 'and hold a file, then select all'}.</li><li>select config.json and 1.wav–4.wav, then <b>copy</b>.</li><li>make a folder on your phone called <span class="files">fx-mic backup ${today}</span> and paste them in.</li></ol></details>`;
     h += `<ul class="a-check" style="margin-top:14px">
       <li class="${t.bk ? 'on' : ''}"><label><input type="checkbox" data-mtick="bk" ${t.bk ? 'checked' : ''}><span><span class="t">i copied my files by hand</span><small>${tagU}</small></span></label></li>
       <li class="${t.empty ? 'on' : ''}"><label><input type="checkbox" data-mtick="empty" ${t.empty ? 'checked' : ''}><span><span class="t">nothing on the mic to keep</span><small>the drive is empty, or i don't need what's on it.</small></span></label></li></ul>`;
@@ -814,11 +836,18 @@
   function mInstall() {
     if (!live.files) return needPack('06 · install', 3);
     if (live.report && live.report.status === 'fail') return head('06 · install', 'fix the pack first', 'the compatibility check found errors, so there\'s nothing safe to install yet.') + bar('<button type="button" class="a-btn pri" data-go="5">see the report →</button>');
-    const ios = OSN() === 'ios', z = X.mzip;
-    let h = head('06 · install', 'install or download', 'a phone browser can\'t write to a usb drive itself, so: download the install zip, then copy its files across in the files app.');
+    const ios = OSN() === 'ios', desk = OSN() === 'desktop', mac = /Mac/.test(PLAT), win = /Win/.test(PLAT), z = X.mzip;
+    let h = head('06 · install', 'install or download', desk ? `this browser can't write to a drive itself, so: download the install zip, then drag its files onto the fx‑mic disk in ${FM()}.` : 'a phone browser can\'t write to a usb drive itself, so: download the install zip, then copy its files across in the files app.');
     h += z ? `<div class="a-okcard" role="status"><b>✓ ${esc(z.name)} saved ${tagF}</b>${z.files.map(n => `<span class="files">${esc(n)}</span>`).join(' ')} · only the files the mic reads, checked in step 05. <a href="${z.url}" download="${esc(z.name)}">save it again</a></div>`
       : bar('<button type="button" class="a-btn pri big" data-act="mzip">download my install zip</button>');
-    const S2 = [
+    const S2 = desk ? [
+      ['unzip', 'unzip it', mac ? 'double-click the zip in <b>downloads</b>. safari may already have unzipped it into a folder.' : win ? 'in <b>downloads</b>, right‑click the zip → <b>extract all</b>.' : 'open it from <b>downloads</b> and extract it.'],
+      ['select', `select the ${live.files.length} files`, `open the new folder and select ${live.files.map(f => `<span class="files">${esc(f.name)}</span>`).join(' ')}.`],
+      ['paste', 'drag them onto the fx‑mic disk', `drop them on the <b>top level</b> of the drive, not into a folder. choose <b>replace</b> when asked.`],
+      ...(mac ? [['dot', 'optional: clear mac hidden files', 'finder adds small hidden "._" files to drives like this one. they\'re harmless but use space: if the drive says it\'s full, run <span class="files">dot_clean "/Volumes/fx-mic disk"</span> in terminal.']] : []),
+      ['unplug', 'eject the drive', mac ? 'in finder, press ⏏ next to the fx‑mic disk, wait for it to disappear, then unplug.' : win ? 'right‑click the drive → <b>eject</b> (or "safely remove hardware"), then unplug.' : 'use eject / unmount in your file manager, then unplug.'],
+      ['restart', 'let the fx‑mic restart', 'it loads the pack when it starts (firmware 1.0.5 or newer).']
+    ] : [
       ['unzip', 'unzip it', ios ? 'files app → <b>downloads</b> → tap the zip. it unzips into a folder.' : 'files app → <b>downloads</b> → tap the zip → <b>extract</b>.'],
       ['select', `select the ${live.files.length} files`, `open the new folder and select ${live.files.map(f => `<span class="files">${esc(f.name)}</span>`).join(' ')}.`],
       ['copy', 'copy them', ios ? 'tap <b>⋯</b> (or press and hold) → <b>copy</b>.' : 'tap <b>⋮</b> → <b>copy to</b>, or copy.'],
@@ -827,15 +856,16 @@
       ['restart', 'let the fx‑mic restart', 'it loads the pack when it starts (firmware 1.0.5 or newer).']
     ];
     const t = S.mticks, n = S2.filter(x => t[x[0]]).length;
-    h += `<p class="a-label" style="margin-top:16px">then, in the files app</p><ul class="a-check">${S2.map(([id, a, b], i) => `<li class="${t[id] ? 'on' : ''}"><label><input type="checkbox" data-mtick="${id}" ${t[id] ? 'checked' : ''}><span><span class="t">${i + 1}. ${a}</span><small>${b}</small></span></label></li>`).join('')}</ul><p class="a-count">${n} of ${S2.length} done ${tagU}</p>`;
-    h += `<details class="a-more"><summary>the drive isn't in the files app</summary><p>then this phone can't install it, and a computer is the way. the install zip is everything you need: send it to your computer (airdrop, email, cloud drive), connect the mic there and copy the ${live.files.length} files to the top level of the fx‑mic disk. nothing needs rebuilding.</p></details>`;
+    h += `<p class="a-label" style="margin-top:16px">then, in ${desk ? FM() : 'the files app'}</p><ul class="a-check">${S2.map(([id, a, b], i) => `<li class="${t[id] ? 'on' : ''}"><label><input type="checkbox" data-mtick="${id}" ${t[id] ? 'checked' : ''}><span><span class="t">${i + 1}. ${a}</span><small>${b}</small></span></label></li>`).join('')}</ul><p class="a-count">${n} of ${S2.length} done ${tagU}</p>`;
+    if (!desk) h += `<details class="a-more"><summary>the drive isn't in the files app</summary><p>then this phone can't install it, and a computer is the way. the install zip is everything you need: send it to your computer (airdrop, email, cloud drive), connect the mic there and copy the ${live.files.length} files to the top level of the fx‑mic disk. nothing needs rebuilding.</p></details>`;
     return h + bar(`<button type="button" class="a-btn pri" data-go="7">verify my files →</button><button type="button" class="a-link" data-go="5">← back</button>`, true);
   }
   function mVerify() {
     if (!live.files) return needPack('07 · verify', 3);
     const ios = OSN() === 'ios';
-    let h = head('07 · verify', 'verify your files', `tap below, ${ios ? 'browse to the fx‑mic drive' : 'open the usb drive'} and select the files there. the page compares them with your pack, byte for byte.`);
-    h += `<label class="a-btn ${X.mver && X.mver.ok ? 'ghost' : 'pri'}"><input class="a-vh" type="file" id="a-vfiles" multiple>choose the files on the fx‑mic</label>`;
+    const desk = OSN() === 'desktop';
+    let h = head('07 · verify', 'verify your files', desk ? 'plug the mic back in after it restarts and choose the fx‑mic disk. the page compares its top level with your pack, byte for byte.' : `tap below, ${ios ? 'browse to the fx‑mic drive' : 'open the usb drive'} and select the files there. the page compares them with your pack, byte for byte.`);
+    h += drivePick('a-vfiles', 'choose the fx‑mic disk', !(X.mver && X.mver.ok));
     h += verifyBox(X.mver);
     h += testTicks();
     return h + bar(`<button type="button" class="a-btn pri" data-go="8">finish →</button><button type="button" class="a-link" data-go="6">← back</button>`, true);
@@ -867,7 +897,7 @@
     X.bk = { busy: true }; render();
     try {
       const got = files || await U.readBackup(X.insp);
-      if (!got.length) throw Object.assign(new Error(S.method === 'mobile' ? 'none of those are config.json or 1.wav–4.wav. choose the files on the fx‑mic drive.' : 'nothing to back up'), { name: 'EmptyBackup' });
+      if (!got.length) throw Object.assign(new Error(S.method === 'mobile' ? (OSN() === 'desktop' ? 'no config.json or 1.wav–4.wav at the top of that folder. choose the fx‑mic disk itself, or tick "nothing on the mic to keep" if it\'s empty.' : 'none of those are config.json or 1.wav–4.wav. choose the files on the fx‑mic drive.') : 'nothing to back up'), { name: 'EmptyBackup' });
       const b = await U.makeBackup(got, { drive: X.insp && X.insp.name, pack: packLabel() });
       b.url = save$(b.zip, b.name);
       b.ok = true; b.sig = sig(X.insp);
@@ -1042,10 +1072,13 @@
     if ('approve' in x.dataset) { X.approve = x.checked; return render(); }
     if ('warnack' in x.dataset) { X.warnAck = x.checked; return render(); }
     if (x.dataset.mtick) { S.mticks[x.dataset.mtick] = x.checked; save(); return render(); }
-    if (U && (x.id === 'a-bkfiles' || x.id === 'a-vfiles') && x.files && x.files.length) {
+    if (U && /^a-(bkfiles|vfiles)(-dir)?$/.test(x.id) && x.files && x.files.length) {
+      const folder = x.id.endsWith('-dir');
+      // a folder pick lists everything on the drive as "fx-mic disk/…": keep only its top level, which is all the mic reads
+      const picked = folder ? [...x.files].filter(f => (f.webkitRelativePath || '').split('/').length === 2) : [...x.files];
       let ents;
-      try { ents = (await A.entriesFromFiles([...x.files])).entries; } catch (err) { (x.id === 'a-bkfiles' ? (X.bk = { err: 'couldn\'t read those files.' }) : (X.mver = { err: 'couldn\'t read those files.' })); return render(); }
-      if (x.id === 'a-bkfiles') return doBackup(await U.backupFromEntries(ents));
+      try { ents = (await A.entriesFromFiles(picked)).entries; } catch (err) { (x.id.startsWith('a-bkfiles') ? (X.bk = { err: 'couldn\'t read those files.' }) : (X.mver = { err: 'couldn\'t read those files.' })); return render(); }
+      if (x.id.startsWith('a-bkfiles')) return doBackup(await U.backupFromEntries(ents));
       try { X.mver = await U.compare(ents.map(en => ({ name: en.path.split('/').pop(), size: en.size, bytes: en.bytes })), live.files, null); }
       catch (err) { X.mver = { err: 'couldn\'t read those files.' }; }
       return render();

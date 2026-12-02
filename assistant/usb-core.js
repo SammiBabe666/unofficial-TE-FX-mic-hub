@@ -60,7 +60,9 @@
   function methods(cap) {
     const out = [];
     if (cap.os === 'desktop') {
-      if (cap.direct) out.push('usb');
+      // chrome / edge write straight to the drive; safari, firefox and the rest get zip install,
+      // which reads the drive for backup and checking and leaves only the drag-and-drop to you
+      out.push(cap.direct ? 'usb' : 'mobile');
       out.push('manual');
     } else if (cap.os === 'android') {
       if (cap.direct) out.push('usb');

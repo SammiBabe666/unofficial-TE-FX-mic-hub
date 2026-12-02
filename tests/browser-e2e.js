@@ -160,8 +160,10 @@ const noOverflow = async (page, label) => {
   const p2 = await ff.newPage();
   await p2.goto(base + 'index.html#assistant');
   const a2 = p2.locator('#asst-app');
-  await step('no File System Access API: no usb button, friendly reason, manual works', async () => {
+  await step('no File System Access API: no usb button, zip install offered first, manual works', async () => {
     assert.strictEqual(await a2.locator('[data-method="usb"]').count(), 0);
+    assert.strictEqual(await a2.locator('[data-method]').first().getAttribute('data-method'), 'mobile');
+    assert.ok(/zip install/.test(await a2.locator('[data-method="mobile"]').innerText()));
     assert.ok(/why there's no usb direct install here/i.test(await a2.innerText()));
     await a2.locator('[data-method="manual"]').click();
     await a2.locator('[data-type="collection"]').click();
@@ -173,6 +175,60 @@ const noOverflow = async (page, label) => {
     await a2.getByRole('button', { name: /prepare to install/ }).click();
     await a2.getByText('before you install').first().waitFor();
   });
+
+  // ------------------------------------------------ safari / firefox on a computer: zip install with folder picks
+  for (const [label, ua] of [['mac safari', 'Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) AppleWebKit/605.1.15 Version/18.0 Safari/605.1.15'], ['windows firefox', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:132.0) Gecko/20100101 Firefox/132.0']]) {
+    const c = await browser.newContext({ viewport: { width: 1280, height: 900 }, userAgent: ua, acceptDownloads: true });
+    await c.addInitScript(() => { delete window.showDirectoryPicker; });
+    const p = await c.newPage(); const pe = []; p.on('pageerror', e => pe.push(e.message));
+    await p.goto(base + 'index.html');
+    const a = p.locator('#asst-app');
+    // a stand-in for the mounted drive: pack files on top, a folder and hidden files the mic ignores
+    const disk = path.join(OUT, 'disk-' + label.replace(/\W/g, ''), 'fx-mic disk');
+    fs.rmSync(path.dirname(disk), { recursive: true, force: true }); fs.mkdirSync(path.join(disk, 'old stuff'), { recursive: true });
+    fs.writeFileSync(path.join(disk, 'config.json'), '{"name":"OLD","presets":[]}'); fs.writeFileSync(path.join(disk, '1.wav'), 'old wav');
+    fs.writeFileSync(path.join(disk, 'old stuff', '2.wav'), 'nested: not on the mic'); fs.writeFileSync(path.join(disk, '._1.wav'), 'mac junk');
+    await step(`${label}: zip install end to end with the drive picked as a folder`, async () => {
+      await p.click('[data-easyinstall]');
+      await a.locator('.a-prog.n7 button.on').waitFor();
+      const t1 = await a.innerText();
+      assert.ok(label.startsWith('mac') ? /finder/.test(t1) : /file explorer/.test(t1), 'desktop wording');
+      assert.ok(!/files app/.test(t1), 'no phone wording on a computer');
+      await a.locator('[data-mtick="seen"]').check();
+      await a.getByRole('button', { name: 'choose your pack →' }).click();
+      await a.locator('[data-type="collection"]').click(); await a.locator('[data-coll="lofi"]').click(); await a.locator('[data-pack="tape-culture"]').click();
+      await a.getByRole('button', { name: 'prepare my files →' }).click();
+      await a.locator('[data-act="fetchpack"]').click(); await a.locator('.a-loaded').waitFor({ timeout: 15000 });
+      await a.getByRole('button', { name: 'back up →' }).click();
+      const [dl] = await Promise.all([p.waitForEvent('download'), a.locator('#a-bkfiles-dir').setInputFiles(disk)]);
+      const bz = OUT + '/' + label.replace(/\W/g, '') + '-' + dl.suggestedFilename(); await dl.saveAs(bz);
+      const inBackup = await p.evaluate(async b64 => NDAssist.readZip(Uint8Array.from(atob(b64), c => c.charCodeAt(0))).map(e => e.path), fs.readFileSync(bz).toString('base64'));
+      assert.deepStrictEqual(inBackup, ['config.json', '1.wav', 'BACKUP-README.txt'], 'top level only: nested 2.wav and ._ files left out');
+      await a.getByRole('button', { name: 'check compatibility →' }).click();
+      await a.getByRole('button', { name: 'install or download →' }).click();
+      const t6 = await a.innerText();
+      assert.ok(label.startsWith('mac') ? /dot_clean/.test(t6) && /⏏/.test(t6) : /extract all/.test(t6) && /eject/.test(t6));
+      const [z] = await Promise.all([p.waitForEvent('download'), a.getByRole('button', { name: 'download my install zip' }).click()]);
+      const zp = OUT + '/' + label.replace(/\W/g, '') + '-' + z.suggestedFilename(); await z.saveAs(zp);
+      await p.screenshot({ path: `${OUT}/d6-install-${label.replace(/\W/g, '')}.png`, fullPage: false });
+      // "drag the files across": unzip onto the stand-in drive, replacing what's there
+      const files = await p.evaluate(async b64 => { const out = []; for (const e of NDAssist.readZip(Uint8Array.from(atob(b64), c => c.charCodeAt(0)))) { const b = await e.bytes(); let t = ''; for (let i = 0; i < b.length; i += 8192) t += String.fromCharCode.apply(null, b.subarray(i, i + 8192)); out.push([e.path, btoa(t)]); } return out; }, fs.readFileSync(zp).toString('base64'));
+      for (const [n, b] of files) fs.writeFileSync(path.join(disk, n), Buffer.from(b, 'base64'));
+      await a.getByRole('button', { name: 'verify my files →' }).click();
+      await a.locator('#a-vfiles-dir').setInputFiles(disk);
+      await a.getByText('FILES ON THE DRIVE MATCH THE PACK').waitFor();
+      await a.getByRole('button', { name: 'finish →' }).click();
+      await a.getByText('back to making music.').waitFor();
+    });
+    await step(`${label}: verify catches a file that didn't copy`, async () => {
+      fs.writeFileSync(path.join(disk, '3.wav'), 'half copied');
+      await p.locator('.a-prog button[data-go="7"]').click();
+      await a.locator('#a-vfiles-dir').setInputFiles(disk);
+      await a.getByText('THE DRIVE DOESN\'T MATCH YET').waitFor();
+    });
+    await step(`${label}: no page errors`, async () => assert.deepStrictEqual(pe, []));
+    await c.close();
+  }
 
   // ------------------------------------------------ phones
   const phones = [

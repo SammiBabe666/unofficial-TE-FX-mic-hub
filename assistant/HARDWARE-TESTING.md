@@ -53,7 +53,17 @@ Use a collection pack (for example *lo-fi / tape culture*).
 - [ ] **ND FX Maker → send to installation assistant:** installs and plays.
 - [ ] **Recovery:** install a deliberately broken config.json by hand (not through the assistant, which refuses), then follow the white + grey recovery start-up and restore the backup zip.
 
-## 4 · Phones (mobile zip install)
+## 4 · Safari and Firefox on a computer (zip install)
+
+Mac Safari, Mac Firefox, Windows Firefox, and Linux if you have it:
+
+- [ ] The method screen offers **zip install** first, explains why there's no usb direct install, and still has manual install.
+- [ ] **backup → choose the fx-mic disk** opens a folder picker. Choosing the drive makes a backup zip with only its top-level config.json / 1.wav–4.wav.
+- [ ] The install steps name Finder (Mac) or File Explorer (Windows), with the right eject instructions.
+- [ ] After dragging the files from the install zip onto the drive, **verify → choose the fx-mic disk** says they match. Eject: the mic loads the pack.
+- [ ] Mac: check whether Finder left `._1.wav`-style files on the drive, and whether the mic still loads.
+
+## 5 · Phones (mobile zip install)
 
 iPhone/iPad (Safari and Chrome) and Android (Chrome):
 
