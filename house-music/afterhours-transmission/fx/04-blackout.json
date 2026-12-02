@@ -1,0 +1,64 @@
+{
+  "pos": 3,
+  "name": "BLACKOUT",
+  "comment": "Massive dark wash: gritty echoes into the longest reverb. Handle drowns the source, shake surges feedback.",
+  "list": [
+    {
+      "effect": "SAMPLE"
+    },
+    {
+      "effect": "HIGHPASS",
+      "cutoff": 0.05
+    },
+    {
+      "effect": "DIST",
+      "amount": 3.0,
+      "mix": 0.15,
+      "lowpass-cutoff": 0.4,
+      "highpass-cutoff": 0.0
+    },
+    {
+      "effect": "DELAY",
+      "time": 0.726,
+      "echo": 0.5,
+      "wet-level": 0.3,
+      "dry-level": 1.0,
+      "cross-feed": 0.5,
+      "lowpass-cutoff": 0.25,
+      "highpass-cutoff": 0.2,
+      "balance": 0.5
+    },
+    {
+      "effect": "REVERB",
+      "time": 0.95,
+      "wet-level": 0.35,
+      "dry-level": 0.8,
+      "highpass-cutoff": 0.25
+    },
+    {
+      "effect": "LOWPASS",
+      "cutoff": 0.6
+    }
+  ],
+  "handle": {
+    "row": 4,
+    "param": "wet-level",
+    "depth": 0.5
+  },
+  "shake": {
+    "row": 3,
+    "param": "echo",
+    "depth": 0.3
+  },
+  "lfo": {
+    "row": 5,
+    "param": "cutoff",
+    "depth": 0.1,
+    "shape": "random",
+    "speed": 0.3,
+    "phase": 0
+  },
+  "trigger": {
+    "row": 0
+  }
+}

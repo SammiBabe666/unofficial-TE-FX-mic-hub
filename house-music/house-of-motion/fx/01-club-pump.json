@@ -1,0 +1,48 @@
+{
+  "pos": 0,
+  "name": "CLUB PUMP",
+  "comment": "Quarter-note sidechain-style pump through a warm filter. Handle opens the filter, shake lands a heavier kick.",
+  "list": [
+    {
+      "effect": "SAMPLE"
+    },
+    {
+      "effect": "EQUALISER",
+      "CUTOFF": 0.12,
+      "Q": 0.3,
+      "GAIN": 0.2
+    },
+    {
+      "effect": "LOWPASS",
+      "cutoff": 0.3
+    },
+    {
+      "effect": "DELAY",
+      "time": 0.02,
+      "echo": 0.0,
+      "wet-level": 0.0,
+      "dry-level": 0.7
+    }
+  ],
+  "handle": {
+    "row": 2,
+    "param": "cutoff",
+    "depth": 0.7
+  },
+  "shake": {
+    "row": 1,
+    "param": "GAIN",
+    "depth": 0.4
+  },
+  "lfo": {
+    "row": 3,
+    "param": "dry-level",
+    "depth": 0.3,
+    "shape": "sawtooth",
+    "speed": 2.07,
+    "phase": 0
+  },
+  "trigger": {
+    "row": 0
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "pos": 0,
+  "name": "SUB PRESSURE",
+  "comment": "Deep low-end weight with dark, controlled saturation. Handle adds drive, shake swells the sub.",
+  "list": [
+    {
+      "effect": "SAMPLE"
+    },
+    {
+      "effect": "EQUALISER",
+      "CUTOFF": 0.08,
+      "Q": 0.25,
+      "GAIN": 0.4
+    },
+    {
+      "effect": "DIST",
+      "amount": 6.0,
+      "mix": 0.2,
+      "lowpass-cutoff": 0.35,
+      "highpass-cutoff": 0.0
+    },
+    {
+      "effect": "LOWPASS",
+      "cutoff": 0.7
+    }
+  ],
+  "handle": {
+    "row": 2,
+    "param": "mix",
+    "depth": 0.45
+  },
+  "shake": {
+    "row": 1,
+    "param": "GAIN",
+    "depth": 0.3
+  },
+  "trigger": {
+    "row": 0
+  }
+}

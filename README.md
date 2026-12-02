@@ -2,7 +2,7 @@
 
 📖 **[Open the hub](https://sammibabe666.github.io/unofficial-TE-FX-mic-hub/)**
 
-Free custom FX and sample packs for the Teenage Engineering **EP-2350 FX-MIC**, by **Nola Drift**. Six collections, 14 packs, 56 effects. New packs are added often, so check back.
+Free custom FX and sample packs for the Teenage Engineering **EP-2350 FX-MIC**, by **Nola Drift**. Seven collections, 16 packs, 64 effects. New packs are added often, so check back.
 
 | Collection | What it is | Guide | Repo |
 |---|---|---|---|
@@ -12,8 +12,9 @@ Free custom FX and sample packs for the Teenage Engineering **EP-2350 FX-MIC**, 
 | **EP-2350 Lo-Fi Collection** | 2 packs (Tape Culture, Digital Decay), 8 effects, 8 original samples. Hosted on the hub with previews and downloads. | [guide](https://sammibabe666.github.io/unofficial-TE-FX-mic-hub/lofi.html) | [repo](https://github.com/SammiBabe666/ep2350-lofi-FX-set-by-Nola-Drift) |
 | **Industrial Nightmare** | 2 packs (Factory of the Damned, Industrial Warfare), 8 effects, 8 original samples. Mechanical horror. Hosted on the hub with previews and downloads. | [guide](https://sammibabe666.github.io/unofficial-TE-FX-mic-hub/industrial.html) | [repo](https://github.com/SammiBabe666/PROJECT-EP-2350-INDUSTRIAL-NIGHTMARE) |
 | **Dream Eater** | 2 packs (Lucid Dreams, The Dream Is Watching), 8 effects, 8 original samples. Dreamlike, then uncanny. Hosted on the hub with previews and downloads. | [guide](https://sammibabe666.github.io/unofficial-TE-FX-mic-hub/dream-eater.html) | [repo](https://github.com/SammiBabe666/PROJECT-EP-2350-DREAM-EATER) |
+| **House Music** | 2 packs (House of Motion, Afterhours Transmission), 8 effects, 8 original samples. The dance floor, then the underground. Hosted on the hub with previews and downloads. | [guide](https://sammibabe666.github.io/unofficial-TE-FX-mic-hub/house-music.html) | [repo](https://github.com/SammiBabe666/EP2350-HOUSE-MUSIC-FX-COLLECTION) |
 
-**[Make your own pack](https://sammibabe666.github.io/unofficial-TE-FX-mic-hub/build.html)**: mix any 4 effects and 4 sounds from all six collections and download a ready-to-copy pack.
+**[Make your own pack](https://sammibabe666.github.io/unofficial-TE-FX-mic-hub/build.html)**: mix any 4 effects and 4 sounds from all seven collections and download a ready-to-copy pack.
 
 ## Install any pack
 

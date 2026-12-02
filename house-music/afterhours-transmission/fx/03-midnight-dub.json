@@ -1,0 +1,53 @@
+{
+  "pos": 2,
+  "name": "MIDNIGHT DUB",
+  "comment": "Deep, dark dotted-8th dub delay; every repeat gets murkier. Handle raises feedback, shake throws.",
+  "list": [
+    {
+      "effect": "SAMPLE"
+    },
+    {
+      "effect": "HIGHPASS",
+      "cutoff": 0.06
+    },
+    {
+      "effect": "DELAY",
+      "time": 0.363,
+      "echo": 0.4,
+      "wet-level": 0.45,
+      "dry-level": 1.0,
+      "cross-feed": 0.3,
+      "lowpass-cutoff": 0.3,
+      "highpass-cutoff": 0.2,
+      "balance": 0.5
+    },
+    {
+      "effect": "REVERB",
+      "time": 0.6,
+      "wet-level": 0.15,
+      "dry-level": 1.0,
+      "highpass-cutoff": 0.3
+    }
+  ],
+  "handle": {
+    "row": 2,
+    "param": "echo",
+    "depth": 0.38
+  },
+  "shake": {
+    "row": 2,
+    "param": "wet-level",
+    "depth": 0.5
+  },
+  "lfo": {
+    "row": 2,
+    "param": "lowpass-cutoff",
+    "depth": 0.1,
+    "shape": "sine",
+    "speed": 0.25,
+    "phase": 0
+  },
+  "trigger": {
+    "row": 0
+  }
+}

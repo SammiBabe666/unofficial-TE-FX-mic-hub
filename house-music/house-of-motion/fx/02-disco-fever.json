@@ -1,0 +1,48 @@
+{
+  "pos": 1,
+  "name": "DISCO FEVER",
+  "comment": "Warm saturation and a swimming disco presence peak. Handle sweeps the filter, shake throws a wah accent.",
+  "list": [
+    {
+      "effect": "SAMPLE"
+    },
+    {
+      "effect": "DIST",
+      "amount": 4.0,
+      "mix": 0.3,
+      "lowpass-cutoff": 0.8,
+      "highpass-cutoff": 0.05
+    },
+    {
+      "effect": "EQUALISER",
+      "CUTOFF": 0.6,
+      "Q": 0.45,
+      "GAIN": 0.35
+    },
+    {
+      "effect": "LOWPASS",
+      "cutoff": 0.35
+    }
+  ],
+  "handle": {
+    "row": 3,
+    "param": "cutoff",
+    "depth": 0.65
+  },
+  "shake": {
+    "row": 2,
+    "param": "CUTOFF",
+    "depth": 0.25
+  },
+  "lfo": {
+    "row": 2,
+    "param": "CUTOFF",
+    "depth": 0.15,
+    "shape": "sine",
+    "speed": 0.5,
+    "phase": 0
+  },
+  "trigger": {
+    "row": 0
+  }
+}

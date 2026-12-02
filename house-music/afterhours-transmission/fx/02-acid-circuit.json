@@ -1,0 +1,51 @@
+{
+  "pos": 1,
+  "name": "ACID CIRCUIT",
+  "comment": "Squelching resonant acid peak through biting drive. Handle sweeps the resonance, shake snarls.",
+  "list": [
+    {
+      "effect": "SAMPLE"
+    },
+    {
+      "effect": "HIGHPASS",
+      "cutoff": 0.04
+    },
+    {
+      "effect": "EQUALISER",
+      "CUTOFF": 0.3,
+      "Q": 0.9,
+      "GAIN": 0.6
+    },
+    {
+      "effect": "DIST",
+      "amount": 12.0,
+      "mix": 0.45,
+      "lowpass-cutoff": 0.7
+    },
+    {
+      "effect": "LOWPASS",
+      "cutoff": 0.55
+    }
+  ],
+  "handle": {
+    "row": 2,
+    "param": "CUTOFF",
+    "depth": 0.5
+  },
+  "shake": {
+    "row": 3,
+    "param": "amount",
+    "depth": 18.0
+  },
+  "lfo": {
+    "row": 4,
+    "param": "cutoff",
+    "depth": 0.3,
+    "shape": "sawtooth",
+    "speed": 4.13,
+    "phase": 0
+  },
+  "trigger": {
+    "row": 0
+  }
+}
