@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recovery &amp; Safety Center · Nola Drift fx‑mic hub</title>
+<meta name="description" content="The Recovery & Safety Center for the EP-2350 FX-MIC: back up your setup, fix a config.json or samples, use the white + grey recovery start-up, update firmware safely and find your way back. Browser checks only, nothing uploaded. Unofficial.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="recovery/recovery.css?v=1">
+</head><body>
+<a class="skip" href="#main">skip to content</a>
+<div class="top"><a class="logo" href="./"><span class="dot"></span><span class="nd">Nola Drift</span> · fx‑mic hub</a>
+<nav aria-label="site"><a href="./">← all collections</a><a href="./#assistant">installation assistant</a><a href="build.html"><span class="nd">ND FX Maker</span></a><a href="forge.html">forge</a><a href="sample-forge.html">sample forge</a><a class="keep" href="#start">recovery</a><a class="coffee" href="https://buymeacoffee.com/sammibabe666" target="_blank" rel="noopener" aria-label="buy me a coffee">☕<span class="ctext"> buy me a coffee</span></a></nav></div>
+<div class="wrap"><main id="main">
+
+<div class="hero"><div class="eyebrow">help · unofficial fx packs for the ep–2350 fx‑mic</div>
+<h1>the recovery <em>&amp;</em> safety center</h1>
+<p class="motto">“experiment boldly. back up first. know your way home.”</p>
+<p class="lead">the fx‑mic is an instrument to play with, not something to be scared of. its effects and sounds are just a few files on a little drive, and files can be copied, checked and put back. this is where you learn how, and what to do when something goes sideways.</p>
+<div class="safety" role="note"><span class="ico" aria-hidden="true">🛟</span><div><b>before changing anything: back up your existing files.</b><p>the mic's <span class="files">config.json</span> and <span class="files">1.wav</span>–<span class="files">4.wav</span> are files <i>you</i> manage. nothing keeps a spare copy for you, not the mic, not this site. a copy on your computer is the one reliable way back to a setup you love. <a href="#backup">how to back up →</a></p></div></div>
+<ul class="legend" aria-label="what the labels on this page mean">
+<li><span class="tl file">file inspected</span></li><li><span class="tl doc">checked against the guide</span></li><li><span class="tl user">you confirmed</span></li><li><span class="tl hw">hardware not verified</span></li>
+</ul>
+<p class="tiny" style="margin-top:8px">everything here runs in your browser. files you choose are read on your device and never uploaded. a web page can't see, read or write the fx‑mic itself, so only the mic can tell you it works.</p>
+<div class="ctx" id="ctx" aria-live="polite"></div>
+</div>
+
+<section id="start" aria-labelledby="start-h"><div class="secnum">00</div><h2 id="start-h">where do you want to go?</h2>
+<p class="sub">pick what's going on. every guide starts with a <b>quick fix</b> and has a <b>learn more</b> underneath if you want to know why.</p>
+<nav class="dash" aria-label="recovery center">
+<a class="tile first" href="#backup"><span class="gl" aria-hidden="true">💾</span><span class="n">01</span><span class="t">back up my fx‑mic</span><span class="d">copy your current setup to your computer. do this first.</span></a>
+<a class="tile" href="#wont-start"><span class="gl" aria-hidden="true">⏻</span><span class="n">02</span><span class="t">my fx‑mic won't start</span><span class="d">the white + grey recovery start‑up, step by step.</span></a>
+<a class="tile" href="#restore"><span class="gl" aria-hidden="true">↺</span><span class="n">03</span><span class="t">restore a previous configuration</span><span class="d">put a backup or a known‑good pack back on the mic.</span></a>
+<a class="tile" href="#samples"><span class="gl" aria-hidden="true">🔊</span><span class="n">04</span><span class="t">fix my samples</span><span class="d">check 1.wav–4.wav: format, names, size.</span></a>
+<a class="tile" href="#config"><span class="gl" aria-hidden="true">{ }</span><span class="n">05</span><span class="t">fix my configuration</span><span class="d">find the broken line in a config.json, in plain words.</span></a>
+<a class="tile" href="#firmware"><span class="gl" aria-hidden="true">⚙</span><span class="n">06</span><span class="t">firmware and device recovery</span><span class="d">update safely with teenage engineering's official steps.</span></a>
+</nav>
+<div class="dash2"><a class="chip" href="#wizard">❓ not sure? answer one question</a><a class="chip" href="#disk-space">"not enough disk space"</a><a class="chip" href="#care">safety &amp; hardware care</a><a class="chip" href="#sources">official sources</a></div>
+</section>
+
+<!-- ============================================================ WIZARD -->
+<section id="wizard" aria-labelledby="wizard-h"><div class="secnum">✦</div><h2 id="wizard-h">guided recovery</h2>
+<p class="sub">tell it what you're seeing and you'll get one path: what probably happened, what to check first, what to do, what to avoid, and how to know it's fixed.</p>
+<div id="wiz-app"><noscript><div class="callout">the guided recovery needs javascript. every path it would show is also written out in the guides below: <a href="#wont-start">won't start</a>, <a href="#config">configuration</a>, <a href="#samples">samples</a>, <a href="#disk-space">disk space</a>, <a href="#restore">restore</a>.</div></noscript></div>
+</section>
+
+<!-- ============================================================ BACKUP -->
+<section id="backup" aria-labelledby="backup-h"><div class="secnum">01</div><h2 id="backup-h">back up my fx‑mic</h2>
+<p class="sub">two minutes now saves a lot of “where did my sounds go”. a backup is a plain copy of the files on the mic's drive, in a folder on your computer.</p>
+<div class="qf"><h4>quick fix</h4><ol class="steps">
+<li><b>connect.</b> remove the lower lid and plug the fx‑mic into your computer with a usb‑c cable that carries data (some only charge).</li>
+<li><b>power it on.</b> press the handle. on usb power the mic stays on until you unplug it.</li>
+<li><b>find the drive.</b> a drive called <span class="files">fx-mic disk</span> appears: in the finder sidebar on a mac, under “this pc” in windows file explorer, or in the files app on chromeos.</li>
+<li><b>look inside.</b> you'll usually see <span class="files">config.json</span> (the effects) and <span class="files">1.wav</span>–<span class="files">4.wav</span> (the sounds), depending on what's been installed.</li>
+<li><b>copy everything</b> on the drive into a new folder on your computer. <b>copy</b>, don't move.</li>
+<li><b>name it clearly</b>, with the date and what it is: <span class="files" style="white-space:normal">fx-mic backup 2026-12-02 · witch house vol i</span>.</li>
+<li><b>check the copy</b>: open the folder and make sure the same files are there with the same sizes. the inspector below can do that for you.</li>
+<li><b>eject</b> the drive before unplugging.</li>
+</ol></div>
+<details class="more"><summary>learn more · a backup vs. the factory setup</summary><div class="in">
+<p><b>your backup</b> is your current custom setup: whatever <span class="files">config.json</span> and wavs are on the drive right now. copy it back and you're exactly where you were.</p>
+<p><b>the factory/default setup</b> is what the mic does without your custom files. teenage engineering's guide says that if a config has no <code>"samples"</code> block, the mic uses its built‑in sounds. at the time of writing, their guide and downloads pages don't offer the factory config as a file to download, so this site doesn't offer one either, and can't recreate your own setup if you lose it.</p>
+<p>so: back up before every experiment, and keep the backups. they're tiny (about 1 MB each).</p>
+</div></details>
+
+<div class="tool" id="backup-tool" aria-labelledby="bt-h"><h3 id="bt-h">backup checklist <span class="tl user">you confirmed</span></h3>
+<p class="small muted" style="margin:0">tick each one as you do it. the website can't copy files off the mic for you, so these are yours to confirm. your ticks are saved in this browser only.</p>
+<ul class="check" id="bk-check">
+<li><label><input type="checkbox" data-bk="disk"><span>fx‑mic disk detected<small>the drive shows up on your computer.</small></span></label></li>
+<li><label><input type="checkbox" data-bk="cfg"><span>existing config.json copied<small>if there was one. no config.json means the mic isn't using a custom one.</small></span></label></li>
+<li><label><input type="checkbox" data-bk="wav"><span>existing wav samples copied<small>1.wav–4.wav, if they were there.</small></span></label></li>
+<li><label><input type="checkbox" data-bk="folder"><span>backup folder created<small>a folder with a clear name and the date.</small></span></label></li>
+<li><label><input type="checkbox" data-bk="verify"><span>backup files verified<small>same names and sizes as on the drive, or checked with the inspector below.</small></span></label></li>
+</ul>
+<p class="count" id="bk-count"></p>
+<div id="bk-insp"></div>
+</div>
+</section>
+
+<!-- ============================================================ WON'T START -->
+<section id="wont-start" aria-labelledby="ws-h"><div class="secnum">02</div><h2 id="ws-h">my fx‑mic won't start</h2>
+<p class="sub">first rule out power, then use teenage engineering's recovery start‑up to reach the drive and replace the file that's stopping it.</p>
+<div class="grid2">
+<div class="card"><h3>is it power?</h3><ul class="small" style="margin:0;padding-left:18px">
+<li>an <b>led that blinks</b> and a mic that <b>won't turn on</b> means the batteries are low (from the guide). fit two fresh aaa batteries of the same type.</li>
+<li>on usb‑c the mic runs without batteries. try a cable you know works, straight into the computer.</li>
+<li>it switches off by itself after a while? that's power saving: it sleeps 5 minutes after you let go of the handle and turns off after 20. press the handle.</li></ul></div>
+<div class="card"><h3>or is it the config?</h3><p class="small" style="margin:0">teenage engineering's guide is clear: json is strict, and <b>a syntax error stops the unit from starting</b>. if it was fine until you copied or edited a <span class="files">config.json</span>, that file is almost certainly the cause, and the recovery start‑up below is the way in.</p></div>
+</div>
+
+<div class="micwrap" id="recovery-startup">
+<figure style="margin:0"><svg class="mic" viewBox="0 0 300 430" role="img" aria-labelledby="mic-t mic-d" width="300" height="430">
+<title id="mic-t">simplified fx‑mic diagram</title><desc id="mic-d">the white and grey buttons are highlighted for the recovery start‑up. the orange effect button, the handle, the lower lid with the usb‑c port, the small update button above the port and the volume knob are labelled. not to scale.</desc>
+<defs><pattern id="grille" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.4" fill="#3a3a37"/></pattern></defs>
+<circle cx="150" cy="78" r="62" fill="#1f1f1d" stroke="#4a4a46" stroke-width="2"/><circle cx="150" cy="78" r="54" fill="url(#grille)"/>
+<rect x="100" y="132" width="100" height="250" rx="34" fill="#232321" stroke="#4a4a46" stroke-width="2"/>
+<path d="M200 168 C 236 178, 246 232, 238 300" fill="none" stroke="#6b6b66" stroke-width="9" stroke-linecap="round"/>
+<circle cx="150" cy="176" r="13" fill="#ff5a1f"/>
+<circle class="glow" cx="150" cy="222" r="20" fill="none" stroke="#d6a24a" stroke-width="3"/><circle cx="150" cy="222" r="13" fill="#f2f2ef"/>
+<circle class="glow" cx="150" cy="266" r="20" fill="none" stroke="#d6a24a" stroke-width="3"/><circle cx="150" cy="266" r="13" fill="#8c8c88"/>
+<rect x="108" y="318" width="84" height="58" rx="14" fill="none" stroke="#6b6b66" stroke-width="1.5" stroke-dasharray="5 4"/>
+<circle cx="130" cy="344" r="8" fill="#ff5a1f" opacity=".8"/>
+<circle cx="168" cy="336" r="3.5" fill="#c9c7c0"/>
+<rect x="156" y="350" width="24" height="9" rx="4.5" fill="#0e0e0d" stroke="#8c8c88"/>
+<g stroke="#5f5e59" stroke-width="1"><line x1="137" y1="176" x2="62" y2="176"/><line x1="130" y1="222" x2="62" y2="222"/><line x1="130" y1="266" x2="62" y2="266"/><line x1="243" y1="236" x2="262" y2="236"/><line x1="122" y1="344" x2="62" y2="344"/><line x1="108" y1="372" x2="62" y2="398"/><line x1="172" y1="336" x2="214" y2="318"/><line x1="180" y1="355" x2="214" y2="372"/></g>
+<text x="4" y="172">orange</text><text x="4" y="186" style="fill:#8d8b84">effect</text><text x="4" y="226">white</text><text x="4" y="270">grey</text><text x="248" y="230">handle</text>
+<text x="4" y="348">volume</text><text x="4" y="402">lower lid</text><text x="218" y="314">small</text><text x="218" y="327">button</text><text x="218" y="376">usb‑c</text>
+</svg><figcaption class="tiny" style="text-align:center">simplified diagram, not to scale. positions are drawn for clarity: <a href="https://teenage.engineering/guides/ep-2350">the official guide</a> has photos of the real thing.</figcaption></figure>
+<div>
+<ul class="keys" aria-label="controls"><li><span class="sw o"></span><span><b>orange</b> steps through the effects</span></li><li><span class="sw w"></span><span><b>white</b> picks a sample</span></li><li><span class="sw g"></span><span><b>grey</b> plays it</span></li><li><span class="sw" style="background:#6b6b66;border-color:#6b6b66;border-radius:4px"></span><span><b>handle</b>: press to power on, push to move the effect</span></li></ul>
+<div class="qf"><h4>quick fix · the recovery start‑up</h4><ol class="steps">
+<li><b>get a good config.json ready</b> on your computer first: your backup, the one from the pack's zip, or a corrected copy from the <a href="#config">configuration checker</a>.</li>
+<li><b>connect</b>: remove the lower lid and plug the mic into the computer with usb‑c.</li>
+<li class="hold"><b>hold white + grey</b> and keep holding them while the mic starts up (press the handle to power it on).</li>
+<li><b>expect the drive</b>: the guide says this start‑up lets you get to the file and fix it. the <span class="files">fx-mic disk</span> should appear on your computer.</li>
+<li><b>replace</b> the <span class="files">config.json</span> on the drive with your good one. copy just the file, at the top level, not a folder.</li>
+<li><b>eject</b> the drive properly (finder → eject, or windows “safely remove”). on firmware 1.0.5 or newer, ejecting reloads the samples and settings.</li>
+<li><b>test</b>: power on normally. orange should step through your effects, white and grey should play your sounds.</li>
+</ol></div>
+<p class="tiny" style="margin-top:8px"><span class="tl doc">from the ep–2350 guide</span> &nbsp;this procedure hasn't been tested on a mic by this site. it's written from teenage engineering's guide, which is the authority.</p>
+</div></div>
+<div class="dont"><h4>don't</h4><ul>
+<li>don't format the drive to fix a config problem: replacing one file is enough, and formatting erases everything on it.</li>
+<li>don't reach for a firmware update first. it's a different procedure for a different problem (see <a href="#firmware">firmware</a>).</li>
+<li>don't use steps written for the ep–2350 ting or other teenage engineering products: they're different devices.</li>
+<li>don't unplug while files are still copying.</li></ul></div>
+<details class="more"><summary>learn more · why a comma can stop a microphone</summary><div class="in">
+<p>when the mic starts, it reads <span class="files">config.json</span> to build its four effect chains. json is a strict format: one missing comma or quote and the file can't be read at all. the guide says a syntax error stops the unit from starting.</p>
+<p>holding white + grey during start‑up is the guide's way to get to the drive anyway, so you can swap the broken file for a good one. it doesn't delete or reset anything by itself.</p>
+<p>if the drive doesn't appear: try again holding both buttons from before you power on, use a known data cable straight into the computer, and check the batteries. if a config that should be fine still won't load, check your firmware version on the <a href="https://teenage.engineering/downloads/ep-2350">official downloads page</a>: version 1.1.2 lists “fixes regressions since 1.0.9 in parsing user json files”.</p>
+</div></details>
+</section>
+
+<!-- ============================================================ RESTORE -->
+<section id="restore" aria-labelledby="rs-h"><div class="secnum">03</div><h2 id="rs-h">restore a previous configuration</h2>
+<p class="sub">going back means copying the right files onto the drive. there's no restore button, because a web page can't write to the fx‑mic. what this section can do is help you pick the right files and check them first.</p>
+<div id="restore-app"><noscript><div class="callout">with javascript off, follow the seven steps below.</div></noscript></div>
+<div class="qf"><h4>quick fix · the seven steps, whichever you're restoring</h4><ol class="steps">
+<li><b>find</b> the right backup folder or downloaded pack.</li>
+<li><b>check they belong together</b>: one <span class="files">config.json</span> and the wavs that came with it, from the same folder. don't mix a config from one pack with sounds from another unless you mean to.</li>
+<li><b>confirm the names</b>: exactly <span class="files">config.json</span> and <span class="files">1.wav</span>–<span class="files">4.wav</span>. no “config 2.json”, no “.wav.wav”.</li>
+<li><b>copy them to the root</b> (top level) of the <span class="files">fx-mic disk</span>, replacing what's there. copy the files, not the folder they're in.</li>
+<li><b>eject</b> the disk safely.</li>
+<li><b>let the mic restart.</b> on firmware 1.0.5 and newer, ejecting reloads it. on older firmware, switch it off and on.</li>
+<li><b>test</b>: orange steps through the effects, white picks and grey plays the sounds.</li>
+</ol></div>
+<div class="tool" aria-labelledby="ri-h"><h3 id="ri-h">inspect before you restore <span class="tl file">file inspected</span></h3>
+<p class="small muted" style="margin:0 0 10px">choose your backup folder, a pack folder or a downloaded zip. the same checks as the installation assistant run on it, in your browser.</p>
+<div id="restore-tool"></div></div>
+</section>
+
+<!-- ============================================================ SAMPLES -->
+<section id="samples" aria-labelledby="sm-h"><div class="secnum">04</div><h2 id="sm-h">fix my samples</h2>
+<p class="sub">the white button has four sample slots. each is a wav file with a fixed name, and all four share about 1 MB.</p>
+<div class="grid3">
+<div class="card"><h4>format</h4><p class="small" style="margin:0"><b>wav only.</b> mono or stereo. 8, 16 or 24‑bit, or 32‑bit float. up to 96 kHz. an mp3 renamed to .wav is still an mp3.</p><p class="tiny" style="margin:6px 0 0"><span class="tl doc">ep–2350 guide</span></p></div>
+<div class="card"><h4>names</h4><p class="small" style="margin:0">exactly <span class="files">1.wav</span>, <span class="files">2.wav</span>, <span class="files">3.wav</span>, <span class="files">4.wav</span>, next to <span class="files">config.json</span> at the top level of the drive. <code>"pos"</code> 0–3 in the config picks the slot.</p><p class="tiny" style="margin:6px 0 0"><span class="tl doc">ep–2350 guide</span></p></div>
+<div class="card"><h4>space</h4><p class="small" style="margin:0">the guide gives a <b>total size limit of approx. 1 MB</b> for everything. about 5.5 s of 44.1 kHz 16‑bit mono each, if you split it evenly. stereo or 96 kHz uses it up fast.</p><p class="tiny" style="margin:6px 0 0"><span class="tl doc">ep–2350 guide</span></p></div>
+</div>
+<div class="card" style="margin-top:12px"><h4>play modes · set per sample in config.json</h4><ul class="small" style="margin:0;padding-left:18px">
+<li><code>"oneshot"</code>: plays the whole file once when you press grey.</li>
+<li><code>"hold"</code>: plays only while you hold grey.</li>
+<li><code>"startstop"</code>: press to start a loop, press again to stop.</li></ul>
+<p class="small muted" style="margin:8px 0 0">no <code>"samples"</code> block in the config at all means the mic uses its built‑in sounds. and a preset's effect chain needs a <code>SAMPLE</code> block or grey makes no sound in that slot.</p></div>
+<div class="qf"><h4>quick fix</h4><ol class="steps">
+<li>a horn, applause, a bell or a beep on white? those are built‑in sounds: the mic didn't find your wavs, or the config has no <code>"samples"</code> block.</li>
+<li>check the names and that all four are at the top level of the drive.</li>
+<li>run them through the checker below. anything that isn't a real wav, or is too big, goes through <a href="sample-forge.html"><span class="nd">Sample Forge</span></a>, which converts and fits them.</li>
+<li>copy, eject, test.</li></ol></div>
+<div class="tool" aria-labelledby="st-h"><h3 id="st-h">sample checker <span class="tl file">file inspected</span></h3>
+<div id="sample-tool"></div>
+<p class="honest">the browser reads each file's header and size. it can't play them through the mic, so it can't promise how every file will sound or behave on the hardware.</p>
+<div class="btns"><a class="btn pri" href="sample-forge.html">open <span class="nd">Sample Forge</span> →</a></div>
+</div>
+</section>
+
+<!-- ============================================================ CONFIG -->
+<section id="config" aria-labelledby="cf-h"><div class="secnum">05</div><h2 id="cf-h">fix my configuration</h2>
+<p class="sub">paste or open a <span class="files">config.json</span> and the checker finds the exact line, explains it in plain words and, where a fix is certain, offers a corrected copy. your original is never changed.</p>
+<div class="grid2">
+<div class="card"><h4>the usual suspects</h4><ul class="small" style="margin:0;padding-left:18px">
+<li><b>missing comma</b> between two items, or an <b>extra comma</b> after the last one.</li>
+<li><b>missing quotation marks</b>, or curly “smart” quotes from a notes app.</li>
+<li><b>capitals</b>: effect names are uppercase (<code>REVERB</code>), parameter names are exact (<code>wet-level</code>).</li>
+<li>a <b>missing bracket or brace</b>, often from a half‑finished copy‑paste.</li>
+<li>an <b>unsupported effect</b> or a <b>parameter name</b> that effect doesn't have.</li>
+<li>a <b>modulation row</b> that points at the wrong effect after you added or removed one. rows count from 0.</li></ul></div>
+<div class="card"><h4>two different questions</h4><p class="small" style="margin:0 0 8px"><b>is it valid json?</b> that's syntax. a file that fails here won't load at all.</p><p class="small" style="margin:0 0 8px"><b>does it match the guide?</b> effect names, parameters, ranges and rows, checked against the documented ep–2350 table that ND Custom FX Forge uses.</p><p class="small muted" style="margin:0">passing both is a good sign, not a guarantee. a json file that parses isn't automatically a file the mic will love.</p></div>
+</div>
+<div class="tool" aria-labelledby="ct-h"><h3 id="ct-h">configuration checker <span class="tl file">json syntax checked</span><span class="tl doc">checked against documented parameters</span></h3>
+<div id="config-tool"><noscript><div class="callout">the checker needs javascript. any json validator will at least catch syntax errors.</div></noscript></div>
+<p class="honest">this checks the text of the file. it can't run it on an fx‑mic: <b>hardware behaviour not verified</b>. the forge's own house rules (for what it writes) aren't applied here, because working packs don't all follow them.</p>
+</div>
+<details class="more"><summary>learn more · how a config is put together</summary><div class="in">
+<p>a config is one object with three parts: <code>"name"</code>, an optional <code>"samples"</code> list and a <code>"presets"</code> list. each preset has a <code>"pos"</code> (0–3), a <code>"list"</code> of effects that run in order, and optional <code>"handle"</code>, <code>"shake"</code> and <code>"lfo"</code> blocks.</p>
+<p>a modulation block like <code>{ "row": 2, "param": "cutoff", "depth": 0.4 }</code> means “move the <code>cutoff</code> of the effect on row 2”. rows are counted from 0, so the first effect in the list is row 0. add an effect above it and every row number below shifts by one. that's the classic way a handle stops working.</p>
+<p>want to build or edit with sliders instead of text? <a href="forge.html">ND Custom FX Forge</a> imports any config.json and lists every change it makes.</p>
+</div></details>
+</section>
+
+<!-- ============================================================ FIRMWARE -->
+<section id="firmware" aria-labelledby="fw-h"><div class="secnum">06</div><h2 id="fw-h">firmware and device recovery</h2>
+<p class="sub">firmware is the mic's own software. it's separate from your packs, and updating it is a careful, uninterrupted job. get it only from teenage engineering.</p>
+<div class="btns" style="margin:0 0 6px"><a class="btn pri" href="https://teenage.engineering/downloads/ep-2350" target="_blank" rel="noopener">official ep–2350 downloads ↗</a><a class="btn" href="https://teenage.engineering/guides/ep-2350" target="_blank" rel="noopener">official ep–2350 guide ↗</a></div>
+<p class="tiny">last checked on the official downloads page on 2 december 2026: the newest version listed was <b>1.1.2 (2026.09.07)</b>. this site can't keep that up to date automatically, so <b>always check the downloads page</b> for the current version. this website can't tell which firmware your mic is running.</p>
+<div class="qf"><h4>quick fix · teenage engineering's update steps</h4><ol class="steps">
+<li><b>download</b> the firmware file from the official ep–2350 downloads page. nowhere else.</li>
+<li><b>connect</b>: remove the lower lid and plug the mic into your computer with usb‑c.</li>
+<li class="hold"><b>press and hold the handle</b>, and keep holding it for the <b>entire</b> update.</li>
+<li><b>still holding</b>, double‑click the small button above the usb port.</li>
+<li><b>a boot drive appears</b> containing <span class="files">INDEX.HTM</span> and <span class="files">INFO_UF2.TXT</span>. the downloads page names it “FX MIC BOOT” (the guide writes FX‑MIC BOOT, and the downloads page also mentions “TING BOOT”). those two files are the clearest sign you're in the right place.</li>
+<li><b>drag the firmware file</b> onto that drive and wait for the transfer to finish.</li>
+<li><b>done when</b> the unit restarts by itself and the white led turns on. then you can let go of the handle.</li>
+</ol></div>
+<div class="dont"><h4>never</h4><ul>
+<li>never disconnect the cable during the transfer.</li>
+<li>never let go of the handle before the update has finished: the official steps say to hold it the whole time.</li>
+<li>never use firmware from anywhere but teenage engineering's downloads page.</li>
+<li>never downgrade as a casual fix. older versions are listed for a reason, but going back isn't a troubleshooting step.</li>
+<li>never drag your pack files onto the boot drive. packs go on the <span class="files">fx-mic disk</span>, firmware goes on the boot drive.</li></ul></div>
+<details class="more"><summary>learn more · when firmware actually matters</summary><div class="in">
+<p>most pack problems are file problems, not firmware problems. firmware matters when the release notes match what you're seeing. from the official downloads page:</p>
+<ul><li><b>1.0.5</b>: ejecting the drive now reloads samples and settings (older versions need switching off and on).</li><li><b>1.0.7</b>: fixed a json loading regression and some json parsing errors.</li><li><b>1.1.2</b>: fixes regressions since 1.0.9 in parsing user json files.</li></ul>
+<p>if a config passes the checker here but won't load, being on the latest firmware is worth checking.</p>
+<p>seeing the boot drive when you didn't mean to update? nothing on the mic changes unless a firmware file is copied onto it. if you're unsure, close the window and don't copy anything; teenage engineering's support can help with the device itself.</p>
+</div></details>
+</section>
+
+<!-- ============================================================ DISK SPACE -->
+<section id="disk-space" aria-labelledby="ds-h"><div class="secnum">07</div><h2 id="ds-h">“not enough disk space”</h2>
+<p class="sub">the drive is tiny, and computers quietly add hidden files to every drive they touch. start with the gentle checks; formatting is the very last resort.</p>
+<div class="qf"><h4>quick fix · non‑destructive first</h4><ol class="steps">
+<li><b>see what's really there</b>, hidden files included: choose the drive in the inspector below, or show hidden files (mac finder: <kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>.</kbd> · windows file explorer: view → show → hidden items).</li>
+<li><b>look for duplicates</b>: “config 2.json”, “1 (1).wav”, two configs. keep one of each, with the exact name.</li>
+<li><b>look for files in the wrong place</b>: a pack folder copied onto the drive instead of its files. move the files to the top level, then delete the empty folder.</li>
+<li><b>empty the trash while the drive is still connected.</b> on a mac, files you delete from the drive sit in a hidden trash folder <i>on the drive</i> until you do.</li>
+<li><b>check your sounds' total size</b> with the <a href="#samples">sample checker</a>: everything together has to fit in about 1 MB.</li>
+</ol></div>
+<details class="more"><summary>learn more · hidden files on each system</summary><div class="in">
+<ul><li><b>mac</b>: <span class="files">._name</span> files (one for each real file, holding extra info), <span class="files">.DS_Store</span>, and folders like <span class="files">.Spotlight-V100</span>, <span class="files">.fseventsd</span> and <span class="files">.Trashes</span>.</li>
+<li><b>windows</b>: a <span class="files">System Volume Information</span> folder, and sometimes <span class="files">desktop.ini</span> or <span class="files">Thumbs.db</span>.</li>
+<li><b>linux</b>: a <span class="files">.Trash-1000</span> folder when you delete files from the drive.</li></ul>
+<p>none of them do anything on the mic. on a 1 MB drive they can be the difference between fitting and not.</p></div></details>
+<div class="tool" aria-labelledby="dt-h"><h3 id="dt-h">drive inspector <span class="tl file">file inspected</span></h3>
+<div id="disk-tool"></div>
+<p class="honest">your browser shows this page what's in the folder you choose; it can't delete anything, and some systems hide a few of their own files even from the browser.</p></div>
+<details class="more"><summary>advanced · a terminal command for mac (optional)</summary><div class="in">
+<p><code>dot_clean "/Volumes/fx-mic disk"</code></p>
+<p><b>what it does:</b> mac's built‑in <code>dot_clean</code> removes the <span class="files">._</span> companion files on that drive, folding their info back where the mac keeps it.</p>
+<p><b>limits:</b> mac only. it doesn't touch <span class="files">.DS_Store</span>, <span class="files">.Spotlight-V100</span>, <span class="files">.fseventsd</span> or the drive's trash. the drive name in quotes must match exactly what finder shows, or it does nothing.</p>
+<p><b>safer alternative:</b> show hidden files in finder (<kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>.</kbd>) and delete the <span class="files">._</span> files on the drive by hand, then empty the trash with the drive connected. you don't need terminal to fix this.</p></div></details>
+
+<details class="more" id="format"><summary>last resort · formatting the drive</summary><div class="in">
+<div class="danger-box" role="note"><p class="big">⚠ formatting erases data. back up your files first.</p><p style="margin:0">formatting deletes everything on the <span class="files">fx-mic disk</span>: your config.json and all four wavs. only do it if the steps above didn't work, and only after you've <a href="#backup">backed up</a> and checked the backup opens.</p></div>
+<p style="margin-top:12px">teenage engineering's guide describes this for a “not enough disk space” message when the disk looks empty:</p>
+<ol><li>connect via usb‑c and wait for the <span class="files">fx-mic disk</span> to appear.</li>
+<li>right‑click the disk and choose <b>erase</b> (mac, disk utility) or <b>format</b> (windows 10/11).</li>
+<li>set the file system to <b>fat</b> (on a mac it's listed as ms‑dos (fat)).</li>
+<li>copy your files back to the top level, then eject.</li></ol>
+<p class="small muted">use only that fat procedure. don't pick another format because it's the default: the mic may not read it. if you're not sure which disk you've selected, stop: erasing the wrong disk erases your computer's files.</p>
+</div></details>
+</section>
+
+<!-- ============================================================ CARE -->
+<section id="care" aria-labelledby="care-h"><div class="secnum">08</div><h2 id="care-h">safety &amp; hardware care</h2>
+<p class="sub">from teenage engineering's ep–2350 guide. quick to scan, worth knowing.</p>
+<div class="care">
+<div class="card"><span class="g" aria-hidden="true">🔊</span><h3>it can be very loud</h3><p>loud sound can cause hearing loss. the output reaches <span class="spec">2 vrms (8 dbu)</span>: the guide warns this can be very loud straight into headphones. set the volume with the round orange knob under the lid, and start low.</p></div>
+<div class="card"><span class="g" aria-hidden="true">🎚️</span><h3>line out ≠ headphone out</h3><p>it's a stereo line output, designed for a <b>ko ii</b> or a <b>mixer</b>, not for headphones directly. plug it into a mixer or ko ii and listen on their headphone output.</p></div>
+<div class="card"><span class="g" aria-hidden="true">🌀</span><h3>feedback</h3><p>howling or squealing is the mic hearing its own speakers. turn away from them, lower the volume, and ease the handle back on resonant effects.</p></div>
+<div class="card"><span class="g" aria-hidden="true">🔌</span><h3>usb‑c power</h3><p>usb‑c powers the mic and keeps it on until you unplug. it doesn't use or charge the batteries.</p></div>
+<div class="card"><span class="g" aria-hidden="true">🔋</span><h3>batteries</h3><ul><li>two aaa, behind the two front covers.</li><li>new batteries of one type, correct polarity. don't mix old and new or different kinds.</li><li>remove them for storage. never in a fire; recycle them.</li><li>blinking led and won't start: they're low.</li></ul></div>
+<div class="card"><span class="g" aria-hidden="true">⚙</span><h3>firmware</h3><p>official files only. hold the handle the whole time and don't unplug until the mic restarts with the white led on. <a href="#firmware">full steps</a>.</p></div>
+<div class="card"><span class="g" aria-hidden="true">⏏</span><h3>eject properly</h3><p>finder → eject on a mac, “safely remove” on windows. unplugging mid‑write can leave a half‑copied config, the classic cause of a mic that won't start.</p></div>
+<div class="card"><span class="g" aria-hidden="true">🗑️</span><h3>avoid accidental deletion</h3><p>copy rather than move, check what you've selected before deleting, and keep your originals (and your Sample Forge sources) on your computer.</p></div>
+<div class="card"><span class="g" aria-hidden="true">💾</span><h3>back up first</h3><p>before every new pack or edit. it's the difference between an experiment and a loss. <a href="#backup">how →</a></p></div>
+</div>
+</section>
+
+<!-- ============================================================ SOURCES -->
+<section id="sources" aria-labelledby="src-h"><div class="secnum">09</div><h2 id="src-h">sources &amp; honesty</h2>
+<div class="grid2">
+<div class="card"><h4>official documentation used</h4><ul class="sources small" style="margin:0;padding-left:18px">
+<li><a href="https://teenage.engineering/guides/ep-2350">teenage engineering · ep–2350 guide</a>: config format, sample rules, recovery start‑up, formatting, output level, power and batteries.</li>
+<li><a href="https://teenage.engineering/downloads/ep-2350">teenage engineering · ep–2350 downloads</a>: firmware versions and update steps.</li></ul>
+<p class="tiny" style="margin:8px 0 0">checked 2 december 2026. where the two pages differ (the boot drive's name), both are shown. if anything here disagrees with teenage engineering, they're right.</p></div>
+<div class="card"><h4>what this page can and can't do</h4><ul class="small" style="margin:0;padding-left:18px">
+<li><b>can</b>: read files you choose, check json syntax, compare a config with the documented parameters, inspect wav headers and sizes, build a zip of files you chose.</li>
+<li><b>can't</b>: see the fx‑mic, read its firmware version, write to it, or know how a file will sound on it.</li>
+<li>none of the hardware procedures on this page have been tested on an ep–2350 by this site. they follow the official guide.</li></ul></div>
+</div>
+<div class="callout" style="margin-top:14px">still stuck? the hub's <a href="./#help">not working?</a> section has more, you can tell me what happened on <a href="https://github.com/SammiBabe666/unofficial-TE-FX-mic-hub/issues">github ↗</a>, and teenage engineering support can help with the mic itself (not with these unofficial packs).</div>
+</section>
+
+<footer><span class="nd">Nola Drift</span> · <a href="./">fx‑mic hub</a> · <a href="./#assistant">installation assistant</a> · <a href="build.html"><span class="nd">ND FX Maker</span></a> · <a href="forge.html"><span class="nd">ND Custom FX Forge</span></a> · <a href="sample-forge.html"><span class="nd">Sample Forge</span></a> · <a href="https://teenage.engineering/guides/ep-2350">official ep–2350 guide</a><br>unofficial fan project. ep–2350 and fx‑mic are products of teenage engineering. this site is not made, endorsed or supported by them.<br>☾ you can experiment. you can make mistakes. you can learn what happened. and you can find your way back. ☾<br><a href="https://buymeacoffee.com/sammibabe666">☕ buy me a coffee</a></footer>
+</main></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="forge/forge-core.js?v=2"></script><script src="assistant/assistant-core.js?v=2"></script><script src="assistant/collections.js?v=1"></script><script src="assistant/handoff.js?v=2"></script><script src="recovery/recovery-core.js?v=1"></script><script src="recovery/recovery.js?v=1"></script>
+</body></html>

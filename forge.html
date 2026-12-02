@@ -163,7 +163,8 @@ input[type=range]{height:36px}input[type=range]::-webkit-slider-thumb{width:24px
 <div class="row2"><button class="btn" id="dlzip">download zip</button><button class="btn" id="dljson">download config.json</button><button class="btn" id="copyjson">copy configuration</button><button class="btn" id="validate">validate json</button></div>
 <div class="row2"><button class="btn" id="dlfx">export this effect (.json)</button><button class="btn" id="dlbackup">save project backup</button></div>
 <button class="btn o send" id="sendasst">SEND TO INSTALLATION ASSISTANT →</button>
-<p class="small" id="expmsg"></p><p class="small checkmy"><a href="index.html?assist=forge#assistant">already downloaded it? <b>check my build</b> in the installation assistant →</a></p><p class="small" data-dlwrap hidden>✦ <b data-dl="forgefx">0</b> custom fx forged on the hub so far</p></div></div>
+<button class="btn" id="sendrec" style="width:100%;margin-top:6px">validate in the recovery center →</button>
+<p class="small" id="expmsg"></p><p class="small checkmy"><a href="index.html?assist=forge#assistant">already downloaded it? <b>check my build</b> in the installation assistant →</a></p><p class="small checkmy"><a href="recovery.html?from=forge#wizard">installed it and something's wrong? <b>recovery &amp; safety center</b> →</a></p><p class="small" data-dlwrap hidden>✦ <b data-dl="forgefx">0</b> custom fx forged on the hub so far</p></div></div>
 </div>
 
 <div class="studio2"><div class="panel" id="audition"></div><div class="panel" id="mybuilds"></div></div>
@@ -470,5 +471,5 @@ window.NDFXForge={importSample:(i,name,u8)=>{pack.sampleMode='custom';return set
   setWav:(i,u8)=>{wavData[i]=u8},countForged:(cfg,isPack)=>countForged(cfg,isPack)};
 })();
 </script>
-<script src="forge/forge-quick.js?v=2"></script><script src="forge/forge-repair.js?v=2"></script><script src="forge/forge-library.js?v=2"></script><script src="forge/forge-preview.js?v=2"></script><script src="assistant/handoff.js?v=2"></script><script src="forge/forge-studio.js?v=2"></script>
+<script src="forge/forge-quick.js?v=2"></script><script src="forge/forge-repair.js?v=2"></script><script src="forge/forge-library.js?v=2"></script><script src="forge/forge-preview.js?v=2"></script><script src="assistant/handoff.js?v=2"></script><script src="forge/forge-studio.js?v=3"></script>
 </body></html>

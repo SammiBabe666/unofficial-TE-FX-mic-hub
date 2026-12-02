@@ -295,6 +295,22 @@
     } catch (e) { $('expmsg').textContent = 'couldn\'t hand it over: ' + e.message + '. you can still download the zip and drop it into the assistant.'; }
   });
 
+  // the recovery & safety center runs its own (guide-based) checks, so it takes the build as it is
+  $('sendrec') && ($('sendrec').onclick = async () => {
+    X.renderOut();
+    if (!window.NDHandoff) { location.href = 'recovery.html?from=forge#config'; return; }
+    let text;
+    try { text = X.config(); } catch (e) { return toast('couldn\'t write the config: ' + e.message); }
+    const enc = new TextEncoder(), files = [{ name: 'config.json', bytes: enc.encode(text) }];
+    $('expmsg').textContent = 'handing your build to the recovery center…';
+    try {
+      const cfg = JSON.parse(text);
+      if (cfg.samples) for (let i = 0; i < 4; i++) { const b = await X.sampleBytes(i); if (b) files.push({ name: `${i + 1}.wav`, bytes: b }); }
+      await window.NDHandoff.put({ source: 'forge', name: cfg.name, folder: X.folder(), files, meta: { presets: (cfg.presets || []).map(p => p.name), sounds: cfg.samples ? 'custom' : 'builtin' } });
+      location.href = 'recovery.html?from=handoff#config';
+    } catch (e) { $('expmsg').textContent = 'couldn\'t hand it over: ' + e.message + '. download config.json and open it in the recovery center.'; }
+  });
+
   // ---------------------------------------------------------------- keep everything in step with the editor
   let lastSlot = -1;
   window.addEventListener('nd-forge-change', () => {

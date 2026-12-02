@@ -415,7 +415,7 @@
       <div class="a-bar"><button type="button" class="a-btn pri" data-go="5">test my fx</button><a class="a-btn" href="build.html">build another pack</a><a class="a-btn ghost" href="#nola" data-act="collections">back to collections</a></div>
       ${c && S.type === 'collection' ? `<p class="a-mute" style="margin-top:12px;font-size:14px">every effect in ${esc(c.name)} is explained on <a href="${esc(c.page)}">its collection page</a>.</p>` : ''}
       <p class="strange">☾ now go make something strange ☾</p>
-      <div class="a-bar"><button type="button" class="a-link" data-act="reset">install something else</button></div></div>`;
+      <div class="a-bar"><button type="button" class="a-link" data-act="reset">install something else</button><a class="a-link" href="recovery.html?from=assistant#wizard">something went wrong →</a></div></div>`;
   }
 
   // ------------------------------------------------------------- troubleshooting
@@ -455,7 +455,8 @@
   function trouble() {
     const o = live.prob;
     return `<div class="a-trouble" id="a-trouble"><h4>something not right?</h4><div class="a-probs">${PROBS.map(([id, q, list]) =>
-      `<button type="button" data-prob="${id}" aria-expanded="${o === id}" aria-controls="a-diag-${id}">${q}</button>${o === id ? `<div class="a-diag" id="a-diag-${id}"><ol>${list.map(x => `<li>${x}</li>`).join('')}</ol><p class="src">from teenage engineering's ep–2350 guide and the hub's packs · more in <a href="#help">not working?</a></p></div>` : ''}`).join('')}</div></div>`;
+      `<button type="button" data-prob="${id}" aria-expanded="${o === id}" aria-controls="a-diag-${id}">${q}</button>${o === id ? `<div class="a-diag" id="a-diag-${id}"><ol>${list.map(x => `<li>${x}</li>`).join('')}</ol><p class="src">from teenage engineering's ep–2350 guide and the hub's packs · more in <a href="#help">not working?</a></p></div>` : ''}`).join('')}</div>
+      <p class="a-mute" style="margin:12px 0 0;font-size:14px">🛟 <b>something went wrong?</b> the <a href="recovery.html?from=assistant#wizard">recovery &amp; safety center</a> has a step-by-step recovery path for each problem, a config checker that finds the broken line, and the white + grey recovery start-up. your progress here is kept.</p></div>`;
   }
 
   // ------------------------------------------------------------- events

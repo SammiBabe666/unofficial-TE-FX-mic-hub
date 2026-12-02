@@ -25,6 +25,8 @@ Free custom FX and sample packs for the Teenage Engineering **EP-2350 FX-MIC**, 
 
 **[Installation Assistant](https://sammibabe666.github.io/unofficial-TE-FX-mic-hub/#assistant)**: on the hub page, right below the collections. Pick what you're installing, drop in your download and get a compatibility report (file structure verified in your browser, nothing uploaded), a backup reminder, install steps for just your pack and a quick test. Every collection card has an **install / check** button, and the three tools link to it after you download. Collection data lives in `assistant/collections.js`: add a collection there (same id as its card) and the assistant picks it up.
 
+**[Recovery & Safety Center](https://sammibabe666.github.io/unofficial-TE-FX-mic-hub/recovery.html)**: *experiment boldly. back up first. know your way home.* A guided recovery wizard, a backup assistant (check the fx-mic disk and save a backup zip through your browser), a config.json checker that points at the broken line and offers a corrected copy only after you've read every change, a sample checker (format, names, ~1 MB), a restore assistant, the white + grey recovery start-up, firmware safety, "not enough disk space" help with formatting as the last resort, and hardware care. Everything runs in your browser and every result says whether it's a file check or something only the mic can confirm. Checks live in `recovery/recovery-core.js` and reuse the Forge's parameter registry and the assistant's file rules, so the tools never disagree.
+
 ## Install any pack
 
 1. Download a collection and unzip it.
