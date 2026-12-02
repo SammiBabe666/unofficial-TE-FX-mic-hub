@@ -1,0 +1,52 @@
+{
+  "pos": 0,
+  "name": "VINYL SOUL",
+  "comment": "Warm, dusty record voice. Handle ages the record (closes the top), shake swells the low-mid warmth.",
+  "list": [
+    {
+      "effect": "SAMPLE"
+    },
+    {
+      "effect": "HIGHPASS",
+      "cutoff": 0.05
+    },
+    {
+      "effect": "EQUALISER",
+      "CUTOFF": 0.3,
+      "Q": 0.3,
+      "GAIN": 0.25
+    },
+    {
+      "effect": "DIST",
+      "amount": 6.0,
+      "mix": 0.15,
+      "lowpass-cutoff": 0.55,
+      "highpass-cutoff": 0.1
+    },
+    {
+      "effect": "LOWPASS",
+      "cutoff": 0.8
+    }
+  ],
+  "handle": {
+    "row": 4,
+    "param": "cutoff",
+    "depth": -0.4
+  },
+  "shake": {
+    "row": 2,
+    "param": "GAIN",
+    "depth": 0.4
+  },
+  "lfo": {
+    "row": 4,
+    "param": "cutoff",
+    "depth": 0.02,
+    "shape": "sine",
+    "speed": 0.56,
+    "phase": 0
+  },
+  "trigger": {
+    "row": 0
+  }
+}

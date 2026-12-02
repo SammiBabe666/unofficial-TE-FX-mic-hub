@@ -115,6 +115,17 @@
         { id: 'club-tools', name: 'club tools', configName: 'CLUB TOOLS', presets: ['FILTER DROP', 'HIGH CUT', 'ECHO THROW', 'BRAKE DOWN'], playmodes: ['startstop', 'oneshot', 'oneshot', 'startstop'], download: 'https://github.com/SammiBabe666/EP2350-DJ-booth-FX-pack/raw/main/releases/EP2350-DJ-Booth-Club-Tools.zip' },
         { id: 'late-transmission', name: 'late transmission', configName: 'LATE TRANSMISSION', presets: ['CROSSFEED ECHO', 'DUB FILTER', 'DIRTY CHANNEL', 'SPRING EXIT'], playmodes: ['oneshot', 'startstop', 'oneshot', 'oneshot'], download: 'https://github.com/SammiBabe666/EP2350-DJ-booth-FX-pack/raw/main/releases/EP2350-DJ-Booth-Late-Transmission.zip' }
       ]
+    },
+    {
+      id: 'hip-hop', name: 'hip-hop & beat culture', tagline: 'the mic is an instrument.',
+      page: 'hip-hop.html', repository: 'https://github.com/SammiBabe666/PROJECT-EP-2350-HIP-HOP-BEAT-CULTURE',
+      download: 'https://github.com/SammiBabe666/PROJECT-EP-2350-HIP-HOP-BEAT-CULTURE/raw/main/releases/EP2350-HipHop-Beat-Culture-Complete.zip',
+      layout: 'disk-folder',
+      packs: [
+        { id: 'boom-bap-laboratory', name: 'boom bap laboratory', configName: 'BOOM BAP LABORATORY', presets: ['VINYL SOUL', 'TAPE DECK', 'TELEPHONE SOUL', 'CRATE DIGGER'], playmodes: ['startstop', 'startstop', 'oneshot', 'oneshot'], download: 'https://github.com/SammiBabe666/PROJECT-EP-2350-HIP-HOP-BEAT-CULTURE/raw/main/releases/EP2350-HipHop-Boom-Bap-Laboratory.zip' },
+        { id: 'trap-signal', name: 'trap signal', configName: 'TRAP SIGNAL', presets: ['NIGHT RIDER', '808 PRESSURE', 'GLITCH TALK', 'AFTER HOURS'], playmodes: ['startstop', 'oneshot', 'startstop', 'oneshot'], download: 'https://github.com/SammiBabe666/PROJECT-EP-2350-HIP-HOP-BEAT-CULTURE/raw/main/releases/EP2350-HipHop-Trap-Signal.zip' }
+      ],
+      notes: ['in a single-pack zip the five files sit in the pack folder next to its readme. leave the readme off the mic.', 'slot 0 is the mic\'s own clean position: fx 1–4 are the custom effects.', 'boom bap laboratory is set for 90 bpm and trap signal for 140 bpm, free-running: the fx-mic has no tempo sync.']
     }
   ];
   root.ND_COLLECTIONS = C;

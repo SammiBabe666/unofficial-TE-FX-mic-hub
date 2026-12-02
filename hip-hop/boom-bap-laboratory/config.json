@@ -1,0 +1,241 @@
+{
+  "name": "BOOM BAP LABORATORY",
+  "samples": [
+    {
+      "pos": 0,
+      "file": "1.wav",
+      "playmode": "startstop"
+    },
+    {
+      "pos": 1,
+      "file": "2.wav",
+      "playmode": "startstop"
+    },
+    {
+      "pos": 2,
+      "file": "3.wav",
+      "playmode": "oneshot"
+    },
+    {
+      "pos": 3,
+      "file": "4.wav",
+      "playmode": "oneshot"
+    }
+  ],
+  "presets": [
+    {
+      "pos": 0,
+      "name": "VINYL SOUL",
+      "comment": "Warm, dusty record voice. Handle ages the record (closes the top), shake swells the low-mid warmth.",
+      "list": [
+        {
+          "effect": "SAMPLE"
+        },
+        {
+          "effect": "HIGHPASS",
+          "cutoff": 0.05
+        },
+        {
+          "effect": "EQUALISER",
+          "CUTOFF": 0.3,
+          "Q": 0.3,
+          "GAIN": 0.25
+        },
+        {
+          "effect": "DIST",
+          "amount": 6.0,
+          "mix": 0.15,
+          "lowpass-cutoff": 0.55,
+          "highpass-cutoff": 0.1
+        },
+        {
+          "effect": "LOWPASS",
+          "cutoff": 0.8
+        }
+      ],
+      "handle": {
+        "row": 4,
+        "param": "cutoff",
+        "depth": -0.4
+      },
+      "shake": {
+        "row": 2,
+        "param": "GAIN",
+        "depth": 0.4
+      },
+      "lfo": {
+        "row": 4,
+        "param": "cutoff",
+        "depth": 0.02,
+        "shape": "sine",
+        "speed": 0.56,
+        "phase": 0
+      },
+      "trigger": {
+        "row": 0
+      }
+    },
+    {
+      "pos": 1,
+      "name": "TAPE DECK",
+      "comment": "Cassette voice: thin lows, rolled-off highs, saturation and real pitch flutter. Handle records hotter, shake drags the tape.",
+      "list": [
+        {
+          "effect": "SAMPLE"
+        },
+        {
+          "effect": "HIGHPASS",
+          "cutoff": 0.12
+        },
+        {
+          "effect": "HARMONY",
+          "dry-level": 0.0,
+          "pitch": 1.0
+        },
+        {
+          "effect": "EQUALISER",
+          "CUTOFF": 0.5,
+          "Q": 0.4,
+          "GAIN": 0.2
+        },
+        {
+          "effect": "DIST",
+          "amount": 10.0,
+          "mix": 0.2,
+          "lowpass-cutoff": 0.5,
+          "highpass-cutoff": 0.15
+        },
+        {
+          "effect": "LOWPASS",
+          "cutoff": 0.62
+        }
+      ],
+      "handle": {
+        "row": 4,
+        "param": "mix",
+        "depth": 0.5
+      },
+      "shake": {
+        "row": 2,
+        "param": "pitch",
+        "depth": -0.06
+      },
+      "lfo": {
+        "row": 2,
+        "param": "pitch",
+        "depth": 0.006,
+        "shape": "sine",
+        "speed": 4.0,
+        "phase": 0
+      },
+      "trigger": {
+        "row": 0
+      }
+    },
+    {
+      "pos": 2,
+      "name": "TELEPHONE SOUL",
+      "comment": "Narrow-band phone and radio voice. Handle narrows the band, shake crackles the line.",
+      "list": [
+        {
+          "effect": "SAMPLE"
+        },
+        {
+          "effect": "HIGHPASS",
+          "cutoff": 0.35
+        },
+        {
+          "effect": "LOWPASS",
+          "cutoff": 0.62
+        },
+        {
+          "effect": "EQUALISER",
+          "CUTOFF": 0.55,
+          "Q": 0.6,
+          "GAIN": 0.35
+        },
+        {
+          "effect": "DIST",
+          "amount": 8.0,
+          "mix": 0.3,
+          "lowpass-cutoff": 0.6,
+          "highpass-cutoff": 0.3
+        }
+      ],
+      "handle": {
+        "row": 1,
+        "param": "cutoff",
+        "depth": 0.17
+      },
+      "shake": {
+        "row": 4,
+        "param": "amount",
+        "depth": 22.0
+      },
+      "trigger": {
+        "row": 0
+      }
+    },
+    {
+      "pos": 3,
+      "name": "CRATE DIGGER",
+      "comment": "Chopped record texture: an 8th-note tonal chop, dusty grit and a short echo. Handle digs into the echo, shake pitches samples down.",
+      "list": [
+        {
+          "effect": "SAMPLE",
+          "speed": 1.0,
+          "pitch": 0.0
+        },
+        {
+          "effect": "HIGHPASS",
+          "cutoff": 0.08
+        },
+        {
+          "effect": "EQUALISER",
+          "CUTOFF": 0.45,
+          "Q": 0.5,
+          "GAIN": 0.0
+        },
+        {
+          "effect": "DIST",
+          "amount": 5.0,
+          "mix": 0.2,
+          "lowpass-cutoff": 0.5,
+          "highpass-cutoff": 0.1
+        },
+        {
+          "effect": "DELAY",
+          "time": 0.334,
+          "echo": 0.25,
+          "wet-level": 0.1,
+          "dry-level": 1.0,
+          "cross-feed": 0.1,
+          "lowpass-cutoff": 0.45,
+          "highpass-cutoff": 0.3,
+          "balance": 0.5
+        }
+      ],
+      "handle": {
+        "row": 4,
+        "param": "wet-level",
+        "depth": 0.6
+      },
+      "shake": {
+        "row": 0,
+        "param": "pitch",
+        "depth": -7.0
+      },
+      "lfo": {
+        "row": 2,
+        "param": "GAIN",
+        "depth": 0.35,
+        "shape": "square",
+        "speed": 3.0,
+        "phase": 0
+      },
+      "trigger": {
+        "row": 0
+      }
+    }
+  ]
+}

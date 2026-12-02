@@ -1,0 +1,57 @@
+{
+  "pos": 1,
+  "name": "TAPE DECK",
+  "comment": "Cassette voice: thin lows, rolled-off highs, saturation and real pitch flutter. Handle records hotter, shake drags the tape.",
+  "list": [
+    {
+      "effect": "SAMPLE"
+    },
+    {
+      "effect": "HIGHPASS",
+      "cutoff": 0.12
+    },
+    {
+      "effect": "HARMONY",
+      "dry-level": 0.0,
+      "pitch": 1.0
+    },
+    {
+      "effect": "EQUALISER",
+      "CUTOFF": 0.5,
+      "Q": 0.4,
+      "GAIN": 0.2
+    },
+    {
+      "effect": "DIST",
+      "amount": 10.0,
+      "mix": 0.2,
+      "lowpass-cutoff": 0.5,
+      "highpass-cutoff": 0.15
+    },
+    {
+      "effect": "LOWPASS",
+      "cutoff": 0.62
+    }
+  ],
+  "handle": {
+    "row": 4,
+    "param": "mix",
+    "depth": 0.5
+  },
+  "shake": {
+    "row": 2,
+    "param": "pitch",
+    "depth": -0.06
+  },
+  "lfo": {
+    "row": 2,
+    "param": "pitch",
+    "depth": 0.006,
+    "shape": "sine",
+    "speed": 4.0,
+    "phase": 0
+  },
+  "trigger": {
+    "row": 0
+  }
+}

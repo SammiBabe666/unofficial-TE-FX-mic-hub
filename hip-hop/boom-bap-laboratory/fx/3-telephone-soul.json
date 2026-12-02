@@ -1,0 +1,44 @@
+{
+  "pos": 2,
+  "name": "TELEPHONE SOUL",
+  "comment": "Narrow-band phone and radio voice. Handle narrows the band, shake crackles the line.",
+  "list": [
+    {
+      "effect": "SAMPLE"
+    },
+    {
+      "effect": "HIGHPASS",
+      "cutoff": 0.35
+    },
+    {
+      "effect": "LOWPASS",
+      "cutoff": 0.62
+    },
+    {
+      "effect": "EQUALISER",
+      "CUTOFF": 0.55,
+      "Q": 0.6,
+      "GAIN": 0.35
+    },
+    {
+      "effect": "DIST",
+      "amount": 8.0,
+      "mix": 0.3,
+      "lowpass-cutoff": 0.6,
+      "highpass-cutoff": 0.3
+    }
+  ],
+  "handle": {
+    "row": 1,
+    "param": "cutoff",
+    "depth": 0.17
+  },
+  "shake": {
+    "row": 4,
+    "param": "amount",
+    "depth": 22.0
+  },
+  "trigger": {
+    "row": 0
+  }
+}

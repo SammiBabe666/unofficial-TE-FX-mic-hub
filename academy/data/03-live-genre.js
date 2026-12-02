@@ -188,7 +188,7 @@
     { h: 'Radio processing', fx: ['filter'], list: ['The radio recipe for intros, hooks and phone-call verses.'] },
     { h: 'Sample manipulation', fx: ['samples'], list: ['Map the handle to SAMPLE `speed` or `pitch` for tape-stop and pitch drops (Brake Down, DJ Booth).'] },
     { h: 'Performance accents', list: ['Horn or tag sample on the drop; shake on the last ad-lib.'] }
-  ], ['Slapback Memory and Dusty Sampler (Lo-Fi)', 'Brake Down (DJ Booth FX)'], ['Perform a verse on slot 1 and every ad-lib on slot 2.']),
+  ], ['Vinyl Soul, Telephone Soul and Crate Digger (Hip-Hop & Beat Culture: Boom Bap Laboratory)', '808 Pressure, Glitch Talk and After Hours (Hip-Hop & Beat Culture: Trap Signal)', 'Slapback Memory and Dusty Sampler (Lo-Fi)', 'Brake Down (DJ Booth FX)'], ['Perform a verse on slot 1 and every ad-lib on slot 2.']),
   G('genre-ambient-drone', 'Ambient and drone', ['ambient', 'drone', 'sound art'], 'Space, slowness and long-form texture.', [
     { h: 'Spacious processing', fx: ['reverb', 'delay'], list: ['DELAY into REVERB, low-passed, high feedback but controlled.'] },
     { h: 'Long-form textures', fx: ['samples'], list: ['Startstop drones of your own voice or field recordings.'] },

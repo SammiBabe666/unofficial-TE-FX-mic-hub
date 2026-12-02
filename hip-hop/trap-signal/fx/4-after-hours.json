@@ -1,0 +1,58 @@
+{
+  "pos": 3,
+  "name": "AFTER HOURS",
+  "comment": "Long, dark, cross-fed delay with a little room. Handle raises the echoes, shake builds feedback.",
+  "list": [
+    {
+      "effect": "SAMPLE"
+    },
+    {
+      "effect": "HIGHPASS",
+      "cutoff": 0.07
+    },
+    {
+      "effect": "LOWPASS",
+      "cutoff": 0.75
+    },
+    {
+      "effect": "DELAY",
+      "time": 0.429,
+      "echo": 0.55,
+      "wet-level": 0.3,
+      "dry-level": 1.0,
+      "cross-feed": 0.5,
+      "lowpass-cutoff": 0.3,
+      "highpass-cutoff": 0.25,
+      "balance": 0.5
+    },
+    {
+      "effect": "REVERB",
+      "time": 0.85,
+      "wet-level": 0.2,
+      "dry-level": 1.0,
+      "spring-mix": 0.0,
+      "highpass-cutoff": 0.35
+    }
+  ],
+  "handle": {
+    "row": 3,
+    "param": "wet-level",
+    "depth": 0.5
+  },
+  "shake": {
+    "row": 3,
+    "param": "echo",
+    "depth": 0.25
+  },
+  "lfo": {
+    "row": 3,
+    "param": "lowpass-cutoff",
+    "depth": 0.08,
+    "shape": "sine",
+    "speed": 0.07,
+    "phase": 0
+  },
+  "trigger": {
+    "row": 0
+  }
+}

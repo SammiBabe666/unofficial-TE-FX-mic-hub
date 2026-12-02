@@ -509,6 +509,9 @@
     'dj booth': T('ECHO THROW', 'Clean channel with an echo on tap. Push the handle to close the filter, shake to throw the echo.',
       [{ effect: 'SAMPLE' }, { effect: 'HIGHPASS', cutoff: 0.02 }, { effect: 'DELAY', time: 0.242, 'lowpass-cutoff': 0.55, 'highpass-cutoff': 0.2, 'wet-level': 0.3, 'dry-level': 1.0, echo: 0.45, 'cross-feed': 0.15, balance: 0.5 }, { effect: 'LOWPASS', cutoff: 0.95 }],
       { row: 3, param: 'cutoff', depth: -0.8 }, { row: 2, param: 'echo', depth: 0.4 }, null),
+    'hip-hop': T('VINYL SOUL', 'Warm record voice: low-mid warmth, light saturation and a soft top. Handle ages the record, shake swells the warmth.',
+      [{ effect: 'SAMPLE' }, { effect: 'HIGHPASS', cutoff: 0.05 }, { effect: 'EQUALISER', CUTOFF: 0.3, Q: 0.3, GAIN: 0.25 }, { effect: 'DIST', amount: 6.0, 'lowpass-cutoff': 0.55, 'highpass-cutoff': 0.1, mix: 0.15 }, { effect: 'LOWPASS', cutoff: 0.8 }],
+      { row: 4, param: 'cutoff', depth: -0.4 }, { row: 2, param: 'GAIN', depth: 0.4 }, { row: 4, param: 'cutoff', depth: 0.02, shape: 'sine', speed: 0.56, phase: 0 }),
     'broken radio': T('BROKEN RADIO', 'Thin, distorted and filtered, with the sample left clean at the end like the guide\'s example. Handle tunes the filter, shake overloads it.',
       [{ effect: 'HIGHPASS', cutoff: 0.35 }, { effect: 'DIST', amount: 8.0, 'lowpass-cutoff': 0.5, 'highpass-cutoff': 0.2, mix: 0.7 }, { effect: 'LOWPASS', cutoff: 0.4 }, { effect: 'SAMPLE' }],
       { row: 2, param: 'cutoff', depth: 0.5 }, { row: 1, param: 'amount', depth: 25.0 }, { row: 0, param: 'cutoff', depth: 0.1, shape: 'random', speed: 6.0, phase: 0 })

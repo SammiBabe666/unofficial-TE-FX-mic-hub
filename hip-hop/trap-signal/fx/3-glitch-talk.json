@@ -1,0 +1,55 @@
+{
+  "pos": 2,
+  "name": "GLITCH TALK",
+  "comment": "Gated, ring-modulated glitch voice for ad-libs. A 16th-note filter gate and short repeats. Handle adds digital ring, shake stutters.",
+  "list": [
+    {
+      "effect": "SAMPLE"
+    },
+    {
+      "effect": "HIGHPASS",
+      "cutoff": 0.3
+    },
+    {
+      "effect": "RING",
+      "frequency": 1200.0,
+      "mix": 0.1
+    },
+    {
+      "effect": "DELAY",
+      "time": 0.107,
+      "echo": 0.45,
+      "wet-level": 0.3,
+      "dry-level": 1.0,
+      "cross-feed": 0.2,
+      "lowpass-cutoff": 0.7,
+      "highpass-cutoff": 0.3,
+      "balance": 0.5
+    },
+    {
+      "effect": "LOWPASS",
+      "cutoff": 0.85
+    }
+  ],
+  "handle": {
+    "row": 2,
+    "param": "mix",
+    "depth": 0.55
+  },
+  "shake": {
+    "row": 3,
+    "param": "echo",
+    "depth": 0.35
+  },
+  "lfo": {
+    "row": 1,
+    "param": "cutoff",
+    "depth": 0.28,
+    "shape": "square",
+    "speed": 9.33,
+    "phase": 0
+  },
+  "trigger": {
+    "row": 0
+  }
+}

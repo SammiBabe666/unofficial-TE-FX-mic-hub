@@ -1,0 +1,61 @@
+{
+  "pos": 3,
+  "name": "CRATE DIGGER",
+  "comment": "Chopped record texture: an 8th-note tonal chop, dusty grit and a short echo. Handle digs into the echo, shake pitches samples down.",
+  "list": [
+    {
+      "effect": "SAMPLE",
+      "speed": 1.0,
+      "pitch": 0.0
+    },
+    {
+      "effect": "HIGHPASS",
+      "cutoff": 0.08
+    },
+    {
+      "effect": "EQUALISER",
+      "CUTOFF": 0.45,
+      "Q": 0.5,
+      "GAIN": 0.0
+    },
+    {
+      "effect": "DIST",
+      "amount": 5.0,
+      "mix": 0.2,
+      "lowpass-cutoff": 0.5,
+      "highpass-cutoff": 0.1
+    },
+    {
+      "effect": "DELAY",
+      "time": 0.334,
+      "echo": 0.25,
+      "wet-level": 0.1,
+      "dry-level": 1.0,
+      "cross-feed": 0.1,
+      "lowpass-cutoff": 0.45,
+      "highpass-cutoff": 0.3,
+      "balance": 0.5
+    }
+  ],
+  "handle": {
+    "row": 4,
+    "param": "wet-level",
+    "depth": 0.6
+  },
+  "shake": {
+    "row": 0,
+    "param": "pitch",
+    "depth": -7.0
+  },
+  "lfo": {
+    "row": 2,
+    "param": "GAIN",
+    "depth": 0.35,
+    "shape": "square",
+    "speed": 3.0,
+    "phase": 0
+  },
+  "trigger": {
+    "row": 0
+  }
+}
