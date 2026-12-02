@@ -21,6 +21,7 @@ h1{font-size:64px;line-height:.98;letter-spacing:-.035em;font-weight:600;margin:
 h2{font-size:40px;letter-spacing:-.03em;font-weight:600;margin:4px 0 10px;text-transform:lowercase;line-height:1.05}
 h3{font-size:19px;letter-spacing:-.015em;font-weight:600;margin:0}
 .lead{font-size:18px;max-width:680px;color:#333;margin:0 0 14px}
+.forged{font:12px var(--mono);color:var(--mute);margin:0 0 10px}.forged b{font:600 22px var(--sans);color:var(--o);letter-spacing:-.02em;margin-right:4px}
 .secnum{font:12px var(--mono);color:var(--o)}
 section{padding:44px 0;border-bottom:1px solid var(--line)}
 .button{font:13px var(--mono);text-decoration:none;padding:12px 18px;border-radius:999px;border:1px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;display:inline-block}
@@ -101,12 +102,13 @@ input[type=range]{width:100%;accent-color:var(--o)}
 </style></head>
 <body>
 <div class="top"><a class="logo" href="./"><span class="dot"></span><span class="nd">Nola Drift</span> · fx‑mic hub</a>
-<nav><a class="keep" href="./">← all collections</a><a href="build.html"><span class="nd">ND FX Maker</span></a><a href="forge.html">fx forge</a><a href="#forge">forge</a><a href="#install">install</a><a href="./#help">not working?</a><a class="coffee" href="https://buymeacoffee.com/sammibabe666" target="_blank" rel="noopener" aria-label="buy me a coffee">☕<span class="ctext"> buy me a coffee</span></a></nav></div>
+<nav><a class="keep" href="./">← all collections</a><a href="build.html"><span class="nd">ND FX Maker</span></a><a href="#forge">forge</a><a href="#install">install</a><a href="./#help">not working?</a><a class="coffee" href="https://buymeacoffee.com/sammibabe666" target="_blank" rel="noopener" aria-label="buy me a coffee">☕<span class="ctext"> buy me a coffee</span></a></nav></div>
 <div class="wrap"><main>
 <div class="eyebrow">tool · unofficial · for the ep–2350 fx‑mic</div>
 <h1>sample <em>forge</em></h1>
 <p class="lead">Four sounds. One little microphone. Turn your samples into EP‑2350‑ready WAV files with automatic conversion, intelligent size optimization, and compatibility checking.</p>
-<p class="eyebrow">everything happens in your browser. your audio is never uploaded anywhere. want effects too? the <a href="build.html"><span class="nd">ND FX Maker</span></a> builds whole packs and the <a href="forge.html">fx forge</a> designs effects from the collections; sample forge prepares your own four sounds.</p>
+<p class="forged" data-dlwrap hidden><b data-dl="samplepack">0</b> sample sets forged so far</p>
+<p class="eyebrow">everything happens in your browser. your audio is never uploaded anywhere. want effects too? the <a href="build.html"><span class="nd">ND FX Maker</span></a> builds whole packs from the collections; sample forge prepares your own four sounds.</p>
 
 <div class="forge" id="forge">
  <div class="fbar">
@@ -873,10 +875,18 @@ $('build').onclick = async () => {
     const a = dl('EP2350_SAMPLE_FORGE.zip', zip, 'application/zip'); urls.push(a.href); document.body.append(a); a.click(); a.remove();
     const box = $('dls'); const z2 = dl('EP2350_SAMPLE_FORGE.zip', zip, 'application/zip'); urls.push(z2.href); z2.textContent = '↓ complete zip pack'; box.append(z2);
     files.forEach(([n, b]) => { const x = dl(n, b, 'audio/wav'); urls.push(x.href); box.append(x); });
+    countForged();
     st.className = 'estat ok'; st.textContent = `✓ pack built: 4 WAV files, ${total.toLocaleString('en-US')} bytes combined, zip checked (${zip.length.toLocaleString('en-US')} bytes). your download should start; links below too.`;
   } catch (e) { st.className = 'estat err'; st.textContent = '✕ export failed: ' + (e.message || e); }
   state.busy = false; renderDash();
 };
+
+
+/* ---------- forged-sets counter (same service as the rest of the hub) ---------- */
+const CNT = 'https://countapi.mileshilliard.com/api/v1/', CKEY = 'noladrift_fxmic_dl_samplepack';
+function showCount(v) { if (v == null || !isFinite(v)) return; document.querySelectorAll('[data-dl=samplepack]').forEach(e => { e.textContent = (+v).toLocaleString('en-US'); const w = e.closest('[data-dlwrap]'); if (w) w.hidden = false; }); }
+try { fetch(CNT + 'get/' + CKEY).then(r => r.status === 404 ? { value: 0 } : r.ok ? r.json() : null).then(j => j && showCount(+j.value || 0)).catch(() => {}); } catch (_) {}
+function countForged() { try { fetch(CNT + 'hit/' + CKEY, { keepalive: true, mode: 'cors' }).then(r => r.ok && r.json()).then(j => j && showCount(j.value)).catch(() => {}); } catch (_) {} }
 
 setMode('auto'); state.slots.forEach((s, i) => paint(i)); renderDash();
 window.__forge = state; // for testing
