@@ -244,6 +244,8 @@ html{overflow-x:clip}
 <h1>dark sounds for<br><em>the <span class="nd">EP‑2350</span>.</em></h1>
 <p class="lead">eight free collections of custom effects and samples for teenage engineering's fx‑mic, made by <span class="nd">Nola Drift</span>. witch house, gothic ambient, medieval ritual, lo‑fi tape &amp; glitch, industrial horror, dreamlike atmospherics house music for the dance floor and dj booth tools for live performance, ready to drag onto the mic.</p>
 <div class="stats"><div><b>8</b>collections</div><div><b>18</b>packs</div><div><b>72</b>effects</div><div><b>free</b>forever</div><div data-dlwrap hidden><b data-dl="total">0</b>lifetime downloads</div></div>
+<div class="dlall" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:4px 0 0"><button type="button" class="button primary" data-dlall style="cursor:pointer">download all 8 collections ↓</button><span style="font:12px var(--mono);color:var(--mute)">every pack in one zip, a folder per collection</span></div>
+<p data-dlall-status class="note" aria-live="polite" hidden style="margin-top:10px"></p>
 <p class="note">by <span class="nd">Nola Drift</span> · unofficial fan project, not made or endorsed by teenage engineering.</p>
 </div><svg viewBox="0 0 300 540" class="device" role="img" aria-label="FX-MIC diagram: handle, buttons, lower lid and cable">
 <g stroke-linecap="round" stroke-linejoin="round">
@@ -277,7 +279,8 @@ html{overflow-x:clip}
 </g></svg></div>
 
 <section><div class="secnum">01</div><h2>the collections</h2>
-<p class="lead">every collection has its own page on the hub with every preset explained and every sound playable.</p>
+<p class="lead">every collection has its own page on the hub with every preset explained and every sound playable. want everything? <button type="button" data-dlall style="font:inherit;color:var(--o);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer">download all eight at once ↓</button></p>
+<p data-dlall-status class="note" hidden style="margin:-6px 0 18px"></p>
 <div class="colls"><article class="coll" id="nola">
 <div class="ctop"><div class="pglyph big">☾</div><div class="proom">flagship</div></div>
 <h2><span class="nd">Nola Drift</span> fx collection</h2><p class="cline">your voice, possessed.</p>
@@ -523,7 +526,7 @@ document.querySelectorAll('.play').forEach(b=>{
 </script>
 <script id="dlcount">(()=>{const A='https://countapi.mileshilliard.com/api/v1/',P='noladrift_fxmic_dl_',
 M={'download-nola-drift-fx':'nola','download-witch-house-fx':'witch','download-medieval-fx':'medieval','download-lofi-fx':'lofi','download-tape-culture':'tapeculture','download-digital-decay':'digitaldecay','download-hollow-saint':'hollowsaint','download-bloodmoon':'bloodmoon','download-industrial-nightmare':'industrial','download-factory-of-the-damned':'factorydamned','download-industrial-warfare':'industrialwarfare','download-dream-eater':'dreameater','download-lucid-dreams':'luciddreams','download-dream-is-watching':'dreamwatching','download-house-music':'housemusic','download-house-of-motion':'houseofmotion','download-afterhours-transmission':'afterhours','download-dj-booth':'djbooth','download-club-tools':'clubtools','download-late-transmission':'latetransmission'},
-LOFI=['lofi','tapeculture','digitaldecay'],IND=['industrial','factorydamned','industrialwarfare'],DRM=['dreameater','luciddreams','dreamwatching'],HSE=['housemusic','houseofmotion','afterhours'],DJB=['djbooth','clubtools','latetransmission'],SUM={total:[['nola','witch','medieval'],[...LOFI,...IND,...DRM,...HSE,...DJB,'custompack','forgepack','samplepack']],lofiall:[[],LOFI],industrialall:[[],IND],dreamall:[[],DRM],houseall:[[],HSE],djboothall:[[],DJB]};
+LOFI=['lofi','tapeculture','digitaldecay'],IND=['industrial','factorydamned','industrialwarfare'],DRM=['dreameater','luciddreams','dreamwatching'],HSE=['housemusic','houseofmotion','afterhours'],DJB=['djbooth','clubtools','latetransmission'],SUM={total:[['nola','witch','medieval'],[...LOFI,...IND,...DRM,...HSE,...DJB,'custompack','forgepack','samplepack','allpacks']],lofiall:[[],LOFI],industrialall:[[],IND],dreamall:[[],DRM],houseall:[[],HSE],djboothall:[[],DJB]};
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[data-goatcounter-click]');if(!a)return;const k=M[a.dataset.goatcounterClick];if(!k)return;try{fetch(A+'hit/'+P+k,{keepalive:true,mode:'cors'})}catch(_){}});
 const els=[...document.querySelectorAll('[data-dl]')];if(!els.length)return;
 const keys=new Set();els.forEach(e=>{const k=e.dataset.dl;(SUM[k]?SUM[k].flat():[k]).forEach(x=>keys.add(x))});
@@ -582,5 +585,5 @@ els.forEach(e=>{const n=v[e.dataset.dl];if(n===null||n===undefined)return;e.text
  addEventListener('load',layout);layout();
 })();
 </script>
-<script src="forge/forge-core.js?v=2"></script><script src="assistant/collections.js?v=1"></script><script src="assistant/assistant-core.js?v=2"></script><script src="assistant/handoff.js?v=2"></script><script src="assistant/assistant.js?v=3"></script>
+<script src="forge/forge-core.js?v=2"></script><script src="assistant/collections.js?v=1"></script><script src="assistant/assistant-core.js?v=2"></script><script src="assistant/handoff.js?v=2"></script><script src="assistant/assistant.js?v=3"></script><script src="hub/download-all.js?v=1"></script>
 </body></html>
