@@ -28,7 +28,7 @@ A celebration of house music. Inspired by Chicago house, classic 90s house, disc
    - Curve: Linear handle mapping; cutoff responds roughly logarithmically, so most of the change happens in the first half of the travel.
    - Live: Hold it low through a breakdown, push in on the downbeat of the drop. The pump keeps running whatever the handle does, so the groove never stops.
 7. **Shake behaviour:** A heavier kick on the sidechain: the low boost jumps for a moment, a thump accent on the one.
-8. **Recommended source material:** Sustained vocals, pads, organ chords, Rhodes, spoken word, full loops.
+8. **Recommended source material:** Sustained vocals, spoken word, and pad, organ, Rhodes or loop samples.
 9. **Recommended performance application:** Breakdown-to-drop builds; turning a static pad or a held vocal into a pumping one.
 10. **Potential technical limitations:** No compressor or sidechain exists: the pump is an LFO on a volume stage, free-running rather than locked to your tempo. It's tuned to ~124 BPM; nudge `speed` for other tempos. The volume stage rests at 0.7 so the pump stays in range under either LFO reading, so this preset is a little quieter than clean. The handle can't control pump depth (only LFO speed is a documented handle target), so it controls brightness instead.
 
@@ -48,7 +48,7 @@ A celebration of house music. Inspired by Chicago house, classic 90s house, disc
    - Curve: Linear mapping, log-feeling cutoff. Smooth enough for slow 8-bar sweeps.
    - Live: Ride the handle slowly over 8 or 16 bars. Shake on a guitar or vocal accent.
 7. **Shake behaviour:** Throws the presence peak upward for a moment: a quick 'wah' accent.
-8. **Recommended source material:** Disco samples, funk guitar, Rhodes, vocal hooks, string stabs, basslines.
+8. **Recommended source material:** Vocal hooks, and disco, funk guitar, Rhodes, string-stab or bassline samples.
 9. **Recommended performance application:** Filter-house sweeps; making a dull sample sound like a record.
 10. **Potential technical limitations:** LOWPASS has no resonance control; the EQ peak supplies the bite. The shake is sized so peak + LFO + shake never passes 1.0. There's no output limiter, so DIST mix stays low.
 
@@ -68,7 +68,7 @@ A celebration of house music. Inspired by Chicago house, classic 90s house, disc
    - Curve: Linear, inverted (pushing in removes echo). Never harsh at max: it's only dry chops.
    - Live: Sing or play a long note and push the handle to tighten the chop. Shake at the end of a phrase for a stutter fill.
 7. **Shake behaviour:** A stutter fill: echo feedback jumps to 0.7, so the last chop repeats several times and fades.
-8. **Recommended source material:** Sampled vocals, sung lines, spoken word, organ, pads, synth chords.
+8. **Recommended source material:** Sung lines, spoken word, and vocal, organ, pad or synth-chord samples.
 9. **Recommended performance application:** Vocal hooks, call-and-response, turning pads into rhythm.
 10. **Potential technical limitations:** No gate exists: the chop is a square LFO on DELAY dry level, free-running and not tempo-synced. If the LFO turns out to be unipolar on hardware, the chop is shallower (0.5 → 1.0 rather than 0 → 1). Square edges may click on very loud material.
 
@@ -88,7 +88,7 @@ A celebration of house music. Inspired by Chicago house, classic 90s house, disc
    - Curve: Linear. Dry stays at 1.0 so the source never vanishes.
    - Live: Shout a word, shake on it, push the handle and let the space carry the breakdown.
 7. **Shake behaviour:** An echo throw: the delay jumps to 0.9 wet, so one shouted word flies out across the room.
-8. **Recommended source material:** Vocals, MC shouts, claps, piano chords, crowd noise, spoken word.
+8. **Recommended source material:** Vocals, MC shouts, real hand claps, spoken word, and piano or crowd samples.
 9. **Recommended performance application:** Breakdowns, vocal throws, end-of-set moments.
 10. **Potential technical limitations:** Delay time is fixed at one beat at 124 BPM. Uses both the DELAY and REVERB once-per-chain allowances.
 
@@ -114,7 +114,7 @@ A darker approach to house music. Inspired by underground warehouses, deep house
    - Curve: Linear, capped at 0.65 to keep headroom.
    - Live: Push on the drop to make the bass physically bigger; pull back for breakdowns.
 7. **Shake behaviour:** A pressure wave: the sub boost swells for a moment.
-8. **Recommended source material:** Basslines, kicks, low voices, drones, full mixes, spoken word.
+8. **Recommended source material:** Low voices, spoken word, and bassline, kick or drone samples.
 9. **Recommended performance application:** Making a thin loop club-heavy; low-voice spoken word.
 10. **Potential technical limitations:** No limiter or compressor exists. Set the volume knob under the lid with the handle fully pushed; everything below that is safe.
 
@@ -134,7 +134,7 @@ A darker approach to house music. Inspired by underground warehouses, deep house
    - Curve: Linear sweep of the peak frequency.
    - Live: Twist the handle slowly in and out. Hum one note into the mic for an instant acid line.
 7. **Shake behaviour:** A snarl: distortion amount jumps from 12 to 30 for an aggressive moment.
-8. **Recommended source material:** Basslines, hummed notes, synth lines, voices, drum loops.
+8. **Recommended source material:** Hummed notes, voices, and bassline, synth or drum-loop samples.
 9. **Recommended performance application:** Acid builds; turning a vocal into a lead line.
 10. **Potential technical limitations:** LOWPASS has no resonance; resonance is a high-Q EQ peak, so the handle sweeps the peak rather than a filter. Only one of resonance or cutoff can be on the handle; this preset picks the peak, the most 'acid' gesture. A high-Q peak can howl with speaker feedback: keep the mic away from monitors.
 
@@ -154,7 +154,7 @@ A darker approach to house music. Inspired by underground warehouses, deep house
    - Curve: Linear, capped well below self-oscillation.
    - Live: Throw a chord stab or a word with shake, push the handle, let it ring into the next phrase, pull back.
 7. **Shake behaviour:** A dub throw: the echo leaps to 0.95 wet so one hit flies into the delay.
-8. **Recommended source material:** Chord stabs, rimshots, vocals, spoken word, percussion.
+8. **Recommended source material:** Vocals, spoken word, percussion near the mic, and chord-stab or rimshot samples.
 9. **Recommended performance application:** Dub-techno and deep-house grooves, transitions.
 10. **Potential technical limitations:** One handle: feedback is on it; darkness is fixed and LFO-drifted. Delay time is a dotted 8th at 124 BPM, not synced.
 
@@ -174,6 +174,6 @@ A darker approach to house music. Inspired by underground warehouses, deep house
    - Curve: Linear. Reverb dry is held at 0.8 so the source never fully disappears.
    - Live: Push in through a breakdown; click back to clean on the drop for maximum contrast.
 7. **Shake behaviour:** A surge: echo feedback swells to 0.8, pushing a wave of dark repeats into the wash.
-8. **Recommended source material:** Pads, drones, vocals, full mixes, ambient textures, spoken word.
+8. **Recommended source material:** Vocals, spoken word, and pad, drone or ambient-texture samples.
 9. **Recommended performance application:** Breakdowns, set endings, ambient interludes.
 10. **Potential technical limitations:** Uses both the DELAY and REVERB once-per-chain allowances. Very long tails: leave room before switching back to clean.

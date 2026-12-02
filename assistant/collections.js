@@ -67,7 +67,7 @@
     {
       id: 'lofi', name: 'ep–2350 lo‑fi collection', tagline: 'warm tape, broken bits.',
       page: 'lofi.html', repository: 'https://github.com/SammiBabe666/ep2350-lofi-FX-set-by-Nola-Drift',
-      download: 'lofi/EP2350_LOFI_FX_COLLECTION.zip?v=1305c854',
+      download: 'lofi/EP2350_LOFI_FX_COLLECTION.zip?v=bb3339b0',
       layout: 'flat',
       packs: [
         { id: 'tape-culture', name: 'tape culture', configName: 'TAPE CULTURE', presets: ['TAPE MACHINE', 'WOW & FLUTTER', 'DUSTY SAMPLER', 'SLAPBACK MEMORY'], playmodes: ['startstop', 'oneshot', 'startstop', 'oneshot'], download: 'lofi/TAPE_CULTURE.zip?v=f27ab0af' },
@@ -98,11 +98,11 @@
     {
       id: 'house-music', name: 'house music', tagline: 'two approaches to the dance floor.',
       page: 'house-music.html', repository: 'https://github.com/SammiBabe666/EP2350-HOUSE-MUSIC-FX-COLLECTION',
-      download: 'house-music/HOUSE_MUSIC_COLLECTION.zip?v=18a80d93',
+      download: 'house-music/HOUSE_MUSIC_COLLECTION.zip?v=8b032a3c',
       layout: 'disk-folder',
       packs: [
-        { id: 'house-of-motion', name: 'house of motion', configName: 'HOUSE OF MOTION', presets: ['CLUB PUMP', 'DISCO FEVER', 'VOCAL CHOPPER', 'HANDS UP'], playmodes: ['startstop', 'oneshot', 'hold', 'oneshot'], download: 'house-music/HOUSE_OF_MOTION.zip?v=fca0f368' },
-        { id: 'afterhours', name: 'afterhours transmission', configName: 'AFTERHOURS TRANSMISSION', presets: ['SUB PRESSURE', 'ACID CIRCUIT', 'MIDNIGHT DUB', 'BLACKOUT'], playmodes: ['startstop', 'oneshot', 'oneshot', 'hold'], download: 'house-music/AFTERHOURS_TRANSMISSION.zip?v=214f17b1' }
+        { id: 'house-of-motion', name: 'house of motion', configName: 'HOUSE OF MOTION', presets: ['CLUB PUMP', 'DISCO FEVER', 'VOCAL CHOPPER', 'HANDS UP'], playmodes: ['startstop', 'oneshot', 'hold', 'oneshot'], download: 'house-music/HOUSE_OF_MOTION.zip?v=fd9b82a8' },
+        { id: 'afterhours', name: 'afterhours transmission', configName: 'AFTERHOURS TRANSMISSION', presets: ['SUB PRESSURE', 'ACID CIRCUIT', 'MIDNIGHT DUB', 'BLACKOUT'], playmodes: ['startstop', 'oneshot', 'oneshot', 'hold'], download: 'house-music/AFTERHOURS_TRANSMISSION.zip?v=b0a7913f' }
       ],
       notes: ['the house pumps and chops are set for about 124 bpm and run freely: the fx‑mic has no tempo sync.']
     },

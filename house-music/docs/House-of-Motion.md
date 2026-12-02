@@ -17,7 +17,7 @@ Makes sustained material breathe with the quarter-note pulse of a sidechained ho
 - **Handle:** Opens the filter from muffled to full brightness — the breakdown-to-drop move. (Cutoff 0.30 → Cutoff 1.0)
 - **Shake:** A heavier kick on the sidechain: the low boost jumps for a moment, a thump accent on the one.
 - **LFO:** The pump itself: a sawtooth on the volume stage, once per beat at ~124 BPM.
-- **Try it on:** Sustained vocals, pads, organ chords, Rhodes, spoken word, full loops.
+- **Try it on:** Sustained vocals, spoken word, and pad, organ, Rhodes or loop samples.
 
 ### 2. DISCO FEVER
 
@@ -26,7 +26,7 @@ Turns plain material into a bright, saturated, moving disco sample: the filtered
 - **Handle:** The filter-house sweep, from a dark filtered loop to full sparkle. (Cutoff 0.35 → Cutoff 1.0)
 - **Shake:** Throws the presence peak upward for a moment: a quick 'wah' accent.
 - **LFO:** Swims the presence peak up and down every two seconds, so the tone moves even when the handle is still.
-- **Try it on:** Disco samples, funk guitar, Rhodes, vocal hooks, string stabs, basslines.
+- **Try it on:** Vocal hooks, and disco, funk guitar, Rhodes, string-stab or bassline samples.
 
 ### 3. VOCAL CHOPPER
 
@@ -35,7 +35,7 @@ Makes sustained vocals and pads percussive: the chopped-diva sound of 90s vocal 
 - **Handle:** Hardens the chop: pushing in removes the ghost echoes until only dry, percussive chops remain. (Echo wet 0.5 → Wet 0)
 - **Shake:** A stutter fill: echo feedback jumps to 0.7, so the last chop repeats several times and fades.
 - **LFO:** The chopper: a square wave switching the dry voice on and off in 8th notes.
-- **Try it on:** Sampled vocals, sung lines, spoken word, organ, pads, synth chords.
+- **Try it on:** Sung lines, spoken word, and vocal, organ, pad or synth-chord samples.
 
 ### 4. HANDS UP
 
@@ -44,7 +44,7 @@ The 'everybody put your hands up' moment: big, bright, dramatic space for vocal 
 - **Handle:** Floods the hall, from big-but-tasteful to a full wash. (Reverb wet 0.25 → Wet 0.75)
 - **Shake:** An echo throw: the delay jumps to 0.9 wet, so one shouted word flies out across the room.
 - **LFO:** Slowly drifts the echoes left and right.
-- **Try it on:** Vocals, MC shouts, claps, piano chords, crowd noise, spoken word.
+- **Try it on:** Vocals, MC shouts, real hand claps, spoken word, and piano or crowd samples.
 
 ## The four samples (white picks, grey plays)
 

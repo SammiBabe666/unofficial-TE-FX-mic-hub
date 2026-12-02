@@ -17,7 +17,7 @@ Adds weight and chest pressure to bass-heavy material without turning it into fi
 - **Handle:** Adds saturated pressure, from heavier-but-clean to thick and pushing. (Drive mix 0.20 → Mix 0.65)
 - **Shake:** A pressure wave: the sub boost swells for a moment.
 - **LFO:** None. The pressure only moves when you move it.
-- **Try it on:** Basslines, kicks, low voices, drones, full mixes, spoken word.
+- **Try it on:** Low voices, spoken word, and bassline, kick or drone samples.
 
 ### 2. ACID CIRCUIT
 
@@ -26,7 +26,7 @@ Turns ordinary sounds (a voice, a hum, a bassline) into a squelching acid line.
 - **Handle:** Sweeps the resonant peak like the cutoff knob on a bass synth. (Peak 0.30 → Peak 0.80)
 - **Shake:** A snarl: distortion amount jumps from 12 to 30 for an aggressive moment.
 - **LFO:** Pulses the low-pass in 8th notes with a sawtooth, like a filter envelope retriggering.
-- **Try it on:** Basslines, hummed notes, synth lines, voices, drum loops.
+- **Try it on:** Hummed notes, voices, and bassline, synth or drum-loop samples.
 
 ### 3. MIDNIGHT DUB
 
@@ -35,7 +35,7 @@ A deep, dark dub echo: hypnotic repeats that get murkier with every pass, like t
 - **Handle:** Raises the feedback from a few repeats to near-endless dub trails. (Feedback 0.40 → Feedback 0.78)
 - **Shake:** A dub throw: the echo leaps to 0.95 wet so one hit flies into the delay.
 - **LFO:** Slowly opens and closes the tone of the repeats, like a tape echo drifting.
-- **Try it on:** Chord stabs, rimshots, vocals, spoken word, percussion.
+- **Try it on:** Vocals, spoken word, percussion near the mic, and chord-stab or rimshot samples.
 
 ### 4. BLACKOUT
 
@@ -44,7 +44,7 @@ The lights go out: a huge, dark atmospheric wash for breakdowns and endings.
 - **Handle:** Drowns the source in the wash, from deep atmosphere to total blackout. (Reverb wet 0.35 → Wet 0.85)
 - **Shake:** A surge: echo feedback swells to 0.8, pushing a wave of dark repeats into the wash.
 - **LFO:** A slow, random flicker on the final low-pass, like failing lights.
-- **Try it on:** Pads, drones, vocals, full mixes, ambient textures, spoken word.
+- **Try it on:** Vocals, spoken word, and pad, drone or ambient-texture samples.
 
 ## The four samples (white picks, grey plays)
 
