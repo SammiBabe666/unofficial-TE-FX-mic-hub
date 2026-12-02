@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>make your own pack · Nola Drift fx‑mic hub</title>
-<meta name="description" content="Build your own EP-2350 FX-MIC pack from every Nola Drift effect and sound: pick 4 effects and 4 samples, download a ready-to-copy zip. Unofficial.">
+<title>ND FX Maker · Nola Drift fx‑mic hub</title>
+<meta name="description" content="ND FX Maker: build your own EP-2350 FX-MIC pack from every Nola Drift effect and sound: pick 4 effects and 4 samples, download a ready-to-copy zip. Unofficial.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23ff5a1f'/%3E%3C/svg%3E">
 <style>
 :root{--bg:#f2f2ef;--paper:#fff;--ink:#111;--mute:#77776f;--line:#d7d7d2;--o:#ff5a1f;--mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;--sans:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif}
@@ -239,7 +239,7 @@ html{overflow-x:clip}
 <div class="wrap single"><main>
 <div class="hero"><div>
 <div class="eyebrow">tool · unofficial fx packs for the ep–2350 fx‑mic</div>
-<h1>make your<br><em>own pack.</em></h1>
+<h1><span class="nd">ND FX</span><br><em class="nd">Maker.</em></h1>
 <p class="lead">every effect and every sound from all seven collections in one place. pick four effects for the orange button and four sounds for the white button, name it, and download a pack that's ready to copy onto your mic.</p>
 <div class="stats"><div><b id="nfx">64</b>effects to choose from</div><div><b id="nsnd">64</b>sounds</div><div><b>7</b>collections</div><div><b>free</b>forever</div><div data-dlwrap hidden><b data-dl="custompack">0</b>custom packs downloaded</div></div>
 <ol class="how"><li><b>pick 4 effects</b>they become fx 1–4 on the orange button.</li><li><b>pick 4 sounds</b>white button picks, grey plays. choose how each one plays.</li><li><b>watch the space</b>the meter shows what's left for sounds. anything that won't fit is locked.</li><li><b>download &amp; copy</b>five files to the root of the fx‑mic disk, then eject.</li></ol>
@@ -284,15 +284,15 @@ html{overflow-x:clip}
 <li><b>back up</b> what's on the drive, then <b>copy</b> the five files to the <b>root</b> of the drive, replacing what's there. copy the files, not the folder.</li>
 <li><b>eject.</b> the mic restarts with your pack (firmware 1.0.5 or newer). won't start? hold <b>white + grey</b> while it powers on, then copy a good config.json back.</li>
 </ol>
-<h3>what the builder does</h3>
+<h3>what <span class="nd">ND FX Maker</span> does</h3>
 <div class="tablewrap"><table class="rules"><tr><th>thing</th><th>how it's handled</th></tr>
 <tr><td><b>effects</b></td><td>each effect is copied exactly as it ships in its collection: the same chain, handle, shake and lfo. it just moves to the slot you chose (fx 1–4 = presets pos 0–3). clean, the orange button's no‑effect position, is built into the hardware and always stays clean.</td></tr>
 <tr><td><b>sounds</b></td><td>the original wav files, untouched, renamed 1.wav–4.wav in the order you chose.</td></tr>
 <tr><td><b>play modes</b></td><td>each sound starts with the mode it had in its own pack. change it per slot: <b>one‑shot</b> plays once, <b>start/stop</b> loops until you press grey again, <b>hold</b> plays while you hold grey. loops are made seamless in their packs, so keep looped sounds on start/stop.</td></tr>
-<tr><td><b>storage</b></td><td>teenage engineering gives the mic's storage as "approx. 1 mb" with no exact figure, so the builder plays it safe: <b>1,000,000 bytes</b>, minus <b>16 kb</b> kept free for hidden files your computer may add. every file is counted in <b>4 kb blocks</b>, the way the drive stores it. config.json comes out first, and what's left is space for sounds. empty effect slots are counted at the size of the largest effect, so picking effects never takes away space you've already used. a sound that won't fit in what's left can't be added. every original pack fits under this rule.</td></tr>
+<tr><td><b>storage</b></td><td>teenage engineering gives the mic's storage as "approx. 1 mb" with no exact figure, so ND FX Maker plays it safe: <b>1,000,000 bytes</b>, minus <b>16 kb</b> kept free for hidden files your computer may add. every file is counted in <b>4 kb blocks</b>, the way the drive stores it. config.json comes out first, and what's left is space for sounds. empty effect slots are counted at the size of the largest effect, so picking effects never takes away space you've already used. a sound that won't fit in what's left can't be added. every original pack fits under this rule.</td></tr>
 <tr><td><b>device rules</b></td><td>every effect is checked against the official ep–2350 guide: known effects and parameter names only, every value inside its range, delay, reverb, harmony and ssb at most once per chain, a sample block in every chain, valid handle, shake and lfo targets, and no handle, shake or lfo pushing a value outside its range. an effect that breaks a rule is locked, even in a pack where it originally shipped. before every download the whole config is checked again, and if anything fails, the download stays off.</td></tr>
 <tr><td><b>samples through the fx</b></td><td>the mic plays samples through the effects that come after the sample block in a chain. most effects put it first, so samples get the whole effect. some witch house and medieval effects put it later, so samples skip part of the chain. those cards are marked.</td></tr>
-<tr><td><b>licences</b></td><td>sounds and presets from the nola drift, witch house, lo‑fi, industrial nightmare, dream eater and house music collections are cc by 4.0: free for any music, including commercial releases. credit "Nola Drift". medieval fx sounds come from teenage engineering's ep–1320 and are <b>non‑commercial only</b>. the builder warns you and lists every source in the readme.</td></tr>
+<tr><td><b>licences</b></td><td>sounds and presets from the nola drift, witch house, lo‑fi, industrial nightmare, dream eater and house music collections are cc by 4.0: free for any music, including commercial releases. credit "Nola Drift". medieval fx sounds come from teenage engineering's ep–1320 and are <b>non‑commercial only</b>. ND FX Maker warns you and lists every source in the readme.</td></tr>
 <tr><td><b>sharing</b></td><td>"copy share link" saves your picks in the page address, so anyone who opens it sees the same pack. a shared link that doesn't fit the rules loads without the parts that break them.</td></tr>
 <tr><td><b>sounds</b></td><td>every sound is a wav the mic accepts: mono or stereo, 8/16/24‑bit or 32‑bit float, up to 96 khz. the pack name is kept to plain characters, 32 at most.</td></tr>
 </table></div>
@@ -460,7 +460,7 @@ function zip(files){const enc=new TextEncoder(),parts=[],cd=[];let off=0;
     cd.push(c,n);off+=30+n.length+data.length}
   const cdSize=cd.reduce((a,p)=>a+p.byteLength,0),e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,1);e.setUint16(8,files.length,1);e.setUint16(10,files.length,1);e.setUint32(12,cdSize,1);e.setUint32(16,off,1);
   return new Blob([...parts,...cd,e],{type:'application/zip'})}
-function readme(cfg){const L=['YOUR CUSTOM PACK: '+cfg.name,'Built with the Nola Drift FX-MIC hub pack builder:','https://sammibabe666.github.io/unofficial-TE-FX-mic-hub/build.html','',
+function readme(cfg){const L=['YOUR CUSTOM PACK: '+cfg.name,'Built with ND FX Maker on the Nola Drift FX-MIC hub:','https://sammibabe666.github.io/unofficial-TE-FX-mic-hub/build.html','',
   'INSTALL','1. Remove the lower lid, connect USB-C and press the handle to power on. The "fx-mic disk" drive appears.','2. Back up the files already on the drive.',
   '3. Copy config.json and 1.wav-4.wav to the ROOT of the drive, replacing what is there. Copy the files, not the folder.','4. Eject. The mic restarts with your pack (firmware 1.0.5 or newer).',
   'Won\'t start? Hold white + grey while it powers on, then copy a good config.json back.','','ORANGE BUTTON: no effect (CLEAN) -> FX 1-4'];

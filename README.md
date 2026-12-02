@@ -14,7 +14,7 @@ Free custom FX and sample packs for the Teenage Engineering **EP-2350 FX-MIC**, 
 | **Dream Eater** | 2 packs (Lucid Dreams, The Dream Is Watching), 8 effects, 8 original samples. Dreamlike, then uncanny. Hosted on the hub with previews and downloads. | [guide](https://sammibabe666.github.io/unofficial-TE-FX-mic-hub/dream-eater.html) | [repo](https://github.com/SammiBabe666/PROJECT-EP-2350-DREAM-EATER) |
 | **House Music** | 2 packs (House of Motion, Afterhours Transmission), 8 effects, 8 original samples. The dance floor, then the underground. Hosted on the hub with previews and downloads. | [guide](https://sammibabe666.github.io/unofficial-TE-FX-mic-hub/house-music.html) | [repo](https://github.com/SammiBabe666/EP2350-HOUSE-MUSIC-FX-COLLECTION) |
 
-**[Make your own pack](https://sammibabe666.github.io/unofficial-TE-FX-mic-hub/build.html)**: mix any 4 effects and 4 sounds from all seven collections and download a ready-to-copy pack.
+**[ND FX Maker](https://sammibabe666.github.io/unofficial-TE-FX-mic-hub/build.html)**: mix any 4 effects and 4 sounds from all seven collections and download a ready-to-copy pack.
 
 ## Install any pack
 
