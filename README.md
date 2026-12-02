@@ -19,6 +19,8 @@ Free custom FX and sample packs for the Teenage Engineering **EP-2350 FX-MIC**, 
 
 **[ND Custom FX Forge](https://sammibabe666.github.io/unofficial-TE-FX-mic-hub/forge.html)**: build your own effects from scratch: choose the signal chain, shape every parameter, assign the handle, shake and LFO, and export a validated EP-2350 pack.
 
+**[Sample Forge](https://sammibabe666.github.io/unofficial-TE-FX-mic-hub/sample-forge.html)**: bring four sounds of your own (WAV, MP3, AIFF, FLAC, M4A, OGG) and get 1.wav–4.wav converted, size-fitted to the ~1 MB limit and validated for the EP-2350. Runs entirely in your browser.
+
 ## Install any pack
 
 1. Download a collection and unzip it.

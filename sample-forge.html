@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sample Forge · Nola Drift fx‑mic hub</title>
+<meta name="description" content="Sample Forge: turn any four sounds into EP-2350 FX-MIC ready WAV files (1.wav–4.wav) with real conversion, auto fit to the 1 MB limit and compatibility checks. Runs in your browser. Unofficial.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23ff5a1f'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#f2f2ef;--paper:#fff;--ink:#111;--mute:#77776f;--line:#d7d7d2;--o:#ff5a1f;--mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;--sans:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;
+--k:#161615;--k2:#1e1e1c;--kl:#33332f;--km:#8f8f87;--kt:#e9e9e4;--ok:#3fae5a;--warn:#e0a800;--bad:#e2493a}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}code{font-family:var(--mono)}
+.top{position:sticky;top:0;z-index:5;background:rgba(242,242,239,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:18px;padding:12px 28px;font:12px var(--mono);text-transform:lowercase}
+.top .logo{font-weight:700;letter-spacing:.02em;text-decoration:none;display:flex;align-items:center;gap:8px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--o);display:inline-block}
+.top nav{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap}.top nav a{text-decoration:none;color:var(--mute)}.top nav a:hover{color:var(--ink)}
+.coffee{white-space:nowrap;background:#ffdd00;color:#111!important;padding:7px 12px;border-radius:999px;text-decoration:none}
+.nd{text-transform:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}main{padding:36px 0 80px;min-width:0}
+.eyebrow{font:12px var(--mono);color:var(--mute);text-transform:lowercase}
+h1{font-size:64px;line-height:.98;letter-spacing:-.035em;font-weight:600;margin:14px 0 18px;text-transform:lowercase}h1 em{font-style:normal;color:var(--o)}
+h2{font-size:40px;letter-spacing:-.03em;font-weight:600;margin:4px 0 10px;text-transform:lowercase;line-height:1.05}
+h3{font-size:19px;letter-spacing:-.015em;font-weight:600;margin:0}
+.lead{font-size:18px;max-width:680px;color:#333;margin:0 0 14px}
+.secnum{font:12px var(--mono);color:var(--o)}
+section{padding:44px 0;border-bottom:1px solid var(--line)}
+.button{font:13px var(--mono);text-decoration:none;padding:12px 18px;border-radius:999px;border:1px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;display:inline-block}
+.button.primary{background:var(--o);border-color:var(--o);color:#fff}.button:disabled{opacity:.4;cursor:not-allowed}
+.files{font:13px var(--mono);background:#e8e8e4;border-radius:8px;padding:2px 8px}
+.callout{border-left:3px solid var(--o);background:var(--paper);padding:12px 16px;border-radius:0 10px 10px 0;margin:14px 0;font-size:14px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:20px 0;display:grid;gap:10px}
+.steps li{counter-increment:s;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px 14px 56px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:16px;top:13px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font:12px/26px var(--mono);text-align:center}
+.btn{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}.btn.white{background:#fff;border:1.5px solid #999}.btn.grey{background:#8c8c88}.btn.orange{background:var(--o)}
+footer{font:12px/1.8 var(--mono);color:var(--mute);padding:40px 0 60px;text-align:center}
+details.guide{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-top:18px}details.guide summary{cursor:pointer;font:13px var(--mono)}
+/* forge: dark instrument panel */
+.forge{background:var(--k);color:var(--kt);border-radius:20px;padding:18px;margin-top:22px;box-shadow:0 10px 40px rgba(0,0,0,.18)}
+.fbar{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:flex-end;padding:4px 4px 16px;border-bottom:1px solid var(--kl)}
+.lbl{display:block;font:10.5px var(--mono);color:var(--km);text-transform:lowercase;margin-bottom:5px;letter-spacing:.03em}
+.seg{display:inline-flex;border:1px solid var(--kl);border-radius:999px;padding:2px}
+.seg button{font:12px var(--mono);background:none;border:0;color:var(--km);padding:7px 14px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--o);color:#fff}
+select,input[type=number],input[type=text]{font:12px var(--mono);background:var(--k2);color:var(--kt);border:1px solid var(--kl);border-radius:8px;padding:6px 8px;max-width:100%}
+select:disabled{opacity:.55}
+.chk{font:12px var(--mono);color:var(--kt);display:flex;align-items:center;gap:6px;cursor:pointer}
+.hint{font:11px/1.5 var(--mono);color:var(--km);margin:10px 4px 0}
+.slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.slot{background:var(--k2);border:1px solid var(--kl);border-radius:16px;padding:14px;min-width:0;display:flex;flex-direction:column;gap:10px}
+.shead{display:flex;align-items:center;gap:10px}
+.snum{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--km);display:grid;place-items:center;font:12px var(--mono);flex:none}
+.slot.on .snum{background:var(--o);border-color:var(--o);color:#fff}
+.sname{flex:1;min-width:0;background:transparent;border:0;border-bottom:1px solid var(--kl);border-radius:0;color:#fff;font:600 16px var(--sans);padding:3px 0}
+.sname:focus{outline:none;border-color:var(--o)}
+.out{font:11px var(--mono);color:var(--o);flex:none}
+.drop{border:1.5px dashed var(--kl);border-radius:12px;padding:26px 14px;text-align:center;font:12px var(--mono);color:var(--km);cursor:pointer;transition:border-color .15s,background .15s}
+.drop:hover,.drop.over{border-color:var(--o);color:var(--kt);background:rgba(255,90,31,.06)}
+.drop b{display:block;color:var(--kt);font-size:13px;margin-bottom:4px}
+.wave{width:100%;height:70px;display:block;background:#121211;border-radius:10px;cursor:default}
+.meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 10px;font:11px var(--mono)}
+.meta div span{display:block;color:var(--km);font-size:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pb{font:11px var(--mono);background:none;border:1px solid var(--kl);color:var(--kt);border-radius:999px;padding:6px 11px;cursor:pointer}
+.pb:hover{border-color:var(--kt)}.pb.on{background:var(--o);border-color:var(--o);color:#fff}.pb.x{margin-left:auto}
+.cfg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.cfg label{min-width:0}.cfg select{width:100%}
+.auto{font:11px/1.5 var(--mono);color:#ffb08f;background:rgba(255,90,31,.08);border-radius:8px;padding:6px 9px}
+.slot details{font:12px var(--mono);border-top:1px solid var(--kl);padding-top:8px}.slot summary{cursor:pointer;color:var(--km)}
+.proc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;margin-top:10px}
+.proc input[type=number]{width:80px}.proc .full{grid-column:1/-1}
+input[type=range]{width:100%;accent-color:var(--o)}
+.checks{list-style:none;padding:0;margin:0;font:11px/1.8 var(--mono);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
+.checks li{display:flex;gap:6px;min-width:0}.checks li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.light{width:8px;height:8px;border-radius:50%;flex:none;margin-top:6px;background:var(--km)}
+.pass .light,.light.pass{background:var(--ok)}.warn .light,.light.warn{background:var(--warn)}.fail .light,.light.fail{background:var(--bad)}.pend .light,.light.pend{background:var(--warn);animation:bl 1s infinite}
+@keyframes bl{50%{opacity:.3}}
+.msgs{display:grid;gap:5px}.msgs div{font:11px/1.45 var(--mono);border-radius:8px;padding:6px 9px}
+.msgs .warn{background:rgba(224,168,0,.12);color:#f3cf6b}.msgs .fail{background:rgba(226,73,58,.14);color:#ff9a8f}.msgs .info{background:rgba(255,255,255,.05);color:var(--km)}
+/* dashboard */
+.dash{margin-top:16px;background:#0f0f0e;border:1px solid var(--kl);border-radius:16px;padding:16px}
+.dtop{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:baseline}
+.dtitle{font:11px var(--mono);color:var(--km);letter-spacing:.08em}
+.state{font:600 13px var(--mono);padding:4px 10px;border-radius:999px;background:var(--kl)}
+.state.pass{background:var(--ok);color:#06210d}.state.fail{background:var(--bad);color:#fff}.state.warn{background:var(--warn);color:#241a00}
+.meter{height:14px;background:repeating-linear-gradient(45deg,#1c1c1a 0 4px,#232320 4px 8px);border-radius:7px;overflow:hidden;display:flex;margin:12px 0 8px}
+.meter i{display:block;height:100%;border-right:2px solid #0f0f0e}
+.meter i:nth-child(1){background:#ff5a1f}.meter i:nth-child(2){background:#ff8a57}.meter i:nth-child(3){background:#c94612}.meter i:nth-child(4){background:#ffb08f}
+.meter.over{outline:2px solid var(--bad)}
+.big{font:600 28px/1.1 var(--sans);letter-spacing:-.02em}.big small{font:12px var(--mono);color:var(--km);font-weight:400;letter-spacing:0}
+.dstats{display:flex;flex-wrap:wrap;gap:6px 22px;font:12px var(--mono);color:var(--km)}.dstats b{color:var(--kt);font-weight:600}
+.dtable{width:100%;border-collapse:collapse;font:11.5px var(--mono);margin-top:12px}
+.dtable th{color:var(--km);font-weight:400;text-align:left;padding:6px 8px;border-bottom:1px solid var(--kl)}
+.dtable td{padding:7px 8px;border-bottom:1px solid #1d1d1b;white-space:nowrap}.tw{overflow-x:auto}
+.exp{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.exp .button.primary{font-size:14px;padding:14px 22px}
+.dls{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.dls a{font:11px var(--mono);color:var(--kt);border:1px solid var(--kl);border-radius:999px;padding:6px 11px;text-decoration:none}
+.estat{font:12px var(--mono);color:var(--km);min-height:18px;margin-top:8px}.estat.ok{color:#8fe0a3}.estat.err{color:#ff9a8f}
+.infeas{margin-top:10px}
+@media(max-width:980px){.top nav a:not(.coffee){display:none}.top nav a.keep{display:inline}h1{font-size:44px}.slots{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.top{padding:10px 14px;gap:10px}.wrap{padding:0 14px}h1{font-size:36px}h2{font-size:28px}.forge{padding:12px;border-radius:16px;margin-left:-6px;margin-right:-6px}
+.cfg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cfg label:last-child{grid-column:1/-1}.proc{grid-template-columns:minmax(0,1fr)}.checks{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+.steps li{padding:12px 12px 12px 48px}.steps li::before{left:12px}.ctext{display:none}.exp .button{width:100%;text-align:center}}
+</style></head>
+<body>
+<div class="top"><a class="logo" href="./"><span class="dot"></span><span class="nd">Nola Drift</span> · fx‑mic hub</a>
+<nav><a class="keep" href="./">← all collections</a><a href="build.html"><span class="nd">ND FX Maker</span></a><a href="forge.html">fx forge</a><a href="#forge">forge</a><a href="#install">install</a><a href="./#help">not working?</a><a class="coffee" href="https://buymeacoffee.com/sammibabe666" target="_blank" rel="noopener" aria-label="buy me a coffee">☕<span class="ctext"> buy me a coffee</span></a></nav></div>
+<div class="wrap"><main>
+<div class="eyebrow">tool · unofficial · for the ep–2350 fx‑mic</div>
+<h1>sample <em>forge</em></h1>
+<p class="lead">Four sounds. One little microphone. Turn your samples into EP‑2350‑ready WAV files with automatic conversion, intelligent size optimization, and compatibility checking.</p>
+<p class="eyebrow">everything happens in your browser. your audio is never uploaded anywhere. want effects too? the <a href="build.html"><span class="nd">ND FX Maker</span></a> builds whole packs and the <a href="forge.html">fx forge</a> designs effects from the collections; sample forge prepares your own four sounds.</p>
+
+<div class="forge" id="forge">
+ <div class="fbar">
+  <div><span class="lbl">mode</span><div class="seg" role="group" aria-label="mode"><button id="mAuto" aria-pressed="true">auto fit</button><button id="mCustom" aria-pressed="false">custom</button></div></div>
+  <div><span class="lbl">output format</span><select disabled><option>WAV (locked)</option></select></div>
+  <div id="globalSet" hidden><span class="lbl">apply to all four</span><div class="row"><select id="gBits"></select><select id="gRate"></select><select id="gCh"></select><button class="pb" id="gApply">apply</button></div></div>
+  <label class="chk"><input type="checkbox" id="dither" checked> tpdf dither (8/16‑bit)</label>
+  <label class="chk"><input type="checkbox" id="autoSil"> let auto fit trim silence</label>
+ </div>
+ <p class="hint" id="modeHint"></p>
+ <div class="slots" id="slots"></div>
+ <div class="dash" id="dash" aria-live="polite">
+  <div class="dtop"><span class="dtitle">EP‑2350 SAMPLE STORAGE</span><span class="state" id="dState">waiting for samples</span></div>
+  <div class="meter" id="meter"></div>
+  <div class="dtop"><div class="big" id="dBig">0 KB <small>/ 1,000 KB</small></div><div class="dstats" id="dStats"></div></div>
+  <div class="tw"><table class="dtable"><thead><tr><th>file</th><th>sample</th><th>size</th><th>rate</th><th>depth</th><th>channels</th><th>length</th><th>status</th></tr></thead><tbody id="dRows"></tbody></table></div>
+  <div class="msgs infeas" id="dMsgs"></div>
+  <div class="exp"><button class="button primary" id="build" disabled>BUILD MY EP‑2350 SAMPLE PACK</button><button class="pb" id="fillSil" hidden>fill empty slots with silence</button></div>
+  <div class="estat" id="eStat"></div>
+  <div class="dls" id="dls"></div>
+ </div>
+</div>
+
+<section id="install"><div class="secnum">install</div><h2>put them on the mic</h2>
+<p class="lead">the four files are the four sample slots. the <span class="btn white"></span>white button picks a slot, the <span class="btn grey"></span>grey button plays it. your effects and <span class="files">config.json</span> stay as they are.</p>
+<details class="guide" open><summary>step‑by‑step install guide</summary>
+<ol class="steps">
+<li><b>connect.</b> remove the lower lid and plug the ep‑2350 into your computer with a usb‑c cable that carries data.</li>
+<li><b>turn it on</b> by pressing the handle.</li>
+<li><b>wait</b> for the <span class="files">fx-mic disk</span> drive to appear.</li>
+<li><b>open the zip</b> you downloaded. it unzips to a folder with <span class="files">1.wav</span>–<span class="files">4.wav</span> and a readme.</li>
+<li><b>copy</b> <span class="files">1.wav</span>, <span class="files">2.wav</span>, <span class="files">3.wav</span> and <span class="files">4.wav</span> to the <b>root</b> of the disk (not inside a folder). replace the old ones. back them up first if you want to keep them. no need to copy the readme.</li>
+<li><b>eject</b> the disk safely. on a mac you can run <code>dot_clean "/Volumes/fx-mic disk"</code> first so hidden files don't use space.</li>
+<li><b>let it restart.</b> the mic reboots and loads your four samples. white picks, grey plays.</li>
+</ol>
+<div class="callout">"not enough disk space" on an empty‑looking disk? the official guide suggests reformatting it as FAT. more fixes in <a href="./#help">not working?</a></div>
+</details>
+<details class="guide"><summary>what the ep‑2350 accepts</summary>
+<p>WAV only · mono or stereo · 8‑bit, 16‑bit or 24‑bit PCM, or 32‑bit float · up to 96 kHz · about 1 MB for all four samples together. Sample Forge keeps the four files under a conservative 1,000,000 bytes combined, headers included. Source: <a href="https://teenage.engineering/guides/ep-2350" target="_blank" rel="noopener">teenage engineering ep‑2350 guide</a>.</p>
+<p>Conversion is real: sample‑rate changes are resampled with a band‑limited windowed‑sinc filter, stereo to mono is an actual L/R average, and bit depth is re‑quantized (with optional TPDF dither). Every file is read back and checked before it can be downloaded.</p>
+</details>
+</section>
+<footer><span class="nd">Nola Drift</span> · <a href="./">fx‑mic hub</a> · <a href="build.html"><span class="nd">ND FX Maker</span></a> · sample forge<br>unofficial fan project. ep–2350 and fx‑mic are products of teenage engineering. this tool is not made, endorsed or supported by them.</footer>
+</main></div>
+
+<script id="ndf-engine">/* Nola Drift · Sample Forge engine
+   Pure functions, no DOM. Runs in the page, in a Web Worker, and in Node tests. */
+(function (root) {
+'use strict';
+
+const BUDGET = 1000000;            // conservative combined byte limit for 1.wav–4.wav
+const MAX_RATE = 96000;
+const HEADER = 44;                 // canonical RIFF/WAVE header, always 44 bytes
+const RATES = [96000, 48000, 44100, 32000, 22050, 16000];
+const BITS = [8, 16, 24, 32];
+
+/* ---------- source probing (reads the original file's own header) ---------- */
+function str(b, o, n) { let s = ''; for (let i = 0; i < n && o + i < b.length; i++) s += String.fromCharCode(b[o + i]); return s; }
+function u16le(b, o) { return b[o] | (b[o + 1] << 8); }
+function u32le(b, o) { return (b[o] | (b[o + 1] << 8) | (b[o + 2] << 16) | (b[o + 3] << 24)) >>> 0; }
+function u16be(b, o) { return (b[o] << 8) | b[o + 1]; }
+function u32be(b, o) { return ((b[o] << 24) | (b[o + 1] << 16) | (b[o + 2] << 8) | b[o + 3]) >>> 0; }
+function ext80(b, o) { // IEEE 754 80-bit extended (AIFF sample rate)
+  const exp = ((b[o] & 0x7f) << 8) | b[o + 1];
+  let mant = 0; for (let i = 0; i < 8; i++) mant = mant * 256 + b[o + 2 + i];
+  if (exp === 0 && mant === 0) return 0;
+  return mant * Math.pow(2, exp - 16383 - 63) * (b[o] & 0x80 ? -1 : 1);
+}
+function find(b, ascii, from, to) {
+  const n = ascii.length, end = Math.min(to || b.length, b.length) - n;
+  outer: for (let i = from || 0; i <= end; i++) { for (let k = 0; k < n; k++) if (b[i + k] !== ascii.charCodeAt(k)) continue outer; return i; }
+  return -1;
+}
+
+function probe(b, name) {
+  const ext = (String(name || '').split('.').pop() || '').toLowerCase();
+  const r = { container: ext ? ext.toUpperCase() : '?', codec: null, sampleRate: null, bitDepth: null, channels: null, lossy: false, float: false };
+  try {
+    if (str(b, 0, 4) === 'RIFF' && str(b, 8, 4) === 'WAVE' || str(b, 0, 4) === 'RF64') {
+      r.container = 'WAV';
+      let o = 12;
+      while (o + 8 <= b.length) {
+        const id = str(b, o, 4), sz = u32le(b, o + 4);
+        if (id === 'fmt ') {
+          let tag = u16le(b, o + 8);
+          r.channels = u16le(b, o + 10); r.sampleRate = u32le(b, o + 12); r.bitDepth = u16le(b, o + 22);
+          if (tag === 0xFFFE && sz >= 40) tag = u16le(b, o + 32);
+          r.float = tag === 3;
+          r.codec = tag === 1 ? 'PCM' : tag === 3 ? 'IEEE float' : tag === 0x55 ? 'MP3-in-WAV' : tag === 2 ? 'MS ADPCM' : tag === 0x11 ? 'IMA ADPCM' : tag === 6 ? 'A-law' : tag === 7 ? 'µ-law' : 'format 0x' + tag.toString(16);
+          if (tag !== 1 && tag !== 3) r.lossy = tag !== 6 && tag !== 7 ? true : false;
+          break;
+        }
+        o += 8 + sz + (sz & 1);
+      }
+    } else if (str(b, 0, 4) === 'FORM' && (str(b, 8, 4) === 'AIFF' || str(b, 8, 4) === 'AIFC')) {
+      r.container = str(b, 8, 4) === 'AIFC' ? 'AIFF-C' : 'AIFF'; r.codec = 'PCM';
+      let o = 12;
+      while (o + 8 <= b.length) {
+        const id = str(b, o, 4), sz = u32be(b, o + 4);
+        if (id === 'COMM') {
+          r.channels = u16be(b, o + 8); r.bitDepth = u16be(b, o + 14); r.sampleRate = Math.round(ext80(b, o + 16));
+          if (r.container === 'AIFF-C' && sz >= 22) { const c = str(b, o + 26, 4); r.codec = c; r.float = c === 'fl32' || c === 'FL32' || c === 'fl64'; }
+          break;
+        }
+        o += 8 + sz + (sz & 1);
+      }
+    } else if (str(b, 0, 4) === 'fLaC') {
+      r.container = 'FLAC'; r.codec = 'FLAC';
+      const o = 8 + 10; // STREAMINFO body starts at 8; rate at byte offset 10 of body
+      r.sampleRate = (b[o] << 12) | (b[o + 1] << 4) | (b[o + 2] >> 4);
+      r.channels = ((b[o + 2] >> 1) & 7) + 1;
+      r.bitDepth = (((b[o + 2] & 1) << 4) | (b[o + 3] >> 4)) + 1;
+    } else if (str(b, 0, 4) === 'OggS') {
+      r.container = 'OGG'; r.lossy = true;
+      const v = find(b, '\x01vorbis', 0, 4096), p = find(b, 'OpusHead', 0, 4096), f = find(b, '\x7FFLAC', 0, 4096);
+      if (v >= 0) { r.codec = 'Vorbis'; r.channels = b[v + 11]; r.sampleRate = u32le(b, v + 12); }
+      else if (p >= 0) { r.codec = 'Opus'; r.channels = b[p + 9]; r.sampleRate = 48000; }
+      else if (f >= 0) { r.codec = 'FLAC'; r.lossy = false; const o = f + 9 + 8 + 10; r.sampleRate = (b[o] << 12) | (b[o + 1] << 4) | (b[o + 2] >> 4); r.channels = ((b[o + 2] >> 1) & 7) + 1; r.bitDepth = (((b[o + 2] & 1) << 4) | (b[o + 3] >> 4)) + 1; }
+    } else if (str(b, 4, 4) === 'ftyp') {
+      r.container = ext === 'mp4' ? 'MP4' : 'M4A';
+      const lim = Math.min(b.length, 8 * 1024 * 1024);
+      let i = find(b, 'mp4a', 0, lim), codec = 'AAC';
+      if (i < 0) { i = find(b, 'alac', 0, lim); codec = 'ALAC'; }
+      if (i < 0) { i = find(b, 'Opus', 0, lim); codec = 'Opus'; }
+      if (i < 0) { i = find(b, 'fLaC', 0, lim); codec = 'FLAC'; }
+      if (i >= 0) {
+        r.codec = codec; r.lossy = codec === 'AAC' || codec === 'Opus';
+        r.channels = u16be(b, i + 20); const ss = u16be(b, i + 22); r.sampleRate = u32be(b, i + 28) >>> 16;
+        if (!r.lossy) r.bitDepth = ss;
+        if (codec === 'Opus') r.sampleRate = 48000;
+      }
+    } else if (str(b, 0, 4) === 'caff') {
+      r.container = 'CAF';
+    } else if (b[0] === 0x1A && b[1] === 0x45 && b[2] === 0xDF && b[3] === 0xA3) {
+      r.container = 'WEBM'; r.lossy = true;
+    } else {
+      // MP3: skip ID3v2, look for a frame sync
+      let o = 0;
+      if (str(b, 0, 3) === 'ID3') o = 10 + (((b[6] & 127) << 21) | ((b[7] & 127) << 14) | ((b[8] & 127) << 7) | (b[9] & 127));
+      const lim = Math.min(b.length - 4, o + 65536);
+      for (let i = o; i < lim; i++) {
+        if (b[i] === 0xFF && (b[i + 1] & 0xE0) === 0xE0) {
+          const ver = (b[i + 1] >> 3) & 3, layer = (b[i + 1] >> 1) & 3, ri = (b[i + 2] >> 2) & 3, bri = b[i + 2] >> 4;
+          if (ver === 1 || layer === 0 || ri === 3 || bri === 15 || bri === 0) continue;
+          const base = [44100, 48000, 32000][ri];
+          r.container = 'MP3'; r.codec = layer === 1 ? 'MPEG layer III' : 'MPEG layer ' + (4 - layer); r.lossy = true;
+          r.sampleRate = ver === 3 ? base : ver === 2 ? base / 2 : base / 4;
+          r.channels = ((b[i + 3] >> 6) === 3) ? 1 : 2;
+          break;
+        }
+      }
+    }
+  } catch (e) { /* header unreadable: browser decode still decides */ }
+  if (r.sampleRate !== null && !(r.sampleRate >= 1000 && r.sampleRate <= 1536000)) r.sampleRate = null;
+  if (r.channels !== null && !(r.channels >= 1 && r.channels <= 32)) r.channels = null;
+  if (r.bitDepth !== null && !(r.bitDepth >= 1 && r.bitDepth <= 64)) r.bitDepth = null;
+  return r;
+}
+
+/* ---------- built-in PCM decoder for WAV/AIFF (fallback when the browser can't decode, e.g. AIFF in Chrome) ---------- */
+function decodePCM(b, name) {
+  const p = probe(b, name), aiff = p.container === 'AIFF' || p.container === 'AIFF-C';
+  if (!(p.container === 'WAV' || aiff) || !p.channels || !p.sampleRate || !p.bitDepth) return null;
+  let le = !aiff, fl = p.float, off = -1, len = 0, o = 12;
+  if (aiff && p.codec === 'sowt') le = true;
+  if (aiff && ['NONE', 'none', 'PCM', 'sowt', 'twos', 'fl32', 'FL32'].indexOf(p.codec) < 0) return null;
+  if (!aiff && p.codec !== 'PCM' && p.codec !== 'IEEE float') return null;
+  while (o + 8 <= b.length) {
+    const id = str(b, o, 4), sz = aiff ? u32be(b, o + 4) : u32le(b, o + 4);
+    if (!aiff && id === 'data') { off = o + 8; len = Math.min(sz, b.length - off); break; }
+    if (aiff && id === 'SSND') { off = o + 16 + u32be(b, o + 8); len = Math.min(sz - 8, b.length - off); break; }
+    o += 8 + sz + (sz & 1);
+  }
+  if (off < 0) return null;
+  const ch = p.channels, bits = p.bitDepth, bps = Math.ceil(bits / 8), n = Math.floor(len / (bps * ch));
+  if (n < 1 || [8, 16, 24, 32, 64].indexOf(bps * 8) < 0) return null;
+  const v = new DataView(b.buffer, b.byteOffset, b.byteLength), chans = []; for (let c = 0; c < ch; c++) chans.push(new Float32Array(n));
+  for (let i = 0; i < n; i++) for (let c = 0; c < ch; c++) {
+    const q = off + (i * ch + c) * bps; let x;
+    if (fl) x = bps === 8 ? v.getFloat64(q, le) : v.getFloat32(q, le);
+    else if (bps === 1) x = aiff ? v.getInt8(q) / 128 : (b[q] - 128) / 128;
+    else if (bps === 2) x = v.getInt16(q, le) / 32768;
+    else if (bps === 3) x = (le ? (b[q] | b[q + 1] << 8 | b[q + 2] << 16) : (b[q] << 16 | b[q + 1] << 8 | b[q + 2])) << 8 >> 8;
+    else x = v.getInt32(q, le) / 2147483648;
+    if (bps === 3 && !fl) x /= 8388608;
+    chans[c][i] = x;
+  }
+  return { chans, rate: p.sampleRate };
+}
+
+/* ---------- sizes ---------- */
+function outFrames(n, src, dst) { if (n <= 0) return 0; return src === dst ? n : Math.max(1, Math.round(n * dst / src)); }
+function finalFrames(n, ch, bits) { return (bits === 8 && ch === 1 && n % 2 === 1) ? n + 1 : n; } // keep data chunk word-aligned
+function wavSize(frames, ch, bits) { return HEADER + finalFrames(frames, ch, bits) * ch * (bits / 8); }
+function sizeFor(cfg, framesIn, srcRate) { return wavSize(outFrames(framesIn, srcRate, cfg.rate), cfg.ch, cfg.bits); }
+
+/* ---------- resampling: Kaiser-windowed sinc, band-limited to the lower Nyquist ---------- */
+function besselI0(x) { let s = 1, t = 1; for (let k = 1; k < 40; k++) { t *= (x / (2 * k)) * (x / (2 * k)); s += t; if (t < 1e-12 * s) break; } return s; }
+const ZC = 16, PHASES = 1024, BETA = 8.6;
+let KTAB = null;
+function kernelTable() {
+  if (KTAB) return KTAB;
+  const len = ZC * PHASES + 2, t = new Float64Array(len), i0b = besselI0(BETA);
+  for (let i = 0; i < len; i++) {
+    const x = i / PHASES; // in zero crossings
+    if (x >= ZC) { t[i] = 0; continue; }
+    const s = x === 0 ? 1 : Math.sin(Math.PI * x) / (Math.PI * x);
+    const r = x / ZC, w = besselI0(BETA * Math.sqrt(1 - r * r)) / i0b;
+    t[i] = s * w;
+  }
+  return (KTAB = t);
+}
+function resample(input, src, dst) {
+  const n = input.length, m = outFrames(n, src, dst);
+  if (src === dst) return Float32Array.from(input);
+  const out = new Float32Array(m), tab = kernelTable();
+  const ratio = src / dst;                       // input samples per output sample
+  const fc = Math.min(1, dst / src) * 0.97;      // cutoff relative to input Nyquist
+  const half = ZC / fc;                          // half-width in input samples
+  const step = fc * PHASES;
+  for (let j = 0; j < m; j++) {
+    const t = j * ratio;
+    const lo = Math.max(0, Math.ceil(t - half)), hi = Math.min(n - 1, Math.floor(t + half));
+    let acc = 0, wsum = 0;
+    for (let i = lo; i <= hi; i++) {
+      const p = Math.abs(i - t) * step, k = p | 0;
+      if (k >= ZC * PHASES) continue;
+      const f = p - k, w = tab[k] + (tab[k + 1] - tab[k]) * f;
+      acc += input[i] * w; wsum += w;
+    }
+    // normalise by the kernel's own sum: unity DC gain everywhere, including the file edges
+    out[j] = wsum > 1e-9 ? acc / wsum : 0;
+  }
+  return out;
+}
+
+/* ---------- silence detection ---------- */
+function silenceBounds(chans, start, end, threshDb, rate) {
+  const th = Math.pow(10, threshDb / 20), pad = Math.round((rate || 44100) * 0.005);
+  let s = start, e = end;
+  const loud = i => { for (const c of chans) if (Math.abs(c[i]) > th) return true; return false; };
+  while (s < e && !loud(s)) s++;
+  while (e > s && !loud(e - 1)) e--;
+  if (e <= s) return { start, end: start, empty: true };
+  return { start: Math.max(start, s - pad), end: Math.min(end, e + pad), empty: false };
+}
+function peakOf(chans, start, end) { let p = 0; for (const c of chans) for (let i = start; i < end; i++) { const a = Math.abs(c[i]); if (a > p) p = a; } return p; }
+
+/* ---------- WAV encoding ---------- */
+function rng(seed) { let x = (seed >>> 0) || 0x9E3779B9; return () => { x ^= x << 13; x >>>= 0; x ^= x >>> 17; x ^= x << 5; x >>>= 0; return x / 4294967296; }; }
+function encodeWav(chans, rate, bits, opts) {
+  opts = opts || {};
+  const ch = chans.length, n0 = chans[0].length, n = finalFrames(n0, ch, bits), bps = bits / 8;
+  if (ch !== 1 && ch !== 2) throw new Error('channels must be 1 or 2');
+  if (BITS.indexOf(bits) < 0) throw new Error('unsupported bit depth');
+  if (!(rate >= 1000 && rate <= MAX_RATE) || rate % 1) throw new Error('unsupported sample rate');
+  const dataLen = n * ch * bps, buf = new ArrayBuffer(HEADER + dataLen), v = new DataView(buf), u8 = new Uint8Array(buf);
+  const w = (o, s) => { for (let i = 0; i < 4; i++) u8[o + i] = s.charCodeAt(i); };
+  w(0, 'RIFF'); v.setUint32(4, 36 + dataLen, true); w(8, 'WAVE');
+  w(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, bits === 32 ? 3 : 1, true); v.setUint16(22, ch, true);
+  v.setUint32(24, rate, true); v.setUint32(28, rate * ch * bps, true); v.setUint16(32, ch * bps, true); v.setUint16(34, bits, true);
+  w(36, 'data'); v.setUint32(40, dataLen, true);
+  const dither = opts.dither && bits <= 16, rnd = rng(opts.seed || 1);
+  const scale = bits === 8 ? 128 : bits === 16 ? 32768 : 8388608, lsb = 1 / scale;
+  let clipped = 0, o = HEADER;
+  for (let i = 0; i < n; i++) {
+    for (let c = 0; c < ch; c++) {
+      let x = i < n0 ? chans[c][i] : 0;
+      if (x !== x) x = 0; // NaN guard
+      if (bits === 32) {
+        if (x > 1) { x = 1; clipped++; } else if (x < -1) { x = -1; clipped++; }
+        v.setFloat32(o, x, true); o += 4; continue;
+      }
+      if (dither) x += (rnd() - rnd()) * lsb;
+      let q = Math.round(x * scale);
+      const max = scale - 1, min = -scale;
+      if (q > max) { q = max; if (x > 1) clipped++; } else if (q < min) { q = min; if (x < -1) clipped++; }
+      if (bits === 8) { u8[o++] = q + 128; }
+      else if (bits === 16) { v.setInt16(o, q, true); o += 2; }
+      else { u8[o] = q & 255; u8[o + 1] = (q >> 8) & 255; u8[o + 2] = (q >> 16) & 255; o += 3; }
+    }
+  }
+  return { bytes: u8, clipped, frames: n };
+}
+
+/* ---------- full render of one slot ---------- */
+// src: {chans:[Float32Array...], rate}; p: {start,end,rate,ch,bits,normalize,normDb,fadeIn,fadeOut,dither,seed}
+function render(src, p) {
+  const start = Math.max(0, p.start | 0), end = Math.min(src.chans[0].length, p.end | 0);
+  if (end - start < 1) throw new Error('nothing left to export after trimming');
+  let chans = src.chans.map(c => c.subarray(start, end));
+  // channels first when reducing (half the resampling work), after otherwise
+  const mixTo = (cs, want) => {
+    if (want === 1) {
+      if (cs.length === 1) return cs;
+      const m = new Float32Array(cs[0].length), k = 1 / cs.length;
+      for (const c of cs) for (let i = 0; i < m.length; i++) m[i] += c[i] * k;
+      return [m];
+    }
+    if (cs.length === 1) return [cs[0], cs[0]];
+    return [cs[0], cs[1]];
+  };
+  if (p.ch < chans.length) chans = mixTo(chans, p.ch);
+  chans = chans.map(c => resample(c, src.rate, p.rate));
+  if (p.ch > chans.length) chans = mixTo(chans, p.ch);
+  else if (chans.length > p.ch) chans = mixTo(chans, p.ch);
+  // own copies before gain changes (stereo-from-mono shares one array)
+  if (chans.length === 2 && chans[0] === chans[1]) chans = [chans[0], Float32Array.from(chans[1])];
+  const n = chans[0].length;
+  let peak = 0; for (const c of chans) for (let i = 0; i < n; i++) { const a = Math.abs(c[i]); if (a > peak) peak = a; }
+  let gain = 1;
+  if (p.normalize && peak > 0) { gain = Math.pow(10, (p.normDb || 0) / 20) / peak; for (const c of chans) for (let i = 0; i < n; i++) c[i] *= gain; }
+  const fi = Math.min(n, Math.round((p.fadeIn || 0) / 1000 * p.rate)), fo = Math.min(n, Math.round((p.fadeOut || 0) / 1000 * p.rate));
+  for (const c of chans) {
+    for (let i = 0; i < fi; i++) c[i] *= i / fi;
+    for (let i = 0; i < fo; i++) c[n - 1 - i] *= i / fo;
+  }
+  const enc = encodeWav(chans, p.rate, p.bits, { dither: p.dither, seed: p.seed });
+  return { bytes: enc.bytes, clipped: enc.clipped, frames: enc.frames, peakBefore: peak, gain, preview: chans };
+}
+
+/* ---------- read back and validate a WAV we produced ---------- */
+function parseWav(u8) {
+  const r = { ok: false, errors: [] };
+  if (!(u8 instanceof Uint8Array) || u8.length < HEADER) { r.errors.push('file shorter than a WAV header'); return r; }
+  const v = new DataView(u8.buffer, u8.byteOffset, u8.byteLength);
+  if (str(u8, 0, 4) !== 'RIFF') r.errors.push('missing RIFF');
+  if (str(u8, 8, 4) !== 'WAVE') r.errors.push('missing WAVE');
+  if (v.getUint32(4, true) !== u8.length - 8) r.errors.push('RIFF size does not match file size');
+  let o = 12, fmt = null, data = null;
+  while (o + 8 <= u8.length) {
+    const id = str(u8, o, 4), sz = v.getUint32(o + 4, true);
+    if (id === 'fmt ') fmt = { tag: v.getUint16(o + 8, true), ch: v.getUint16(o + 10, true), rate: v.getUint32(o + 12, true), byteRate: v.getUint32(o + 16, true), align: v.getUint16(o + 20, true), bits: v.getUint16(o + 22, true) };
+    if (id === 'data') { data = { off: o + 8, len: sz }; }
+    o += 8 + sz + (sz & 1);
+  }
+  if (!fmt) { r.errors.push('no fmt chunk'); return r; }
+  if (!data) { r.errors.push('no data chunk'); return r; }
+  Object.assign(r, { format: fmt.tag === 1 ? 'pcm' : fmt.tag === 3 ? 'float' : 'other', channels: fmt.ch, sampleRate: fmt.rate, bits: fmt.bits, dataBytes: data.len, size: u8.length });
+  if (data.off + data.len > u8.length) r.errors.push('data chunk runs past end of file');
+  if (fmt.align !== fmt.ch * fmt.bits / 8) r.errors.push('block align is wrong');
+  if (fmt.byteRate !== fmt.rate * fmt.align) r.errors.push('byte rate is wrong');
+  if (data.len % fmt.align) r.errors.push('data length is not whole frames');
+  r.frames = Math.floor(data.len / (fmt.align || 1));
+  r.duration = r.frames / (fmt.rate || 1);
+  // audio sanity: every float finite; something not digital silence is not required (silence is valid audio)
+  let bad = 0;
+  if (fmt.tag === 3 && fmt.bits === 32) for (let i = data.off; i + 4 <= data.off + data.len; i += 4) { const x = v.getFloat32(i, true); if (!isFinite(x)) bad++; }
+  r.nonFinite = bad;
+  r.ok = r.errors.length === 0;
+  return r;
+}
+
+const LABELS = {
+  name: 'correct filename', container: 'valid WAV container', bits: 'supported bit depth',
+  channels: 'supported channel count', rate: 'sample rate ≤ 96 kHz', audio: 'valid audio data', budget: 'fits combined storage'
+};
+// returns [{id,label,state:'pass'|'warn'|'fail',msg}]
+function validate(u8, expectedName, actualName, totalBytes, budget) {
+  const w = parseWav(u8), out = [];
+  const add = (id, state, msg) => out.push({ id, label: LABELS[id], state, msg: msg || '' });
+  add('name', actualName === expectedName ? 'pass' : 'fail', actualName === expectedName ? expectedName : 'expected ' + expectedName + ', got ' + actualName);
+  add('container', w.ok ? 'pass' : 'fail', w.ok ? 'RIFF/WAVE, ' + HEADER + '-byte header' : w.errors.join('; '));
+  const bitsOk = (w.format === 'pcm' && (w.bits === 8 || w.bits === 16 || w.bits === 24)) || (w.format === 'float' && w.bits === 32);
+  add('bits', bitsOk ? 'pass' : 'fail', w.bits ? (w.format === 'float' ? '32-bit float' : w.bits + '-bit PCM') : 'unknown');
+  add('channels', w.channels === 1 || w.channels === 2 ? 'pass' : 'fail', w.channels === 1 ? 'mono' : w.channels === 2 ? 'stereo' : String(w.channels));
+  add('rate', w.sampleRate > 0 && w.sampleRate <= MAX_RATE ? 'pass' : 'fail', w.sampleRate ? w.sampleRate + ' Hz' : 'unknown');
+  const audioOk = w.ok && w.frames > 0 && w.nonFinite === 0;
+  add('audio', audioOk ? 'pass' : 'fail', audioOk ? w.frames + ' frames · ' + w.duration.toFixed(3) + ' s' : w.frames ? 'non-finite samples' : 'no audio frames');
+  add('budget', totalBytes <= budget ? 'pass' : 'fail', fmtBytes(totalBytes) + ' of ' + fmtBytes(budget) + ' combined');
+  return out;
+}
+
+/* ---------- AUTO FIT planner ---------- */
+// slots: [{frames, srcRate, srcCh}] (frames after the user's own trims). Returns per-slot configs.
+function ladder(srcRate, srcCh) {
+  const top = Math.min(srcRate, MAX_RATE), ch0 = srcCh >= 2 ? 2 : 1;
+  const below = r => RATES.filter(x => x < r);
+  const steps = [{ ch: ch0, rate: top, bits: 16 }];
+  for (const r of below(top)) if (r >= 32000) steps.push({ ch: ch0, rate: r, bits: 16 });
+  if (ch0 === 2) {
+    const mTop = Math.min(top, 44100);
+    if (RATES.indexOf(mTop) < 0) steps.push({ ch: 1, rate: mTop, bits: 16 });
+    for (const r of [44100, 32000, 22050, 16000]) if (r <= mTop) steps.push({ ch: 1, rate: r, bits: 16 });
+  } else {
+    for (const r of below(top)) if (r < 32000) steps.push({ ch: 1, rate: r, bits: 16 });
+  }
+  steps.push({ ch: 1, rate: Math.min(top, 22050), bits: 8 }, { ch: 1, rate: Math.min(top, 16000), bits: 8 });
+  // keep strictly shrinking bytes-per-second, drop duplicates
+  const out = [];
+  for (const s of steps) { const bps = s.ch * s.rate * s.bits; if (!out.length || bps < out[out.length - 1].ch * out[out.length - 1].rate * out[out.length - 1].bits) out.push(s); }
+  return out;
+}
+function planAuto(slots, budget) {
+  budget = budget || BUDGET;
+  const L = slots.map(s => s ? ladder(s.srcRate, s.srcCh) : null), lvl = slots.map(() => 0);
+  const size = i => slots[i] ? sizeFor(L[i][lvl[i]], slots[i].frames, slots[i].srcRate) : 0;
+  const total = () => slots.reduce((a, s, i) => a + size(i), 0);
+  let t = total();
+  while (t > budget) {
+    let best = -1, bs = -1;
+    for (let i = 0; i < slots.length; i++) if (slots[i] && lvl[i] < L[i].length - 1) { const s = size(i); if (s > bs) { bs = s; best = i; } }
+    if (best < 0) break;
+    lvl[best]++; t = total();
+  }
+  const configs = slots.map((s, i) => s ? Object.assign({}, L[i][lvl[i]]) : null);
+  // smallest possible with every slot at its last rung
+  const minTotal = slots.reduce((a, s, i) => a + (s ? sizeFor(L[i][L[i].length - 1], s.frames, s.srcRate) : 0), 0);
+  return { configs, sizes: slots.map((s, i) => size(i)), total: t, fits: t <= budget, minTotal, budget };
+}
+
+/* ---------- ZIP (stored, like ND FX Maker) ---------- */
+const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function crc32(u) { let c = 0xFFFFFFFF; for (let i = 0; i < u.length; i++) c = CRC[(c ^ u[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+function dosTime(d) { return { t: (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1), d: ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate() }; }
+function zipStore(files, date) {
+  const enc = new TextEncoder(), parts = [], cd = []; let off = 0; const dt = dosTime(date || new Date());
+  for (const [name, data] of files) {
+    const n = enc.encode(name), crc = crc32(data), h = new DataView(new ArrayBuffer(30));
+    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(8, 0, true);
+    h.setUint16(10, dt.t, true); h.setUint16(12, dt.d, true); h.setUint32(14, crc, true); h.setUint32(18, data.length, true); h.setUint32(22, data.length, true);
+    h.setUint16(26, n.length, true); h.setUint16(28, 0, true);
+    parts.push(new Uint8Array(h.buffer), n, data);
+    const c = new DataView(new ArrayBuffer(46));
+    c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true); c.setUint16(10, 0, true);
+    c.setUint16(12, dt.t, true); c.setUint16(14, dt.d, true); c.setUint32(16, crc, true); c.setUint32(20, data.length, true); c.setUint32(24, data.length, true);
+    c.setUint16(28, n.length, true); c.setUint32(38, 0x81A40000, true); c.setUint32(42, off, true);
+    cd.push(new Uint8Array(c.buffer), n); off += 30 + n.length + data.length;
+  }
+  const cdSize = cd.reduce((a, p) => a + p.length, 0), e = new DataView(new ArrayBuffer(22));
+  e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, cdSize, true); e.setUint32(16, off, true);
+  const all = [...parts, ...cd, new Uint8Array(e.buffer)], len = all.reduce((a, p) => a + p.length, 0), out = new Uint8Array(len);
+  let p = 0; for (const a of all) { out.set(a, p); p += a.length; }
+  return out;
+}
+// read our own zip back: returns [{name,data}] after checking CRCs and offsets
+function readZip(u8) {
+  const v = new DataView(u8.buffer, u8.byteOffset, u8.byteLength), dec = new TextDecoder();
+  let e = u8.length - 22; while (e >= 0 && v.getUint32(e, true) !== 0x06054b50) e--;
+  if (e < 0) throw new Error('zip end record missing');
+  const count = v.getUint16(e + 10, true); let o = v.getUint32(e + 16, true); const out = [];
+  for (let k = 0; k < count; k++) {
+    if (v.getUint32(o, true) !== 0x02014b50) throw new Error('bad central directory');
+    const crc = v.getUint32(o + 16, true), size = v.getUint32(o + 24, true), nl = v.getUint16(o + 28, true), xl = v.getUint16(o + 30, true), cl = v.getUint16(o + 32, true), lo = v.getUint32(o + 42, true);
+    const name = dec.decode(u8.subarray(o + 46, o + 46 + nl));
+    if (v.getUint32(lo, true) !== 0x04034b50) throw new Error('bad local header for ' + name);
+    const ds = lo + 30 + v.getUint16(lo + 26, true) + v.getUint16(lo + 28, true), data = u8.subarray(ds, ds + size);
+    if (crc32(data) !== crc) throw new Error('CRC mismatch for ' + name);
+    out.push({ name, data }); o += 46 + nl + xl + cl;
+  }
+  return out;
+}
+
+function fmtBytes(n) { return n >= 1000 ? (n / 1000).toLocaleString('en-US', { maximumFractionDigits: 1 }) + ' KB' : n + ' B'; }
+
+root.NDF = { BUDGET, MAX_RATE, HEADER, RATES, BITS, probe, decodePCM, outFrames, wavSize, sizeFor, resample, silenceBounds, peakOf, encodeWav, render, parseWav, validate, ladder, planAuto, zipStore, readZip, crc32, fmtBytes };
+})(typeof self !== 'undefined' ? self : globalThis);
+</script>
+<script>
+(() => {
+'use strict';
+const N = window.NDF, $ = id => document.getElementById(id);
+const RATE_OPTS = [['orig', 'original'], [96000, '96 kHz'], [48000, '48 kHz'], [44100, '44.1 kHz'], [32000, '32 kHz'], [22050, '22.05 kHz'], [16000, '16 kHz']];
+const BIT_OPTS = [[8, '8‑bit PCM'], [16, '16‑bit PCM'], [24, '24‑bit PCM'], [32, '32‑bit float']];
+const CH_OPTS = [['orig', 'preserve original'], [1, 'mono'], [2, 'stereo']];
+const MAX_FILE = 300e6, MAX_SECONDS = 20 * 60;
+const state = { mode: 'auto', gen: 0, slots: [0, 1, 2, 3].map(i => blank(i)), timer: null, busy: false, built: [] };
+function blank(i) { return { i, src: null, file: null, info: null, name: '', proc: { norm: false, normDb: -1, lead: false, trail: false, thr: -50, fin: 0, fout: 0, ts: 0, te: null }, custom: { rate: 'orig', bits: 16, ch: 'orig' }, cfg: null, res: null, pending: false, msgs: [], token: 0 }; }
+const fmtHz = r => r ? (r % 1000 ? (r / 1000).toFixed(r % 100 ? 3 : 2).replace(/0+$/, '') : r / 1000) + ' kHz' : '?';
+const fmtCh = c => c === 1 ? 'mono' : c === 2 ? 'stereo' : c ? c + ' ch' : '?';
+const fmtBits = b => b === 32 ? '32‑bit float' : b ? b + '‑bit' : '?';
+const fmtT = s => s >= 60 ? Math.floor(s / 60) + ':' + (s % 60).toFixed(1).padStart(4, '0') : s.toFixed(s < 10 ? 2 : 1) + ' s';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+/* ---------- worker (engine runs off the main thread) ---------- */
+let worker = null, wseq = 0; const wcb = new Map();
+try {
+  const code = $('ndf-engine').textContent + `\nconst C=new Map();onmessage=e=>{const m=e.data;try{if(m.t==='load'){C.set(m.k,{chans:m.chans,rate:m.rate});postMessage({id:m.id});}else if(m.t==='drop'){C.delete(m.k);}else if(m.t==='render'){const s=C.get(m.k);if(!s)throw new Error('source missing');const r=NDF.render(s,m.p);postMessage({id:m.id,bytes:r.bytes,clipped:r.clipped,gain:r.gain,peak:r.peakBefore},[r.bytes.buffer]);}}catch(err){postMessage({id:m.id,error:String(err&&err.message||err)});}};`;
+  worker = new Worker(URL.createObjectURL(new Blob([code], { type: 'text/javascript' })));
+  worker.onmessage = e => { const cb = wcb.get(e.data.id); if (cb) { wcb.delete(e.data.id); cb(e.data); } };
+  worker.onerror = () => { worker = null; };
+} catch (e) { worker = null; }
+const localCache = new Map();
+function wcall(msg, transfer) {
+  if (!worker) { // main-thread fallback
+    try {
+      if (msg.t === 'load') { localCache.set(msg.k, { chans: msg.chans, rate: msg.rate }); return Promise.resolve({}); }
+      if (msg.t === 'drop') { localCache.delete(msg.k); return Promise.resolve({}); }
+      const r = N.render(localCache.get(msg.k), msg.p); return Promise.resolve({ bytes: r.bytes, clipped: r.clipped, gain: r.gain, peak: r.peakBefore });
+    } catch (e) { return Promise.resolve({ error: e.message }); }
+  }
+  return new Promise(res => { const id = ++wseq; wcb.set(id, res); worker.postMessage(Object.assign({ id }, msg), transfer || []); });
+}
+
+/* ---------- audio playback ---------- */
+let actx = null, playing = null;
+const ctx = () => actx || (actx = new (window.AudioContext || window.webkitAudioContext)());
+function stop() { if (playing) { try { playing.node.stop(); } catch (e) {} playing.btn.classList.remove('on'); playing.btn.textContent = playing.label; playing = null; } }
+async function play(btn, label, getBuffer) {
+  const was = playing && playing.btn === btn; stop(); if (was) return;
+  const c = ctx(); if (c.state === 'suspended') await c.resume();
+  let buf; try { buf = await getBuffer(c); } catch (e) { return; }
+  const n = c.createBufferSource(); n.buffer = buf; n.connect(c.destination); n.start();
+  btn.classList.add('on'); btn.textContent = '■ stop'; playing = { node: n, btn, label };
+  n.onended = () => { if (playing && playing.node === n) stop(); };
+}
+function srcBuffer(c, s) { const r = s.range || { start: 0, end: s.src.chans[0].length }, b = c.createBuffer(s.src.chans.length, r.end - r.start, s.src.rate); s.src.chans.forEach((ch, k) => b.copyToChannel(ch.subarray(r.start, r.end), k)); return b; }
+
+/* ---------- decode ---------- */
+async function decode(file) {
+  if (!file.size) throw new Error('this file is empty (0 bytes).');
+  if (file.size > MAX_FILE) throw new Error('this file is ' + Math.round(file.size / 1e6) + ' MB. please use a shorter clip (under 300 MB).');
+  let ab; try { ab = await file.arrayBuffer(); } catch (e) { throw new Error('the browser could not read this file.'); }
+  const info = N.probe(new Uint8Array(ab, 0, Math.min(ab.byteLength, 8 << 20)), file.name);
+  const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+  const want = info.sampleRate && info.sampleRate >= 3000 && info.sampleRate <= 768000 ? info.sampleRate : 48000;
+  let buf = null, lastErr = null;
+  for (const rate of [...new Set([want, Math.min(want, 96000), 48000])]) {
+    try { const c = new OAC(1, 1, rate); buf = await new Promise((res, rej) => { const p = c.decodeAudioData(ab.slice(0), res, rej); if (p && p.then) p.then(res, rej); }); break; }
+    catch (e) { lastErr = e; }
+  }
+  if (!buf) { const d = N.decodePCM(new Uint8Array(ab), file.name); if (d && d.chans[0].length) { if (d.chans[0].length / d.rate > MAX_SECONDS) throw new Error('this file is too long. please use something under 20 minutes.'); return { info, src: d }; } }
+  if (!buf) throw new Error(info.container === 'OGG' || info.container === 'WEBM' ? 'this browser can\'t decode ' + info.container + ' audio. try Chrome or Firefox, or convert it to WAV/MP3 first.' : 'this doesn\'t look like audio the browser can decode (unsupported codec or a damaged file).');
+  if (!buf.length || buf.duration < 0.001) throw new Error('this file has no audio in it.');
+  if (buf.duration > MAX_SECONDS) throw new Error('this file is ' + fmtT(buf.duration) + ' long. please use something under 20 minutes; the mic only holds a few seconds anyway.');
+  const chans = []; for (let k = 0; k < buf.numberOfChannels; k++) chans.push(new Float32Array(buf.getChannelData(k)));
+  return { info, src: { chans, rate: buf.sampleRate } };
+}
+
+/* ---------- slot UI ---------- */
+function opt(list, val) { return list.map(([v, t]) => `<option value="${v}"${String(v) === String(val) ? ' selected' : ''}>${t}</option>`).join(''); }
+function slotHTML(s) {
+  const n = s.i + 1;
+  if (!s.src) return `<div class="shead"><span class="snum">${n}</span><span class="sname" style="border:0;color:var(--km);font-weight:400;font-size:13px;font-family:var(--mono)">slot ${n} · empty</span><span class="out">→ ${n}.wav</span></div>
+   <div class="drop" tabindex="0" role="button" data-pick><b>${s.loading ? 'decoding…' : 'drop a sound here'}</b>${s.loading ? esc(s.loading) : 'or tap to browse · wav, mp3, aiff, flac, m4a, ogg…'}</div>
+   ${s.err ? `<div class="msgs"><div class="fail">${esc(s.err)}</div></div>` : ''}`;
+  const i = s.info, src = s.src, dur = src.chans[0].length / src.rate, p = s.proc, auto = state.mode === 'auto', c = s.cfg || {};
+  const over = i.sampleRate > 96000;
+  return `<div class="shead"><span class="snum">${n}</span><input class="sname" value="${esc(s.name)}" aria-label="display name for slot ${n}" data-k="name" maxlength="60"><span class="out">→ ${n}.wav</span></div>
+   <canvas class="wave" data-wave></canvas>
+   <div class="meta"><div><span>format</span>${esc(i.container)}${i.codec && i.codec !== i.container ? ' · ' + esc(i.codec) : ''}</div><div><span>rate</span>${fmtHz(i.sampleRate || src.rate)}${i.sampleRate ? '' : ' (decoded)'}</div><div><span>bit depth</span>${i.bitDepth ? (i.float ? i.bitDepth + '‑bit float' : i.bitDepth + '‑bit') : i.lossy ? 'n/a (lossy)' : 'unknown'}</div>
+   <div><span>channels</span>${fmtCh(i.channels || src.chans.length)}</div><div><span>length</span>${fmtT(dur)}</div><div><span>file size</span>${N.fmtBytes(s.file.size)}</div></div>
+   <div class="row"><button class="pb" data-play="src">▶ original</button><button class="pb" data-play="out">▶ output</button><button class="pb" data-pick>replace</button><button class="pb x" data-remove>remove</button></div>
+   <div class="cfg">
+    <label><span class="lbl">bit depth</span><select data-c="bits" ${auto ? 'disabled' : ''}>${opt(BIT_OPTS, auto ? c.bits : s.custom.bits)}</select></label>
+    <label><span class="lbl">sample rate</span><select data-c="rate" ${auto ? 'disabled' : ''}>${RATE_OPTS.map(([v, t]) => `<option value="${v}" ${(auto ? (v === c.rate) : String(v) === String(s.custom.rate)) ? 'selected' : ''} ${v === 'orig' && over ? 'disabled' : ''}>${v === 'orig' ? 'original (' + fmtHz(i.sampleRate || src.rate) + ')' + (over ? ' · too high' : '') : t}</option>`).join('')}${auto && RATE_OPTS.every(r => r[0] !== c.rate) && c.rate ? `<option selected>${fmtHz(c.rate)}</option>` : ''}</select></label>
+    <label><span class="lbl">channels</span><select data-c="ch" ${auto ? 'disabled' : ''}>${opt(CH_OPTS, auto ? c.ch : s.custom.ch)}</select></label>
+   </div>
+   ${auto && s.autoNote ? `<div class="auto">auto fit: ${esc(s.autoNote)}</div>` : ''}
+   <details${s.openProc ? ' open' : ''} data-proc><summary>processing · trim, silence, fades, normalize (all optional)</summary><div class="proc">
+    <label class="full"><span class="lbl">trim start · ${fmtT(p.ts)}</span><input type="range" min="0" max="${dur.toFixed(3)}" step="0.001" value="${p.ts}" data-p="ts"></label>
+    <label class="full"><span class="lbl">trim end · ${fmtT(p.te == null ? dur : p.te)}</span><input type="range" min="0" max="${dur.toFixed(3)}" step="0.001" value="${p.te == null ? dur : p.te}" data-p="te"></label>
+    <label class="chk"><input type="checkbox" data-p="lead" ${p.lead ? 'checked' : ''}> remove leading silence</label>
+    <label class="chk"><input type="checkbox" data-p="trail" ${p.trail ? 'checked' : ''}> remove trailing silence</label>
+    <label><span class="lbl">silence threshold (dBFS)</span><input type="number" min="-90" max="-10" step="1" value="${p.thr}" data-p="thr"></label>
+    <label class="chk"><input type="checkbox" data-p="norm" ${p.norm ? 'checked' : ''}> peak normalize to <input type="number" min="-24" max="0" step="0.1" value="${p.normDb}" data-p="normDb" style="width:64px"> dBFS</label>
+    <label><span class="lbl">fade in (ms)</span><input type="number" min="0" max="10000" step="1" value="${p.fin}" data-p="fin"></label>
+    <label><span class="lbl">fade out (ms)</span><input type="number" min="0" max="10000" step="1" value="${p.fout}" data-p="fout"></label>
+   </div></details>
+   <ul class="checks" data-checks></ul><div class="msgs" data-msgs></div>`;
+}
+const slotsEl = $('slots'); const els = [];
+for (let i = 0; i < 4; i++) {
+  const d = document.createElement('div'); d.className = 'slot'; d.dataset.i = i;
+  const inp = document.createElement('input'); inp.type = 'file'; inp.hidden = true;
+  inp.accept = 'audio/*,.wav,.wave,.aif,.aiff,.aifc,.flac,.mp3,.m4a,.aac,.mp4,.ogg,.oga,.opus,.webm,.caf';
+  inp.onchange = () => { if (inp.files[0]) load(i, inp.files[0]); inp.value = ''; };
+  d.append(inp); const body = document.createElement('div'); body.style.cssText = 'display:contents'; d.append(body);
+  slotsEl.append(d); els.push({ d, body, inp });
+  d.addEventListener('click', e => {
+    const t = e.target.closest('[data-pick],[data-remove],[data-play]'); if (!t) return;
+    if (t.hasAttribute('data-pick')) inp.click();
+    else if (t.hasAttribute('data-remove')) remove(i);
+    else if (t.dataset.play === 'src') play(t, '▶ original', c => srcBuffer(c, state.slots[i]));
+    else play(t, '▶ output', c => { const s = state.slots[i]; if (!s.res || !s.res.bytes || s.pending) throw 0; return c.decodeAudioData(s.res.bytes.slice().buffer); });
+  });
+  d.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.hasAttribute('data-pick')) { e.preventDefault(); inp.click(); } });
+  d.addEventListener('dragover', e => { e.preventDefault(); const z = d.querySelector('.drop'); if (z) z.classList.add('over'); });
+  d.addEventListener('dragleave', () => { const z = d.querySelector('.drop'); if (z) z.classList.remove('over'); });
+  d.addEventListener('drop', e => { e.preventDefault(); const f = e.dataTransfer.files && e.dataTransfer.files[0]; if (f) load(i, f); });
+  d.addEventListener('input', e => onField(i, e.target, false));
+  d.addEventListener('change', e => onField(i, e.target, true));
+  d.addEventListener('toggle', e => { if (e.target.hasAttribute('data-proc')) state.slots[i].openProc = e.target.open; }, true);
+}
+function onField(i, t, committed) {
+  const s = state.slots[i]; if (!s.src) return;
+  if (t.dataset.k === 'name') { s.name = t.value; renderDash(); return; }
+  if (t.dataset.c && committed) { s.custom[t.dataset.c] = t.value === 'orig' ? 'orig' : +t.value; schedule(); return; }
+  const k = t.dataset.p; if (!k) return;
+  const p = s.proc, dur = s.src.chans[0].length / s.src.rate;
+  if (t.type === 'checkbox') p[k] = t.checked;
+  else if (t.type === 'range') {
+    let v = +t.value; if (k === 'ts') v = Math.min(v, (p.te == null ? dur : p.te) - 0.005); else v = Math.max(v, p.ts + 0.005);
+    p[k] = k === 'te' && v >= dur - 0.0005 ? null : Math.max(0, v);
+    const l = t.closest('label').querySelector('.lbl'); l.textContent = (k === 'ts' ? 'trim start · ' : 'trim end · ') + fmtT(k === 'ts' ? p.ts : (p.te == null ? dur : p.te));
+    drawWave(i); if (!committed) return;
+  } else { const v = parseFloat(t.value); if (!isFinite(v)) return; p[k] = Math.max(+t.min, Math.min(+t.max, v)); if (!committed) return; }
+  schedule();
+}
+function paint(i) {
+  const s = state.slots[i], e = els[i]; e.d.classList.toggle('on', !!s.src);
+  e.body.innerHTML = slotHTML(s); drawWave(i); paintChecks(i);
+}
+function paintChecks(i) {
+  const s = state.slots[i], e = els[i], ul = e.body.querySelector('[data-checks]'), m = e.body.querySelector('[data-msgs]'); if (!ul) return;
+  if (s.pending || !s.res) ul.innerHTML = '<li class="pend"><i class="light"></i><span>converting and checking…</span></li>';
+  else ul.innerHTML = (s.res.checks || []).map(c => `<li class="${c.state}" title="${esc(c.msg)}"><i class="light"></i><span>${c.label}${c.state !== 'pass' ? ' · ' + esc(c.msg) : ''}</span></li>`).join('');
+  m.innerHTML = (s.pending ? [] : s.msgs).map(x => `<div class="${x[0]}">${esc(x[1])}</div>`).join('');
+}
+function drawWave(i) {
+  const s = state.slots[i], cv = els[i].body.querySelector('[data-wave]'); if (!cv || !s.src) return;
+  const dpr = window.devicePixelRatio || 1, w = cv.clientWidth || 300, h = cv.clientHeight || 70; cv.width = w * dpr; cv.height = h * dpr;
+  const g = cv.getContext('2d'); g.scale(dpr, dpr);
+  if (!s.peaks || s.peaks.w !== w) { // min/max per pixel, all channels
+    const n = s.src.chans[0].length, mn = new Float32Array(w), mx = new Float32Array(w);
+    for (let x = 0; x < w; x++) { const a = Math.floor(x * n / w), b = Math.max(a + 1, Math.floor((x + 1) * n / w)); let lo = 0, hi = 0; for (const c of s.src.chans) for (let k = a; k < b; k++) { const v = c[k]; if (v < lo) lo = v; if (v > hi) hi = v; } mn[x] = lo; mx[x] = hi; }
+    s.peaks = { w, mn, mx };
+  }
+  const dur = s.src.chans[0].length / s.src.rate, r = s.range ? [s.range.start / s.src.rate, s.range.end / s.src.rate] : [s.proc.ts, s.proc.te == null ? dur : s.proc.te];
+  const x0 = r[0] / dur * w, x1 = r[1] / dur * w;
+  for (let x = 0; x < w; x++) { g.fillStyle = x >= x0 && x <= x1 ? '#ff5a1f' : '#4a4a44'; const y0 = (1 - s.peaks.mx[x]) * h / 2, y1 = (1 - s.peaks.mn[x]) * h / 2; g.fillRect(x, y0, 1, Math.max(1, y1 - y0)); }
+  g.fillStyle = 'rgba(0,0,0,.45)'; g.fillRect(0, 0, x0, h); g.fillRect(x1, 0, w - x1, h);
+}
+let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => state.slots.forEach((s, i) => drawWave(i)), 150); });
+
+/* ---------- load / remove ---------- */
+async function load(i, file) {
+  stop(); const old = state.slots[i]; const s = blank(i); s.loading = file.name; s.token = old.token + 1; state.slots[i] = s;
+  if (old.src) wcall({ t: 'drop', k: i + ':' + old.token });
+  invalidate(); paint(i);
+  try {
+    const d = await decode(file); if (state.slots[i] !== s) return;
+    Object.assign(s, d, { file, loading: null, name: file.name.replace(/\.[^.]+$/, '').slice(0, 60) || 'sample ' + (i + 1) }); invalidate();
+    const t0 = performance.now();
+    await wcall({ t: 'load', k: i + ':' + s.token, chans: s.src.chans.map(c => c.slice()), rate: s.src.rate }); void t0;
+  } catch (e) { if (state.slots[i] !== s) return; s.loading = null; s.err = (file.name ? file.name + ': ' : '') + (e.message || e); }
+  paint(i); schedule(0);
+}
+function remove(i) { stop(); const s = state.slots[i]; if (s.src) wcall({ t: 'drop', k: i + ':' + s.token }); const b = blank(i); b.token = s.token + 1; state.slots[i] = b; invalidate(); paint(i); schedule(0); }
+$('fillSil').onclick = async () => {
+  for (let i = 0; i < 4; i++) if (!state.slots[i].src) { const s = blank(i); s.token = state.slots[i].token + 1; s.src = { chans: [new Float32Array(4410)], rate: 44100 }; s.info = { container: 'generated', codec: 'silence', sampleRate: 44100, bitDepth: null, channels: 1 }; s.file = { name: 'silence', size: 0 }; s.name = 'silence'; state.slots[i] = s; await wcall({ t: 'load', k: i + ':' + s.token, chans: [s.src.chans[0].slice()], rate: 44100 }); paint(i); }
+  schedule(0);
+};
+
+/* ---------- mode + global settings ---------- */
+$('gBits').innerHTML = opt(BIT_OPTS, 16); $('gRate').innerHTML = opt(RATE_OPTS, 'orig'); $('gCh').innerHTML = opt(CH_OPTS, 'orig');
+function setMode(m) {
+  state.mode = m; $('mAuto').setAttribute('aria-pressed', m === 'auto'); $('mCustom').setAttribute('aria-pressed', m === 'custom'); $('globalSet').hidden = m !== 'custom';
+  $('modeHint').textContent = m === 'auto' ? 'auto fit tries real converted sizes and picks the best quality that fits 1,000,000 bytes: original channels and rate at 16‑bit first, then lower rates, then mono, then 8‑bit. it never cuts your audio unless you allow silence trimming.' : 'custom: you choose every setting. starts from the last auto fit result. the dashboard tells you if the pack is too big.';
+  if (m === 'custom') state.slots.forEach(s => { if (s.src && s.cfg) s.custom = { rate: s.cfg.rate === Math.min(s.info.sampleRate || s.src.rate, 96000) ? 'orig' : s.cfg.rate, bits: s.cfg.bits, ch: s.cfg.ch === Math.min(s.src.chans.length, 2) ? 'orig' : s.cfg.ch }; });
+  invalidate(); state.slots.forEach((s, i) => paint(i)); schedule(0);
+}
+$('mAuto').onclick = () => setMode('auto'); $('mCustom').onclick = () => setMode('custom');
+$('gApply').onclick = () => { state.slots.forEach(s => { s.custom = { bits: +$('gBits').value, rate: $('gRate').value === 'orig' ? 'orig' : +$('gRate').value, ch: $('gCh').value === 'orig' ? 'orig' : +$('gCh').value }; }); invalidate(); state.slots.forEach((s, i) => paint(i)); schedule(0); };
+$('dither').onchange = () => schedule(0); $('autoSil').onchange = () => schedule(0);
+
+/* ---------- recompute everything whenever anything changes ---------- */
+function invalidate() { state.gen++; state.built = []; state.slots.forEach(s => { if (s.src) s.pending = true; }); $('dls').innerHTML = ''; $('eStat').textContent = ''; $('eStat').className = 'estat'; renderDash(); }
+function schedule(ms) { invalidate(); state.slots.forEach((s, i) => paintChecks(i)); clearTimeout(state.timer); state.timer = setTimeout(recompute, ms == null ? 250 : ms); }
+function rangeOf(s, sil) {
+  const n = s.src.chans[0].length, r = s.src.rate;
+  let a = Math.round(s.proc.ts * r), b = s.proc.te == null ? n : Math.round(s.proc.te * r); a = Math.max(0, Math.min(a, n - 1)); b = Math.max(a + 1, Math.min(b, n));
+  const lead = s.proc.lead || sil, trail = s.proc.trail || sil;
+  if (lead || trail) { const q = N.silenceBounds(s.src.chans, a, b, s.proc.thr, r); if (!q.empty) { if (lead) a = q.start; if (trail) b = q.end; } else s.allSilent = true; }
+  return { start: a, end: b };
+}
+async function recompute() {
+  const gen = state.gen, S = state.slots, auto = state.mode === 'auto', sil = auto && $('autoSil').checked;
+  S.forEach(s => { s.msgs = []; s.autoNote = ''; s.allSilent = false; if (s.src) s.range = rangeOf(s, sil); });
+  let plan = null;
+  if (auto) {
+    plan = N.planAuto(S.map(s => s.src ? { frames: s.range.end - s.range.start, srcRate: s.src.rate, srcCh: s.src.chans.length } : null), N.BUDGET);
+    S.forEach((s, i) => { if (!s.src) return; s.cfg = plan.configs[i]; const ch = [], oR = s.src.rate, oC = Math.min(2, s.src.chans.length), oB = s.info.bitDepth;
+      if (s.cfg.rate !== oR) ch.push(fmtHz(oR) + ' → ' + fmtHz(s.cfg.rate)); if (s.cfg.ch !== oC) ch.push('stereo → mono');
+      if (oB && oB !== s.cfg.bits) ch.push(oB + '‑bit → ' + fmtBits(s.cfg.bits)); else if (!oB) ch.push('→ ' + fmtBits(s.cfg.bits));
+      if (sil && (s.range.end - s.range.start) < (s.proc.te == null ? s.src.chans[0].length : Math.round(s.proc.te * oR)) - Math.round(s.proc.ts * oR)) ch.push('silence trimmed');
+      s.autoNote = ch.length ? ch.join(' · ') : 'kept as is (16‑bit)'; });
+  } else S.forEach(s => { if (!s.src) return; const c = s.custom, top = Math.min(s.src.rate, 96000);
+    s.cfg = { rate: c.rate === 'orig' ? (s.src.rate <= 96000 ? s.src.rate : 96000) : c.rate, bits: c.bits, ch: c.ch === 'orig' ? Math.min(2, s.src.chans.length) : c.ch };
+    if (c.rate === 'orig' && s.src.rate > 96000) s.msgs.push(['warn', 'original rate is above 96 kHz, using 96 kHz.']);
+    if (s.cfg.rate > top) s.msgs.push(['warn', 'upsampling from ' + fmtHz(s.src.rate) + ' adds size but no detail.']);
+    if (s.cfg.ch === 2 && s.src.chans.length === 1) s.msgs.push(['warn', 'mono source saved as stereo: same sound, twice the size.']); });
+  S.forEach(s => { if (!s.src) return;
+    if (s.src.chans.length > 2) s.msgs.push(['warn', s.src.chans.length + '‑channel source: ' + (s.cfg.ch === 2 ? 'kept the first two channels.' : 'all channels mixed to mono.')]);
+    if (s.allSilent) s.msgs.push(['warn', 'this sample is silent below the threshold, so nothing was trimmed.']); });
+  // render every loaded slot with the current settings
+  const jobs = S.map(async (s, i) => {
+    if (!s.src) return;
+    const r = await wcall({ t: 'render', k: i + ':' + s.token, p: { start: s.range.start, end: s.range.end, rate: s.cfg.rate, ch: s.cfg.ch, bits: s.cfg.bits, normalize: s.proc.norm, normDb: s.proc.normDb, fadeIn: s.proc.fin, fadeOut: s.proc.fout, dither: $('dither').checked, seed: 1234 + i } });
+    if (gen !== state.gen || state.slots[i] !== s) return;
+    s.res = r.error ? { error: r.error, bytes: null } : { bytes: r.bytes, clipped: r.clipped, gain: r.gain, peak: r.peak };
+  });
+  await Promise.all(jobs);
+  if (gen !== state.gen) return; // something changed meanwhile: a newer run is queued
+  if (S.some(s => s.src && !s.res)) { schedule(0); return; } // a sample arrived mid-run: go again
+  const total = S.reduce((a, s) => a + (s.src && s.res && s.res.bytes ? s.res.bytes.length : 0), 0);
+  S.forEach((s, i) => {
+    if (!s.src) return; s.pending = false;
+    if (s.res.error) { s.res.checks = [{ id: 'audio', label: 'conversion', state: 'fail', msg: s.res.error }]; return; }
+    s.res.checks = N.validate(s.res.bytes, (i + 1) + '.wav', (i + 1) + '.wav', total, N.BUDGET);
+    if (auto && plan && N.sizeFor(s.cfg, s.range.end - s.range.start, s.src.rate) !== s.res.bytes.length) s.res.checks.push({ id: 'plan', label: 'planned size', state: 'fail', msg: 'size mismatch' });
+    if (s.res.clipped) s.msgs.push(['warn', s.res.clipped + ' samples clipped. turn on peak normalize to bring it under 0 dBFS.']);
+    if (s.proc.norm && s.res.gain > 1) s.msgs.push(['info', 'normalized: +' + (20 * Math.log10(s.res.gain)).toFixed(1) + ' dB.']);
+    if (s.proc.norm && s.res.gain < 1) s.msgs.push(['info', 'normalized: ' + (20 * Math.log10(s.res.gain)).toFixed(1) + ' dB.']);
+    if (s.res.peak === 0 && s.name !== 'silence') s.msgs.push(['warn', 'the output is completely silent.']);
+  });
+  state.plan = plan; state.total = total;
+  S.forEach((s, i) => paint(i)); renderDash();
+}
+
+/* ---------- dashboard ---------- */
+function slotState(s) { if (!s.src) return 'fail'; if (s.pending || !s.res || !s.res.checks) return 'pend'; if (s.res.checks.some(c => c.state === 'fail')) return 'fail'; if (s.msgs.some(m => m[0] === 'warn')) return 'warn'; return 'pass'; }
+function renderDash() {
+  const S = state.slots, loaded = S.filter(s => s.src).length, pend = S.some(s => s.src && (s.pending || !s.res || !s.res.checks)), done = S.filter(s => s.src && !s.pending && s.res && s.res.bytes).length;
+  const total = pend ? null : (state.total || 0), B = N.BUDGET, over = total != null && total > B;
+  $('meter').innerHTML = S.map(s => s.src && !pend && s.res && s.res.bytes ? `<i style="width:${Math.min(100, s.res.bytes.length / B * 100)}%" title="${s.i + 1}.wav"></i>` : '').join('');
+  $('meter').classList.toggle('over', over);
+  $('dBig').innerHTML = (total == null ? '…' : (total / 1000).toLocaleString('en-US', { maximumFractionDigits: 1 }) + ' KB') + ' <small>/ 1,000 KB</small>';
+  $('dStats').innerHTML = `<span><b>${loaded}</b> of 4 loaded</span><span><b>${done}</b> converted</span><span>${total == null ? 'calculating…' : over ? '<b style="color:#ff9a8f">' + ((total - B) / 1000).toFixed(1) + ' KB over</b>' : '<b>' + ((B - total) / 1000).toFixed(1) + ' KB</b> free'}</span>`;
+  $('dRows').innerHTML = S.map((s, i) => { const st = slotState(s), c = s.cfg, ok = s.src && !s.pending && s.res && s.res.bytes; const w = ok ? N.parseWav(s.res.bytes) : null;
+    return `<tr><td>${i + 1}.wav</td><td>${s.src ? esc(s.name) : '<span style="color:var(--km)">empty</span>'}</td><td>${ok ? N.fmtBytes(s.res.bytes.length) : '–'}</td><td>${c && s.src ? fmtHz(c.rate) : '–'}</td><td>${c && s.src ? fmtBits(c.bits) : '–'}</td><td>${c && s.src ? fmtCh(c.ch) : '–'}</td><td>${w ? fmtT(w.duration) : '–'}</td><td><i class="light ${st}" style="display:inline-block;margin:0 6px 0 0"></i>${{ pass: 'passed', warn: 'warning', fail: s.src ? 'failed' : 'missing', pend: 'checking…' }[st]}</td></tr>`; }).join('');
+  const sts = S.map(slotState), ready = !pend && loaded === 4 && !over && !sts.includes('fail');
+  const el = $('dState'); el.className = 'state ' + (ready ? (sts.includes('warn') ? 'warn' : 'pass') : pend ? '' : loaded ? 'fail' : '');
+  el.textContent = ready ? (sts.includes('warn') ? 'READY · with warnings' : 'READY · 4 of 4') : pend ? 'checking…' : loaded === 0 ? 'waiting for samples' : loaded < 4 ? (4 - loaded) + ' slot' + (loaded === 3 ? '' : 's') + ' empty' : over ? 'too big' : 'failed';
+  const msgs = [];
+  if (!pend && loaded && loaded < 4) msgs.push(['info', 'the mic has four slots. fill all four, or use "fill empty slots with silence" so old samples on the disk don\'t stay behind.']);
+  if (!pend && over) {
+    if (state.mode === 'auto' && state.plan) { const need = state.plan.minTotal - B, sec = need / 16000;
+      msgs.push(['fail', `even at the smallest safe format (16 kHz mono 8‑bit, about 16 KB per second) these samples need ${N.fmtBytes(state.plan.minTotal)}. that's about ${sec.toFixed(1)} s of audio too much. the four samples can hold roughly 62 s combined at that quality, or about 11 s at 44.1 kHz mono 16‑bit.`]);
+      const big = S.filter(s => s.src).sort((a, b) => b.res.bytes.length - a.res.bytes.length)[0]; if (big) msgs.push(['info', `the biggest is ${big.i + 1}.wav (${esc(big.name)}). open its processing panel and pull in the trim end, or turn on silence trimming.`]);
+    } else msgs.push(['fail', `the pack is ${((total - B) / 1000).toFixed(1)} KB too big. lower a sample rate, switch to mono or 8‑bit, trim, or go back to auto fit.`]);
+  }
+  $('dMsgs').innerHTML = msgs.map(m => `<div class="${m[0]}">${m[1]}</div>`).join('');
+  $('fillSil').hidden = !(loaded && loaded < 4 && !pend);
+  $('build').disabled = !ready || state.busy;
+}
+
+/* ---------- export ---------- */
+function readme() {
+  const L = ['NOLA DRIFT · SAMPLE FORGE · EP-2350 SAMPLE PACK', 'made with https://sammibabe666.github.io/unofficial-TE-FX-mic-hub/sample-forge.html', 'built ' + new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC', '',
+    'INSTALL', '1. Remove the lower lid and connect the EP-2350 to your computer with a USB-C data cable.', '2. Turn it on by pressing the handle.', '3. Wait for the "fx-mic disk" drive to appear.', '4. Copy 1.wav, 2.wav, 3.wav and 4.wav to the ROOT of the disk (replace the old ones).', '   You do not need to copy this README.', '5. Eject the disk safely (mac tip: dot_clean "/Volumes/fx-mic disk" first).', '6. The mic restarts and loads the samples.', '   White button = pick sample slot. Grey button = play it.', '',
+    'FILES (combined ' + state.total + ' bytes of a conservative 1,000,000 byte budget)'];
+  state.slots.forEach((s, i) => { const c = s.cfg, p = s.proc, x = []; if (p.ts || p.te != null) x.push('trimmed'); if (p.lead || p.trail || (state.mode === 'auto' && $('autoSil').checked)) x.push('silence trim'); if (p.norm) x.push('normalized ' + p.normDb + ' dBFS'); if (p.fin) x.push('fade in ' + p.fin + ' ms'); if (p.fout) x.push('fade out ' + p.fout + ' ms');
+    L.push(`${i + 1}.wav  "${s.name}"  ${s.res.bytes.length} bytes  WAV ${c.bits === 32 ? '32-bit float' : c.bits + '-bit PCM'}, ${c.rate} Hz, ${c.ch === 1 ? 'mono' : 'stereo'}${x.length ? '  (' + x.join(', ') + ')' : ''}  source: ${s.file.name || 'silence'}`); });
+  L.push('', 'mode: ' + (state.mode === 'auto' ? 'AUTO FIT' : 'CUSTOM') + (($('dither').checked) ? ' · TPDF dither on for 8/16-bit' : ''), '', 'Unofficial. EP-2350 and FX-MIC are products of teenage engineering.');
+  return L.join('\r\n');
+}
+function dl(name, bytes, type) { const u = URL.createObjectURL(new Blob([bytes], { type })); const a = document.createElement('a'); a.href = u; a.download = name; a.textContent = '↓ ' + name; return a; }
+let urls = [];
+$('build').onclick = async () => {
+  const st = $('eStat'); st.className = 'estat'; st.textContent = 'building…'; state.busy = true; $('build').disabled = true;
+  const gen = state.gen;
+  try {
+    urls.forEach(u => URL.revokeObjectURL(u)); urls = []; $('dls').innerHTML = '';
+    const files = state.slots.map((s, i) => [(i + 1) + '.wav', s.res && s.res.bytes]);
+    if (files.some(f => !f[1])) throw new Error('a sample is not converted yet.');
+    const total = files.reduce((a, f) => a + f[1].length, 0);
+    files.forEach(([n, b], i) => { const v = N.validate(b, (i + 1) + '.wav', n, total, N.BUDGET); const bad = v.find(c => c.state === 'fail'); if (bad) throw new Error(n + ': ' + bad.label + ' failed (' + bad.msg + ')'); });
+    if (total > N.BUDGET) throw new Error('combined size ' + total + ' bytes is over the budget.');
+    const zip = N.zipStore([...files, ['README.txt', new TextEncoder().encode(readme())]]);
+    const back = N.readZip(zip); // verify the archive we just made
+    if (back.map(f => f.name).join() !== '1.wav,2.wav,3.wav,4.wav,README.txt' || back.some((f, k) => k < 4 && f.data.length !== files[k][1].length)) throw new Error('zip check failed.');
+    if (gen !== state.gen) throw new Error('settings changed while building. try again.');
+    const a = dl('EP2350_SAMPLE_FORGE.zip', zip, 'application/zip'); urls.push(a.href); document.body.append(a); a.click(); a.remove();
+    const box = $('dls'); const z2 = dl('EP2350_SAMPLE_FORGE.zip', zip, 'application/zip'); urls.push(z2.href); z2.textContent = '↓ complete zip pack'; box.append(z2);
+    files.forEach(([n, b]) => { const x = dl(n, b, 'audio/wav'); urls.push(x.href); box.append(x); });
+    st.className = 'estat ok'; st.textContent = `✓ pack built: 4 WAV files, ${total.toLocaleString('en-US')} bytes combined, zip checked (${zip.length.toLocaleString('en-US')} bytes). your download should start; links below too.`;
+  } catch (e) { st.className = 'estat err'; st.textContent = '✕ export failed: ' + (e.message || e); }
+  state.busy = false; renderDash();
+};
+
+setMode('auto'); state.slots.forEach((s, i) => paint(i)); renderDash();
+window.__forge = state; // for testing
+})();
+</script>
+</body></html>
