@@ -176,10 +176,66 @@ html{overflow-x:clip}
 .help details[open] summary::after{content:"–"}
 .help details[open]{border-color:var(--o)}
 .help ul{margin:0;padding:0 22px 14px 38px;color:#333;font-size:14.5px}.help li{margin:6px 0}
-.ndmark3{display:block;width:min(460px,100%);height:auto}</style></head><body>
+.ndmark3{display:block;width:min(460px,100%);height:auto}</style><style id="deskchrome">
+/* desktop top bar: grouped menus */
+.top nav{align-items:center}
+.top .menu{position:relative}
+.top .menu>button{font:inherit;text-transform:lowercase;color:var(--mute);background:none;border:0;padding:4px 0;cursor:pointer}
+.top .menu>button:hover,.top .menu.open>button,.top nav a.plain:hover{color:var(--ink)}
+.top .menu .car{font-size:9px;display:inline-block;transition:transform .15s}
+.top .menu.open .car{transform:rotate(180deg)}
+.top .menu .panel{display:none;position:absolute;left:50%;transform:translateX(-50%);top:calc(100% + 12px);min-width:230px;flex-direction:column;gap:2px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:0 14px 40px rgba(0,0,0,.12);z-index:20}
+.top .menu .panel::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
+.top .menu.open .panel{display:flex}
+@media(hover:hover){.top .menu:hover .panel{display:flex}}
+.top .menu .panel a{color:var(--ink);padding:8px 10px;border-radius:9px;white-space:nowrap}
+.top .menu .panel a:hover,.top .menu .panel a:focus-visible{background:var(--bg)}
+.top .menu .panel a small{display:block;color:var(--mute);font-size:11px;margin-top:2px}
+.top .menu .panel a.all{color:var(--o);border-top:1px solid var(--line);border-radius:0 0 9px 9px;margin-top:4px;padding-top:10px}
+@media(min-width:981px){.top nav{flex-wrap:nowrap;gap:22px!important;justify-content:flex-end}.top nav>a,.top nav .menu>button,.top .menu .panel a{font-size:12px!important}}
+@media(max-width:980px){.top .menu{display:none}}
+/* right-hand page rail */
+.rail{display:none}
+@media(min-width:981px){
+ .rail{display:block;touch-action:none;user-select:none;position:fixed;right:22px;top:calc(50% + 26px);transform:translateY(-50%);height:min(68vh,600px);width:14px;z-index:6;font:11px var(--mono)}
+ .rtrack{position:absolute;left:6px;top:0;bottom:0;width:2px;background:var(--line);border-radius:2px;cursor:pointer}
+ .rtrack::before{content:"";position:absolute;left:-10px;right:-10px;top:-6px;bottom:-6px}
+ .rfill{position:absolute;left:0;top:0;width:100%;background:var(--ink);border-radius:2px;height:0}
+ .rthumb{position:absolute;left:-5px;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--o);box-shadow:0 0 0 3px var(--bg);cursor:grab;top:0}
+ .rail.drag .rthumb{cursor:grabbing;transform:scale(1.25)}
+ .rticks{list-style:none;margin:0;padding:0;position:absolute;inset:0;pointer-events:none}
+ .rticks a{pointer-events:auto}
+ .rthumb{z-index:2}
+ .rticks li{position:absolute;right:0;transform:translateY(-50%)}
+ .rticks a{position:relative;display:flex;align-items:center;justify-content:center;width:14px;height:14px;text-decoration:none;color:var(--mute)}
+ .rticks .dot{width:8px;height:8px;border-radius:50%;background:var(--bg);border:2px solid var(--mute);flex:none;transition:all .15s}
+ .rticks .minor .dot{width:6px;height:6px;border-width:1.5px;margin-right:0;border-color:#b8b8b0}
+ .rticks .lab{opacity:0;transform:translateX(6px);transition:opacity .15s,transform .15s;white-space:nowrap;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:3px 9px;pointer-events:none;position:absolute;right:22px;top:50%;margin-top:-11px;line-height:14px}
+ .rticks .lab b{color:var(--o);font-weight:600;margin-right:6px}
+ .rticks a:hover .lab,.rticks a:focus-visible .lab,.rail:hover .rticks li.major .lab,.rticks li.on .lab{opacity:1;transform:none}
+ .rail::before{content:"";position:absolute;right:-12px;top:-18px;bottom:-18px;width:0;opacity:0;background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 44px rgba(0,0,0,.12);transition:opacity .15s;pointer-events:none}
+ .rail:hover::before{width:268px;opacity:1}
+ .rail:hover .rticks li .lab{opacity:1;transform:none;background:none;border-color:transparent;padding:3px 4px}
+ .rail:hover .rticks li.on .lab{border-color:var(--ink);background:var(--paper);padding:3px 9px}
+ .rticks li.minor .lab{font-size:10.5px}
+ .rail:hover .rticks li a:hover .lab{color:var(--ink);text-decoration:underline}
+ .rticks li.on .dot{background:var(--o);border-color:var(--o);transform:scale(1.2)}
+ .rticks li.on .lab{color:var(--ink);border-color:var(--ink)}
+ .rticks li.past .dot{border-color:var(--ink)}
+ /* resting: the active stop shows only its number so it never covers the page */
+ .rail:not(:hover) .rticks li.on .nm{display:none}
+ .rail:not(:hover) .rticks li.on .lab b{margin-right:0}
+ .rail:not(:hover) .rticks li.minor.on .lab{opacity:0}
+ .rticks li.major:first-child .lab b{display:none}
+ .rail:not(:hover) .rticks li.major:first-child.on .nm{display:inline}
+}
+@media(min-width:981px) and (max-width:1360px){.wrap.single{padding-right:76px}}
+</style>
+</head><body>
 <div class="news" role="note"><span class="pulse" aria-hidden="true"></span><span><b>new packs land here often. check back for more.</b> just added: <a href="dj-booth.html">dj booth fx</a>, <a href="house-music.html">house music</a> &amp; <a href="build.html"><span class="nd">ND FX Maker</span></a> &amp; the new <a href="forge.html"><span class="nd">ND Custom FX Forge</span></a> &amp; <a href="sample-forge.html">sample forge</a>.</span></div>
 <div class="top"><a class="logo" href="#"><span class="dot"></span><span class="nd">Nola Drift</span> · fx‑mic hub</a>
-<nav><a href="nola-drift.html"><span class="nd">Nola Drift</span> fx</a><a href="witch-house.html">witch house fx</a><a href="medieval.html">medieval fx</a><a href="lofi.html">lo‑fi fx</a><a href="industrial.html">industrial</a><a href="dream-eater.html">dream eater</a><a href="house-music.html">house music</a><a href="dj-booth.html">dj booth</a><a href="forge.html"><span class="nd">ND Custom FX Forge</span></a><a href="sample-forge.html">sample forge</a><a href="#which">which one?</a><a href="#install">install</a><a href="#help">not working?</a><a href="works.html">other works</a><a href="#about">about</a><a href="#listen">listen</a><a class="coffee" href="https://buymeacoffee.com/sammibabe666" target="_blank" rel="noopener" aria-label="buy me a coffee" data-goatcounter-click="buy-me-a-coffee" data-goatcounter-title="Buy me a coffee">☕<span class="ctext"> buy me a coffee</span></a></nav></div>
+<nav><div class="menu"><button type="button" aria-expanded="false" aria-haspopup="true">collections <span class="car">▾</span></button><div class="panel"><a href="nola-drift.html"><span class="nd">Nola Drift</span> fx</a><a href="witch-house.html">witch house fx</a><a href="medieval.html">medieval fx</a><a href="lofi.html">lo‑fi fx</a><a href="industrial.html">industrial nightmare</a><a href="dream-eater.html">dream eater</a><a href="house-music.html">house music</a><a href="dj-booth.html">dj booth fx</a><a class="all" href="#nola">see all eight ↓</a></div></div><div class="menu"><button type="button" aria-expanded="false" aria-haspopup="true">tools <span class="car">▾</span></button><div class="panel"><a href="build.html"><span class="nd">ND FX Maker</span><small>mix fx and sounds from every collection</small></a><a href="forge.html"><span class="nd">ND Custom FX Forge</span><small>design your own effects</small></a><a href="sample-forge.html"><span class="nd">Sample Forge</span><small>turn your sounds into mic‑ready wavs</small></a></div></div><a class="plain" href="#which">which one?</a><a class="plain" href="#install">install</a><a class="plain" href="#help">not working?</a><div class="menu"><button type="button" aria-expanded="false" aria-haspopup="true">more <span class="car">▾</span></button><div class="panel"><a href="works.html">other works</a><a href="#about">about <span class="nd">Nola Drift</span></a><a href="#listen">listen</a></div></div><a class="coffee" href="https://buymeacoffee.com/sammibabe666" target="_blank" rel="noopener" aria-label="buy me a coffee" data-goatcounter-click="buy-me-a-coffee" data-goatcounter-title="Buy me a coffee">☕<span class="ctext"> buy me a coffee</span></a></nav></div>
+<nav class="rail" aria-label="where you are on this page"><div class="rtrack"><div class="rfill"></div><div class="rthumb"></div></div><ol class="rticks"></ol></nav>
 <div class="wrap single"><main>
 <img class="brand" src="media/nola_drift_logo.png" alt="Nola Drift" width="900" height="569">
 <div class="hero"><div>
@@ -456,4 +512,57 @@ const els=[...document.querySelectorAll('[data-dl]')];if(!els.length)return;
 const keys=new Set();els.forEach(e=>{const k=e.dataset.dl;(SUM[k]?SUM[k].flat():[k]).forEach(x=>keys.add(x))});
 Promise.all([...keys].map(k=>fetch(A+'get/'+P+k).then(r=>r.status===404?{value:0}:r.ok?r.json():Promise.reject()).then(j=>[k,+j.value||0]).catch(()=>[k,null]))).then(rs=>{
 const v=Object.fromEntries(rs);for(const s in SUM){const[req,opt]=SUM[s],r=req.map(k=>v[k]),o=opt.map(k=>v[k]).filter(n=>n!==null&&n!==undefined);v[s]=r.some(n=>n===null||n===undefined)||(!req.length&&!o.length)?null:[...r,...o].reduce((a,b)=>a+b,0)}
-els.forEach(e=>{const n=v[e.dataset.dl];if(n===null||n===undefined)return;e.textContent=n.toLocaleString();const w=e.closest('[data-dlwrap]');if(w)w.hidden=false})})})()</script></body></html>
+els.forEach(e=>{const n=v[e.dataset.dl];if(n===null||n===undefined)return;e.textContent=n.toLocaleString();const w=e.closest('[data-dlwrap]');if(w)w.hidden=false})})})()</script><script id="deskchromejs">
+(()=>{
+ // grouped menus: click/keyboard on any device, hover on desktop
+ const menus=[...document.querySelectorAll('.top .menu')];
+ const close=except=>menus.forEach(m=>{if(m!==except){m.classList.remove('open');m.querySelector('button').setAttribute('aria-expanded','false')}});
+ menus.forEach(m=>{const b=m.querySelector('button');
+  b.addEventListener('click',e=>{e.stopPropagation();const o=!m.classList.contains('open');close(m);m.classList.toggle('open',o);b.setAttribute('aria-expanded',o)});
+  m.querySelectorAll('.panel a').forEach(a=>a.addEventListener('click',()=>close()));
+  m.addEventListener('mouseleave',()=>{if(matchMedia('(hover:hover)').matches)close()});});
+ document.addEventListener('click',()=>close());
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+
+ // right-hand rail: where you are on the page; click a stop, click or drag the track to scroll
+ const rail=document.querySelector('.rail');if(!rail)return;
+ const track=rail.querySelector('.rtrack'),fill=rail.querySelector('.rfill'),thumb=rail.querySelector('.rthumb'),list=rail.querySelector('.rticks');
+ const stops=[['top','00','top',1]];
+ document.querySelectorAll('main section').forEach(sec=>{const n=sec.querySelector(':scope>.secnum');if(!n)return;
+   const h=sec.querySelector(':scope>h2');let id=sec.id;
+   if(!id){id='sec-'+n.textContent.trim();sec.id=id}
+   const vh=h&&h.querySelector('.vh');let name=(vh?vh.textContent:h?h.textContent:id).trim().replace(/\s+/g,' ');if(!vh)name=name.toLowerCase();
+   stops.push([id,n.textContent.trim(),name.length>26?name.slice(0,25)+'…':name,1]);
+   if(n.textContent.trim()==='01')sec.querySelectorAll('article.coll[id]').forEach(a=>{const t=a.querySelector('h2');stops.push([a.id,'',t?t.textContent.trim().toLowerCase():a.id,0])})});
+ const top=document.body;
+ list.innerHTML=stops.map(([id,num,name,maj])=>`<li class="${maj?'major':'minor'}" data-id="${id}"><a href="#${id==='top'?'':id}" aria-label="${num?num+' ':''}${name}"><span class="lab">${num?'<b>'+num+'</b>':''}<span class="nm">${name}</span></span><span class="dot"></span></a></li>`).join('');
+ const lis=[...list.children];
+ const max=()=>Math.max(1,document.documentElement.scrollHeight-innerHeight);
+ const posOf=id=>id==='top'?0:Math.min(max(),Math.max(0,document.getElementById(id).getBoundingClientRect().top+scrollY-70));
+ let pos=[];
+ function layout(){const H=track.clientHeight;pos=stops.map(s=>posOf(s[0]));
+   // keep labels from colliding: minimum spacing between stops
+   const ys=pos.map(p=>p/max()*H),g=i=>stops[i][3]?26:22;for(let i=1;i<ys.length;i++)ys[i]=Math.max(ys[i],ys[i-1]+g(i));ys[ys.length-1]=Math.min(ys[ys.length-1],H);for(let i=ys.length-2;i>=0;i--)ys[i]=Math.min(ys[i],ys[i+1]-g(i+1));const sh=Math.min(0,ys[0]);Y=ys.map(y=>y-sh);lis.forEach((li,i)=>li.style.top=Y[i]+'px');update()}
+ // scroll position <-> rail position, piecewise between the stops so the marker always sits between the right two
+ let Y=[];
+ function toY(sc){const H=track.clientHeight;if(!Y.length)return sc/max()*H;if(sc<=pos[0])return Y[0];for(let i=0;i<pos.length-1;i++)if(sc<pos[i+1]){const f=(sc-pos[i])/Math.max(1,pos[i+1]-pos[i]);return Y[i]+(Y[i+1]-Y[i])*f}const last=pos.length-1;return Y[last]+(H-Y[last])*Math.min(1,(sc-pos[last])/Math.max(1,max()-pos[last]))}
+ function toScroll(y){const H=track.clientHeight;if(!Y.length)return y/H*max();if(y<=Y[0])return 0;for(let i=0;i<Y.length-1;i++)if(y<Y[i+1]){const f=(y-Y[i])/Math.max(1,Y[i+1]-Y[i]);return pos[i]+(pos[i+1]-pos[i])*f}const last=Y.length-1;return pos[last]+(max()-pos[last])*Math.min(1,(y-Y[last])/Math.max(1,H-Y[last]))}
+ function update(){const y=toY(scrollY);fill.style.height=y+'px';thumb.style.top=y+'px';
+   let cur=0,curMaj=0;pos.forEach((y,i)=>{if(scrollY>=y-innerHeight*0.35){cur=i;if(stops[i][3])curMaj=i}});
+   lis.forEach((li,i)=>{li.classList.toggle('on',i===cur||i===curMaj);li.classList.toggle('past',pos[i]<=scrollY&&i!==cur)})}
+ const go=li=>{const i=lis.indexOf(li);scrollTo({top:pos[i],behavior:'smooth'});
+   if(stops[i][0]!=='top')history.replaceState(null,'','#'+stops[i][0]);else history.replaceState(null,'',location.pathname)};
+ list.addEventListener('click',e=>{const li=e.target.closest('li');if(!li)return;e.preventDefault();if(e.detail===0)go(li)});
+ let drag=false,startY=0,moved=false,downLi=null;
+ const seek=e=>{const r=track.getBoundingClientRect();const y=Math.min(r.height,Math.max(0,e.clientY-r.top));scrollTo({top:toScroll(y),behavior:'instant'})};
+ rail.addEventListener('pointerdown',e=>{if(e.button!==0)return;drag=true;moved=false;startY=e.clientY;downLi=e.target.closest('li');rail.setPointerCapture(e.pointerId);e.preventDefault();if(!downLi)seek(e)});
+ rail.addEventListener('pointermove',e=>{if(!drag)return;if(!moved&&Math.abs(e.clientY-startY)>3){moved=true;rail.classList.add('drag')}if(moved)seek(e)});
+ const end=()=>{if(drag&&!moved&&downLi)go(downLi);drag=false;moved=false;downLi=null;rail.classList.remove('drag')};
+ rail.addEventListener('pointerup',end);rail.addEventListener('pointercancel',()=>{drag=false;moved=false;downLi=null;rail.classList.remove('drag')});
+ rail.addEventListener('wheel',e=>{scrollBy({top:e.deltaY,behavior:'instant'});e.preventDefault()},{passive:false});
+ addEventListener('scroll',update,{passive:true});addEventListener('resize',layout);
+ if('ResizeObserver' in window)new ResizeObserver(()=>layout()).observe(document.querySelector('main'));
+ addEventListener('load',layout);layout();
+})();
+</script>
+</body></html>
