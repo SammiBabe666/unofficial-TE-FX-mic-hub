@@ -136,7 +136,7 @@ input[type=range]{width:100%;accent-color:var(--o)}
   <div class="dtop"><div class="big" id="dBig">0 KB <small>/ 1,000 KB</small></div><div class="dstats" id="dStats"></div></div>
   <div class="tw"><table class="dtable"><thead><tr><th>file</th><th>sample</th><th>size</th><th>rate</th><th>depth</th><th>channels</th><th>length</th><th>status</th></tr></thead><tbody id="dRows"></tbody></table></div>
   <div class="msgs infeas" id="dMsgs"></div>
-  <div class="exp"><button class="button primary" id="build" disabled>BUILD MY EP‑2350 SAMPLE PACK</button><button class="pb" id="fillSil" hidden>fill empty slots with silence</button></div>
+  <div class="exp"><button class="button primary" id="build" disabled>BUILD MY EP‑2350 SAMPLE PACK</button><button class="button" id="sendasst" disabled>SEND TO INSTALLATION ASSISTANT →</button><button class="pb" id="fillSil" hidden>fill empty slots with silence</button></div>
   <div class="estat" id="eStat"></div>
   <div class="dls" id="dls"></div>
   <p class="checkmy" style="font:12px/1.5 var(--mono,monospace);margin:10px 0 0"><a href="index.html?assist=sampleforge#assistant">downloaded it? <b>check my build</b> and install it step by step →</a></p>
@@ -174,6 +174,7 @@ input[type=range]{width:100%;accent-color:var(--o)}
 <footer><span class="nd">Nola Drift</span> · <a href="./">fx‑mic hub</a> · <a href="build.html"><span class="nd">ND FX Maker</span></a> · sample forge<br>unofficial fan project. ep–2350 and fx‑mic are products of teenage engineering. this tool is not made, endorsed or supported by them.</footer>
 </main></div>
 
+<script src="assistant/handoff.js?v=2"></script>
 <script id="ndf-engine">/* Nola Drift · Sample Forge engine
    Pure functions, no DOM. Runs in the page, in a Web Worker, and in Node tests. */
 (function (root) {
@@ -864,6 +865,7 @@ function renderDash() {
   $('dMsgs').innerHTML = msgs.map(m => `<div class="${m[0]}">${m[1]}</div>`).join('');
   $('fillSil').hidden = !(loaded && loaded < 4 && !pend);
   $('build').disabled = !ready || state.busy;
+  $('sendasst').disabled = !ready || state.busy;
 }
 
 /* ---------- export ---------- */
@@ -901,6 +903,23 @@ $('build').onclick = async () => {
   state.busy = false; renderDash();
 };
 
+
+/* ---------- send to installation assistant: the same checked 1.wav–4.wav, handed over without a download ---------- */
+$('sendasst').onclick = async () => {
+  const st = $('eStat'); st.className = 'estat';
+  if (!window.NDHandoff) { st.className = 'estat err'; st.textContent = '✕ the hand-off isn\'t available in this browser: build the pack and drop the zip into the installation assistant.'; return; }
+  try {
+    const files = state.slots.map((s, i) => [(i + 1) + '.wav', s.res && s.res.bytes]);
+    if (files.some(f => !f[1])) throw new Error('a sample is not converted yet.');
+    const total = files.reduce((a, f) => a + f[1].length, 0);
+    files.forEach(([n, b], i) => { const v = N.validate(b, (i + 1) + '.wav', n, total, N.BUDGET); const bad = v.find(c => c.state === 'fail'); if (bad) throw new Error(n + ': ' + bad.label + ' failed (' + bad.msg + ')'); });
+    if (total > N.BUDGET) throw new Error('combined size ' + total + ' bytes is over the budget.');
+    st.textContent = 'handing it over…';
+    await window.NDHandoff.put({ source: 'sampleforge', name: 'sample forge pack', folder: 'EP2350_SAMPLE_FORGE', files: files.map(([name, bytes]) => ({ name, bytes })), meta: { sounds: state.slots.map(s => s.name) } });
+    countForged();
+    location.href = 'index.html?assist=handoff#assistant';
+  } catch (e) { st.className = 'estat err'; st.textContent = '✕ couldn\'t hand it over: ' + (e.message || e); }
+};
 
 /* ---------- forged-sets counter (same service as the rest of the hub) ---------- */
 const CNT = 'https://countapi.mileshilliard.com/api/v1/', CKEY = 'noladrift_fxmic_dl_samplepack';

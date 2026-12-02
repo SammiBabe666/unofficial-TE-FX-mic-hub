@@ -1,6 +1,14 @@
 /* FX-MIC INSTALLATION ASSISTANT · interface
  * Needs: forge/forge-core.js (NDForge), assistant/assistant-core.js (NDAssist), assistant/collections.js (ND_COLLECTIONS)
+ * Optional: assistant/usb-core.js (NDUsb) for usb direct install and mobile zip install
  * Mounts into <div id="asst-app"> inside <section id="assistant">.
+ *
+ * Three ways to install, chosen at the start (only the ones this browser can do are offered):
+ *   usb     USB DIRECT INSTALL  connect → pack → inspect → back up → validate → review → install → eject → verify
+ *           the browser writes config.json and 1.wav–4.wav straight onto the fx-mic disk (File System Access API)
+ *   mobile  MOBILE ZIP INSTALL  connect → pack → prepare → backup → check → install → verify
+ *           phones can't write to a usb drive from a web page: the files app does the copying
+ *   manual  MANUAL INSTALL      choose → check → prepare → install → test (the original five steps)
  *
  * Three kinds of "done" are kept apart everywhere:
  *   FILE VERIFIED   this page opened and read the files
@@ -12,14 +20,31 @@
   const app = document.getElementById('asst-app');
   if (!app || !window.NDAssist || !window.ND_COLLECTIONS) return;
   const A = window.NDAssist, CAT = window.ND_COLLECTIONS, KEY = 'nd_fxmic_assistant_v1';
+  const U = window.NDUsb || null;
+  const CAPS = U ? U.capabilities() : { direct: false, os: 'desktop', mobile: false, why: 'no-api' };
+  const AVAIL = U ? U.methods(CAPS) : ['manual'];
 
   // ------------------------------------------------------------- state
-  const fresh = () => ({ type: null, coll: null, pack: null, source: null, step: 1, max: 1, unsure: false, check: null, manual: {}, ack: false, ticks: {}, tested: {} });
+  const fresh = () => ({ method: null, type: null, coll: null, pack: null, source: null, step: 1, max: 1, unsure: false, check: null, manual: {}, ack: false, ticks: {}, tested: {}, mticks: {} });
   let S = fresh();
-  try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && typeof s === 'object') S = Object.assign(fresh(), s); } catch (_) {}
+  try {
+    const s = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (s && typeof s === 'object') {
+      // progress saved before there was a choice of method was the manual flow
+      if (!('method' in s) && s.step > 1) s.method = 'manual';
+      S = Object.assign(fresh(), s);
+    }
+  } catch (_) {}
+  if (S.method && !AVAIL.includes(S.method)) { S.method = null; S.step = 1; S.max = 1; }
+  // the drive and the files can't be kept across a reload, so usb and mobile pick up at the pack again
+  if (S.method === 'usb' && S.step > 1) { S.step = 1; S.max = 2; }
+  if (S.method === 'mobile' && S.step > 2) { S.step = 2; S.max = 2; }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (_) {} };
   // live, never saved: the files themselves
   let live = { entries: null, sets: [], set: 0, report: null, zips: [], err: null, busy: false, drive: null };
+  // usb + mobile: the chosen drive, what's on it, the backup, the install. never saved.
+  const usbFresh = () => ({ dir: null, insp: null, conn: {}, bk: null, approve: false, warnAck: false, inst: null, rs: null, ver: null, mzip: null, mver: null });
+  let X = usbFresh();
 
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const lc = s => String(s || '').toLowerCase();
@@ -69,16 +94,38 @@
   }
 
   // ------------------------------------------------------------- shell
-  const STEPS = ['choose', 'check', 'prepare', 'install', 'test'];
+  function flow() {
+    if (S.method === 'usb') return { steps: ['connect', 'pack', 'inspect', 'back up', 'validate', 'review', 'install', 'eject', 'verify'], bodies: [uConnect, uPack, uInspect, uBackup, () => uValidate('05 · validate'), uReview, uInstall, uEject, uVerify], done: finish };
+    if (S.method === 'mobile') return { steps: ['connect', 'pack', 'prepare', 'backup', 'check', 'install', 'verify'], bodies: [mConnect, mPack, mPrepare, mBackup, () => uValidate('05 · check compatibility'), mInstall, mVerify], done: finish };
+    return { steps: ['choose', 'check', 'prepare', 'install', 'test'], bodies: [step1, step2, step3, step4, step5], done };
+  }
+  const busyNow = () => !!(X.inst && X.inst.running) || !!(X.rs && X.rs.running);
   function go(n, focus) {
-    S.step = n; S.max = Math.max(S.max, Math.min(n, 5)); save(); render();
+    if (busyNow()) return;
+    const len = flow().steps.length;
+    S.step = n; S.max = Math.max(S.max, Math.min(n, len)); save(); render();
     if (focus !== false) { const h = app.querySelector('.a-head h3'); if (h) h.focus({ preventScroll: true }); app.closest('section').querySelector('.asst').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   }
   function progress() {
-    return `<ol class="a-prog" aria-label="progress">${STEPS.map((n, i) => {
-      const k = i + 1, on = S.step === k, done = S.step === 6 || k < S.step || (k <= S.max && !on);
-      return `<li><button type="button" data-go="${k}" ${k > S.max && S.step !== 6 ? 'disabled' : ''} class="${on ? 'on' : done ? 'done' : ''}" ${on ? 'aria-current="step"' : ''}><b>0${k}</b>${n}</button></li>`;
+    const st = flow().steps, len = st.length, fin = S.step > len, lock = busyNow();
+    const cur = Math.min(S.step, len);
+    const list = `<ol class="a-prog n${len}" aria-label="progress">${st.map((n, i) => {
+      const k = i + 1, on = S.step === k, done = fin || k < S.step || (k <= S.max && !on);
+      return `<li><button type="button" data-go="${k}" ${(k > S.max && !fin) || lock ? 'disabled' : ''} class="${on ? 'on' : done ? 'done' : ''}" ${on ? 'aria-current="step"' : ''}><b>0${k}</b>${n}</button></li>`;
     }).join('')}</ol>`;
+    // phones: one line and a bar instead of nine tiny buttons
+    const compact = len > 5 ? `<div class="a-progm"><span>${fin ? 'all done' : `step ${cur} of ${len} · <b>${st[cur - 1]}</b>`}</span><i style="--p:${fin ? 1 : (cur - 1) / len}"></i></div>` : '';
+    return list + compact;
+  }
+  const MDESC = {
+    usb: ['🔌', 'usb direct install', 'connect your fx‑mic. choose your pack. send it straight to your microphone.'],
+    mobile: ['📱', 'mobile zip install', 'get a zip with only the files the mic needs, then copy them across in your files app.'],
+    manual: ['🗂️', 'manual install', 'download your pack, unzip it, and copy the files to the root of the fx‑mic disk.']
+  };
+  function methodBar() {
+    if (!S.method) return '';
+    const m = MDESC[S.method];
+    return `<div class="a-mbar"><span><span aria-hidden="true">${m[0]}</span> ${m[1]}</span>${AVAIL.length > 1 ? `<button type="button" class="a-link" data-act="method-change">change method</button>` : ''}<a class="a-link" href="recovery.html?from=assistant#wizard">🛟 recovery</a></div>`;
   }
   function ctx() {
     if (!S.type || S.type === 'unsure') return '';
@@ -86,7 +133,7 @@
     if (S.type === 'auto') return '<div class="a-ctx">🔍 installing: <b>whatever you\'ve got</b> · the checker will work out what it is</div>';
     let t = TYPES[S.type].ico + ' ';
     if (S.type === 'collection') t += c ? `installing: <b>${esc(p ? p.name : c.name)}</b>${p ? ' · ' + esc(c.name) : ''}` : 'installing: <b>an fx collection</b>';
-    else if (S.type === 'config') t += `installing: <b>your ${esc(SOURCES[S.source] || 'custom fx')} build</b>${live.handoff ? ` · <b>${esc(live.handoff.name)}</b> · sent from the forge` : ''}`;
+    else if (S.type === 'config') t += `installing: <b>your ${esc(SOURCES[S.source] || 'custom fx')} build</b>${live.handoff ? ` · <b>${esc(live.handoff.name)}</b> · sent from ${esc(SOURCES[live.handoff.source] || 'the forge')}` : ''}`;
     else if (S.type === 'samples') t += `installing: <b>a sample pack</b>${S.source ? ' from ' + esc(SOURCES[S.source]) : ''}`;
     else t += 'installing: <b>a custom build</b>';
     return `<div class="a-ctx">${t}</div>`;
@@ -94,14 +141,20 @@
   const head = (label, title, sub) => `<div class="a-head"><p class="a-label">${label}</p><h3 tabindex="-1">${title}</h3>${sub ? `<p class="a-mute">${sub}</p>` : ''}</div>`;
 
   function render() {
-    const body = [step1, step2, step3, step4, step5, done][S.step - 1]();
-    app.innerHTML = `<div class="asst" role="region" aria-label="installation assistant">${progress()}<div class="a-step" aria-live="polite">${body}</div>${trouble()}</div>`;
+    if (!S.method) { app.innerHTML = `<div class="asst" role="region" aria-label="installation assistant"><div class="a-step" aria-live="polite">${methodPick()}</div>${trouble()}</div>`; return; }
+    const fl = flow(), body = S.step > fl.steps.length ? fl.done() : fl.bodies[S.step - 1]();
+    app.innerHTML = `<div class="asst m-${S.method}" role="region" aria-label="installation assistant">${methodBar()}${progress()}<div class="a-step" aria-live="polite">${body}</div>${trouble()}</div>`;
   }
 
   // ------------------------------------------------------------- 01 choose
   function step1() {
     if (S.unsure) return unsure();
-    let h = head('01 · choose', 'what are you installing?', 'pick the closest match. you can change it later without losing anything.') +
+    return head('01 · choose', 'what are you installing?', 'pick the closest match. you can change it later without losing anything.') + choosePanel() +
+      `<div class="a-bar"><button type="button" class="a-btn pri" data-go="2" ${chosen() ? '' : 'disabled'}>check my files →</button>${S.type ? '<button type="button" class="a-link" data-act="reset">start over</button>' : ''}</div>`;
+  }
+  const chosen = () => !!(S.type && S.type !== 'unsure' && (S.type !== 'collection' || pack()));
+  function choosePanel() {
+    let h =
       `<div class="a-cards types" role="group" aria-label="what are you installing">${Object.entries(TYPES).map(([k, t]) =>
         `<button type="button" class="a-card" data-type="${k}" aria-pressed="${S.type === k}"><span class="ico" aria-hidden="true">${t.ico}</span><span><strong>${t.name}</strong><small>${t.desc}</small></span></button>`).join('')}</div>`;
     if (S.type === 'collection') {
@@ -117,8 +170,6 @@
       h += `<div class="a-sub"><p class="a-label">made with</p><div class="a-sets">${opts.map(o =>
         `<button type="button" class="a-chip" data-source="${o || ''}" aria-pressed="${S.source === o}">${o ? esc(SOURCES[o]) : 'something else'}</button>`).join('')}</div></div>`;
     }
-    const ready = S.type && S.type !== 'unsure' && (S.type !== 'collection' || pack());
-    h += `<div class="a-bar"><button type="button" class="a-btn pri" data-go="2" ${ready ? '' : 'disabled'}>check my files →</button>${S.type ? '<button type="button" class="a-link" data-act="reset">start over</button>' : ''}</div>`;
     return h;
   }
   function unsure() {
@@ -150,11 +201,7 @@
     const canDir = !isApple && 'webkitdirectory' in document.createElement('input');
     let h = head('02 · check', 'check your files', 'drop in the zip you downloaded, or the files themselves. the assistant opens them and checks the names, structure and contents against the ep–2350 guide.') + ctx();
     if (S.check && S.check.mode === 'manual') return h + manual();
-    h += `<label class="a-drop" id="a-drop"><input class="a-vh" type="file" id="a-files" multiple accept=".zip,.json,.wav,.WAV,application/zip,application/json,audio/wav,audio/x-wav,audio/*">
-      <span class="big" aria-hidden="true">⌁</span><strong>${live.busy ? 'opening…' : 'drop your zip or files here'}</strong><small>or tap to choose · zip, config.json, wavs</small></label>
-      <div class="a-pick">${canDir ? `<label class="a-btn ghost small"><input class="a-vh" type="file" id="a-dir" webkitdirectory multiple>choose a whole folder</label>` : ''}
-      ${dl ? `<a class="a-btn ghost small" href="${esc(dl)}" data-goatcounter-click="assistant-download" data-goatcounter-title="Assistant download: ${esc(p ? p.name : c.name)}">${dlText}</a>` : ''}</div>
-      <p class="a-privacy">🔒 your files stay on this device. nothing is uploaded.</p>`;
+    h += dropZone(canDir, dl, dlText);
     if (live.err) h += `<div class="a-rec"><b>couldn't open that</b>${esc(live.err)}</div>`;
     if (live.report) h += report();
     else if (S.check && S.check.mode === 'files') h += `<div class="a-rec"><b>checked earlier on this device</b>${esc(S.check.label)}: ${statusWord(S.check.status)}. add the files again to see the full report.</div>`;
@@ -162,6 +209,14 @@
       <button type="button" class="a-btn ghost" data-act="manual">no files on this device? use the checklist</button>
       <button type="button" class="a-link" data-go="1">← back</button></div>`;
     return h;
+  }
+  function dropZone(canDir, dl, dlText) {
+    const c = coll(), p = pack();
+    return `<label class="a-drop" id="a-drop"><input class="a-vh" type="file" id="a-files" multiple accept=".zip,.json,.wav,.WAV,application/zip,application/json,audio/wav,audio/x-wav,audio/*">
+      <span class="big" aria-hidden="true">⌁</span><strong>${live.busy ? 'opening…' : 'drop your zip or files here'}</strong><small>or tap to choose · zip, config.json, wavs</small></label>
+      <div class="a-pick">${canDir ? `<label class="a-btn ghost small"><input class="a-vh" type="file" id="a-dir" webkitdirectory multiple>choose a whole folder</label>` : ''}
+      ${dl ? `<a class="a-btn ghost small" href="${esc(dl)}" data-goatcounter-click="assistant-download" data-goatcounter-title="Assistant download: ${esc(p ? p.name : c ? c.name : '')}">${dlText}</a>` : ''}</div>
+      <p class="a-privacy">🔒 your files stay on this device. nothing is uploaded.</p>`;
   }
   const statusWord = s => ({ ok: 'COMPATIBLE', warn: 'REVIEW', fail: 'NOT READY' }[s] || s);
   const icon = s => ({ ok: '✅', warn: '⚠️', fail: '❌', info: 'ℹ️' }[s]);
@@ -189,7 +244,7 @@
       <div class="a-rule" aria-hidden="true">${rule}</div>
       <ul class="a-rows">${r.rows.map(x => `<li class="${x.state}"><span aria-hidden="true">${icon(x.state)}</span><span><b>${esc(x.label)}</b>${esc(x.msg)}</span></li>`).join('')}</ul>
       ${r.recs.length ? `<div class="a-rec"><b>recommendation</b>${r.recs.map(esc).join(' ')}</div>` : ''}
-      <p class="a-honest"><span class="a-tag file">file verified</span> this page opened and read these files on your device. <span class="a-tag hw">hardware: not verified</span> a web page can't talk to the fx‑mic, so nothing here can promise the mic will accept it. you'll hear that for yourself in step 05.</p></div>`;
+      <p class="a-honest"><span class="a-tag file">file verified</span> this page opened and read these files on your device. <span class="a-tag hw">hardware: not verified</span> a web page can't talk to the fx‑mic, so nothing here can promise the mic will accept it. you'll hear that for yourself when you test it.</p></div>`;
     h += `<div class="a-sub"><p class="a-label">what you've got · tap ❓ on any file</p>${tree()}</div>`;
     return h;
   }
@@ -272,6 +327,10 @@
     const expect = { type: S.type === 'unsure' ? 'auto' : S.type, pack: S.type === 'collection' ? pack() : null };
     const r = await A.checkSet(set, live.entries, expect, CAT);
     live.report = r;
+    // the exact bytes that would go on the mic (usb and mobile installs write or zip these)
+    live.files = null;
+    if (U) { try { live.files = await U.packFiles(set); } catch (_) { live.files = null; } }
+    X.approve = false; X.warnAck = false; X.inst = null; X.ver = null; X.mzip = null; X.mver = null;
     // adopt a recognised pack so later steps can be specific
     if (r.recognised && (S.type === 'auto' || S.type === 'custom' || (S.type === 'collection' && !pack()))) { if (S.type !== 'custom') { S.type = 'collection'; } S.coll = r.recognised.collection.id; S.pack = r.recognised.pack.id; }
     if (S.type === 'auto') S.type = set.config ? 'custom' : 'samples';
@@ -418,8 +477,446 @@
       <div class="a-bar"><button type="button" class="a-link" data-act="reset">install something else</button><a class="a-link" href="recovery.html?from=assistant#wizard">something went wrong →</a></div></div>`;
   }
 
+  // ============================================================= method choice
+  function methodPick() {
+    let h = head('00 · how', 'how do you want to install?', CAPS.mobile ? 'these are the ways that work on this phone or tablet.' : 'pick one. you can switch later without losing your pack.');
+    if (live.handoff) h += `<div class="a-ctx">🎛️ <b>${esc(live.handoff.name)}</b> is loaded and waiting</div>`;
+    h += `<div class="a-cards types" role="group" aria-label="installation method">${AVAIL.map((k, i) => {
+      const [ico, name, desc] = MDESC[k];
+      const extra = k === 'usb' && CAPS.os === 'android' ? ' not tested on android yet: if your drive doesn\'t appear in the picker, use mobile zip install.' : '';
+      return `<button type="button" class="a-card" data-method="${k}"><span class="ico" aria-hidden="true">${ico}</span><span><strong>${name}${i === 0 ? ' <span class="a-tag file">best here</span>' : ''}</strong><small>${desc}${extra}</small></span></button>`;
+    }).join('')}</div>`;
+    if (!CAPS.direct) {
+      const why = CAPS.os === 'ios' ? 'iphone and ipad browsers can\'t write to a usb drive from a web page. mobile zip install gets the files ready, and the files app does the copying.'
+        : CAPS.why === 'frame' ? 'this page is open inside another page, which blocks drive access. open the hub on its own to use usb direct install.'
+        : CAPS.why === 'insecure' ? 'drive access only works on a secure (https) page. open the hub at its normal address to use usb direct install.'
+        : CAPS.os === 'android' ? 'this browser can\'t write to a usb drive from a web page, so mobile zip install is the way: the files app does the copying.'
+        : 'usb direct install needs a browser that can save straight into a folder you choose: chrome or edge on a computer. this browser can\'t, so manual install is the way here. it\'s four drag-and-drops.';
+      h += `<div class="a-rec"><b>why there's no usb direct install here</b>${why}</div>`;
+    }
+    return h;
+  }
+
+  // ============================================================= shared bits for usb + mobile
+  const tagF = '<span class="a-tag file">file verified</span>', tagU = '<span class="a-tag user">user confirmed</span>', tagH = '<span class="a-tag hw">hardware not verified</span>';
+  const packLabel = () => { const r = live.report, p = pack(); return r && r.recognised ? r.recognised.pack.name : p ? p.name : r && r.config && r.config.name ? lc(r.config.name) : live.handoff ? live.handoff.name : 'your pack'; };
+  const collLabel = () => { const r = live.report, c = coll(); return r && r.recognised ? r.recognised.collection.name : c ? c.name : S.source ? SOURCES[S.source] || 'your own build' : 'your own build'; };
+  const driveOk = () => !!(X.insp && (X.insp.looks === 'likely' || X.conn.confirmed));
+  const sig = insp => insp ? insp.present.map(n => n + ':' + insp.pack[n].size).join('|') : '';
+  const backupOk = () => !!(X.insp && (X.insp.empty || (X.bk && X.bk.ok && X.bk.sig === sig(X.insp))));
+  const bar = (inner, stick) => `<div class="a-bar${stick ? ' a-stick' : ''}">${inner}</div>`;
+  function save$(bytes, name, type) {
+    const url = URL.createObjectURL(new Blob([bytes], { type: type || 'application/zip' }));
+    const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10 * 60 * 1000);
+    return url;
+  }
+  function driveLine() {
+    if (!X.dir) return `<div class="a-drive off"><span class="dot" aria-hidden="true"></span><span><b>no drive selected</b>nothing is connected to this page yet</span></div>`;
+    if (X.conn.lost) return `<div class="a-drive lost"><span class="dot" aria-hidden="true"></span><span><b>drive not reachable</b>it was unplugged, ejected or went to sleep</span><button type="button" class="a-btn small" data-act="connect">reconnect</button></div>`;
+    const ok = driveOk();
+    return `<div class="a-drive ${ok ? 'on' : 'maybe'}"><span class="dot" aria-hidden="true"></span><span><b>${esc(X.insp ? X.insp.name || 'drive' : 'drive')}</b>${ok ? (X.insp.looks === 'likely' ? 'selected · looks like the fx‑mic disk' : 'selected · you confirmed it\'s the fx‑mic disk') : 'selected · not confirmed as the fx‑mic yet'}</span></div>`;
+  }
+  const fileIco = k => ({ config: '🎛️', slot: '🔊', system: '👻', 'slot-misnamed': '🔊', 'config-misnamed': '🎛️' }[k] || '📄');
+  function fileCards(insp) {
+    const rows = insp.files.map(f => {
+      const isPack = insp.present.some(n => insp.pack[n] === f);
+      const role = isPack ? ['go', 'pack file'] : f.kind === 'system' ? ['stay', 'hidden · left alone'] : ['stay', 'left alone'];
+      return `<li><span aria-hidden="true">${fileIco(f.kind)}</span><span class="nm">${esc(f.name)}</span><span class="sz">${f.size == null ? '?' : kb(f.size)}</span><span class="role ${role[0]}">${role[1]}</span></li>`;
+    }).concat(insp.dirs.map(d => `<li><span aria-hidden="true">📁</span><span class="nm">${esc(d.name)}</span><span class="sz">folder</span><span class="role stay">left alone</span></li>`));
+    return rows.length ? `<ul class="a-files">${rows.join('')}</ul>` : `<p class="a-mute">the drive is empty.</p>`;
+  }
+  function needDrive(label) {
+    return head(label, 'connect your fx‑mic first', 'this step reads the drive, and no drive is selected (a reload or an unplug clears it).') + bar('<button type="button" class="a-btn pri" data-go="1">go to connect →</button>');
+  }
+  function needPack(label, to) {
+    return head(label, 'choose your pack first', 'this step needs the pack\'s files, and none are loaded (a reload clears them: they\'re never stored).') + bar(`<button type="button" class="a-btn pri" data-go="${to}">go to the pack →</button>`);
+  }
+
+  // ============================================================= usb 01 connect
+  function uConnect() {
+    let h = head('01 · connect', 'connect your fx‑mic', 'your browser asks you to choose the mic\'s drive. this page can only see the folder you pick, and only while it\'s open.');
+    h += `<ol class="a-guide">
+      <li><span class="n">1</span><span>remove the <b>lower cover</b> from the ep‑2350.</span></li>
+      <li><span class="n">2</span><span>connect <b>usb‑c</b> to your computer (a data cable, not charge‑only).</span></li>
+      <li><span class="n">3</span><span><b>hold the handle</b> to power the fx‑mic on normally.</span></li>
+      <li><span class="n">4</span><span>wait for the <span class="files">fx-mic disk</span> drive to appear on your computer.</span></li>
+      <li><span class="n">5</span><span>press <b>connect my fx‑mic</b> and choose that drive itself (not a folder on it). allow <b>edit files</b> when asked.</span></li></ol>`;
+    h += driveLine();
+    if (X.conn.err) h += `<div class="a-rec"><b>${X.conn.code === 'cancelled' ? 'not connected' : 'couldn\'t connect'}</b>${esc(X.conn.err)}</div>`;
+    const I = X.insp;
+    if (X.dir && I && !X.conn.lost) {
+      h += `<div class="a-report" role="status"><h4>is this the fx‑mic?</h4><ul class="a-rows">
+        ${I.signs.map(s => `<li class="ok"><span aria-hidden="true">✅</span><span>${esc(s)}</span></li>`).join('')}
+        ${I.doubts.map(s => `<li class="warn"><span aria-hidden="true">⚠️</span><span>${esc(s)}</span></li>`).join('')}
+        ${!I.signs.length && !I.doubts.length ? `<li class="warn"><span aria-hidden="true">⚠️</span><span>no clear sign either way: the folder is ${I.files.length ? 'not one the assistant recognises' : 'empty'}.</span></li>` : ''}</ul>
+        ${I.looks !== 'likely' ? `<ul class="a-check" style="margin-top:10px"><li class="${X.conn.confirmed ? 'on' : ''}"><label><input type="checkbox" data-confirmdrive ${X.conn.confirmed ? 'checked' : ''}><span><span class="t">yes, "${esc(I.name || 'this folder')}" is my fx‑mic's drive</span><small>${I.looks === 'unlikely' ? 'this doesn\'t look like the mic. only tick this if you\'re sure: the install writes to the folder you chose.' : 'the browser can\'t tell for certain, so you confirm it.'}</small></span></label></li></ul>` : ''}
+        <p class="a-honest">${tagF} read from the folder you chose. the page can't see usb devices, only the folder, so "looks like" is the best it can say.</p></div>`;
+    }
+    const next = driveOk() && !X.conn.lost;
+    h += bar(`${X.dir && !X.conn.lost ? `<button type="button" class="a-btn pri" data-go="2" ${next ? '' : 'disabled'}>choose your pack →</button><button type="button" class="a-btn ghost" data-act="connect">choose a different drive</button><button type="button" class="a-link" data-act="disconnect">disconnect</button>`
+      : `<button type="button" class="a-btn pri" data-act="connect">connect my fx‑mic</button>`}`, true);
+    return h;
+  }
+
+  // ============================================================= usb 02 pack · mobile 02/03
+  function loadPanel() {
+    const c = coll(), p = pack();
+    let h = '';
+    if (live.report && live.files && live.files.length) {
+      h += `<div class="a-loaded" role="status"><span aria-hidden="true">✓</span><span><b>${esc(packLabel())}</b>${live.files.map(f => `<span class="files">${esc(f.name)}</span>`).join(' ')} · ${kb(live.files.reduce((a, f) => a + f.bytes.length, 0))}${live.handoff ? ` · sent from ${esc(SOURCES[live.handoff.source] || 'a hub tool')}` : ''}</span><button type="button" class="a-link" data-act="unload">use other files</button></div>`;
+      if (live.sets.length > 1) h += `<div class="a-sub"><p class="a-label">this download holds ${live.sets.length} packs. only one fits on the mic: which one?</p><div class="a-sets">${live.sets.map((s, i) => `<button type="button" class="a-chip" data-set="${i}" aria-pressed="${i === live.set}">${esc(setName(s))}${s.test ? ' (test)' : ''}</button>`).join('')}</div></div>`;
+    } else {
+      if (S.type === 'collection' && c && p) h += `<div class="a-bar" style="margin-top:0"><button type="button" class="a-btn pri" data-act="fetchpack" ${live.busy ? 'disabled' : ''}>${live.busy ? 'getting it…' : `get ${esc(p.name)} from the hub`}</button></div><p class="a-mute" style="font-size:13.5px">it downloads straight into this page, nothing to unzip. already downloaded it? drop the zip below instead.</p>`;
+      if (S.type && S.type !== 'unsure') h += dropZone(false, null, null);
+      else h += `<p class="a-mute">pick what you're installing above, then the files.</p>`;
+    }
+    if (live.err) h += `<div class="a-rec"><b>couldn't open that</b>${esc(live.err)}</div>`;
+    return h;
+  }
+  function uPack() {
+    if (S.unsure) return unsure();
+    const ok = chosen() && live.report && live.files && live.files.length;
+    return head('02 · pack', 'choose your pack', 'a collection pack from the hub, or a build from ND FX Maker, ND Custom FX Forge or Sample Forge.') + choosePanel() +
+      `<div class="a-sub"><p class="a-label">the files</p>${loadPanel()}</div>` +
+      bar(`<button type="button" class="a-btn pri" data-go="3" ${ok ? '' : 'disabled'}>inspect my fx‑mic →</button><button type="button" class="a-link" data-go="1">← back</button>`, true);
+  }
+
+  // ============================================================= usb 03 inspect
+  function uInspect() {
+    if (!X.dir || !X.insp) return needDrive('03 · inspect');
+    if (!live.files) return needPack('03 · inspect', 2);
+    const I = X.insp, pl = U.plan(I, live.files);
+    let h = head('03 · inspect', 'what\'s on your fx‑mic now', 'read from the drive. nothing has been changed.') + driveLine();
+    h += `<div class="a-sub" style="border:0;padding-top:4px"><p class="a-label">top level of "${esc(I.name || 'the drive')}" · about ${kb(I.used)} of ~${kb(A.CAP)} used</p>${fileCards(I)}</div>`;
+    if (pl.replace.length) h += `<div class="a-warncard"><h4>⚠️ installing replaces what's there</h4><p>${esc(packLabel())} would replace <b>${pl.replace.map(w => w.name).join(', ')}</b>${pl.replace.some(w => w.name === 'config.json') ? ': your current effects' : ''}${pl.replace.some(w => w.name !== 'config.json') ? (pl.replace.some(w => w.name === 'config.json') ? ' and samples' : ': your current samples') : ''}.</p><p style="margin:0">nothing is overwritten silently: you'll make a backup next and approve every replacement on the review screen.</p></div>`;
+    else h += `<div class="a-rec"><b>nothing to replace</b>${I.empty ? 'there\'s no config.json or 1.wav–4.wav on the drive, so the install only adds files.' : 'the pack only adds files that aren\'t on the drive yet.'}</div>`;
+    if (pl.leaves.length) h += `<p class="a-mute" style="font-size:14px;margin-top:10px">stays as it is: ${pl.leaves.map(n => `<span class="files">${n}</span>`).join(' ')}${pl.leaves.includes('config.json') ? ' (a sample pack doesn\'t change your effects)' : ' (this build doesn\'t bring its own sounds)'}.</p>`;
+    return h + bar(`<button type="button" class="a-btn pri" data-go="4">back up →</button><button type="button" class="a-btn ghost" data-act="rescan">scan again</button><button type="button" class="a-link" data-go="2">← back</button>`, true);
+  }
+
+  // ============================================================= usb 04 back up
+  function backupResult() {
+    const b = X.bk;
+    if (!b) return '';
+    if (b.busy) return `<div class="a-rec" role="status"><b>backing up</b>reading the files on the drive and checking the zip…</div>`;
+    if (b.err) return `<div class="a-rec" role="alert"><b>backup failed: nothing is backed up</b>${esc(b.err)}</div>`;
+    const stale = X.insp && b.sig !== sig(X.insp) && !(X.inst && X.inst.result);
+    return `<div class="a-okcard" role="status"><b>✓ backup made and checked ${tagF}</b><span class="files">${esc(b.name)}</span> · ${b.files.map(f => esc(f.name)).join(', ')} · ${kb(b.bytes)}
+      <small>the zip was built from the files just read off the drive, then opened again to make sure every file is in it, byte for byte. your browser saved it ${CAPS.os === 'ios' ? 'to files › downloads' : CAPS.os === 'android' ? 'to your downloads folder' : 'to your downloads folder'}. <a href="${b.url}" download="${esc(b.name)}">save it again</a></small>
+      ${stale ? '<small style="color:var(--a-warn)">the drive has changed since this backup. make a new one.</small>' : ''}</div>`;
+  }
+  function uBackup() {
+    if (!X.dir || !X.insp) return needDrive('04 · back up');
+    const I = X.insp;
+    let h = head('04 · back up', 'back up your fx‑mic', 'teenage engineering doesn\'t publish the mic\'s factory files, so your own copy is the reliable way back.') + driveLine();
+    if (I.empty) h += `<div class="a-rec"><b>nothing to back up</b>the drive has no config.json or 1.wav–4.wav, so there's nothing an install could replace.</div>`;
+    else {
+      h += `<p class="a-label" style="margin-top:14px">goes in the backup</p><ul class="a-files">${I.present.map(n => `<li><span aria-hidden="true">${n === 'config.json' ? '🎛️' : '🔊'}</span><span class="nm">${esc(I.pack[n].name)}</span><span class="sz">${kb(I.pack[n].size || 0)}</span></li>`).join('')}</ul>`;
+      if (I.other.length) h += `<p class="a-mute" style="font-size:13.5px;margin-top:8px">the other ${I.other.length} file${I.other.length > 1 ? 's' : ''} on the drive ${I.other.length > 1 ? 'aren\'t' : 'isn\'t'} touched by the install, so ${I.other.length > 1 ? 'they stay' : 'it stays'} where ${I.other.length > 1 ? 'they are' : 'it is'}.</p>`;
+      h += backupResult();
+      if (!X.bk || X.bk.err || !backupOk()) h += bar(`<button type="button" class="a-btn ${X.bk && X.bk.ok ? '' : 'pri'}" data-act="backup" ${X.bk && X.bk.busy ? 'disabled' : ''}>${X.bk && X.bk.ok ? 'make a new backup' : 'make my backup zip'}</button>`);
+    }
+    return h + bar(`<button type="button" class="a-btn pri" data-go="5" ${backupOk() ? '' : 'disabled'}>validate the pack →</button><button type="button" class="a-link" data-go="3">← back</button>`, true);
+  }
+
+  // ============================================================= 05 validate (usb + mobile)
+  function uValidate(label) {
+    const packStep = S.method === 'mobile' ? 3 : 2;
+    if (!live.report) return needPack(label, packStep);
+    const r = live.report, n = s => r.rows.filter(x => x.state === s).length;
+    let h = head(label, 'check the pack', 'structure, effects, samples, names and size, checked against the ep–2350 guide before anything goes near the mic.') + ctx();
+    h += `<div class="a-badges"><span class="ok">PASS ${n('ok')}</span><span class="warn">WARNING ${n('warn')}</span><span class="fail">ERROR ${n('fail')}</span></div>`;
+    h += report();
+    if (r.status === 'fail') h += `<div class="a-warncard" role="alert"><h4>❌ this pack won't be installed</h4><p style="margin:0">an invalid pack can stop the mic from starting, so the assistant won't ${S.method === 'mobile' ? 'package' : 'write'} it. fix the errors above, then load it again: the <a href="forge.html">forge</a> imports and repairs a config.json, <a href="sample-forge.html">sample forge</a> fixes sounds, and the <a href="recovery.html?from=assistant#config">config checker</a> finds the broken line.</p></div>`;
+    const next = S.method === 'mobile' ? 6 : 6;
+    return h + bar(`<button type="button" class="a-btn pri" data-go="${next}" ${r.status === 'fail' ? 'disabled' : ''}>${S.method === 'mobile' ? 'install or download →' : 'review →'}</button><button type="button" class="a-link" data-go="${S.step - 1}">← back</button>`, true);
+  }
+
+  // ============================================================= usb 06 review
+  function uReview() {
+    if (!X.dir || !X.insp) return needDrive('06 · review');
+    if (!live.files) return needPack('06 · review', 2);
+    const I = X.insp, pl = U.plan(I, live.files), r = live.report;
+    const block = [];
+    if (!driveOk() || X.conn.lost) block.push(['connect and confirm your fx‑mic', 1]);
+    if (!r || r.status === 'fail') block.push(['the pack didn\'t pass validation', 5]);
+    if (!backupOk()) block.push(['make a backup of what\'s on the drive', 4]);
+    if (!pl.fits) block.push([`the drive would need about ${kb(pl.after)}, more than the mic's ~${kb(pl.cap)}${pl.hiddenUsed ? ` (${kb(pl.hiddenUsed)} of that is hidden files: see "not enough disk space" in the recovery center)` : ''}`, 0]);
+    const needApprove = pl.replace.length > 0, needWarn = r && r.status === 'warn';
+    const can = !block.length && (!needApprove || X.approve) && (!needWarn || X.warnAck);
+    const li = w => `<li><span class="nm">${esc(w.name)}</span><span class="sz">${kb(w.size)}${w.old ? ` · replaces ${kb(w.old.size || 0)}` : ' · new'}</span></li>`;
+    let h = head('06 · review', 'review the installation', 'nothing has been written yet. this is exactly what will happen.');
+    h += `<div class="a-review"><dl>
+      <dt>pack name</dt><dd>${esc(packLabel())}</dd>
+      <dt>collection</dt><dd>${esc(collLabel())}</dd>
+      <dt>device</dt><dd>${esc(I.name || 'chosen drive')} · ${I.looks === 'likely' ? 'looks like the fx‑mic disk' : 'you confirmed it'}</dd>
+      <dt>files to install</dt><dd><ul>${pl.write.map(li).join('')}</ul><small>written one at a time, samples first and config.json last, each read back to check it.</small></dd>
+      <dt>files to replace</dt><dd>${pl.replace.length ? pl.replace.map(w => `<span class="files">${esc(w.old.name)}</span>`).join(' ') : 'none'}</dd>
+      ${pl.leaves.length ? `<dt>left as they are</dt><dd>${pl.leaves.map(n => `<span class="files">${n}</span>`).join(' ')}</dd>` : ''}
+      <dt>backup status</dt><dd>${I.empty ? 'nothing to back up' : backupOk() ? `made and checked · <span class="files">${esc(X.bk.name)}</span> ${tagF}` : '<span class="bad">not made</span>'}</dd>
+      <dt>validation status</dt><dd>${r ? `<span class="${r.status === 'fail' ? 'bad' : ''}">${statusWord(r.status)}</span> ${tagF}` : '—'}</dd>
+      <dt>space after install</dt><dd>about ${kb(pl.after)} of ~${kb(pl.cap)}${pl.fits ? '' : ' <span class="bad">too much</span>'}</dd></dl></div>`;
+    if (block.length) h += `<div class="a-rec" role="alert"><b>can't install yet</b>${block.map(([t, s]) => s ? `${esc(t)} (<button type="button" class="a-link" data-go="${s}">step 0${s}</button>)` : esc(t)).join('<br>')}</div>`;
+    else {
+      const ticks = [];
+      if (needApprove) ticks.push(`<li class="${X.approve ? 'on' : ''}"><label><input type="checkbox" data-approve ${X.approve ? 'checked' : ''}><span><span class="t">replace ${pl.replace.map(w => esc(w.old.name)).join(', ')} on my fx‑mic</span><small>${I.empty ? '' : 'they\'re in your backup zip. '}this can't be undone from the mic itself.</small></span></label></li>`);
+      if (needWarn) ticks.push(`<li class="${X.warnAck ? 'on' : ''}"><label><input type="checkbox" data-warnack ${X.warnAck ? 'checked' : ''}><span><span class="t">i've read the warnings in the validation report</span><small>the pack may still work: warnings are things worth a look, not errors.</small></span></label></li>`);
+      if (ticks.length) h += `<ul class="a-check" style="margin-top:14px">${ticks.join('')}</ul>`;
+    }
+    return h + bar(`<button type="button" class="a-btn pri big" data-act="install" ${can ? '' : 'disabled'}>install to my fx‑mic</button><button type="button" class="a-link" data-go="5">← back</button>`, true);
+  }
+
+  // ============================================================= usb 07 install
+  function uInstall() {
+    const I = X.inst;
+    if (!I) return head('07 · install', 'nothing written yet', 'installing starts from the review screen, after you approve it.') + bar('<button type="button" class="a-btn pri" data-go="6">go to review →</button>');
+    const names = Object.keys(I.states), n = names.filter(k => I.states[k] === 'written').length;
+    const ico = { pending: '◻️', writing: '⏳', written: '✅', failed: '❌' }, word = { pending: 'waiting', writing: 'writing…', written: 'written and read back', failed: 'failed' };
+    let h = head('07 · install', I.running ? 'writing to your fx‑mic…' : I.result && I.result.ok ? 'all files written' : 'installation stopped', I.running ? 'keep the mic plugged in and this page open.' : '');
+    h += `<div class="a-meter" role="progressbar" aria-valuemin="0" aria-valuemax="${names.length}" aria-valuenow="${n}" aria-label="files written"><i style="width:${Math.round(n / names.length * 100)}%"></i></div>`;
+    h += `<ul class="a-write" aria-live="polite">${names.map(k => `<li class="${I.states[k]}"><span aria-hidden="true">${ico[I.states[k]]}</span><span class="nm">${esc(k)}</span><span>${word[I.states[k]]}</span></li>`).join('')}</ul>`;
+    const R = I.result;
+    if (R && !R.ok) {
+      const cfgSafe = names.includes('config.json') && !R.done.includes('config.json');
+      h += `<div class="a-warncard" role="alert"><h4>❌ stopped at ${esc(R.failed)}</h4><p>${esc(R.error.msg)}</p>
+        <p><b>written and checked:</b> ${R.done.length ? R.done.map(esc).join(', ') : 'nothing'}<br><b>not written:</b> ${R.remaining.map(esc).join(', ')}</p>
+        ${cfgSafe ? '<p style="margin:0">config.json hasn\'t been touched, so the mic keeps its current effects. config.json is always written last for exactly this reason.</p>' : ''}</div>`;
+      h += bar(`${R.error.code === 'disconnected' ? '<button type="button" class="a-btn pri" data-act="reconnect-retry">reconnect and retry</button>' : '<button type="button" class="a-btn pri" data-act="retry">retry</button>'}<button type="button" class="a-link" data-go="6">← review</button>`);
+      h += restorePanel();
+    } else if (R && R.ok) h += bar('<button type="button" class="a-btn pri" data-go="8">next: eject →</button>', true);
+    return h;
+  }
+  function restorePanel() {
+    if (!X.bk || !X.bk.ok || !X.dir) return '';
+    const added = X.inst ? X.inst.added.filter(n => !X.bk.files.some(f => f.name === n)) : [];
+    const rs = X.rs;
+    let h = `<div class="a-sub"><p class="a-label">changed your mind?</p>`;
+    if (rs && rs.running) h += `<p role="status">restoring your backup…</p>`;
+    else if (rs && rs.result && rs.result.ok) h += `<div class="a-okcard" role="status"><b>✓ your backup is back on the drive ${tagF}</b>${rs.result.done.map(esc).join(', ')} restored${rs.result.removed && rs.result.removed.length ? `; removed ${rs.result.removed.map(esc).join(', ')} (added by the install)` : ''}. eject to load it.</div>`;
+    else if (rs && rs.result) h += `<div class="a-rec" role="alert"><b>restore stopped at ${esc(rs.result.failed)}</b>${esc(rs.result.error.msg)} your backup zip is still in your downloads: copy its files to the drive by hand, or try again.</div>` + bar('<button type="button" class="a-btn small" data-act="restore-go">try again</button>');
+    else if (rs && rs.confirm) h += `<div class="a-warncard"><p>write <b>${X.bk.files.map(f => esc(f.name)).join(', ')}</b> from your backup back to the drive${added.length ? ` and remove <b>${added.map(esc).join(', ')}</b>, which the install added` : ''}? nothing else is touched.</p>${bar('<button type="button" class="a-btn pri small" data-act="restore-go">restore now</button><button type="button" class="a-link" data-act="restore-cancel">cancel</button>')}</div>`;
+    else h += bar('<button type="button" class="a-btn ghost small" data-act="restore">restore my backup</button>') ;
+    return h + '</div>';
+  }
+
+  // ============================================================= usb 08 eject
+  function presetSeq() {
+    const r = live.report, p = pack();
+    const presets = (r && r.presets && r.presets.length ? r.presets : p ? p.presets : []).map(lc);
+    return presets.length ? `<span class="a-seq"><span>clean</span>${presets.map(x => `<span>${esc(x)}</span>`).join('')}</span>` : '';
+  }
+  function uEject() {
+    if (!X.inst || !X.inst.result || !X.inst.result.ok) return head('08 · eject', 'nothing installed yet', '') + bar('<button type="button" class="a-btn pri" data-go="6">go to review →</button>');
+    const mac = /Mac/.test(navigator.platform || navigator.userAgent), win = /Win/.test(navigator.platform || navigator.userAgent);
+    let h = `<div class="a-big" role="status"><p class="a-label">08 · eject</p><h3 tabindex="-1">your files are installed.</h3><p class="a-mute">${X.inst.result.done.map(n => `<span class="files">${esc(n)}</span>`).join(' ')} written and read back ${tagF}</p></div>`;
+    h += `<ol class="a-guide">
+      <li><span class="n">1</span><span><b>close any open file handles.</b> this page has already closed every file it wrote. close any other app that has the drive open.</span></li>
+      <li><span class="n">2</span><span><b>eject the drive</b> the normal way: ${mac ? 'in finder, press ⏏ next to the fx‑mic disk (or drag it to the trash).' : win ? 'in file explorer, right‑click the drive → eject, or use "safely remove hardware" in the taskbar.' : 'finder → ⏏ on a mac, "safely remove" / eject on windows and linux.'}</span></li>
+      <li><span class="n">3</span><span><b>wait for the drive to disappear.</b></span></li>
+      <li><span class="n">4</span><span><b>let the fx‑mic restart.</b> it loads its new configuration (firmware 1.0.5 or newer; on older firmware, switch it off and on).</span></li>
+      <li><span class="n">5</span><span><b>test it.</b> the <span class="dotb o"></span> orange button steps through the effects${presetSeq() ? ':' + presetSeq() : '.'} the <span class="dotb w"></span> white button picks a sound, grey plays it.</span></li></ol>`;
+    h += `<p class="a-honest">ejecting and restarting are things you do: a web page can't eject a drive or see the mic restart. ${tagH}</p>`;
+    h += restorePanel();
+    return h + bar('<button type="button" class="a-btn pri" data-go="9">verify →</button>', true);
+  }
+
+  // ============================================================= usb 09 verify
+  function testTicks() {
+    const T = [['fx', 'the orange button steps through my new effects', 'each press changes the effect on your voice.'], ['snd', 'white and grey play my sounds', 'a horn, applause or a beep means the mic is using its built-in sounds: the wavs weren\'t found.']];
+    if (live.files && !live.files.some(f => f.name === 'config.json')) T.shift();
+    const t = S.tested, n = T.filter(x => t[x[0]]).length;
+    return `<p class="a-label" style="margin-top:16px">on the mic itself</p><ul class="a-check">${T.map(([id, a, b]) => `<li class="${t[id] ? 'on' : ''}"><label><input type="checkbox" data-test="${id}" ${t[id] ? 'checked' : ''}><span><span class="t">${a}</span><small>${b}</small></span></label></li>`).join('')}</ul><p class="a-count">${n} of ${T.length} heard ${tagU} · only you can hear the mic</p>`;
+  }
+  function verifyBox(v) {
+    if (!v) return '';
+    if (v.err) return `<div class="a-rec" role="alert"><b>couldn't check</b>${esc(v.err)}</div>`;
+    return `<div class="a-report" role="status"><div class="a-status ${v.status}"><span>${v.ok ? '🟢 FILES ON THE DRIVE MATCH THE PACK' : '🔴 THE DRIVE DOESN\'T MATCH YET'}</span>${tagF}</div>
+      <ul class="a-rows">${v.rows.map(x => `<li class="${x.state}"><span aria-hidden="true">${icon(x.state)}</span><span><b>${esc(x.label)}</b>${esc(x.msg)}</span></li>`).join('')}</ul>
+      <p class="a-honest">${tagF} this compared the files on the drive with your pack. ${tagH} whether the mic loaded them is something only the mic can show: test it below.</p></div>`;
+  }
+  function uVerify() {
+    if (!live.files) return needPack('09 · verify', 2);
+    let h = head('09 · verify', 'check what landed on the drive', 'after the mic restarts, plug it in again. when the fx‑mic disk shows up, check it here.');
+    h += verifyBox(X.ver);
+    h += bar(`<button type="button" class="a-btn ${X.ver && X.ver.ok ? 'ghost' : 'pri'}" data-act="verify">${X.ver ? 'check again' : 'check the drive'}</button>`);
+    h += testTicks();
+    if (X.ver && !X.ver.ok && !X.ver.err) h += restorePanel();
+    return h + bar(`<button type="button" class="a-btn pri" data-go="10">finish →</button><button type="button" class="a-link" data-go="8">← back</button>`, true);
+  }
+
+  // ============================================================= finish (usb + mobile)
+  function finish() {
+    const heard = Object.values(S.tested).filter(Boolean).length;
+    const usb = S.method === 'usb';
+    const L = usb ? [
+      ['drive chosen', X.insp ? esc(X.insp.name || 'drive') + ' ' + tagU : '—', !!X.insp],
+      ['backup', X.insp && X.insp.empty ? 'nothing to back up' : X.bk && X.bk.ok ? tagF : '—', backupOk()],
+      ['pack validated', live.report ? statusWord(live.report.status).toLowerCase() + ' ' + tagF : '—', !!live.report && live.report.status !== 'fail'],
+      ['written and read back', X.inst && X.inst.result && X.inst.result.ok ? tagF : '—', !!(X.inst && X.inst.result && X.inst.result.ok)],
+      ['drive re-checked after restart', X.ver && X.ver.ok ? tagF : 'skipped', !!(X.ver && X.ver.ok)],
+      ['heard it on the mic', heard ? tagU : tagH, heard > 0]
+    ] : [
+      ['backup', X.bk && X.bk.ok ? tagF : S.mticks.bk ? tagU : S.mticks.empty ? 'nothing to keep' : '—', !!(X.bk && X.bk.ok) || !!S.mticks.bk || !!S.mticks.empty],
+      ['pack checked', live.report ? statusWord(live.report.status).toLowerCase() + ' ' + tagF : '—', !!live.report],
+      ['install zip made', X.mzip ? tagF : '—', !!X.mzip],
+      ['files on the drive', X.mver && X.mver.ok ? tagF : 'not checked', !!(X.mver && X.mver.ok)],
+      ['heard it on the mic', heard ? tagU : tagH, heard > 0]
+    ];
+    return `<div class="a-final"><div class="heart" aria-hidden="true">🖤</div><div class="a-head" style="margin:0"><h3 tabindex="-1">back to making music.</h3></div>
+      <ul class="sum">${L.map(([a, b, ok]) => `<li><span aria-hidden="true">${ok ? '☑️' : '◻️'}</span><span>${a}</span><span>${b}</span></li>`).join('')}</ul>
+      <div class="a-bar"><button type="button" class="a-btn pri" data-act="another">install another pack</button><a class="a-btn" href="build.html">build a pack</a><a class="a-btn ghost" href="academy.html">learn to play it</a></div>
+      <p class="strange">☾ now go make something strange ☾</p>
+      <div class="a-bar"><a class="a-link" href="recovery.html?from=assistant#wizard">something went wrong →</a></div></div>`;
+  }
+
+  // ============================================================= mobile
+  const OSN = () => CAPS.os === 'ios' ? 'ios' : 'android';
+  function mConnect() {
+    const ios = OSN() === 'ios';
+    let h = head('01 · connect', 'connect your fx‑mic', 'your phone\'s files app does the copying. first, check it can see the mic.');
+    h += `<ol class="a-guide">
+      <li><span class="n">1</span><span>remove the <b>lower cover</b> from the ep‑2350.</span></li>
+      <li><span class="n">2</span><span>${ios ? 'connect it with a <b>usb‑c data cable</b> (iphone 15 or newer, and usb‑c ipads). a lightning iphone needs a lightning‑to‑usb adapter, and some need the powered kind.' : 'connect it with a <b>usb‑c data cable</b> (or a usb otg adapter).'}</span></li>
+      <li><span class="n">3</span><span><b>hold the handle</b> to power the fx‑mic on.</span></li>
+      <li><span class="n">4</span><span>open the <b>files</b> app${ios ? ' → <b>browse</b> → under locations, look for the fx‑mic drive.' : '. the drive shows up as <b>usb storage</b> (you may get a notification to tap).'}</span></li></ol>`;
+    h += `<details class="a-more"><summary>the drive doesn't show up</summary><p>${ios ? 'some setups don\'t expose the fx‑mic\'s drive to the files app, or need more power than the phone gives.' : 'not every android phone can read usb drives, and some need usb otg switched on in settings.'} if it never appears, install from a computer instead: your pack and its install zip work there too (manual install, or usb direct install in chrome or edge).</p></details>`;
+    const t = S.mticks;
+    h += `<ul class="a-check" style="margin-top:14px"><li class="${t.seen ? 'on' : ''}"><label><input type="checkbox" data-mtick="seen" ${t.seen ? 'checked' : ''}><span><span class="t">i can see the fx‑mic drive in my files app</span><small>${tagU} a web page can't see usb devices, so you check this.</small></span></label></li></ul>`;
+    return h + bar(`<button type="button" class="a-btn pri" data-go="2">choose your pack →</button>${t.seen ? '' : '<span class="a-mute" style="font-size:13px">not connected yet? you can still prepare everything.</span>'}`, true);
+  }
+  function mPack() {
+    if (S.unsure) return unsure();
+    return head('02 · pack', 'choose your pack', 'a collection pack, or something you made with ND FX Maker, ND Custom FX Forge or Sample Forge.') + choosePanel() +
+      bar(`<button type="button" class="a-btn pri" data-go="3" ${chosen() ? '' : 'disabled'}>prepare my files →</button><button type="button" class="a-link" data-go="1">← back</button>`, true);
+  }
+  function mPrepare() {
+    if (!chosen()) return head('03 · prepare', 'choose your pack first', '') + bar('<button type="button" class="a-btn pri" data-go="2">go to the pack →</button>');
+    const ok = live.report && live.files && live.files.length;
+    return head('03 · prepare', 'prepare your files', 'the assistant gets the pack and picks out only the files the mic reads.') + ctx() + loadPanel() +
+      bar(`<button type="button" class="a-btn pri" data-go="4" ${ok ? '' : 'disabled'}>back up →</button><button type="button" class="a-link" data-go="2">← back</button>`, true);
+  }
+  function mBackup() {
+    const ios = OSN() === 'ios', t = S.mticks;
+    let h = head('04 · backup', 'create a backup', 'copy what\'s on the fx‑mic now, so you can always go back.');
+    h += `<div class="a-sub" style="border:0;padding-top:0"><p class="a-label">easiest: let this page make a backup zip</p>
+      <p class="a-mute" style="font-size:14px">tap below, ${ios ? 'go to <b>browse</b>, open the fx‑mic drive' : 'open the usb drive'} and select <span class="files">config.json</span> and <span class="files">1.wav</span>–<span class="files">4.wav</span>. the page copies them into a zip, checks it and saves it.</p>
+      <label class="a-btn pri"><input class="a-vh" type="file" id="a-bkfiles" multiple>choose the files on the fx‑mic</label></div>`;
+    h += backupResult();
+    h += `<details class="a-more"><summary>where does the backup go?</summary><p>${ios ? 'safari saves downloads to <b>files › downloads</b> (on my iphone or icloud drive, whichever safari is set to). chrome on iphone asks where to save it.' : 'into your <b>downloads</b> folder: files app › downloads.'} keep it there, or move it into a folder like <span class="files">fx-mic backups</span>.</p></details>`;
+    h += `<details class="a-more"><summary>or back up by hand in the files app</summary><ol><li>open the fx‑mic drive, tap ${ios ? '<b>select</b>' : 'and hold a file, then select all'}.</li><li>select config.json and 1.wav–4.wav, then <b>copy</b>.</li><li>make a folder on your phone called <span class="files">fx-mic backup ${today}</span> and paste them in.</li></ol></details>`;
+    h += `<ul class="a-check" style="margin-top:14px">
+      <li class="${t.bk ? 'on' : ''}"><label><input type="checkbox" data-mtick="bk" ${t.bk ? 'checked' : ''}><span><span class="t">i copied my files by hand</span><small>${tagU}</small></span></label></li>
+      <li class="${t.empty ? 'on' : ''}"><label><input type="checkbox" data-mtick="empty" ${t.empty ? 'checked' : ''}><span><span class="t">nothing on the mic to keep</span><small>the drive is empty, or i don't need what's on it.</small></span></label></li></ul>`;
+    const ok = (X.bk && X.bk.ok) || t.bk || t.empty;
+    return h + bar(`<button type="button" class="a-btn pri" data-go="5" ${ok ? '' : 'disabled'}>check compatibility →</button><button type="button" class="a-link" data-go="3">← back</button>`, true);
+  }
+  function mInstall() {
+    if (!live.files) return needPack('06 · install', 3);
+    if (live.report && live.report.status === 'fail') return head('06 · install', 'fix the pack first', 'the compatibility check found errors, so there\'s nothing safe to install yet.') + bar('<button type="button" class="a-btn pri" data-go="5">see the report →</button>');
+    const ios = OSN() === 'ios', z = X.mzip;
+    let h = head('06 · install', 'install or download', 'a phone browser can\'t write to a usb drive itself, so: download the install zip, then copy its files across in the files app.');
+    h += z ? `<div class="a-okcard" role="status"><b>✓ ${esc(z.name)} saved ${tagF}</b>${z.files.map(n => `<span class="files">${esc(n)}</span>`).join(' ')} · only the files the mic reads, checked in step 05. <a href="${z.url}" download="${esc(z.name)}">save it again</a></div>`
+      : bar('<button type="button" class="a-btn pri big" data-act="mzip">download my install zip</button>');
+    const S2 = [
+      ['unzip', 'unzip it', ios ? 'files app → <b>downloads</b> → tap the zip. it unzips into a folder.' : 'files app → <b>downloads</b> → tap the zip → <b>extract</b>.'],
+      ['select', `select the ${live.files.length} files`, `open the new folder and select ${live.files.map(f => `<span class="files">${esc(f.name)}</span>`).join(' ')}.`],
+      ['copy', 'copy them', ios ? 'tap <b>⋯</b> (or press and hold) → <b>copy</b>.' : 'tap <b>⋮</b> → <b>copy to</b>, or copy.'],
+      ['paste', 'paste onto the fx‑mic', `${ios ? 'browse → the fx‑mic drive → press and hold an empty space → <b>paste</b>.' : 'choose the usb drive and paste.'} choose <b>replace</b> if asked. they go on the top level, not into a folder.`],
+      ['unplug', 'disconnect', ios ? 'wait a few seconds after the copy finishes, then unplug.' : 'if your phone offers <b>eject</b> for the usb drive (notification or settings › storage), use it. then unplug.'],
+      ['restart', 'let the fx‑mic restart', 'it loads the pack when it starts (firmware 1.0.5 or newer).']
+    ];
+    const t = S.mticks, n = S2.filter(x => t[x[0]]).length;
+    h += `<p class="a-label" style="margin-top:16px">then, in the files app</p><ul class="a-check">${S2.map(([id, a, b], i) => `<li class="${t[id] ? 'on' : ''}"><label><input type="checkbox" data-mtick="${id}" ${t[id] ? 'checked' : ''}><span><span class="t">${i + 1}. ${a}</span><small>${b}</small></span></label></li>`).join('')}</ul><p class="a-count">${n} of ${S2.length} done ${tagU}</p>`;
+    h += `<details class="a-more"><summary>the drive isn't in the files app</summary><p>then this phone can't install it, and a computer is the way. the install zip is everything you need: send it to your computer (airdrop, email, cloud drive), connect the mic there and copy the ${live.files.length} files to the top level of the fx‑mic disk. nothing needs rebuilding.</p></details>`;
+    return h + bar(`<button type="button" class="a-btn pri" data-go="7">verify my files →</button><button type="button" class="a-link" data-go="5">← back</button>`, true);
+  }
+  function mVerify() {
+    if (!live.files) return needPack('07 · verify', 3);
+    const ios = OSN() === 'ios';
+    let h = head('07 · verify', 'verify your files', `tap below, ${ios ? 'browse to the fx‑mic drive' : 'open the usb drive'} and select the files there. the page compares them with your pack, byte for byte.`);
+    h += `<label class="a-btn ${X.mver && X.mver.ok ? 'ghost' : 'pri'}"><input class="a-vh" type="file" id="a-vfiles" multiple>choose the files on the fx‑mic</label>`;
+    h += verifyBox(X.mver);
+    h += testTicks();
+    return h + bar(`<button type="button" class="a-btn pri" data-go="8">finish →</button><button type="button" class="a-link" data-go="6">← back</button>`, true);
+  }
+
+  // ============================================================= usb actions
+  async function doConnect(keep) {
+    X.conn = { busy: true };
+    try {
+      const h = await U.connect(window);
+      const same = X.dir && typeof X.dir.isSameEntry === 'function' ? await X.dir.isSameEntry(h).catch(() => false) : false;
+      X.dir = h;
+      X.insp = await U.inspect(h);
+      X.conn = { confirmed: same && keep ? true : false };
+      if (!keep && !same) { X.bk = null; X.inst = null; X.ver = null; X.rs = null; X.approve = false; }
+      return true;
+    } catch (e) {
+      const x = U.explain(e);
+      X.conn = Object.assign({}, X.conn, { busy: false, err: x.msg, code: x.code });
+      if (X.dir && x.code !== 'cancelled') X.conn.lost = x.code === 'disconnected';
+      return false;
+    }
+  }
+  async function rescan() {
+    try { X.insp = await U.inspect(X.dir); X.conn.lost = false; }
+    catch (e) { const x = U.explain(e); X.conn.lost = x.code === 'disconnected'; X.conn.err = x.msg; }
+  }
+  async function doBackup(files) {
+    X.bk = { busy: true }; render();
+    try {
+      const got = files || await U.readBackup(X.insp);
+      if (!got.length) throw Object.assign(new Error(S.method === 'mobile' ? 'none of those are config.json or 1.wav–4.wav. choose the files on the fx‑mic drive.' : 'nothing to back up'), { name: 'EmptyBackup' });
+      const b = await U.makeBackup(got, { drive: X.insp && X.insp.name, pack: packLabel() });
+      b.url = save$(b.zip, b.name);
+      b.ok = true; b.sig = sig(X.insp);
+      X.bk = b;
+    } catch (e) {
+      X.bk = { err: e.name === 'EmptyBackup' ? e.message : U.explain(e).msg };
+      if (U.explain(e).code === 'disconnected') X.conn.lost = true;
+    }
+    render();
+  }
+  async function runInstall(resume) {
+    if (busyNow()) return;
+    const pl = U.plan(X.insp, live.files);
+    const prev = resume && X.inst && X.inst.result ? X.inst.result.done : [];
+    X.inst = { running: true, result: null, added: resume && X.inst ? X.inst.added : pl.add.map(w => w.name), states: Object.fromEntries(U.order(live.files).map(f => [f.name, prev.includes(f.name) ? 'written' : 'pending'])) };
+    X.rs = null; X.ver = null;
+    S.step = 7; S.max = Math.max(S.max, 7); save(); render();
+    const r = await U.writePack(X.dir, live.files, { done: prev, freeSpace: !!(X.bk && X.bk.ok), replacing: pl.replace.map(w => w.name), onProgress: p => { X.inst.states[p.name] = p.state; render(); } });
+    X.inst.running = false; X.inst.result = r;
+    if (!r.ok && r.error.code === 'disconnected') X.conn.lost = true;
+    if (r.ok) { try { X.insp = await U.inspect(X.dir); } catch (_) {} go(8); }
+    else render();
+  }
+  async function runRestore() {
+    X.rs = { running: true }; render();
+    const added = X.inst ? X.inst.added : [];
+    const r = await U.restore(X.dir, X.bk.files, added);
+    X.rs = { result: r };
+    if (r.ok) { try { X.insp = await U.inspect(X.dir); } catch (_) {} X.ver = null; }
+    render();
+  }
+  async function runVerify() {
+    let ok = false;
+    if (X.dir) { try { await U.probe(X.dir); ok = (await U.permission(X.dir, true)) === 'granted'; } catch (_) { ok = false; } }
+    if (!ok) { if (!(await doConnect(true))) { X.ver = { err: X.conn.err }; return render(); } }
+    try { X.ver = await U.verify(X.dir, live.files); X.conn.lost = false; }
+    catch (e) { X.ver = { err: U.explain(e).msg }; }
+    render();
+  }
+  window.addEventListener('beforeunload', e => { if (busyNow()) { e.preventDefault(); e.returnValue = ''; } });
+
   // ------------------------------------------------------------- troubleshooting
   const PROBS = [
+    ['usb', 'usb direct install isn\'t working', [
+      'it needs <b>chrome or edge on a computer</b>. other browsers get manual install (or mobile zip install on a phone) instead.',
+      'when the picker opens, choose the <span class="files">fx-mic disk</span> drive itself, not a folder on it. on a mac it\'s under <b>locations</b> in the picker\'s sidebar.',
+      'when the browser asks, allow it to <b>edit files</b>. said no by mistake? press connect again.',
+      '"drive not reachable": the mic was unplugged, ejected or switched itself off. press the handle, wait for the drive, then <b>reconnect</b>. a stopped install can be retried: config.json is always written last, so the mic keeps its old effects until the end.',
+      '"the drive is full": the mic holds about 1 MB. hidden files left by computers can eat it: see <a href="recovery.html#disk">not enough disk space</a>.']],
     ['fx', 'my fx aren\'t showing up', [
       'the files are at the <b>top level</b> of the fx-mic disk, not inside a pack folder.',
       'the name is exactly <span class="files">config.json</span>. if your computer kept the old file and saved yours as "config 2.json", delete the old one and rename.',
@@ -466,12 +963,13 @@
     const d = b.dataset;
     if (d.go) {
       const n = +d.go;
-      if (n === 2 && S.step === 1 && !S.type) return;
+      if (!S.method || S.method === 'manual') { if (n === 2 && S.step === 1 && !S.type) return; }
       return go(n);
     }
+    if (d.method) { S.method = d.method; S.step = 1; S.max = Math.max(1, S.method === 'usb' && live.files ? 2 : 1); save(); return go(1); }
     if (d.type) {
       if (d.type === 'unsure') { S.unsure = true; S.type = 'unsure'; }
-      else { if (S.type !== d.type) { S.coll = d.type === 'collection' ? S.coll : null; S.pack = d.type === 'collection' ? S.pack : null; S.source = null; S.check = null; live.report = null; live.entries = null; } S.type = d.type; }
+      else { if (S.type !== d.type) { S.coll = d.type === 'collection' ? S.coll : null; S.pack = d.type === 'collection' ? S.pack : null; S.source = null; S.check = null; live.report = null; live.entries = null; live.files = null; } S.type = d.type; }
       save(); return render();
     }
     if (d.unsure) {
@@ -479,8 +977,8 @@
       if (d.unsure === 'auto') { S.type = 'auto'; save(); return go(2); }
       S.type = d.unsure; save(); return render();
     }
-    if (d.coll) { if (S.coll !== d.coll) { S.pack = null; S.check = null; live.report = null; } S.coll = d.coll; save(); render(); const pk = document.getElementById('a-packs'); if (pk) pk.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); return; }
-    if (d.pack) { if (S.pack !== d.pack) { S.check = null; } S.pack = d.pack; save(); return render(); }
+    if (d.coll) { if (S.coll !== d.coll) { S.pack = null; S.check = null; live.report = null; live.files = null; } S.coll = d.coll; save(); render(); const pk = document.getElementById('a-packs'); if (pk) pk.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); return; }
+    if (d.pack) { if (S.pack !== d.pack) { S.check = null; if (S.method && S.method !== 'manual') { live.report = null; live.files = null; live.sets = []; } } S.pack = d.pack; save(); return render(); }
     if ('source' in d) { S.source = d.source || null; save(); return render(); }
     if (d.set) { await analyse(+d.set); return render(); }
     if (d.prob) { live.prob = live.prob === d.prob ? null : d.prob; return render(); }
@@ -494,7 +992,40 @@
     }
     const act = d.act;
     if (!act) return;
-    if (act === 'reset') { const keep = S.ticks; S = fresh(); S.ticks = keep; live = { entries: null, sets: [], set: 0, report: null, zips: [], err: null, busy: false, drive: null }; save(); return go(1); }
+    if (act === 'reset' || act === 'another') {
+      if (busyNow()) return;
+      const keep = S.ticks, m = S.method; S = fresh(); S.ticks = keep; S.method = m;
+      live = { entries: null, sets: [], set: 0, report: null, zips: [], err: null, busy: false, drive: null };
+      const dir = X.dir, insp = X.insp, conn = X.conn; X = usbFresh();
+      if (act === 'another' && dir) { X.dir = dir; X.insp = insp; X.conn = conn; try { await rescan(); } catch (_) {} }
+      save(); return go(1);
+    }
+    if (act === 'method-change') { if (busyNow()) return; S.method = null; save(); return render(); }
+    if (U && act === 'connect') { await doConnect(false); return render(); }
+    if (act === 'disconnect') { X = Object.assign(usbFresh(), { bk: X.bk }); return render(); }
+    if (U && act === 'rescan') { await rescan(); return render(); }
+    if (U && act === 'fetchpack') {
+      const c = coll(), p = pack(); if (!c || !p) return;
+      live.busy = true; live.err = null; render();
+      try { const got = await U.fetchZip(p.download || c.download); live.busy = false; await takeFiles(null, { entries: got.entries, zips: got.zips }); }
+      catch (err) { live.busy = false; live.err = `couldn't fetch it right now (${err.message}). download it here instead and drop the zip in: ${p.download || c.download}`; render(); }
+      return;
+    }
+    if (act === 'unload') { live = Object.assign(live, { entries: null, sets: [], set: 0, report: null, files: null, err: null, handoff: null }); S.check = null; X.inst = null; save(); return render(); }
+    if (U && act === 'backup') return doBackup();
+    if (U && act === 'install') return runInstall(false);
+    if (U && act === 'retry') return runInstall(true);
+    if (U && act === 'reconnect-retry') { if (await doConnect(true)) return runInstall(true); return render(); }
+    if (act === 'restore') { X.rs = { confirm: true }; return render(); }
+    if (act === 'restore-cancel') { X.rs = null; return render(); }
+    if (U && act === 'restore-go') return runRestore();
+    if (U && act === 'verify') return runVerify();
+    if (U && act === 'mzip') {
+      const z = U.installZip(live.files, packLabel());
+      try { await U.verifyZip(z.zip, live.files); } catch (_) { live.err = 'the install zip didn\'t check out. try again.'; return render(); }
+      X.mzip = { name: z.name, url: save$(z.zip, z.name), files: U.order(live.files).map(f => f.name) };
+      return render();
+    }
     if (act === 'unsure-back') { S.unsure = false; S.type = null; save(); return render(); }
     if (act === 'manual') { S.check = { mode: 'manual', status: 'ok', label: 'checklist' }; save(); return render(); }
     if (act === 'files') { S.check = null; save(); return render(); }
@@ -504,9 +1035,21 @@
     if (act === 'auto') { e.preventDefault(); S.type = 'auto'; S.unsure = false; save(); return go(2); }
     if (act === 'collections') { e.preventDefault(); const t = document.getElementById('nola'); if (t) t.closest('section').scrollIntoView({ behavior: 'smooth' }); }
   });
-  app.addEventListener('change', e => {
+  app.addEventListener('change', async e => {
     const x = e.target;
     if (x.id === 'a-files' || x.id === 'a-dir') return takeFiles(x.files);
+    if ('confirmdrive' in x.dataset) { X.conn.confirmed = x.checked; return render(); }
+    if ('approve' in x.dataset) { X.approve = x.checked; return render(); }
+    if ('warnack' in x.dataset) { X.warnAck = x.checked; return render(); }
+    if (x.dataset.mtick) { S.mticks[x.dataset.mtick] = x.checked; save(); return render(); }
+    if (U && (x.id === 'a-bkfiles' || x.id === 'a-vfiles') && x.files && x.files.length) {
+      let ents;
+      try { ents = (await A.entriesFromFiles([...x.files])).entries; } catch (err) { (x.id === 'a-bkfiles' ? (X.bk = { err: 'couldn\'t read those files.' }) : (X.mver = { err: 'couldn\'t read those files.' })); return render(); }
+      if (x.id === 'a-bkfiles') return doBackup(await U.backupFromEntries(ents));
+      try { X.mver = await U.compare(ents.map(en => ({ name: en.path.split('/').pop(), size: en.size, bytes: en.bytes })), live.files, null); }
+      catch (err) { X.mver = { err: 'couldn\'t read those files.' }; }
+      return render();
+    }
     if (x.id === 'a-drive') {
       const ents = [...x.files].map(f => ({ path: (f.webkitRelativePath || f.name), size: f.size }));
       const exp = S.check && S.check.files ? { files: S.check.files.map(f => f.to), sizes: S.check.sizes } : null;
@@ -536,26 +1079,38 @@
 
   // ------------------------------------------------------------- entry points
   // ?assist=<collection>[&pack=<id>] · ?assist=fxmaker|forge|sampleforge|custom|check
+  const loadStep = () => S.method === 'mobile' ? 3 : 2;
   function openWith(kind, packId, scroll) {
+    if (kind === 'easy') {
+      // the "easy install" button: the best method this browser can do, straight to its first step
+      S.method = AVAIL[0]; S.step = 1; S.max = Math.max(1, S.max); S.unsure = false;
+      save(); render();
+      if (scroll) document.getElementById('assistant').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return true;
+    }
     const c = CAT.find(x => x.id === kind);
     if (c) { if (S.coll !== c.id) S.check = null; S.type = 'collection'; S.coll = c.id; S.pack = packId && c.packs.some(p => p.id === packId) ? packId : (S.coll === c.id ? S.pack : null); S.unsure = false; S.step = 1; }
-    else if (kind === 'fxmaker' || kind === 'forge') { S = Object.assign(fresh(), { ticks: S.ticks, type: 'config', source: kind, step: 2, max: 2 }); }
-    else if (kind === 'sampleforge') { S = Object.assign(fresh(), { ticks: S.ticks, type: 'samples', source: 'sampleforge', step: 2, max: 2 }); }
-    else if (kind === 'custom') { S = Object.assign(fresh(), { ticks: S.ticks, type: 'custom', step: 2, max: 2 }); }
-    else if (kind === 'check') { S = Object.assign(fresh(), { ticks: S.ticks, type: 'auto', step: 2, max: 2 }); }
+    else if (kind === 'fxmaker' || kind === 'forge') { S = Object.assign(fresh(), { method: S.method, ticks: S.ticks, type: 'config', source: kind, step: loadStep(), max: loadStep() }); }
+    else if (kind === 'sampleforge') { S = Object.assign(fresh(), { method: S.method, ticks: S.ticks, type: 'samples', source: 'sampleforge', step: loadStep(), max: loadStep() }); }
+    else if (kind === 'custom') { S = Object.assign(fresh(), { method: S.method, ticks: S.ticks, type: 'custom', step: loadStep(), max: loadStep() }); }
+    else if (kind === 'check') { S = Object.assign(fresh(), { method: S.method || 'manual', ticks: S.ticks, type: 'auto', step: 2, max: 2 }); }
     else if (kind === 'handoff') { receiveHandoff(scroll); return true; }
     else return false;
-    if (c && S.pack) { S.step = 2; S.max = Math.max(S.max, 2); }
+    if (c && S.pack) { S.step = loadStep(); S.max = Math.max(S.max, S.step); }
+    if (c && S.method === 'usb') { S.step = X.dir ? 2 : 1; S.max = Math.max(S.max, 2); }
     live.report = null; live.entries = null; live.drive = null;
     save(); render();
     if (scroll) document.getElementById('assistant').scrollIntoView({ behavior: 'smooth', block: 'start' });
     return true;
   }
-  // a build handed over by ND Custom FX Forge (or another hub tool) through assistant/handoff.js
+  const loadStepFor = m => m === 'mobile' ? 3 : 2;
+  // a build handed over by ND Custom FX Forge, ND FX Maker or Sample Forge through assistant/handoff.js
   async function receiveHandoff(scroll) {
     const item = window.NDHandoff ? await window.NDHandoff.get() : null;
-    if (!item) { S = Object.assign(fresh(), { ticks: S.ticks, type: 'config', source: 'forge', step: 2, max: 2 }); save(); render(); live.err = 'nothing was handed over (it may have expired, or this browser blocks storage). download the zip from the forge and drop it in here.'; render(); return; }
-    S = Object.assign(fresh(), { ticks: S.ticks, type: item.source === 'sampleforge' ? 'samples' : 'config', source: item.source || 'forge', step: 2, max: 2 });
+    const m = S.method;
+    if (!item) { S = Object.assign(fresh(), { method: m, ticks: S.ticks, type: 'config', source: 'forge', step: loadStepFor(m), max: loadStepFor(m) }); save(); render(); live.err = 'nothing was handed over (it may have expired, or this browser blocks storage). download the zip from the tool and drop it in here.'; render(); return; }
+    // usb: the build is loaded, so start at connect with the pack step already open
+    S = Object.assign(fresh(), { method: m, ticks: S.ticks, type: item.source === 'sampleforge' ? 'samples' : 'config', source: item.source || 'forge', step: m === 'usb' ? (X.dir ? 3 : 1) : loadStepFor(m), max: loadStepFor(m) + (m === 'usb' && X.dir ? 1 : 0) });
     live = Object.assign(live, { handoff: { name: item.name, source: item.source }, drive: null });
     const folder = (item.folder || 'FORGE_PACK');
     const entries = item.files.map(f => ({ path: folder + '/' + f.name, size: f.bytes.length, bytes: async () => f.bytes }));
@@ -574,6 +1129,7 @@
     const dl = cta.querySelector('a.button:not(.primary)');
     dl ? dl.after(a) : cta.appendChild(a);
   });
+  document.querySelectorAll('[data-easyinstall]').forEach(b => b.addEventListener('click', ev => { ev.preventDefault(); openWith('easy', null, true); history.replaceState(null, '', location.pathname + '#assistant'); }));
   // a link opens the assistant once; the parameter is then dropped so a reload keeps your progress
   const q = new URLSearchParams(location.search);
   const viaLink = q.get('assist') && openWith(q.get('assist'), q.get('pack'), false);

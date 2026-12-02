@@ -232,7 +232,7 @@ html{overflow-x:clip}
 }
 @media(min-width:981px) and (max-width:1360px){.wrap.single{padding-right:76px}}
 </style>
-<link rel="stylesheet" href="assistant/assistant.css?v=1">
+<link rel="stylesheet" href="assistant/assistant.css?v=2">
 </head><body>
 <div class="news" role="note"><span class="pulse" aria-hidden="true"></span><span><b>new packs land here often. check back for more.</b> new: the <a href="academy.html">fx‑mic performance academy</a>, free lessons for every genre. just added: <a href="hip-hop.html">hip‑hop &amp; beat culture</a>, <a href="dj-booth.html">dj booth fx</a> &amp; <a href="build.html"><span class="nd">ND FX Maker</span></a> &amp; the new <a href="forge.html"><span class="nd">ND Custom FX Forge</span></a> &amp; <a href="sample-forge.html">sample forge</a>.</span></div>
 <div class="top"><a class="logo" href="#"><span class="dot"></span><span class="nd">Nola Drift</span> · fx‑mic hub</a>
@@ -247,6 +247,7 @@ html{overflow-x:clip}
 <div class="stats"><div><b>9</b>collections</div><div><b>20</b>packs</div><div><b>80</b>effects</div><div><b>free</b>forever</div><div data-dlwrap hidden><b data-dl="total">0</b>lifetime downloads</div></div>
 <div class="dlall" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:4px 0 0"><button type="button" class="button primary" data-dlall style="cursor:pointer">download all 9 collections ↓</button><span style="font:12px var(--mono);color:var(--mute)">every pack in one zip, a folder per collection</span></div>
 <p data-dlall-status class="note" aria-live="polite" hidden style="margin-top:10px"></p>
+<div class="easyinstall" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:12px 0 0"><a class="button" href="#assistant" data-easyinstall data-goatcounter-click="easy-install" data-goatcounter-title="Easy install" style="background:var(--ink);color:#fff;border-color:var(--ink)">⚡ easy install</a><span style="font:12px var(--mono);color:var(--mute)">connect your fx‑mic and install a pack straight from this page</span></div>
 <p class="note">by <span class="nd">Nola Drift</span> · unofficial fan project, not made or endorsed by teenage engineering.</p>
 </div><svg viewBox="0 0 300 540" class="device" role="img" aria-label="FX-MIC diagram: handle, buttons, lower lid and cable">
 <g stroke-linecap="round" stroke-linejoin="round">
@@ -385,8 +386,8 @@ html{overflow-x:clip}
 <p class="trouble-line" style="font:12px/1.6 var(--mono);color:var(--mute);margin:16px 0 0;text-transform:lowercase">having trouble installing? 🛟 the <a href="recovery.html?from=collection#wizard">recovery &amp; safety center</a> has backups, a config checker and step‑by‑step fixes.</p></section>
 
 <section id="assistant" style="padding-top:40px"><div class="secnum">01b</div><h2><span class="vh">installation assistant</span><span aria-hidden="true">🛠️ fx‑mic installation assistant</span></h2>
-<p class="lead">check your files. verify compatibility. install with confidence.</p>
-<div class="asst-flow" aria-label="how it works"><span>🧪 choose your build</span><i>↓</i><span>🔍 check compatibility</span><i>↓</i><span>💾 back up your setup</span><i>↓</i><span>📦 install</span><i>↓</i><span>🎤 test</span><i>↓</i><span>🖤 make something strange</span></div>
+<p class="lead">check your files. verify compatibility. install with confidence. on chrome or edge on a computer, <b>usb direct install</b> sends the pack straight to your mic.</p>
+<div class="asst-flow" aria-label="how it works"><span>🔌 connect</span><i>↓</i><span>🧪 choose your build</span><i>↓</i><span>🔍 check compatibility</span><i>↓</i><span>💾 back up your setup</span><i>↓</i><span>📦 install</span><i>↓</i><span>🎤 test</span><i>↓</i><span>🖤 make something strange</span></div>
 <div id="asst-app"><noscript><div class="callout">the installation assistant needs javascript. the four steps in <a href="#install">install any pack</a> below work without it.</div></noscript></div>
 </section>
 
@@ -422,7 +423,7 @@ html{overflow-x:clip}
 <li><b>copy</b> the pack's <span class="files">config.json</span> and its four wavs (<span class="files">1.wav</span>–<span class="files">4.wav</span>) to the <b>root</b> of the disk.</li>
 <li><b>eject.</b> the mic restarts with the pack. orange button picks the effect, white picks the sample, grey plays it. push the handle, shake it.</li>
 </ol>
-<div class="callout">want a hand? the <a href="#assistant">installation assistant</a> checks your download first and walks you through it.</div>
+<div class="callout">want a hand? the <a href="#assistant">installation assistant</a> checks your download first and walks you through it. in <b>chrome or edge on a computer</b> it can also do the copying: <b>usb direct install</b> backs up your mic, checks the pack and writes it straight to the fx‑mic disk. on a phone, <b>mobile zip install</b> gets the files ready for your files app.</div>
 <div class="callout">stuck? connect the mic and <b>hold white + grey while it powers on</b>, then copy a good <span class="files">config.json</span> back. still not right? see <a href="#help">not working?</a> below, or the <a href="recovery.html">recovery &amp; safety center</a>.</div>
 <div class="callout">🛟 <b>back up first.</b> before installing anything, copy the files already on the <span class="files">fx-mic disk</span> to a folder on your computer. <a href="recovery.html#backup">how to back up →</a></div>
 <div class="callout">want your own sounds on the white button? <a href="sample-forge.html">sample forge</a> converts any four samples into <span class="files">1.wav</span>–<span class="files">4.wav</span> that fit the mic.</div>
@@ -597,5 +598,5 @@ els.forEach(e=>{const n=v[e.dataset.dl];if(n===null||n===undefined)return;e.text
  addEventListener('load',layout);layout();
 })();
 </script>
-<script src="forge/forge-core.js?v=3"></script><script src="assistant/collections.js?v=2"></script><script src="assistant/assistant-core.js?v=2"></script><script src="assistant/handoff.js?v=2"></script><script src="assistant/assistant.js?v=3"></script><script src="hub/download-all.js?v=1"></script>
+<script src="forge/forge-core.js?v=3"></script><script src="assistant/collections.js?v=2"></script><script src="assistant/assistant-core.js?v=2"></script><script src="assistant/handoff.js?v=2"></script><script src="assistant/usb-core.js?v=1"></script><script src="assistant/assistant.js?v=4"></script><script src="hub/download-all.js?v=1"></script>
 </body></html>
