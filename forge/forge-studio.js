@@ -1,4 +1,4 @@
-/* ND CUSTOM FX FORGE 2.0 · studio
+/* ND CUSTOM FX FORGE 2.5 · studio
  * The 2.0 interface around the original editor. It never owns the pack: every change goes
  * through window.NDFXForge (snap → change → update), so undo/redo, autosave and validation
  * keep working exactly as before. Engine pieces live in their own files:
@@ -31,12 +31,16 @@
 
   // ---------------------------------------------------------------- modes
   let mode = store.get('nd-forge-mode', 'quick');
+  // FX Forge 2.5 navigation links straight to a mode (forge.html?mode=quick / ?mode=advanced)
+  { const qm = new URLSearchParams(location.search).get('mode'); if (qm === 'quick' || qm === 'advanced') { mode = qm; history.replaceState(null, '', location.pathname + location.hash); } }
   function setMode(m) {
     mode = m === 'advanced' ? 'advanced' : 'quick'; store.set('nd-forge-mode', mode);
     document.body.classList.toggle('mode-quick', mode === 'quick'); document.body.classList.toggle('mode-adv', mode === 'advanced');
     document.querySelectorAll('[data-mode]').forEach(b => { b.classList.toggle('on', b.dataset.mode === mode); b.setAttribute('aria-selected', b.dataset.mode === mode); });
     renderQuick();
+    document.querySelectorAll('[data-f25]').forEach(a => { if (a.dataset.f25 === mode) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   }
+  document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('[data-f25]'); if (a) { e.preventDefault(); setMode(a.dataset.f25); $('forge').scrollIntoView({ behavior: 'smooth' }); } });
 
   // ---------------------------------------------------------------- quick forge
   const QDEF = { personality: [], components: ['reverb'], perf: ['handleUp'], intensity: 0.6, space: 0.5, tone: 0.5, drive: 0.4, motion: 0.4 };
@@ -223,11 +227,13 @@
   // FX Share Studio hands a recipe's config.json over in sessionStorage (same tab, nothing in the URL)
   // and it goes through the same review as a file import: nothing loads without a choice.
   setTimeout(() => {
-    if (!/[?&]from=share\b/.test(location.search)) return;
-    let h = null; try { h = JSON.parse(sessionStorage.getItem('nd-share-to-forge') || 'null'); sessionStorage.removeItem('nd-share-to-forge'); } catch (_) {}
+    const src = /[?&]from=(share|chain)\b/.exec(location.search); if (!src) return;
+    // the Signal Chain Designer hands over an effect or a pack the same way, under its own key
+    const key = src[1] === 'chain' ? 'nd-chain-to-forge' : 'nd-share-to-forge';
+    let h = null; try { h = JSON.parse(sessionStorage.getItem(key) || 'null'); sessionStorage.removeItem(key); } catch (_) {}
     history.replaceState(null, '', location.pathname + location.hash);
     if (!h || typeof h.text !== 'string') return;
-    try { reviewImport(RP.importText(h.text, String(h.name || 'shared recipe'))); } catch (er) { NDStudio.ask(`couldn't import the shared recipe: ${esc(er.message)}`, [['ok', () => {}]]); }
+    try { reviewImport(RP.importText(h.text, String(h.name || (src[1] === 'chain' ? 'signal chain' : 'shared recipe')))); } catch (er) { NDStudio.ask(`couldn't import the ${src[1] === 'chain' ? 'signal chain' : 'shared recipe'}: ${esc(er.message)}`, [['ok', () => {}]]); }
   }, 0);
   function reviewImport(r) {
     const ch = r.changes;
@@ -282,6 +288,12 @@
     if (bad.length) return toast(`fix SLOT 0${X.cur + 1} first: ${bad[0].msg}`);
     const pr = F.buildPreset(sl, X.cur), name = `0${X.cur + 1}-${pr.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'effect'}.json`;
     download(F.serialize(pr), name); toast(`${name}: one effect, same format as the FX folders in the collections`);
+  });
+  // open the current slot in the Signal Chain Designer (2.5): same preset, through its import preview
+  $('tochain') && ($('tochain').onclick = () => {
+    const pr = F.buildPreset(X.slot(), X.cur);
+    try { sessionStorage.setItem('nd-forge-to-chain', JSON.stringify({ name: pr.name.toLowerCase() + '.json', text: F.serialize(pr) })); } catch (_) { return toast('this browser blocked the hand-off. export this effect (.json) and import it in the designer.'); }
+    location.href = 'chain.html?from=forge';
   });
   $('dlbackup') && ($('dlbackup').onclick = () => {
     const { pack, uploadsLeftOut } = L.portable(X.state());

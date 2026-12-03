@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FX Signal Chain Designer · ND Custom FX Forge 2.5 · Nola Drift fx‑mic hub</title>
+<meta name="description" content="FX Signal Chain Designer, part of ND Custom FX Forge 2.5: arrange EP-2350 FX-MIC effects into a visual signal chain, shape every documented parameter, check it against the official guide, save your chains in your browser and share them as recipes. Unofficial.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="forge/chain.css?v=1">
+</head><body>
+<div class="top"><a class="logo" href="./"><span class="dot"></span><span class="nd">Nola Drift</span> · fx‑mic hub</a>
+<nav><a href="./">← all collections</a><a href="forge.html">fx forge 2.5</a><a href="#designer">designer</a><a href="#mine">my signal chains</a><a href="build.html"><span class="nd">ND FX Maker</span></a><a href="share.html">share studio</a><a href="academy.html">academy</a><a href="./#help">not working?</a><a class="coffee" href="https://buymeacoffee.com/sammibabe666" target="_blank" rel="noopener" aria-label="buy me a coffee">☕<span class="ctext"> buy me a coffee</span></a></nav></div>
+<div class="wrap"><main>
+<header class="hero"><div class="eyebrow">ND Custom FX Forge 2.5 · tool · unofficial fx for the ep–2350 fx‑mic</div>
+<h1>signal <em>chain</em> designer<span class="ver" aria-label="version 2.5">2.5</span></h1>
+<p class="tag">Don't just build an effect. Build the journey the sound takes.</p>
+<p class="lead">line effects up from mic to output, hear in your head how each one hands the sound to the next, and move them around until the order tells the story you want. shape every documented parameter, give the handle and the shake a job, then save your chains, share them as recipes, or send them to the Forge to become a pack.</p>
+<nav class="f25" aria-label="FX Forge 2.5"><span class="h">FX Forge 2.5</span><a href="forge.html?mode=quick">FX Builder</a><a href="forge.html?mode=advanced">Advanced Editor</a><a href="#designer" aria-current="page">FX Signal Chain Designer</a><a href="#mine">My Signal Chains</a></nav>
+<div class="truth"><b>what's real here.</b> one chain is one orange‑button preset. the mic really does run a preset's effects in series, in the order you set, from the ten blocks in the official guide, with one handle, one shake and one lfo per preset. that part exports. <span class="c">◇ conceptual stages</span> (chorus, bit‑crush, glitch, tremolo) are things the mic doesn't have as blocks: they stay in your design as notes, are never written into a config, and each one shows the closest real route. checks run in your browser against the guide. nothing here has been played on a mic unless you play it.</div>
+</header>
+
+<section id="designer" aria-label="signal chain designer">
+<div class="chainbar">
+<div><label class="lab" for="cname">chain name</label><input type="text" class="cname" id="cname" maxlength="40" placeholder="Untitled chain" autocomplete="off"></div>
+<div><label class="lab" for="ctag">genre or character</label><input type="text" id="ctag" maxlength="32" list="tags" placeholder="witch house" autocomplete="off"><datalist id="tags"></datalist></div>
+<div><label class="lab" for="cdesc">description</label><textarea id="cdesc" maxlength="300" placeholder="what this chain does to a sound, and what the handle and shake do"></textarea></div>
+</div>
+<div class="workline">
+<div class="tools"><select id="startEx" aria-label="load an example chain"><option value="">example chains…</option></select><select id="startForge" aria-label="start from a forge template"><option value="">forge templates…</option></select><select id="startNd" aria-label="start from a Nola Drift effect"><option value="">a Nola Drift effect…</option></select></div>
+<div class="tools"><button class="btn" id="undo" disabled>undo</button><button class="btn" id="redo" disabled>redo</button><button class="btn" id="newChain">new chain</button><button class="btn" id="resetChain">reset chain</button><button class="btn o" id="saveChain">save to my signal chains</button><button class="btn" id="saveAs" hidden>save as new</button></div>
+<span class="st" id="workst" role="status"></span>
+</div>
+<div class="choice" id="choice" role="alertdialog" aria-live="assertive" hidden></div>
+
+<div class="ws">
+<details class="panel lib" id="libp" open><summary class="ph"><h2>effect library</h2><span class="small">tap + or drag in</span></summary>
+<div class="libsearch"><input type="search" id="libq" placeholder="search effects" aria-label="search the effect library" autocomplete="off"></div>
+<div class="cats" id="cats" role="group" aria-label="filter by category"></div>
+<div class="liblist" id="liblist"></div>
+<p class="libnote">only the ten blocks in the official guide are hardware. <span style="color:var(--v)">◇</span> stages are conceptual. <span class="pill">1×</span> once per chain.</p>
+</details>
+
+<div class="panel pathp"><div class="ph"><h2>signal path</h2><span class="small" id="pathmeta"></span></div>
+<div class="flowwrap" id="flowwrap"><div class="flow" id="flow" role="list" aria-label="signal path, first to last"></div></div>
+<p class="hint">processed in this order, from mic to output. moving a module changes how everything after it sounds. drag a module, or use <span class="hz">← →</span><span class="vert">↑ ↓</span>. bypass keeps it in the design and leaves it out of the export.</p>
+<div class="pathsum" id="pathsum"></div>
+</div>
+
+<details class="panel edit" id="editp" open><summary class="ph"><h2 id="edith">module</h2><span class="small" id="editk"></span></summary><div class="pb" id="edit"></div></details>
+</div>
+
+<div class="lower">
+<div class="panel" id="perf"><div class="ph"><h2>performance controls</h2><span class="small">one of each per chain</span></div><div class="pb mods3" id="mods"></div></div>
+<div class="panel" id="compat"><div class="ph"><h2>compatibility</h2><a class="small" href="#how-checked">how it's checked</a></div><div class="pb" id="compatb"></div></div>
+<div class="panel" id="export"><div class="ph"><h2>export &amp; share</h2></div><div class="pb exp" id="expb"></div></div>
+</div>
+</section>
+
+<section class="sect" id="mine" aria-labelledby="mine-h">
+<div class="h"><span class="num">02</span><h2 class="big" id="mine-h">my signal chains</h2></div>
+<p class="local">saved in <b>this browser on this device</b> only: no account, no cloud, nothing uploaded. clearing site data or private browsing removes them. to move them to another browser or device, <b>export all</b> and import the file there. the designer keeps one local backup automatically before you delete, import or restore.</p>
+<div class="mybar"><input type="search" id="myq" placeholder="search my chains" aria-label="search my signal chains" autocomplete="off"><select id="mytag" aria-label="filter by tag"><option value="">every tag</option></select><select id="mystate" aria-label="filter by compatibility"><option value="">every state</option><option value="compatible">compatible</option><option value="attention">needs attention</option><option value="conceptual">conceptual only</option><option value="invalid">invalid</option></select>
+<button class="btn" id="expAll">export all (backup)</button><button class="btn" id="impBtn">import chains</button><button class="btn" id="restoreBtn">restore a backup file</button><button class="btn" id="undoLocal" hidden>restore local backup</button></div>
+<div class="mylist" id="mylist"></div>
+<div class="packbar" id="packbar"><div><label class="lab" for="packname">make a pack from up to four chains · <span id="packn">0</span>/4 picked</label><input type="text" id="packname" maxlength="32" placeholder="MY SIGNAL CHAINS" autocomplete="off"></div>
+<div class="row"><button class="btn" id="packJson">download config.json</button><button class="btn" id="packForge">open pack in the Forge</button><button class="btn" id="packShare">share studio</button><button class="btn o" id="packAsst">send to installation assistant →</button></div>
+<p class="packmsg" id="packmsg">tick <b>pick for pack</b> on up to four compatible chains. they become orange‑button slots 01–04 in the order you pick them; empty slots are a clean voice (a bare SAMPLE block, like the Techno collection's CLEAN SIGNAL).</p></div>
+</section>
+
+<section class="sect note" id="install" aria-labelledby="install-h">
+<div class="h"><span class="num">03</span><h2 class="big" id="install-h">from chain to mic</h2></div>
+<p>a chain is one effect. the mic loads a pack: one <code>config.json</code> with four effects (and, if you like, four sounds). so a chain reaches the mic in one of three supported ways:</p>
+<ol>
+<li><b>pack from my signal chains</b>: pick up to four compatible chains above and send the pack to the <a href="./#assistant">installation assistant</a>. it checks the files again, backs up your mic and installs over usb (chrome or edge on a computer) or walks you through a zip install on phones and other browsers.</li>
+<li><b>open in the Forge</b>: put the chain into a slot of a full Forge pack, add your own sounds if you want, then use the Forge's own export or <b>send to installation assistant</b>.</li>
+<li><b>effect .json</b>: the same single‑effect format as the FX folders in the collections, for collecting and swapping. it isn't installed on its own: drop it into the Forge to make a pack.</li>
+</ol>
+<p>only <b>compatible</b> and <b>needs attention</b> chains export. a conceptual chain can be translated stage by stage, or, if you ask, exported without its conceptual stages (the designer lists what it leaves out first). something went wrong after installing? the <a href="recovery.html?issue=chain#wizard">recovery &amp; safety center</a> checks a config.json line by line and gets a mic that won't start back to normal.</p>
+</section>
+
+<section class="sect note" id="how-checked" aria-labelledby="how-h">
+<div class="h"><span class="num">04</span><h2 class="big" id="how-h">how it works</h2></div>
+<h3>one engine</h3>
+<p>the designer has no effect definitions of its own. every module, range, step and rule comes from the Forge's registry (<code>forge/forge-core.js</code>, checked against sections 7.3–7.11 of the <a href="https://teenage.engineering/guides/ep-2350">official ep–2350 guide</a>), so a slider here and a slider in the Forge can never disagree. imports go through the Forge's own importer, which lists every correction before anything loads.</p>
+<h3>the four states</h3>
+<p><span class="badge compatible">compatible</span> the exported effect passes every check the browser can run. <span class="badge attention">needs attention</span> it exports, but part of the design (a bypassed module, a control with no target) is left out: the notes say what. <span class="badge conceptual">◇ conceptual only</span> it uses a stage the mic doesn't have, so it's kept as a design recipe. <span class="badge invalid">invalid</span> the hardware part breaks a rule (no SAMPLE block, a once‑per‑chain block used twice…), so nothing exports until it's fixed.</p>
+<h3>what "compatible" doesn't mean</h3>
+<p>it means the file follows the guide. it doesn't mean anyone has played it on a mic, or that it sounds good: a strange order can still sound strange. that's half the fun. test it on your own mic, and keep a backup.</p>
+<h3>recipes</h3>
+<p>chains export as <code>.ndchain.json</code> (format <code>nd-signal-chain</code>, schema 1): the modules in order with their values, the handle, shake and lfo, and, for exportable chains, the exact EP‑2350 preset. the import preview also reads a config.json, a single effect, a Forge backup or an FX Share recipe, one chain per effect. format notes: <a href="https://github.com/SammiBabe666/unofficial-TE-FX-mic-hub/blob/main/forge/CHAIN-FORMAT.md">CHAIN-FORMAT.md</a>.</p>
+</section>
+<footer><span class="nd">Nola Drift</span> · <a href="./">fx‑mic hub</a> · <a href="forge.html"><span class="nd">ND Custom FX Forge 2.5</span></a> · <a href="build.html"><span class="nd">ND FX Maker</span></a> · <a href="https://teenage.engineering/guides/ep-2350">official ep–2350 guide</a><br>unofficial fan project. ep–2350 and fx‑mic are products of teenage engineering. these tools are not made, endorsed or supported by them.<br><a href="https://buymeacoffee.com/sammibabe666">☕ buy me a coffee</a></footer>
+</main></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="impfile" accept=".json,application/json" hidden>
+<script src="forge/forge-core.js?v=3"></script>
+<script src="forge/forge-repair.js?v=2"></script>
+<script src="forge/chain-core.js?v=1"></script>
+<script src="assistant/handoff.js?v=2"></script>
+<script src="forge/chain-studio.js?v=1"></script>
+</body></html>

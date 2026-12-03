@@ -3,6 +3,7 @@
  * (the same links as the "download ↓" buttons), so it's always in step with the packs.
  * Each collection gets its own numbered folder. If a collection can't be fetched, the rest still
  * download and the missing ones are listed with their own links.
+ * Optional: forge/chain-core.js (NDChain) adds a SIGNAL CHAIN EXAMPLES folder, built locally.
  * Needs: assistant/collections.js (ND_COLLECTIONS), assistant/assistant-core.js (NDAssist.readZip),
  *        forge/forge-core.js (NDForge.zip)
  */
@@ -59,6 +60,18 @@
         say(`couldn't fetch the collections right now. you can still download each one: ${CAT.map(c => `<a href="${esc(c.download)}">${esc(c.name)} ↓</a>`).join(' · ')}`);
         return;
       }
+      // signal chain examples (forge 2.5): built here from chain-core, not downloaded, so they never duplicate a collection
+      let chainsAdded = 0;
+      try {
+        const CH = window.NDChain;
+        if (CH) {
+          const dir = 'SIGNAL CHAIN EXAMPLES', enc = new TextEncoder(), ex = Object.keys(CH.EXAMPLES).map(CH.example);
+          files.push([dir + '/signal-chain-examples.ndchain.json', enc.encode(CH.recipeText(ex))]);
+          ex.forEach(c => { const k = CH.check(c); if (k.exportable) files.push([`${dir}/effects/${c.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.json`, enc.encode(k.presetText)]); });
+          files.push([dir + '/README.txt', enc.encode(['SIGNAL CHAIN EXAMPLES · ND CUSTOM FX FORGE 2.5', '', 'five example chains from the Signal Chain Designer. they are starting points, not finished packs.', 'signal-chain-examples.ndchain.json: import it in the designer (my signal chains > import chains).', 'effects/: each compatible example as a single effect, the same format as the FX folders in the collections. not installable on their own: put them in a pack with the Forge or the designer.', 'Underground Warehouse uses a conceptual tremolo stage, so it is only in the recipe file.', '', 'designer: https://sammibabe666.github.io/unofficial-TE-FX-mic-hub/chain.html', 'checked in a browser against the EP-2350 guide. not tested on hardware.', ''].join('\n'))]);
+          chainsAdded = ex.length;
+        }
+      } catch (_) {}
       say('packing the zip…');
       const date = new Date().toISOString().slice(0, 10);
       const readme = [
@@ -66,6 +79,7 @@
         `downloaded ${date} from https://sammibabe666.github.io/unofficial-TE-FX-mic-hub/`,
         '',
         ...got.map((c, i) => `${folder(CAT.indexOf(c), c.name)}  ·  ${c.packs.map(p => p.name).join(', ')}`),
+        ...(chainsAdded ? ['SIGNAL CHAIN EXAMPLES  ·  ' + chainsAdded + ' example chains for the signal chain designer (forge 2.5)'] : []),
         '',
         'HOW TO INSTALL',
         'the mic holds one pack at a time. open a pack\'s folder and copy its config.json and 1.wav-4.wav',

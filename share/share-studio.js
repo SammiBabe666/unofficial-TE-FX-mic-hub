@@ -629,6 +629,22 @@
       $('incoming').scrollIntoView({ block: 'start' });
       return;
     }
+    if (q.get('from') === 'chain') {
+      // the Signal Chain Designer (forge 2.5) hands over a checked config plus its words, same tab, nothing in the URL
+      history.replaceState(null, '', location.pathname);
+      let h = null; try { h = JSON.parse(sessionStorage.getItem('nd-chain-to-share') || 'null'); sessionStorage.removeItem('nd-chain-to-share'); } catch (_) {}
+      if (h && h.config && Array.isArray(h.config.presets)) {
+        setSource({ tool: 'config', configuration: h.config, label: 'signal chain designer' }, { radio: 'config' });
+        if (!$('fTitle').value) $('fTitle').value = String(h.title || '').slice(0, 60);
+        if (!$('fDesc').value) $('fDesc').value = String(h.description || '').slice(0, 400);
+        if (!$('fGenre').value) $('fGenre').value = String(h.genre || '').slice(0, 32);
+        if (!$('fHandle').value && h.handle) $('fHandle').value = String(h.handle).slice(0, 200);
+        if (!$('fShake').value && h.shake) $('fShake').value = String(h.shake).slice(0, 200);
+        rebuild(); $('create').scrollIntoView({ block: 'start' });
+        toast('your signal chain is loaded as a config. add your creator name to make the card and link.');
+      }
+      return;
+    }
     if (q.get('from') === 'fxmaker') {
       const s = S.parseFxMakerLink(hash);
       history.replaceState(null, '', location.pathname);

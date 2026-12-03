@@ -171,6 +171,16 @@
       fails: [`if it passes the checker and still won't load, check your ${L('#firmware', 'firmware')} version.`, 'try a hub pack to rule out the mic.'],
       go: [['#config', 'configuration checker']]
     },
+    'chain': {
+      q: 'a signal chain won\'t import, export or install', title: 'a signal chain won\'t import, export or install',
+      happened: ['the chain is <b>conceptual only</b>: it has a ◇ stage (chorus, bit‑crush, glitch, tremolo) the mic has no block for, so the designer won\'t export it as drawn.', 'the chain is <b>invalid</b>: no SAMPLE block, a once‑per‑chain block (delay, reverb, harmony, ssb) used twice, or nothing switched on.', 'the import <b>rejected</b> a chain because it names an effect that isn\'t one of the ten in the guide.', 'a chain on its own isn\'t a pack: the mic only loads a config.json with four effects.'],
+      check: [`open it in the ${L('chain.html#designer', 'Signal Chain Designer')} and read the compatibility panel: every reason is listed.`, 'in the import preview, read the "not imported" lines: they say exactly which module stopped it.'],
+      do: ['conceptual: translate each ◇ stage into real blocks, or choose "export without the ◇ stages" and read what it leaves out.', 'invalid: add SAMPLE from the source category, remove the second copy of a once‑per‑chain block, or switch a module back on.', `to install, pick it in <b>my signal chains</b> to make a pack and send that to the ${L('./#assistant', 'installation assistant')}, or open it in the ${L('forge.html', 'Forge')}.`, `already copied a config.json and the mic won't start? use the ${L('#wont-start', 'white + grey recovery start‑up')} and put your backup back.`],
+      dont: ['don\'t hand‑edit the exported json to sneak a conceptual stage in: the mic has no such block, and an unknown effect can stop it from starting.', 'don\'t copy a single effect .json onto the mic as config.json: it isn\'t a pack.'],
+      verify: ['the designer shows compatible (or needs attention, with notes you\'ve read), and the pack plays your chain on the orange button you expect.'],
+      fails: [`run the pack's config.json through the ${L('#config', 'configuration checker')}.`, 'import the recipe again from your exported backup file (my signal chains › restore a backup file), or use restore local backup.'],
+      go: [['chain.html#designer', 'signal chain designer'], ['#config', 'configuration checker']]
+    },
     'disk-space': {
       q: 'my computer says there is not enough disk space', title: '“not enough disk space”',
       happened: ['<b>hidden files</b> your computer added are using the space.', 'files you deleted are still in the drive\'s <b>trash</b>.', 'your sounds are simply <b>bigger than ~1 MB</b> together.'],
