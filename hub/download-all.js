@@ -4,6 +4,9 @@
  * Each collection gets its own numbered folder. If a collection can't be fetched, the rest still
  * download and the missing ones are listed with their own links.
  * Optional: forge/chain-core.js (NDChain) adds a SIGNAL CHAIN EXAMPLES folder, built locally.
+ * Optional: characters/library-core.js + its data files (NDVoice, ND_VOICE_SOUNDS) add the VOCAL CHARACTER
+ *   LIBRARY folder, built locally from the same validated data as characters.html, with each character's
+ *   generated signature sounds when they can be fetched.
  * Needs: assistant/collections.js (ND_COLLECTIONS), assistant/assistant-core.js (NDAssist.readZip),
  *        forge/forge-core.js (NDForge.zip)
  */
@@ -72,6 +75,24 @@
           chainsAdded = ex.length;
         }
       } catch (_) {}
+      // vocal character library: built here from NDVoice, so every config is validated on the way in
+      let voiceAdded = 0, voiceSounds = false;
+      try {
+        const VC = window.NDVoice, SND = window.ND_VOICE_SOUNDS || [];
+        if (VC && VC.characters.length) {
+          say('adding the vocal character library…');
+          const vs = new Map();
+          try {
+            for (const s of SND) {
+              const w = await Promise.all(s.micReady.map(async p => { const r = await fetch(p, { cache: 'no-cache' }); if (!r.ok) throw new Error('HTTP ' + r.status); return new Uint8Array(await r.arrayBuffer()); }));
+              vs.set(s.id, { sound: s, wavs: w });
+            }
+            voiceSounds = vs.size > 0;
+          } catch (_) { vs.clear(); }
+          files.push(...VC.libraryFiles('VOCAL CHARACTER LIBRARY', voiceSounds ? id => vs.get(id) || null : null));
+          voiceAdded = VC.characters.length;
+        }
+      } catch (_) {}
       say('packing the zip…');
       const date = new Date().toISOString().slice(0, 10);
       const readme = [
@@ -80,6 +101,7 @@
         '',
         ...got.map((c, i) => `${folder(CAT.indexOf(c), c.name)}  ·  ${c.packs.map(p => p.name).join(', ')}`),
         ...(chainsAdded ? ['SIGNAL CHAIN EXAMPLES  ·  ' + chainsAdded + ' example chains for the signal chain designer (forge 2.5)'] : []),
+        ...(voiceAdded ? ['VOCAL CHARACTER LIBRARY  ·  ' + voiceAdded + ' characters in 5 families, a pack each' + (voiceSounds ? ' (with their generated signature sounds)' : '')] : []),
         '',
         'HOW TO INSTALL',
         'the mic holds one pack at a time. open a pack\'s folder and copy its config.json and 1.wav-4.wav',

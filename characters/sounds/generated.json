@@ -1,0 +1,402 @@
+{
+ "oracle": {
+  "playmodes": [
+   "startstop",
+   "oneshot",
+   "oneshot",
+   "hold"
+  ],
+  "seconds": [
+   5.57,
+   0.9,
+   2.2,
+   3.2
+  ],
+  "bytes": [
+   245680,
+   39734,
+   97064,
+   141164
+  ]
+ },
+ "ghost": {
+  "playmodes": [
+   "oneshot",
+   "oneshot",
+   "oneshot",
+   "hold"
+  ],
+  "seconds": [
+   2.67,
+   0.9,
+   2.2,
+   3.2
+  ],
+  "bytes": [
+   117792,
+   39734,
+   97064,
+   141164
+  ]
+ },
+ "angel": {
+  "playmodes": [
+   "startstop",
+   "oneshot",
+   "oneshot",
+   "hold"
+  ],
+  "seconds": [
+   5.87,
+   0.9,
+   2.2,
+   3.2
+  ],
+  "bytes": [
+   258912,
+   39734,
+   97064,
+   141164
+  ]
+ },
+ "dreamer": {
+  "playmodes": [
+   "startstop",
+   "oneshot",
+   "oneshot",
+   "hold"
+  ],
+  "seconds": [
+   8.22,
+   0.9,
+   2.2,
+   3.2
+  ],
+  "bytes": [
+   362546,
+   39734,
+   97064,
+   141164
+  ]
+ },
+ "machine": {
+  "playmodes": [
+   "oneshot",
+   "oneshot",
+   "oneshot",
+   "hold"
+  ],
+  "seconds": [
+   2.27,
+   0.9,
+   2.2,
+   3.2
+  ],
+  "bytes": [
+   100152,
+   39734,
+   97064,
+   141164
+  ]
+ },
+ "android": {
+  "playmodes": [
+   "oneshot",
+   "oneshot",
+   "oneshot",
+   "hold"
+  ],
+  "seconds": [
+   1.32,
+   0.9,
+   1.32,
+   2.64
+  ],
+  "bytes": [
+   58256,
+   39734,
+   58256,
+   116468
+  ]
+ },
+ "glitch": {
+  "playmodes": [
+   "oneshot",
+   "oneshot",
+   "oneshot",
+   "hold"
+  ],
+  "seconds": [
+   1.4,
+   0.9,
+   1.4,
+   2.8
+  ],
+  "bytes": [
+   61784,
+   39734,
+   61784,
+   123524
+  ]
+ },
+ "broadcast": {
+  "playmodes": [
+   "oneshot",
+   "oneshot",
+   "oneshot",
+   "hold"
+  ],
+  "seconds": [
+   3.27,
+   0.9,
+   2.2,
+   3.2
+  ],
+  "bytes": [
+   144252,
+   39734,
+   97064,
+   141164
+  ]
+ },
+ "coven": {
+  "playmodes": [
+   "startstop",
+   "oneshot",
+   "oneshot",
+   "hold"
+  ],
+  "seconds": [
+   7.22,
+   0.9,
+   2.2,
+   3.2
+  ],
+  "bytes": [
+   318446,
+   39734,
+   97064,
+   141164
+  ]
+ },
+ "vessel": {
+  "playmodes": [
+   "oneshot",
+   "oneshot",
+   "oneshot",
+   "hold"
+  ],
+  "seconds": [
+   6.07,
+   0.9,
+   2.2,
+   3.2
+  ],
+  "bytes": [
+   267732,
+   39734,
+   97064,
+   141164
+  ]
+ },
+ "seer": {
+  "playmodes": [
+   "startstop",
+   "oneshot",
+   "oneshot",
+   "hold"
+  ],
+  "seconds": [
+   6.07,
+   0.9,
+   2.2,
+   3.2
+  ],
+  "bytes": [
+   267732,
+   39734,
+   97064,
+   141164
+  ]
+ },
+ "hollow": {
+  "playmodes": [
+   "startstop",
+   "oneshot",
+   "oneshot",
+   "hold"
+  ],
+  "seconds": [
+   6.07,
+   0.9,
+   2.2,
+   3.2
+  ],
+  "bytes": [
+   267732,
+   39734,
+   97064,
+   141164
+  ]
+ },
+ "raver": {
+  "playmodes": [
+   "startstop",
+   "oneshot",
+   "oneshot",
+   "hold"
+  ],
+  "seconds": [
+   3.82,
+   0.9,
+   2.2,
+   3.2
+  ],
+  "bytes": [
+   168506,
+   39734,
+   97064,
+   141164
+  ]
+ },
+ "warehouse": {
+  "playmodes": [
+   "oneshot",
+   "oneshot",
+   "oneshot",
+   "hold"
+  ],
+  "seconds": [
+   3.27,
+   0.9,
+   2.2,
+   3.2
+  ],
+  "bytes": [
+   144252,
+   39734,
+   97064,
+   141164
+  ]
+ },
+ "diva": {
+  "playmodes": [
+   "oneshot",
+   "oneshot",
+   "oneshot",
+   "hold"
+  ],
+  "seconds": [
+   3.47,
+   0.9,
+   2.2,
+   3.2
+  ],
+  "bytes": [
+   153072,
+   39734,
+   97064,
+   141164
+  ]
+ },
+ "mc": {
+  "playmodes": [
+   "oneshot",
+   "oneshot",
+   "oneshot",
+   "hold"
+  ],
+  "seconds": [
+   1.32,
+   0.9,
+   1.32,
+   2.64
+  ],
+  "bytes": [
+   58256,
+   39734,
+   58256,
+   116468
+  ]
+ },
+ "numbers-station": {
+  "playmodes": [
+   "oneshot",
+   "oneshot",
+   "oneshot",
+   "hold"
+  ],
+  "seconds": [
+   3.47,
+   0.9,
+   2.2,
+   3.2
+  ],
+  "bytes": [
+   153072,
+   39734,
+   97064,
+   141164
+  ]
+ },
+ "operator": {
+  "playmodes": [
+   "oneshot",
+   "oneshot",
+   "oneshot",
+   "hold"
+  ],
+  "seconds": [
+   1.67,
+   0.9,
+   1.67,
+   3.2
+  ],
+  "bytes": [
+   73692,
+   39734,
+   73692,
+   141164
+  ]
+ },
+ "archivist": {
+  "playmodes": [
+   "startstop",
+   "oneshot",
+   "oneshot",
+   "hold"
+  ],
+  "seconds": [
+   6.12,
+   0.9,
+   2.2,
+   3.2
+  ],
+  "bytes": [
+   269936,
+   39734,
+   97064,
+   141164
+  ]
+ },
+ "lost-frequency": {
+  "playmodes": [
+   "startstop",
+   "oneshot",
+   "oneshot",
+   "hold"
+  ],
+  "seconds": [
+   6.12,
+   0.9,
+   2.2,
+   3.2
+  ],
+  "bytes": [
+   269936,
+   39734,
+   97064,
+   141164
+  ]
+ }
+}

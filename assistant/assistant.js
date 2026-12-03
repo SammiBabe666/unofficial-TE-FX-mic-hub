@@ -60,7 +60,7 @@
     custom: { ico: '🧪', name: 'custom build', desc: 'files you put together yourself, edited, or got from somewhere else.' },
     unsure: { ico: '❓', name: 'i\'m not sure', desc: 'answer one quick question and the assistant works it out with you.' }
   };
-  const SOURCES = { fxmaker: 'ND FX Maker', forge: 'ND Custom FX Forge', sampleforge: 'Sample Forge' };
+  const SOURCES = { fxmaker: 'ND FX Maker', forge: 'ND Custom FX Forge', sampleforge: 'Sample Forge', characters: 'Vocal Character Library' };
   const MODES = { oneshot: 'one-shot: plays once', hold: 'hold: plays while you hold grey', startstop: 'start/stop: press grey to start, again to stop' };
 
   // what a pack changes on the mic, by type (and by what the check found)
@@ -68,7 +68,7 @@
     const r = S.check;
     if (S.type === 'samples') return { cfg: false, wav: true };
     if (r && r.mode === 'files') return { cfg: !!r.hasConfig, wav: r.wavCount > 0 };
-    if (S.type === 'config' && S.source === 'forge') return { cfg: true, wav: null };
+    if (S.type === 'config' && (S.source === 'forge' || S.source === 'characters')) return { cfg: true, wav: null };
     return { cfg: true, wav: true };
   }
 
@@ -167,7 +167,7 @@
         <p class="a-mute" style="margin-top:10px;font-size:13.5px">not sure which one you downloaded? pick either. the checker recognises every pack and will tell you.</p></div>`;
     }
     if (S.type === 'config' || S.type === 'samples') {
-      const opts = S.type === 'config' ? ['fxmaker', 'forge'] : ['sampleforge', null];
+      const opts = S.type === 'config' ? ['fxmaker', 'forge', 'characters'] : ['sampleforge', null];
       h += `<div class="a-sub"><p class="a-label">made with</p><div class="a-sets">${opts.map(o =>
         `<button type="button" class="a-chip" data-source="${o || ''}" aria-pressed="${S.source === o}">${o ? esc(SOURCES[o]) : 'something else'}</button>`).join('')}</div></div>`;
     }
@@ -412,6 +412,7 @@
     steps.push(['test', 'test the fx‑mic', 'step 05 has a quick test for this pack.']);
     const notes = (c && S.type === 'collection' && c.notes ? c.notes.slice() : []);
     if (S.type === 'samples') notes.push('your config.json stays as it is, so how each sound plays (one-shot, hold, start/stop) comes from the config already on the mic.');
+    if (S.type === 'config' && S.source === 'characters') notes.push('a vocal character brings 1.wav–4.wav only when you chose its signature sounds. without them, it uses the mic\'s built-in sounds.');
     if (S.type === 'config' && S.source === 'forge') notes.push('ND Custom FX Forge only adds 1.wav–4.wav when your build has its own sounds. without them, it uses the mic\'s built-in sounds.');
     const t = ticks();
     const tick = id => ({ dl: 'dl', unzip: 'unzip', conn: 'conn', find: 'find', bk: 'bcfg', copy: 'copy', eject: 'eject', test: 'test' })[id];

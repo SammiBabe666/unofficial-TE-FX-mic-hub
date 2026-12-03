@@ -227,13 +227,13 @@
   // FX Share Studio hands a recipe's config.json over in sessionStorage (same tab, nothing in the URL)
   // and it goes through the same review as a file import: nothing loads without a choice.
   setTimeout(() => {
-    const src = /[?&]from=(share|chain)\b/.exec(location.search); if (!src) return;
+    const src = /[?&]from=(share|chain|voice)\b/.exec(location.search); if (!src) return;
     // the Signal Chain Designer hands over an effect or a pack the same way, under its own key
-    const key = src[1] === 'chain' ? 'nd-chain-to-forge' : 'nd-share-to-forge';
+    const key = src[1] === 'chain' ? 'nd-chain-to-forge' : src[1] === 'voice' ? 'nd-voice-to-forge' : 'nd-share-to-forge';
     let h = null; try { h = JSON.parse(sessionStorage.getItem(key) || 'null'); sessionStorage.removeItem(key); } catch (_) {}
     history.replaceState(null, '', location.pathname + location.hash);
     if (!h || typeof h.text !== 'string') return;
-    try { reviewImport(RP.importText(h.text, String(h.name || (src[1] === 'chain' ? 'signal chain' : 'shared recipe')))); } catch (er) { NDStudio.ask(`couldn't import the ${src[1] === 'chain' ? 'signal chain' : 'shared recipe'}: ${esc(er.message)}`, [['ok', () => {}]]); }
+    try { reviewImport(RP.importText(h.text, String(h.name || (src[1] === 'chain' ? 'signal chain' : src[1] === 'voice' ? 'vocal character' : 'shared recipe')))); } catch (er) { NDStudio.ask(`couldn't import the ${src[1] === 'chain' ? 'signal chain' : src[1] === 'voice' ? 'vocal character' : 'shared recipe'}: ${esc(er.message)}`, [['ok', () => {}]]); }
   }, 0);
   function reviewImport(r) {
     const ch = r.changes;
