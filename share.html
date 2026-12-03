@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FX Share Studio · Nola Drift fx‑mic hub</title>
+<meta name="description" content="FX Share Studio: turn your EP-2350 FX-MIC recipes into QR cards, share links, JSON and ZIP packages. Local-first: no accounts, no uploads, no database. Unofficial.">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="share/share.css?v=1">
+</head><body>
+<div class="top"><a class="logo" href="./"><span class="dot"></span><span class="nd">Nola Drift</span> · fx‑mic hub</a>
+<nav><a href="./">← all collections</a><a href="build.html"><span class="nd">ND FX Maker</span></a><a href="forge.html">forge</a><a href="sample-forge.html">sample forge</a><a href="#create">create</a><a href="#import">import</a><a href="#mine">my recipes</a><a class="coffee" href="https://buymeacoffee.com/sammibabe666" target="_blank" rel="noopener" aria-label="buy me a coffee">☕<span class="ctext"> buy me a coffee</span></a></nav></div>
+<div class="wrap"><main>
+
+<div class="hero">
+<div class="eyebrow">tool · unofficial fx packs for the ep–2350 fx‑mic</div>
+<h1 class="wm"><span>FX Share Studio</span></h1>
+<p class="tag">Create it. Encode it. Share the sound.</p>
+<p class="lead">a recipe book for the <span class="nd">EP‑2350</span> community. give an effect a name and a story, put a real QR code on it, and pass it to another musician. they scan it, inspect it and open it in <span class="nd">ND FX Maker</span> in seconds.</p>
+<ul class="privacy" aria-label="how sharing works"><li>🔒 no accounts</li><li>no uploads</li><li>no database</li><li>the recipe lives inside the link</li><li>saved recipes stay in this browser</li></ul>
+<ol class="steps" aria-label="sections"><li><a href="#create"><b>01</b> create recipe</a></li><li><a href="#card"><b>02</b> qr share card</a></li><li><a href="#import"><b>03</b> import recipe</a></li><li><a href="#export"><b>04</b> export recipe</a></li><li><a href="#mine"><b>05</b> my local recipes</a></li></ol>
+</div>
+
+<section id="incoming" class="incoming" hidden aria-live="polite">
+<div class="sh"><h2>✦ a recipe was shared with you</h2><button class="btn" id="incClose">close</button></div>
+<div id="incBody"></div>
+</section>
+
+<!-- 01 CREATE -->
+<section id="create">
+<div class="sh"><h2><b>01</b> create recipe</h2><span class="small" id="editing"></span></div>
+<div class="grid2">
+<div class="panel">
+<div class="ph"><h3>start from</h3></div>
+<div class="pb">
+<div class="srcs" role="radiogroup" aria-label="where the configuration comes from">
+<label class="src"><input type="radio" name="src" value="fxmaker" checked><span><b>ND FX Maker</b><small>a pack you mixed in the FX Maker</small></span></label>
+<label class="src"><input type="radio" name="src" value="collection"><span><b>collection pack</b><small>start from one of the hub's packs</small></span></label>
+<label class="src"><input type="radio" name="src" value="config"><span><b>config.json</b><small>import a compatible configuration</small></span></label>
+<label class="src"><input type="radio" name="src" value="scratch"><span><b>from scratch</b><small>design effects in the Forge</small></span></label>
+</div>
+<div class="srcpane" data-pane="fxmaker">
+<p class="small" id="fxmNow"></p>
+<label class="lab" for="fxmLink">paste an ND FX Maker share link</label>
+<div class="row"><input type="text" id="fxmLink" placeholder="https://…/build.html#n=…&amp;fx=…&amp;s=…" autocomplete="off" spellcheck="false"><button class="btn" id="fxmUse">use link</button></div>
+<p class="small">or mix one now: <a href="build.html">open ND FX Maker</a>, then press <b>share studio</b> under your pack and it comes straight back here.</p>
+</div>
+<div class="srcpane" data-pane="collection" hidden>
+<label class="lab" for="packSel">collection pack</label>
+<select id="packSel"><option value="">choose a pack…</option></select>
+<p class="small">loads the pack's four effects and four sounds through ND FX Maker's own generator. change any of them later in the FX Maker.</p>
+</div>
+<div class="srcpane" data-pane="config" hidden>
+<label class="lab" for="cfgFile">config.json file</label>
+<input type="file" id="cfgFile" accept=".json,application/json">
+<label class="lab" for="cfgPaste">or paste the json</label>
+<textarea id="cfgPaste" rows="4" spellcheck="false" placeholder='{"name": "MY PACK", "presets": [ … ]}'></textarea>
+<button class="btn" id="cfgUse">use this config</button>
+<p class="small">checked against the same ep–2350 rules as ND FX Maker. it's carried exactly as written; nothing is "fixed" behind your back.</p>
+</div>
+<div class="srcpane" data-pane="scratch" hidden>
+<p>new effects are designed in <a href="forge.html"><span class="nd">ND Custom FX Forge</span></a>, which knows every documented parameter and won't let you build something the mic can't run. this studio doesn't keep a second effect editor.</p>
+<ol class="small"><li>build your pack in the Forge</li><li>export its <b>config.json</b></li><li>come back and choose <b>config.json</b> above</li></ol>
+<a class="btn o" href="forge.html">open the Forge →</a>
+</div>
+</div></div>
+
+<div class="panel">
+<div class="ph"><h3>recipe details</h3><span class="small">shown on the card and in the file</span></div>
+<div class="pb form">
+<label class="lab" for="fTitle">recipe name *</label><input type="text" id="fTitle" maxlength="60" placeholder="Haunted Static Lullaby">
+<div class="row2"><div><label class="lab" for="fCreator">creator *</label><input type="text" id="fCreator" maxlength="40" placeholder="your artist name"></div>
+<div><label class="lab" for="fGenre">genre</label><input type="text" id="fGenre" maxlength="32" list="genres" placeholder="witch house"><datalist id="genres"></datalist></div></div>
+<label class="lab" for="fDesc">short description</label><textarea id="fDesc" rows="3" maxlength="400" placeholder="what it sounds like, what it's for, how to play it"></textarea>
+<div class="row2"><div><label class="lab" for="fHandle">handle behaviour</label><textarea id="fHandle" rows="2" maxlength="200" placeholder="pull back to open the reverb…"></textarea></div>
+<div><label class="lab" for="fShake">shake behaviour</label><textarea id="fShake" rows="2" maxlength="200" placeholder="shake to flood the delay…"></textarea></div></div>
+<div class="row2"><div><label class="lab" for="fLicense">sharing preference</label><select id="fLicense"><option value="remix">remix permitted with attribution</option><option value="personal">personal use only</option><option value="no-remix">no remixing</option></select></div>
+<div><label class="lab">&nbsp;</label><label class="check"><input type="checkbox" id="fTested"> I've played this on my own mic</label></div></div>
+<p class="small">sharing preferences are your declared wishes, shown to everyone who opens the recipe. they aren't a legal licence and nothing enforces them.</p>
+<details class="more"><summary>artwork, audio references and notes (optional)</summary>
+<label class="lab" for="fArt">artwork (png, jpeg or webp, up to 8 MB)</label>
+<div class="row"><input type="file" id="fArt" accept="image/png,image/jpeg,image/webp"><button class="btn" id="artClear" hidden>remove</button></div>
+<img id="artPrev" class="artprev" alt="" hidden>
+<p class="small">artwork goes on the card and into ZIP packages. it's too big for a QR link, so links carry the recipe only.</p>
+<label class="lab">audio demonstrations (https links: SoundCloud, YouTube, Bandcamp…)</label>
+<div id="refs"></div><button class="btn" id="refAdd">+ add a link</button>
+<p class="small">links are shown as text and opened only if someone taps them. the studio never fetches them.</p>
+<label class="lab" for="fNotes">notes and sample references</label><textarea id="fNotes" rows="2" maxlength="400" placeholder="e.g. sounds 1–4 are my own whispers, recorded close to the mic"></textarea>
+</details>
+<div id="varBox" class="varbox" hidden><label class="lab" for="fChanges">what did you change? (added to the attribution record)</label><textarea id="fChanges" rows="2" maxlength="160"></textarea></div>
+</div></div>
+</div>
+
+<div class="panel" id="previewPanel">
+<div class="ph"><h3>validation preview</h3><span class="badge" id="vBadge">no recipe yet</span></div>
+<div class="pb" id="vBody"><p class="small">choose where the configuration comes from, then give your recipe a name and a creator.</p></div>
+<div class="pf"><button class="btn o" id="toCard" disabled>make the qr card →</button><button class="btn" id="saveLocal" disabled>save to my local recipes</button><button class="btn" id="toFxm" disabled>open in ND FX Maker</button><button class="btn" id="newRecipe">start over</button></div>
+</div>
+</section>
+
+<!-- 02 CARD -->
+<section id="card">
+<div class="sh"><h2><b>02</b> qr share card</h2><span class="small">every qr here is the real code for this recipe</span></div>
+<div class="cardgrid">
+<div class="panel stage"><canvas id="cardCanvas" width="1080" height="1350" aria-label="share card preview"></canvas><p class="small center" id="cardHint">make a valid recipe above to draw its card.</p></div>
+<div class="panel">
+<div class="ph"><h3>qr code</h3><span class="badge" id="qrBadge">—</span></div>
+<div class="pb">
+<div class="qrinfo" id="qrInfo"><p class="small">the link appears here once the recipe is valid.</p></div>
+<div class="btns"><button class="btn o" id="copyLink" disabled>copy link</button><button class="btn" id="nativeShare" disabled hidden>share…</button><button class="btn" id="dlQR" disabled>download qr png</button></div>
+</div>
+<div class="ph"><h3>card designer</h3></div>
+<div class="pb form">
+<label class="lab">theme</label><div class="themes" id="themes" role="radiogroup" aria-label="card theme"></div>
+<div class="row2"><div><label class="lab" for="cLayout">layout</label><select id="cLayout"><option value="portrait">portrait 4:5 (posts)</option><option value="square">square 1:1</option><option value="story">story 9:16</option></select></div>
+<div><label class="lab" for="cBg">background</label><select id="cBg"><option value="theme">theme</option><option value="solid">solid</option><option value="artwork">artwork</option></select></div></div>
+<div class="row2"><div><label class="lab" for="cAccent">accent colour</label><div class="row"><input type="color" id="cAccent" value="#b3263a"><button class="btn" id="cAccentReset">theme colour</button></div></div>
+<div><label class="lab">&nbsp;</label><label class="check"><input type="checkbox" id="cArt" checked> show artwork</label><label class="check"><input type="checkbox" id="cCredit" checked> show creator attribution</label></div></div>
+<div class="btns"><button class="btn o" id="dlCard" disabled>download card png</button><button class="btn" id="dlCardHi" disabled>high‑res (2×)</button><button class="btn" id="shareCard" disabled hidden>share card…</button></div>
+<p class="small">1080 px wide for social posts; 2× is 2160 px for print and big screens.</p>
+</div></div>
+</div>
+</section>
+
+<!-- 03 IMPORT -->
+<section id="import">
+<div class="sh"><h2><b>03</b> import recipe</h2><span class="small">decoded on this device. nothing is uploaded.</span></div>
+<div class="grid2">
+<div class="panel"><div class="ph"><h3>open a recipe</h3></div><div class="pb">
+<div class="drop" id="drop" tabindex="0" role="button" aria-label="choose a recipe file"><b>drop a .nolafx.json or recipe .zip here</b><span class="small">or tap to choose a file</span><input type="file" id="impFile" accept=".json,.zip,application/json,application/zip" hidden></div>
+<label class="lab" for="impPaste">or paste a share link or recipe json</label>
+<textarea id="impPaste" rows="3" spellcheck="false" placeholder="https://sammibabe666.github.io/unofficial-TE-FX-mic-hub/#fxshare=…"></textarea>
+<button class="btn o" id="impGo">open</button>
+</div></div>
+<div class="panel"><div class="ph"><h3>scan a qr code</h3></div><div class="pb">
+<div id="scanUI"></div>
+<video id="scanVideo" playsinline muted hidden></video>
+<div class="btns"><button class="btn o" id="scanStart">scan with camera</button><button class="btn" id="scanStop" hidden>stop</button><label class="btn" id="scanImgL">scan a picture<input type="file" id="scanImg" accept="image/*" hidden></label></div>
+<p class="small" id="scanNote"></p>
+</div></div>
+</div>
+<div id="impResult"></div>
+</section>
+
+<!-- 04 EXPORT -->
+<section id="export">
+<div class="sh"><h2><b>04</b> export recipe</h2><span class="small" id="expFor">nothing to export yet</span></div>
+<div class="grid3">
+<div class="panel"><div class="ph"><h3>A · json</h3></div><div class="pb"><p>the portable recipe file: <code id="jsonName">recipe-name.nolafx.json</code>. works anywhere, any size, and opens in section 03.</p><button class="btn o" id="dlJson" disabled>download json</button></div></div>
+<div class="panel"><div class="ph"><h3>B · zip package</h3></div><div class="pb form">
+<p>recipe.json, the mic‑ready config.json, a README, plus anything you add:</p>
+<label class="check"><input type="checkbox" id="zArt" checked> artwork (if you added some)</label>
+<label class="check" id="zHubL"><input type="checkbox" id="zHub"> the four hub sounds this recipe uses</label>
+<label class="lab" for="zWavs">or your own four sounds (1.wav–4.wav)</label>
+<input type="file" id="zWavs" accept=".wav,audio/wav,audio/x-wav" multiple>
+<p class="small">need to convert sounds first? <a href="sample-forge.html">Sample Forge</a> makes ep–2350‑ready 1.wav–4.wav within the ~1 MB limit.</p>
+<label class="lab" for="zAudio">audio demos (mp3, m4a, wav, ogg; up to 3 files, 10 MB each)</label>
+<input type="file" id="zAudio" accept=".mp3,.m4a,.wav,.ogg,.aac,audio/*" multiple>
+<div id="zInfo" class="zinfo"></div>
+<button class="btn o" id="dlZip" disabled>download zip</button>
+</div></div>
+<div class="panel"><div class="ph"><h3>C · png card</h3></div><div class="pb"><p>the visual recipe card with its qr code, designed in section 02.</p><a class="btn" href="#card">go to the card designer →</a></div></div>
+</div>
+</section>
+
+<!-- 05 MINE -->
+<section id="mine">
+<div class="sh"><h2><b>05</b> my local recipes</h2><span class="small" id="mineCount"></span></div>
+<div class="notice">💾 <b>saved in this browser only.</b> recipes here aren't synced to your other devices or browsers, and clearing site data removes them. <span id="backupNote"></span></div>
+<div class="btns"><button class="btn o" id="backupAll" disabled>back up all as zip</button><label class="btn">restore / import<input type="file" id="restoreFile" accept=".zip,.json" hidden></label></div>
+<div id="mineList" class="minelist"></div>
+</section>
+
+<section id="about" class="docs">
+<div class="sh"><h2>how it works</h2></div>
+<div class="grid2">
+<div><h3>the recipe format</h3><p>every recipe is a small json envelope called <code>nola-fx-share</code> (schema 1) wrapped around a real ep–2350 <code>config.json</code>. descriptive metadata (title, creator, genre, handle and shake notes, attribution) is kept apart from the hardware configuration. recipes mixed in <span class="nd">ND FX Maker</span> are stored as references to the hub's own effects and sounds and rebuilt with the FX Maker's generator, so they stay small and always match what the FX Maker downloads. <a href="https://github.com/SammiBabe666/unofficial-TE-FX-mic-hub/blob/main/share/FORMAT.md">full format notes</a>.</p>
+<h3>links and qr codes</h3><p>the recipe is compressed and placed after the <code>#</code> of the link. browsers never send that part to a server, so the recipe goes from one phone to the other without passing through anyone. no accounts, no database, no url shortener. a link keeps working for as long as this hub is online.</p>
+<p>qr codes have a hard size limit. this studio stops at qr version 25 (117 × 117 modules, about 1,270 bytes), the largest code that still scans reliably on phones. recipes from ND FX Maker fit easily. a full custom config from the Forge usually doesn't: those are shared as a .nolafx.json file or zip, and the studio says so instead of cutting anything off.</p></div>
+<div><h3>where things are kept</h3><p>my local recipes live in this browser's storage (recipes in localStorage, artwork in IndexedDB). they don't sync between devices or browsers, and private browsing or clearing site data removes them. back up as zip now and then; the backup restores on any device.</p>
+<h3>browsers</h3><table class="compat"><tr><th></th><th>make &amp; share</th><th>open links</th><th>scan in page</th></tr>
+<tr><td>Safari, iPhone &amp; iPad (16.4+)</td><td>✓</td><td>✓</td><td>use the Camera app</td></tr>
+<tr><td>Chrome, Android</td><td>✓</td><td>✓</td><td>✓</td></tr>
+<tr><td>Chrome / Edge, desktop</td><td>✓</td><td>✓</td><td>on most; else a picture</td></tr>
+<tr><td>Safari, Mac (16.4+)</td><td>✓</td><td>✓</td><td>use a phone</td></tr>
+<tr><td>Firefox (113+)</td><td>✓</td><td>✓</td><td>use a phone</td></tr></table>
+<p class="small">older browsers without built‑in compression can still open recipe files and make uncompressed (bigger) links.</p>
+<h3>safety</h3><p class="small">imported recipes are data, never code. text is cleaned before it's shown, artwork is redrawn before it's used, file names in zips are checked, links in a recipe are never fetched, and nothing is installed on your mic: the <a href="./#assistant">installation assistant</a> always asks first and backs up before it writes.</p></div>
+</div>
+</section>
+
+<div class="support"><p><b>these tools are free, forever.</b> if they found a place in your music, you can say thanks with a coffee. 🖤</p><a class="btn o" href="https://buymeacoffee.com/sammibabe666" target="_blank" rel="noopener">☕ buy me a coffee</a></div>
+<footer><span class="nd">Nola Drift</span> · <a href="./">fx‑mic hub</a> · <a href="build.html"><span class="nd">ND FX Maker</span></a> · <a href="https://teenage.engineering/guides/ep-2350">official ep–2350 guide</a><br>unofficial fan project. ep–2350 and fx‑mic are products of teenage engineering. these tools are not made, endorsed or supported by them.<br>create something. give it a name. put a qr code on it. let somebody else make it their own.</footer>
+</main></div>
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="mbox"><div id="mTitle" class="mtitle"></div><div id="mBody" class="mbody"></div><div id="mBtns" class="btns"></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="forge/forge-core.js?v=3"></script>
+<script src="assistant/assistant-core.js?v=2"></script>
+<script src="assistant/handoff.js?v=2"></script>
+<script src="hub/fxmaker-core.js?v=1"></script>
+<script src="share/qr.js?v=1"></script>
+<script src="share/share-core.js?v=1"></script>
+<script src="share/share-card.js?v=1"></script>
+<script src="share/share-studio.js?v=1"></script>
+</body></html>

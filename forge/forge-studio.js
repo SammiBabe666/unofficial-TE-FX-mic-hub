@@ -220,6 +220,15 @@
       try { reviewImport(RP.importText(text, f.name)); } catch (er) { NDStudio.ask(`couldn't import <b>${esc(f.name)}</b>: ${esc(er.message)}`, [['ok', () => {}]]); }
     });
   });
+  // FX Share Studio hands a recipe's config.json over in sessionStorage (same tab, nothing in the URL)
+  // and it goes through the same review as a file import: nothing loads without a choice.
+  setTimeout(() => {
+    if (!/[?&]from=share\b/.test(location.search)) return;
+    let h = null; try { h = JSON.parse(sessionStorage.getItem('nd-share-to-forge') || 'null'); sessionStorage.removeItem('nd-share-to-forge'); } catch (_) {}
+    history.replaceState(null, '', location.pathname + location.hash);
+    if (!h || typeof h.text !== 'string') return;
+    try { reviewImport(RP.importText(h.text, String(h.name || 'shared recipe'))); } catch (er) { NDStudio.ask(`couldn't import the shared recipe: ${esc(er.message)}`, [['ok', () => {}]]); }
+  }, 0);
   function reviewImport(r) {
     const ch = r.changes;
     const list = ch.length ? `<ul class="changes">${ch.map(c => `<li><i>${esc(c.where)}</i> ${c.before !== undefined ? `<s>${esc(c.before)}</s> → ` : ''}${c.after !== undefined ? `<b>${esc(c.after)}</b> ` : ''}<span>${esc(c.why)}</span></li>`).join('')}</ul>` : '<p class="small">no changes needed: it loads exactly as written.</p>';
