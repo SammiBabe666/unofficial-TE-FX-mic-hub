@@ -137,6 +137,18 @@
         { id: 'neon-euphoria', name: 'neon euphoria', configName: 'NEON EUPHORIA', presets: ['CLEAN SIGNAL', 'STARLIGHT LIFT', 'HANDS UP', 'CANDY RAVE'], playmodes: ['startstop', 'oneshot', 'startstop', 'oneshot'], download: 'https://github.com/SammiBabe666/ep2350-techno-pack-/raw/main/releases/EP2350-Techno-Neon-Euphoria.zip' }
       ],
       notes: ['in a single-pack zip the five files sit in the pack folder next to its readme. leave the readme off the mic.', 'position 0 (the first preset after the mic\'s own no-effect position) is clean signal: no effect, samples still play. positions 1–3 are the effects.', 'concrete pulse is set for 130 bpm and neon euphoria for 140 bpm, free-running: the fx-mic has no tempo sync.']
+    },
+    {
+      id: 'dnb', name: 'drum & bass / jungle', tagline: 'two sides of underground breakbeat culture.',
+      page: 'drum-bass-jungle.html', repository: 'https://github.com/SammiBabe666/Drum-Bass-Jungle-for-Ep2350',
+      download: 'https://github.com/SammiBabe666/Drum-Bass-Jungle-for-Ep2350/raw/main/Downloads/Drum-Bass-Jungle-Complete.zip',
+      layout: 'flat',
+      packs: [
+        { id: 'bassline-warfare', name: 'bassline warfare', configName: 'BASSLINE WARFARE', presets: ['SUB PRESSURE', 'REESE MUTATION', 'BREAKNECK', 'SIGNAL OVERLOAD'], playmodes: ['oneshot', 'oneshot', 'oneshot', 'startstop'], download: 'https://github.com/SammiBabe666/Drum-Bass-Jungle-for-Ep2350/raw/main/Downloads/Bassline-Warfare.zip' },
+        { id: 'concrete-rainforest', name: 'concrete rainforest', configName: 'CONCRETE RAINFOREST', presets: ['DUSTY BREAKS', 'PIRATE FREQUENCY', 'DUB CANOPY', 'JUNGLE CHOPPER'], playmodes: ['startstop', 'oneshot', 'oneshot', 'oneshot'], download: 'https://github.com/SammiBabe666/Drum-Bass-Jungle-for-Ep2350/raw/main/Downloads/Concrete-Rainforest.zip' },
+        { id: 'jungle-fx-arsenal', name: 'jungle fx arsenal', configName: 'JUNGLE FX ARSENAL', presets: ['DUSTY BREAKS', 'PIRATE FREQUENCY', 'DUB CANOPY', 'JUNGLE CHOPPER'], playmodes: ['oneshot', 'oneshot', 'oneshot', 'oneshot'], download: 'https://github.com/SammiBabe666/Drum-Bass-Jungle-for-Ep2350/raw/main/Downloads/Jungle-FX-Arsenal.zip' }
+      ],
+      notes: ['each pack folder holds config.json and 1.wav–4.wav next to its readme and an fx folder. copy only the five files; leave the readme and fx folder off the mic.', 'jungle fx arsenal: the five files are in its install-ready folder. it puts the four performance hits on the white button with concrete rainforest\'s four effects.', 'positions 1–4 are the custom effects, after the mic\'s own no-effect position.', 'bassline warfare is aimed at 170–176 bpm and concrete rainforest at 160–170 bpm, free-running: the fx-mic has no tempo sync.']
     }
   ];
   root.ND_COLLECTIONS = C;

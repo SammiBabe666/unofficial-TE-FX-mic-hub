@@ -1,0 +1,247 @@
+{
+  "name": "BASSLINE WARFARE",
+  "samples": [
+    {
+      "pos": 0,
+      "file": "1.wav",
+      "playmode": "oneshot"
+    },
+    {
+      "pos": 1,
+      "file": "2.wav",
+      "playmode": "oneshot"
+    },
+    {
+      "pos": 2,
+      "file": "3.wav",
+      "playmode": "oneshot"
+    },
+    {
+      "pos": 3,
+      "file": "4.wav",
+      "playmode": "startstop"
+    }
+  ],
+  "presets": [
+    {
+      "pos": 0,
+      "name": "SUB PRESSURE",
+      "comment": "Low-end vocal pressure: bass shelf, a resonant peak at the filter edge, warm saturation. Handle thickens the bass colour, shake punches a pressure accent.",
+      "list": [
+        {
+          "effect": "SAMPLE"
+        },
+        {
+          "effect": "HIGHPASS",
+          "cutoff": 0.03
+        },
+        {
+          "effect": "EQUALISER",
+          "CUTOFF": 0.15,
+          "Q": 0.35,
+          "GAIN": 0.4
+        },
+        {
+          "effect": "DIST",
+          "amount": 8.0,
+          "mix": 0.2,
+          "lowpass-cutoff": 0.45,
+          "highpass-cutoff": 0.05
+        },
+        {
+          "effect": "EQUALISER",
+          "CUTOFF": 0.48,
+          "Q": 0.8,
+          "GAIN": 0.25
+        },
+        {
+          "effect": "LOWPASS",
+          "cutoff": 0.55
+        }
+      ],
+      "handle": {
+        "row": 3,
+        "param": "mix",
+        "depth": 0.5
+      },
+      "shake": {
+        "row": 2,
+        "param": "GAIN",
+        "depth": 0.5
+      },
+      "lfo": {
+        "row": 5,
+        "param": "cutoff",
+        "depth": 0.05,
+        "shape": "sine",
+        "speed": 0.36,
+        "phase": 0
+      },
+      "trigger": {
+        "row": 0
+      }
+    },
+    {
+      "pos": 1,
+      "name": "REESE MUTATION",
+      "comment": "Detuned double, low ring growl and a moving resonant band, Reese-style. Handle deepens the metallic modulation, shake knocks it unstable.",
+      "list": [
+        {
+          "effect": "SAMPLE"
+        },
+        {
+          "effect": "HIGHPASS",
+          "cutoff": 0.05
+        },
+        {
+          "effect": "HARMONY",
+          "dry-level": 0.75,
+          "pitch": 0.994
+        },
+        {
+          "effect": "RING",
+          "frequency": 55.0,
+          "mix": 0.12
+        },
+        {
+          "effect": "EQUALISER",
+          "CUTOFF": 0.45,
+          "Q": 0.8,
+          "GAIN": 0.4
+        },
+        {
+          "effect": "LOWPASS",
+          "cutoff": 0.78
+        }
+      ],
+      "handle": {
+        "row": 3,
+        "param": "mix",
+        "depth": 0.4
+      },
+      "shake": {
+        "row": 3,
+        "param": "frequency",
+        "depth": 180.0
+      },
+      "lfo": {
+        "row": 4,
+        "param": "CUTOFF",
+        "depth": 0.2,
+        "shape": "sine",
+        "speed": 0.72,
+        "phase": 0
+      },
+      "trigger": {
+        "row": 0
+      }
+    },
+    {
+      "pos": 2,
+      "name": "BREAKNECK",
+      "comment": "Square (on/off) gate on the dry voice over short repeats. Handle speeds up the gate, shake bursts the stutter. No tempo sync: tune by ear.",
+      "list": [
+        {
+          "effect": "SAMPLE"
+        },
+        {
+          "effect": "HIGHPASS",
+          "cutoff": 0.1
+        },
+        {
+          "effect": "DELAY",
+          "time": 0.087,
+          "echo": 0.4,
+          "wet-level": 0.45,
+          "dry-level": 0.5,
+          "cross-feed": 0.2,
+          "lowpass-cutoff": 0.8,
+          "highpass-cutoff": 0.25,
+          "balance": 0.5
+        },
+        {
+          "effect": "LOWPASS",
+          "cutoff": 0.9
+        }
+      ],
+      "handle": {
+        "target": "lfo",
+        "param": "speed",
+        "depth": 5.74
+      },
+      "shake": {
+        "row": 2,
+        "param": "echo",
+        "depth": 0.4
+      },
+      "lfo": {
+        "row": 2,
+        "param": "dry-level",
+        "depth": 0.5,
+        "shape": "square",
+        "speed": 5.73,
+        "phase": 0
+      },
+      "trigger": {
+        "row": 0
+      }
+    },
+    {
+      "pos": 3,
+      "name": "SIGNAL OVERLOAD",
+      "comment": "Radio-band distortion with an industrial honk. Handle drives the distortion, shake cuts in transmission interference.",
+      "list": [
+        {
+          "effect": "SAMPLE"
+        },
+        {
+          "effect": "HIGHPASS",
+          "cutoff": 0.35
+        },
+        {
+          "effect": "DIST",
+          "amount": 18.0,
+          "mix": 0.45,
+          "lowpass-cutoff": 0.5,
+          "highpass-cutoff": 0.2
+        },
+        {
+          "effect": "RING",
+          "frequency": 2400.0,
+          "mix": 0.0
+        },
+        {
+          "effect": "EQUALISER",
+          "CUTOFF": 0.6,
+          "Q": 0.7,
+          "GAIN": 0.35
+        },
+        {
+          "effect": "LOWPASS",
+          "cutoff": 0.6
+        }
+      ],
+      "handle": {
+        "row": 2,
+        "param": "amount",
+        "depth": 20.0
+      },
+      "shake": {
+        "row": 3,
+        "param": "mix",
+        "depth": 0.45
+      },
+      "lfo": {
+        "row": 1,
+        "param": "cutoff",
+        "depth": 0.05,
+        "shape": "random",
+        "speed": 3.0,
+        "phase": 0
+      },
+      "trigger": {
+        "row": 0
+      }
+    }
+  ]
+}

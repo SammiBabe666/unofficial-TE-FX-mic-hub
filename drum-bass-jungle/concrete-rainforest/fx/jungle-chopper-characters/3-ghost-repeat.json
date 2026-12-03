@@ -1,0 +1,58 @@
+{
+  "pos": 3,
+  "name": "JC GHOST REPEAT",
+  "comment": "Jungle Chopper character: a sawtooth fade on the voice, longer echoes and a spring tail. Handle adds ghosts, shake throws the echoes.",
+  "list": [
+    {
+      "effect": "SAMPLE"
+    },
+    {
+      "effect": "HIGHPASS",
+      "cutoff": 0.06
+    },
+    {
+      "effect": "DELAY",
+      "time": 0.182,
+      "echo": 0.6,
+      "wet-level": 0.4,
+      "dry-level": 0.5,
+      "cross-feed": 0.4,
+      "lowpass-cutoff": 0.5,
+      "highpass-cutoff": 0.25,
+      "balance": 0.5
+    },
+    {
+      "effect": "REVERB",
+      "time": 0.55,
+      "wet-level": 0.18,
+      "dry-level": 1,
+      "spring-mix": 0.5,
+      "highpass-cutoff": 0.25
+    },
+    {
+      "effect": "LOWPASS",
+      "cutoff": 0.82
+    }
+  ],
+  "handle": {
+    "row": 2,
+    "param": "echo",
+    "depth": 0.3
+  },
+  "shake": {
+    "row": 2,
+    "param": "wet-level",
+    "depth": 0.4
+  },
+  "lfo": {
+    "row": 2,
+    "param": "dry-level",
+    "depth": 0.5,
+    "shape": "sawtooth",
+    "speed": 2.75,
+    "phase": 0
+  },
+  "trigger": {
+    "row": 0
+  }
+}

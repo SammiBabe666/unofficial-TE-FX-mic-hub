@@ -53,7 +53,8 @@
     { id: 'studio', num: '07', title: 'Studio and Recording', glyph: '●', blurb: 'Mixers, interfaces, DAWs, DAWless rigs, gain staging and keeping your takes organised.' },
     { id: 'adv', num: '08', title: 'Advanced Techniques', glyph: '✦', blurb: 'Parallel buses, meta-modulation, inverted controls and designing a four-slot set.' },
     { id: 'ex', num: '09', title: 'Creative Exercises', glyph: '◷', blurb: 'Practice, not reading. Timed exercises with something specific to listen for.' },
-    { id: 'help', num: '10', title: 'Troubleshooting and Best Practices', glyph: '⚑', blurb: 'When it won’t start, won’t load, howls or clips, and the habits that prevent it.' }
+    { id: 'help', num: '10', title: 'Troubleshooting and Best Practices', glyph: '⚑', blurb: 'When it won’t start, won’t load, howls or clips, and the habits that prevent it.' },
+    { id: 'dnb', num: '11', title: 'Drum & Bass and Jungle', glyph: '▲', blurb: 'MC performance at 170 BPM: pressure, stutters, Jungle Chopper, pirate radio, dub transitions and call and response.' }
   ];
 
   /* Filter chips on the search page. Each maps to a test on a lesson. */
@@ -84,7 +85,7 @@
     clipping: ['gain', 'levels', 'distortion'], levels: ['gain staging', 'volume'], gain: ['levels'], loud: ['levels', 'volume'],
     feedback: ['howl', 'squeal'], record: ['recording', 'daw'], daw: ['recording', 'interface'], dj: ['transitions'],
     shake: ['shaking'], handle: ['lever'], lfo: ['modulation', 'wobble'], wobble: ['lfo', 'vibrato'], vibrato: ['lfo', 'harmony'],
-    house: ['disco'], techno: ['industrial'], metal: ['rock'], ambient: ['drone'], witch: ['witch house'], folk: ['acoustic']
+    house: ['disco'], techno: ['industrial'], dnb: ['drum & bass', 'jungle'], 'd&b': ['drum & bass'], jungle: ['drum & bass', 'breakbeat'], breakbeat: ['jungle', 'drum & bass'], mc: ['rap', 'hosting'], chop: ['stutter', 'gate'], stutter: ['gate', 'chop'], gate: ['stutter'], metal: ['rock'], ambient: ['drone'], witch: ['witch house'], folk: ['acoustic']
   };
 
   /* Connection diagrams. kinds: node native|external|computer|adapter, link cable|usb|air */
@@ -189,5 +190,5 @@
     }
   };
 
-  A.genres = ['house', 'disco', 'techno', 'industrial', 'hip-hop', 'trap', 'pop', 'r&b', 'rock', 'metal', 'punk', 'ambient', 'drone', 'witch house', 'experimental', 'acoustic', 'folk', 'electronic', 'eurodance', 'sound art', 'all genres'];
+  A.genres = ['house', 'disco', 'techno', 'industrial', 'drum & bass', 'jungle', 'hip-hop', 'trap', 'pop', 'r&b', 'rock', 'metal', 'punk', 'ambient', 'drone', 'witch house', 'experimental', 'acoustic', 'folk', 'electronic', 'eurodance', 'sound art', 'all genres'];
 })();

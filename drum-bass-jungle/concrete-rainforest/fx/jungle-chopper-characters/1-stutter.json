@@ -1,0 +1,55 @@
+{
+  "pos": 3,
+  "name": "JUNGLE CHOPPER",
+  "comment": "Signature. A random-step gate chops your live voice over short repeats: cut, repeat, rearrange. Handle speeds up the chops, shake fires a stutter burst.",
+  "list": [
+    {
+      "effect": "SAMPLE"
+    },
+    {
+      "effect": "HIGHPASS",
+      "cutoff": 0.08
+    },
+    {
+      "effect": "RING",
+      "frequency": 70,
+      "mix": 0.06
+    },
+    {
+      "effect": "DELAY",
+      "time": 0.091,
+      "echo": 0.5,
+      "wet-level": 0.5,
+      "dry-level": 0.5,
+      "cross-feed": 0.25,
+      "lowpass-cutoff": 0.75,
+      "highpass-cutoff": 0.25,
+      "balance": 0.5
+    },
+    {
+      "effect": "LOWPASS",
+      "cutoff": 0.88
+    }
+  ],
+  "handle": {
+    "target": "lfo",
+    "param": "speed",
+    "depth": 5.5
+  },
+  "shake": {
+    "row": 3,
+    "param": "echo",
+    "depth": 0.35
+  },
+  "lfo": {
+    "row": 3,
+    "param": "dry-level",
+    "depth": 0.5,
+    "shape": "random",
+    "speed": 5.5,
+    "phase": 0
+  },
+  "trigger": {
+    "row": 0
+  }
+}

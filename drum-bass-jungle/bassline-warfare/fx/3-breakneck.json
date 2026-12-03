@@ -1,0 +1,50 @@
+{
+  "pos": 2,
+  "name": "BREAKNECK",
+  "comment": "Square (on/off) gate on the dry voice over short repeats. Handle speeds up the gate, shake bursts the stutter. No tempo sync: tune by ear.",
+  "list": [
+    {
+      "effect": "SAMPLE"
+    },
+    {
+      "effect": "HIGHPASS",
+      "cutoff": 0.1
+    },
+    {
+      "effect": "DELAY",
+      "time": 0.087,
+      "echo": 0.4,
+      "wet-level": 0.45,
+      "dry-level": 0.5,
+      "cross-feed": 0.2,
+      "lowpass-cutoff": 0.8,
+      "highpass-cutoff": 0.25,
+      "balance": 0.5
+    },
+    {
+      "effect": "LOWPASS",
+      "cutoff": 0.9
+    }
+  ],
+  "handle": {
+    "target": "lfo",
+    "param": "speed",
+    "depth": 5.74
+  },
+  "shake": {
+    "row": 2,
+    "param": "echo",
+    "depth": 0.4
+  },
+  "lfo": {
+    "row": 2,
+    "param": "dry-level",
+    "depth": 0.5,
+    "shape": "square",
+    "speed": 5.73,
+    "phase": 0
+  },
+  "trigger": {
+    "row": 0
+  }
+}

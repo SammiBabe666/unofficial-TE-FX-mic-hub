@@ -1,0 +1,57 @@
+{
+  "pos": 1,
+  "name": "PIRATE FREQUENCY",
+  "comment": "Narrow-band radio voice with transmission hiss and fading signal. Handle tunes from clear to degraded, shake hits an interference burst.",
+  "list": [
+    {
+      "effect": "SAMPLE"
+    },
+    {
+      "effect": "HIGHPASS",
+      "cutoff": 0.08
+    },
+    {
+      "effect": "EQUALISER",
+      "CUTOFF": 0.55,
+      "Q": 0.6,
+      "GAIN": 0.3
+    },
+    {
+      "effect": "DIST",
+      "amount": 8,
+      "mix": 0.3,
+      "lowpass-cutoff": 0.55,
+      "highpass-cutoff": 0.25
+    },
+    {
+      "effect": "RING",
+      "frequency": 3800,
+      "mix": 0.03
+    },
+    {
+      "effect": "LOWPASS",
+      "cutoff": 0.62
+    }
+  ],
+  "handle": {
+    "row": 1,
+    "param": "cutoff",
+    "depth": 0.4
+  },
+  "shake": {
+    "row": 4,
+    "param": "mix",
+    "depth": 0.4
+  },
+  "lfo": {
+    "row": 5,
+    "param": "cutoff",
+    "depth": 0.06,
+    "shape": "random",
+    "speed": 4,
+    "phase": 0
+  },
+  "trigger": {
+    "row": 0
+  }
+}

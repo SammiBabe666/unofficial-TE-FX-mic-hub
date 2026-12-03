@@ -143,6 +143,13 @@ input[type=range]{width:100%;accent-color:var(--o)}
  </div>
 </div>
 
+<section id="arsenal"><div class="secnum">starter sounds</div><h2>jungle fx arsenal</h2>
+<p class="lead">four performance hits from the <a href="drum-bass-jungle.html#jungle-fx-arsenal">drum &amp; bass / jungle collection</a>: rewind, air horn, laser zap and riser. listen, download one, or load it into a slot above and it goes through the same conversion and checks as your own sounds. synthesized by <span class="nd">Nola Drift</span>, cc by 4.0.</p>
+<div class="arsenal" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0">
+<div style="background:var(--paper,#fff);border:1px solid var(--line,#ddd);border-radius:14px;padding:14px"><b>rewind</b><div class="row" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center"><button type="button" class="button" style="padding:7px 12px;font-size:12px" data-ars-play="drum-bass-jungle/jungle-fx-arsenal/1.wav" aria-label="play rewind">▶ play</button><a class="button" style="padding:7px 12px;font-size:12px" href="drum-bass-jungle/jungle-fx-arsenal/1.wav" download="rewind.wav">download ↓</a><select style="padding:6px 8px;border-radius:999px;font:12px var(--mono,monospace)" data-ars-slot aria-label="slot for rewind"><option value="0">slot 1</option><option value="1">slot 2</option><option value="2">slot 3</option><option value="3">slot 4</option></select><button type="button" class="button" style="padding:7px 12px;font-size:12px" data-ars-load="drum-bass-jungle/jungle-fx-arsenal/1.wav" data-ars-name="rewind.wav">load</button></div></div><div style="background:var(--paper,#fff);border:1px solid var(--line,#ddd);border-radius:14px;padding:14px"><b>air horn</b><div class="row" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center"><button type="button" class="button" style="padding:7px 12px;font-size:12px" data-ars-play="drum-bass-jungle/jungle-fx-arsenal/2.wav" aria-label="play air horn">▶ play</button><a class="button" style="padding:7px 12px;font-size:12px" href="drum-bass-jungle/jungle-fx-arsenal/2.wav" download="air-horn.wav">download ↓</a><select style="padding:6px 8px;border-radius:999px;font:12px var(--mono,monospace)" data-ars-slot aria-label="slot for air horn"><option value="0">slot 1</option><option value="1">slot 2</option><option value="2">slot 3</option><option value="3">slot 4</option></select><button type="button" class="button" style="padding:7px 12px;font-size:12px" data-ars-load="drum-bass-jungle/jungle-fx-arsenal/2.wav" data-ars-name="air-horn.wav">load</button></div></div><div style="background:var(--paper,#fff);border:1px solid var(--line,#ddd);border-radius:14px;padding:14px"><b>laser zap</b><div class="row" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center"><button type="button" class="button" style="padding:7px 12px;font-size:12px" data-ars-play="drum-bass-jungle/jungle-fx-arsenal/3.wav" aria-label="play laser zap">▶ play</button><a class="button" style="padding:7px 12px;font-size:12px" href="drum-bass-jungle/jungle-fx-arsenal/3.wav" download="laser-zap.wav">download ↓</a><select style="padding:6px 8px;border-radius:999px;font:12px var(--mono,monospace)" data-ars-slot aria-label="slot for laser zap"><option value="0">slot 1</option><option value="1">slot 2</option><option value="2">slot 3</option><option value="3">slot 4</option></select><button type="button" class="button" style="padding:7px 12px;font-size:12px" data-ars-load="drum-bass-jungle/jungle-fx-arsenal/3.wav" data-ars-name="laser-zap.wav">load</button></div></div><div style="background:var(--paper,#fff);border:1px solid var(--line,#ddd);border-radius:14px;padding:14px"><b>riser</b><div class="row" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center"><button type="button" class="button" style="padding:7px 12px;font-size:12px" data-ars-play="drum-bass-jungle/jungle-fx-arsenal/4.wav" aria-label="play riser">▶ play</button><a class="button" style="padding:7px 12px;font-size:12px" href="drum-bass-jungle/jungle-fx-arsenal/4.wav" download="riser.wav">download ↓</a><select style="padding:6px 8px;border-radius:999px;font:12px var(--mono,monospace)" data-ars-slot aria-label="slot for riser"><option value="0">slot 1</option><option value="1">slot 2</option><option value="2">slot 3</option><option value="3">slot 4</option></select><button type="button" class="button" style="padding:7px 12px;font-size:12px" data-ars-load="drum-bass-jungle/jungle-fx-arsenal/4.wav" data-ars-name="riser.wav">load</button></div></div></div>
+<p><button type="button" class="button" data-ars-all>load all four into slots 1–4</button> <span class="hint" id="arsMsg" aria-live="polite"></span></p>
+</section>
+
 <section id="install"><div class="secnum">install</div><h2>put them on the mic</h2>
 <p class="lead">the four files are the four sample slots. the <span class="btn white"></span>white button picks a slot, the <span class="btn grey"></span>grey button plays it. your effects and <span class="files">config.json</span> stay as they are.</p>
 <details class="guide" open><summary>step‑by‑step install guide</summary>
@@ -928,6 +935,28 @@ function countForged() { try { fetch(CNT + 'hit/' + CKEY, { keepalive: true, mod
 
 setMode('auto'); state.slots.forEach((s, i) => paint(i)); renderDash();
 window.__forge = state; // for testing
+/* jungle fx arsenal shelf: fetches a starter wav and hands it to the forge's own load(), so it gets the same decode, conversion and checks as a dropped file */
+{
+  let au = null;
+  const msg = t => { const m = document.getElementById('arsMsg'); if (m) m.textContent = t; };
+  async function grab(url, name) { const r = await fetch(url); if (!r.ok) throw new Error('could not fetch ' + name); return new File([await r.blob()], name, { type: 'audio/wav' }); }
+  document.querySelectorAll('[data-ars-play]').forEach(b => b.addEventListener('click', () => {
+    if (au && !au.paused && au.dataset.src === b.dataset.arsPlay) { au.pause(); return; }
+    if (au) au.pause(); au = new Audio(b.dataset.arsPlay); au.dataset.src = b.dataset.arsPlay; au.play();
+  }));
+  document.querySelectorAll('[data-ars-load]').forEach(b => b.addEventListener('click', async () => {
+    const slot = +b.parentElement.querySelector('[data-ars-slot]').value;
+    try { msg('loading ' + b.dataset.arsName + '…'); await load(slot, await grab(b.dataset.arsLoad, b.dataset.arsName)); msg(b.dataset.arsName + ' is in slot ' + (slot + 1) + '.'); document.getElementById('forge').scrollIntoView({ behavior: 'smooth' }); }
+    catch (e) { msg(e.message || String(e)); }
+  }));
+  const all = document.querySelector('[data-ars-all]');
+  if (all) all.addEventListener('click', async () => {
+    const bs = [...document.querySelectorAll('[data-ars-load]')];
+    try { msg('loading all four…'); for (let i = 0; i < bs.length; i++) await load(i, await grab(bs[i].dataset.arsLoad, bs[i].dataset.arsName)); msg('all four loaded into slots 1–4.'); document.getElementById('forge').scrollIntoView({ behavior: 'smooth' }); }
+    catch (e) { msg(e.message || String(e)); }
+  });
+}
+
 })();
 </script>
 </body></html>

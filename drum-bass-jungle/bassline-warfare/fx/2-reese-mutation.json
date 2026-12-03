@@ -1,0 +1,55 @@
+{
+  "pos": 1,
+  "name": "REESE MUTATION",
+  "comment": "Detuned double, low ring growl and a moving resonant band, Reese-style. Handle deepens the metallic modulation, shake knocks it unstable.",
+  "list": [
+    {
+      "effect": "SAMPLE"
+    },
+    {
+      "effect": "HIGHPASS",
+      "cutoff": 0.05
+    },
+    {
+      "effect": "HARMONY",
+      "dry-level": 0.75,
+      "pitch": 0.994
+    },
+    {
+      "effect": "RING",
+      "frequency": 55,
+      "mix": 0.12
+    },
+    {
+      "effect": "EQUALISER",
+      "CUTOFF": 0.45,
+      "Q": 0.8,
+      "GAIN": 0.4
+    },
+    {
+      "effect": "LOWPASS",
+      "cutoff": 0.78
+    }
+  ],
+  "handle": {
+    "row": 3,
+    "param": "mix",
+    "depth": 0.4
+  },
+  "shake": {
+    "row": 3,
+    "param": "frequency",
+    "depth": 180
+  },
+  "lfo": {
+    "row": 4,
+    "param": "CUTOFF",
+    "depth": 0.2,
+    "shape": "sine",
+    "speed": 0.72,
+    "phase": 0
+  },
+  "trigger": {
+    "row": 0
+  }
+}

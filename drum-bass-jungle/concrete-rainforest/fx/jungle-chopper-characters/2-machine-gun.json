@@ -1,0 +1,57 @@
+{
+  "pos": 3,
+  "name": "JC MACHINE GUN",
+  "comment": "Jungle Chopper character: hard square (on/off) gate, almost no tail, punchy grit. Handle speeds up the gate, shake overdrives the burst.",
+  "list": [
+    {
+      "effect": "SAMPLE"
+    },
+    {
+      "effect": "HIGHPASS",
+      "cutoff": 0.12
+    },
+    {
+      "effect": "DIST",
+      "amount": 6,
+      "mix": 0.3,
+      "lowpass-cutoff": 0.7,
+      "highpass-cutoff": 0.1
+    },
+    {
+      "effect": "DELAY",
+      "time": 0.091,
+      "echo": 0.15,
+      "wet-level": 0.12,
+      "dry-level": 0.5,
+      "cross-feed": 0.1,
+      "lowpass-cutoff": 0.8,
+      "highpass-cutoff": 0.3,
+      "balance": 0.5
+    },
+    {
+      "effect": "LOWPASS",
+      "cutoff": 0.92
+    }
+  ],
+  "handle": {
+    "target": "lfo",
+    "param": "speed",
+    "depth": 3
+  },
+  "shake": {
+    "row": 2,
+    "param": "amount",
+    "depth": 20
+  },
+  "lfo": {
+    "row": 3,
+    "param": "dry-level",
+    "depth": 0.5,
+    "shape": "square",
+    "speed": 8,
+    "phase": 0
+  },
+  "trigger": {
+    "row": 0
+  }
+}

@@ -1,0 +1,254 @@
+{
+  "name": "JUNGLE FX ARSENAL",
+  "samples": [
+    {
+      "pos": 0,
+      "file": "1.wav",
+      "playmode": "oneshot"
+    },
+    {
+      "pos": 1,
+      "file": "2.wav",
+      "playmode": "oneshot"
+    },
+    {
+      "pos": 2,
+      "file": "3.wav",
+      "playmode": "oneshot"
+    },
+    {
+      "pos": 3,
+      "file": "4.wav",
+      "playmode": "oneshot"
+    }
+  ],
+  "presets": [
+    {
+      "pos": 0,
+      "name": "DUSTY BREAKS",
+      "comment": "Warm tape colour: soft saturation, low-mid weight, dark top and slow wow. Handle degrades the tape, shake drags the pitch like a stretched cassette.",
+      "list": [
+        {
+          "effect": "SAMPLE"
+        },
+        {
+          "effect": "HIGHPASS",
+          "cutoff": 0.05
+        },
+        {
+          "effect": "HARMONY",
+          "dry-level": 0.7,
+          "pitch": 1.0
+        },
+        {
+          "effect": "DIST",
+          "amount": 4.0,
+          "mix": 0.25,
+          "lowpass-cutoff": 0.45,
+          "highpass-cutoff": 0.05
+        },
+        {
+          "effect": "EQUALISER",
+          "CUTOFF": 0.3,
+          "Q": 0.4,
+          "GAIN": 0.25
+        },
+        {
+          "effect": "LOWPASS",
+          "cutoff": 0.55
+        }
+      ],
+      "handle": {
+        "row": 3,
+        "param": "mix",
+        "depth": 0.5
+      },
+      "shake": {
+        "row": 2,
+        "param": "pitch",
+        "depth": -0.03
+      },
+      "lfo": {
+        "row": 2,
+        "param": "pitch",
+        "depth": 0.004,
+        "shape": "sine",
+        "speed": 0.5,
+        "phase": 0
+      },
+      "trigger": {
+        "row": 0
+      }
+    },
+    {
+      "pos": 1,
+      "name": "PIRATE FREQUENCY",
+      "comment": "Narrow-band radio voice with transmission hiss and fading signal. Handle tunes from clear to degraded, shake hits an interference burst.",
+      "list": [
+        {
+          "effect": "SAMPLE"
+        },
+        {
+          "effect": "HIGHPASS",
+          "cutoff": 0.08
+        },
+        {
+          "effect": "EQUALISER",
+          "CUTOFF": 0.55,
+          "Q": 0.6,
+          "GAIN": 0.3
+        },
+        {
+          "effect": "DIST",
+          "amount": 8.0,
+          "mix": 0.3,
+          "lowpass-cutoff": 0.55,
+          "highpass-cutoff": 0.25
+        },
+        {
+          "effect": "RING",
+          "frequency": 3800.0,
+          "mix": 0.03
+        },
+        {
+          "effect": "LOWPASS",
+          "cutoff": 0.62
+        }
+      ],
+      "handle": {
+        "row": 1,
+        "param": "cutoff",
+        "depth": 0.4
+      },
+      "shake": {
+        "row": 4,
+        "param": "mix",
+        "depth": 0.4
+      },
+      "lfo": {
+        "row": 5,
+        "param": "cutoff",
+        "depth": 0.06,
+        "shape": "random",
+        "speed": 4.0,
+        "phase": 0
+      },
+      "trigger": {
+        "row": 0
+      }
+    },
+    {
+      "pos": 2,
+      "name": "DUB CANOPY",
+      "comment": "Dub echoes with filtered feedback and spring reverb. Handle opens the echo depth, shake throws an echo accent.",
+      "list": [
+        {
+          "effect": "SAMPLE"
+        },
+        {
+          "effect": "HIGHPASS",
+          "cutoff": 0.06
+        },
+        {
+          "effect": "DELAY",
+          "time": 0.273,
+          "echo": 0.55,
+          "wet-level": 0.3,
+          "dry-level": 1.0,
+          "cross-feed": 0.5,
+          "lowpass-cutoff": 0.35,
+          "highpass-cutoff": 0.25,
+          "balance": 0.5
+        },
+        {
+          "effect": "REVERB",
+          "time": 0.6,
+          "wet-level": 0.25,
+          "dry-level": 1.0,
+          "spring-mix": 0.7,
+          "highpass-cutoff": 0.25
+        },
+        {
+          "effect": "LOWPASS",
+          "cutoff": 0.8
+        }
+      ],
+      "handle": {
+        "row": 2,
+        "param": "wet-level",
+        "depth": 0.5
+      },
+      "shake": {
+        "row": 2,
+        "param": "echo",
+        "depth": 0.3
+      },
+      "lfo": {
+        "row": 2,
+        "param": "lowpass-cutoff",
+        "depth": 0.1,
+        "shape": "sine",
+        "speed": 0.17,
+        "phase": 0
+      },
+      "trigger": {
+        "row": 0
+      }
+    },
+    {
+      "pos": 3,
+      "name": "JUNGLE CHOPPER",
+      "comment": "Signature. A random-step gate chops your live voice over short repeats: cut, repeat, rearrange. Handle speeds up the chops, shake fires a stutter burst.",
+      "list": [
+        {
+          "effect": "SAMPLE"
+        },
+        {
+          "effect": "HIGHPASS",
+          "cutoff": 0.08
+        },
+        {
+          "effect": "RING",
+          "frequency": 70.0,
+          "mix": 0.06
+        },
+        {
+          "effect": "DELAY",
+          "time": 0.091,
+          "echo": 0.5,
+          "wet-level": 0.5,
+          "dry-level": 0.5,
+          "cross-feed": 0.25,
+          "lowpass-cutoff": 0.75,
+          "highpass-cutoff": 0.25,
+          "balance": 0.5
+        },
+        {
+          "effect": "LOWPASS",
+          "cutoff": 0.88
+        }
+      ],
+      "handle": {
+        "target": "lfo",
+        "param": "speed",
+        "depth": 5.5
+      },
+      "shake": {
+        "row": 3,
+        "param": "echo",
+        "depth": 0.35
+      },
+      "lfo": {
+        "row": 3,
+        "param": "dry-level",
+        "depth": 0.5,
+        "shape": "random",
+        "speed": 5.5,
+        "phase": 0
+      },
+      "trigger": {
+        "row": 0
+      }
+    }
+  ]
+}

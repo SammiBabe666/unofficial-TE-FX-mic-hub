@@ -1,0 +1,57 @@
+{
+  "pos": 3,
+  "name": "SIGNAL OVERLOAD",
+  "comment": "Radio-band distortion with an industrial honk. Handle drives the distortion, shake cuts in transmission interference.",
+  "list": [
+    {
+      "effect": "SAMPLE"
+    },
+    {
+      "effect": "HIGHPASS",
+      "cutoff": 0.35
+    },
+    {
+      "effect": "DIST",
+      "amount": 18,
+      "mix": 0.45,
+      "lowpass-cutoff": 0.5,
+      "highpass-cutoff": 0.2
+    },
+    {
+      "effect": "RING",
+      "frequency": 2400,
+      "mix": 0
+    },
+    {
+      "effect": "EQUALISER",
+      "CUTOFF": 0.6,
+      "Q": 0.7,
+      "GAIN": 0.35
+    },
+    {
+      "effect": "LOWPASS",
+      "cutoff": 0.6
+    }
+  ],
+  "handle": {
+    "row": 2,
+    "param": "amount",
+    "depth": 20
+  },
+  "shake": {
+    "row": 3,
+    "param": "mix",
+    "depth": 0.45
+  },
+  "lfo": {
+    "row": 1,
+    "param": "cutoff",
+    "depth": 0.05,
+    "shape": "random",
+    "speed": 3,
+    "phase": 0
+  },
+  "trigger": {
+    "row": 0
+  }
+}

@@ -180,6 +180,12 @@
     if (!cfg || !catalog) return null;
     const n = String(cfg.name || '').trim().toLowerCase();
     const names = (cfg.presets || []).map(p => String(p && p.name || '').toLowerCase());
+    // a pack named exactly like the config wins first: two packs can share the same four effects
+    for (const c of catalog) for (const p of c.packs) {
+      if (p.configName.toLowerCase() !== n) continue;
+      const same = p.presets.map(x => x.toLowerCase());
+      return { collection: c, pack: p, exact: same.every((x, i) => x === names[i]) };
+    }
     for (const c of catalog) for (const p of c.packs) {
       const same = p.presets.map(x => x.toLowerCase());
       if (p.configName.toLowerCase() === n || (names.length === 4 && same.every((x, i) => x === names[i]))) {
