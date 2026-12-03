@@ -197,7 +197,7 @@
       check: ['press the handle after plugging in.', 'try a cable you know carries data, straight into the computer.', 'newer macs may ask whether to allow the accessory to connect: choose allow.'],
       do: [`if it still won't appear, try the ${L('#wont-start', 'white + grey recovery start‑up')}.`],
       dont: ['don\'t confuse it with the firmware boot drive (INDEX.HTM and INFO_UF2.TXT inside): that\'s update mode. don\'t copy pack files onto it.'],
-      verify: ['a drive named fx-mic disk shows up and you can open it.'],
+      verify: ['a drive named fx-mic disk (tingdisk on an ep‑2350 ting) shows up and you can open it.'],
       fails: ['check the batteries or run it on usb‑c.', 'on a phone or tablet, some devices don\'t mount external drives: use a computer.'],
       go: [['#wont-start', 'recovery start‑up']]
     },

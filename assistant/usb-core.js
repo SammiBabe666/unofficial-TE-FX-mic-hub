@@ -134,7 +134,7 @@
     // is this the fx-mic disk? safe signs only; when in doubt, ask the person
     const signs = [], doubts = [];
     const nm = String(h.name || '');
-    if (/fx.?mic/i.test(nm)) signs.push(`the drive is called "${nm}"`);
+    if (/fx.?mic|ting/i.test(nm)) signs.push(`the drive is called "${nm}"`);
     if (present.length) signs.push(`it holds ${present.join(', ')}, the files the fx‑mic uses`);
     if (bytes > CAP * 1.5) doubts.push(`it holds ${Math.round(bytes / 1024)} KB of files, far more than the fx‑mic's ~${Math.round(CAP / 1024)} KB`);
     if (userDirs.length > 2) doubts.push(`it has ${userDirs.length} folders, and the fx‑mic disk normally has none`);
