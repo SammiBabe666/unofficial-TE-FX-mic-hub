@@ -114,6 +114,24 @@ footer a{text-decoration:none;color:var(--mute)}footer a:hover,footer a:focus-vi
 .oath .lessons{font:400 clamp(21px,4.6vw,26px)/1.45 var(--black);color:var(--silver);margin-top:.6em}
 .oath .sub{text-transform:none;letter-spacing:.02em;font:italic 17px var(--serif)}
 .vow .walk{font:400 clamp(34px,8vw,52px)/1.15 var(--black);color:var(--silver);letter-spacing:.02em;margin:8px 0 10px}
+
+/* free book sticker */
+.page{position:relative}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.book-sticker{position:absolute;top:18px;right:0;z-index:5}
+.book-sticker summary{list-style:none;cursor:pointer;display:grid;place-content:center;justify-items:center;width:104px;height:104px;border-radius:50%;text-align:center;line-height:1;color:#fff;background:radial-gradient(circle at 35% 30%,#a3243a,#7a1424 60%,#4a0d18);border:2px dashed rgba(255,255,255,.5);outline:3px solid #7a1424;outline-offset:-1px;box-shadow:0 10px 26px -8px rgba(0,0,0,.85);transform:rotate(-12deg);transition:transform .35s ease}
+.book-sticker summary::-webkit-details-marker{display:none}
+.book-sticker summary:hover,.book-sticker[open] summary{transform:rotate(-4deg) scale(1.05)}
+.book-sticker summary:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.bs-free,.bs-dl{font:9px var(--mono);letter-spacing:.28em;text-transform:uppercase;padding-left:.28em}
+.bs-main{font:400 28px var(--black);margin:2px 0 1px}
+.bs-panel{position:absolute;right:0;top:calc(100% + 10px);width:min(270px,86vw);display:grid;gap:8px;padding:14px;background:var(--bg2);border:1px solid var(--line);box-shadow:0 18px 44px -10px rgba(0,0,0,.9);text-align:left}
+.bs-panel p{margin:0 0 2px;font:12px var(--mono);color:var(--mute);text-transform:lowercase}
+.bs-panel a{display:grid;gap:2px;padding:10px 12px;border:1px solid var(--line);text-decoration:none;color:var(--silver);font:15px var(--sc);letter-spacing:.1em}
+.bs-panel a:hover,.bs-panel a:focus-visible{border-color:var(--v);color:#fff}
+.bs-panel a span{font:11px var(--mono);letter-spacing:0;color:var(--mute);text-transform:lowercase}
+@media(max-width:560px){.book-sticker{top:8px;right:4px}.book-sticker summary{width:84px;height:84px}.bs-main{font-size:22px}header.open{padding-top:70px}}
+@media print{.book-sticker{display:none}}
 </style>
 </head>
 <body>
@@ -126,6 +144,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="bar"><a href="../#about">← fx‑mic hub</a><a href="https://noladrift.com/" title="Back to the Nola Drift threshold">nola drift</a></div>
 
 <main class="page" id="top">
+<details class="book-sticker">
+<summary><span class="bs-free">free</span><span class="bs-main">book</span><span class="bs-dl">download</span><span class="vh"> The Low Way as a free book: choose PDF or EPUB</span></summary>
+<div class="bs-panel"><p>the low way · the whole philosophy and the oath</p><a href="the-low-way.pdf" download>PDF <span>for reading &amp; printing · 400 KB</span></a><a href="the-low-way.epub" download>EPUB <span>for e-readers &amp; apple books · 369 KB</span></a></div>
+</details>
 <header class="open">
 <figure class="front"><img src="../media/nola_drift_crown.jpg" alt="Nola Drift written in white blackletter across a veiled figure wearing a dark jewelled crown, in grey mist" width="1000" height="1000"></figure>
 <h1>The Low Way</h1>
