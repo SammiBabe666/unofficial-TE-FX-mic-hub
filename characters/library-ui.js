@@ -11,7 +11,8 @@
  *   localStorage "nd-voice-recent"      recently opened (same keys, newest first)
  *   localStorage "nd-voice-filters"     the library's filters
  * Hand-offs: NDHandoff (IndexedDB) → index.html?assist=handoff#assistant · sessionStorage
- *   "nd-voice-to-forge" → forge.html?from=voice
+ *   "nd-voice-to-forge" → forge.html?from=voice · ND FX Maker through characters/bridge.js (catalog ids,
+ *   or sessionStorage "nd-voice-to-fxmaker" for a character that isn't saved as it is)
  */
 (() => {
   'use strict';
@@ -196,7 +197,7 @@
         <div class="actions">
           <button class="btn v" data-act="customize">customize character</button>
           <button class="btn" data-act="package">download character package ↓</button>
-          <button class="btn o" data-act="assist">install on my mic →</button>
+          <button class="btn o" data-act="assist">install this character →</button>
           <button class="btn" data-act="fav" aria-pressed="${favKey ? isFav(favKey) : false}"${favKey ? '' : ' disabled'}>${favKey && isFav(favKey) ? '★ favourite' : '☆ add to favourites'}</button>
           <button class="btn" data-act="share">share</button>
         </div>
@@ -205,7 +206,9 @@
           <button class="btn ghost" data-act="creator">open character creator</button>
           <button class="btn ghost" data-act="tech">technical details</button>
           <button class="btn ghost" data-act="perf">performance guide</button>
+          <button class="btn ghost" data-act="fxmaker">customize in ND FX Maker</button>
           <button class="btn ghost" data-act="forge">open in fx forge</button>
+          ${P.ctx.kind === 'library' || P.ctx.kind === 'mine' ? `<a class="btn ghost" href="index.html?assist=characters${P.ctx.kind === 'library' ? '&amp;pack=' + encodeURIComponent(o.id) : ''}#assistant">browse in easy installation</a>` : ''}
           <button class="btn ghost" data-act="save">${P.ctx.kind === 'mine' ? 'save changes' : 'save to my characters'}</button>
         </div>
         <div class="stages" role="group" aria-label="evolution stage">${V.STAGES.map(s => `<button data-stage="${s}" aria-pressed="${P.stage === s}">${s}</button>`).join('')}</div>
@@ -342,6 +345,17 @@
         const files = (await filesFor(ch, '', P.withSounds)).filter(([n]) => /^(config\.json|[1-4]\.wav)$/.test(n)).map(([name, bytes]) => ({ name, bytes }));
         await window.NDHandoff.put({ source: 'characters', name: ch.name, files, meta: { stage: P.stage, sounds: P.withSounds } });
         location.href = 'index.html?assist=handoff#assistant'; return;
+      }
+      if (a === 'fxmaker') {
+        // ND FX Maker gets the character exactly as it is now: a library character by its catalog ids, a saved one
+        // (unchanged since saving) by its my-characters ids, anything else as a one-tab hand-off. nothing reverts.
+        const B = window.NDVoiceBridge; if (!B) return toast('ND FX Maker isn\'t reachable from here. download the configuration instead.');
+        const same = (x, y) => JSON.stringify(V.config(x).presets) === JSON.stringify(V.config(y).presets);
+        let prefix = null;
+        if (P.ctx.kind === 'library' && !modified()) prefix = 'vc:' + P.origin.id;
+        else if (P.ctx.kind === 'mine' && P.origin.uid) { const rec = MINE.find(m => m.uid === P.origin.uid); try { if (rec && same(materialize(rec), ch)) prefix = 'vu:' + rec.uid; } catch (_) {} }
+        if (!prefix) { try { prefix = B.putTransient(V, ch); } catch (_) { return toast('this browser blocked the hand-off. save it to my characters: saved characters appear in ND FX Maker.'); } }
+        location.href = 'build.html' + B.fxmakerHash(B.fxmakerState(V, SOUNDS, ch, prefix)); return;
       }
       if (a === 'forge') {
         try { sessionStorage.setItem('nd-voice-to-forge', JSON.stringify({ name: ch.name, text: P.check.text })); } catch (_) { return toast('this browser blocked the hand-off. download the configuration and import it in the Forge.'); }
@@ -534,7 +548,7 @@
       <div class="dlgrid">${V.families.map((f, i) => `<div class="panel" style="--h:${f.accent}"><h4>${String.fromCharCode(65 + i)} · ${esc(f.short)}</h4><div class="small">${f.characters.map(id => esc(V.get(id).name)).join(' · ')}</div><div class="btns"><button class="btn" data-dlfam="${f.id}">effects ↓</button><button class="btn v" data-dlfam="${f.id}" data-snd="1">with sounds ↓</button></div></div>`).join('')}
       <div class="panel"><h4>the whole library</h4><div class="small">${V.characters.length} characters · ${V.characters.length * 4} presets</div><div class="btns"><button class="btn" id="dlall">effects ↓</button><button class="btn v" id="dlalls">with sounds ↓</button></div></div></div>
       <p class="st" id="dlst" role="status" style="margin-top:12px"></p>
-      <p class="small" style="margin-top:16px">to install: copy one character's config.json (and 1.wav–4.wav if it has them) to the top level of the "fx‑mic" disk, or open the character and use <b>install on my mic</b>, which hands it to the <a href="./#assistant">installation assistant</a> with a backup first.</p></section>`;
+      <p class="small" style="margin-top:16px">to install: copy one character's config.json (and 1.wav–4.wav if it has them) to the top level of the "fx‑mic" disk, or open the character and use <b>install this character</b>, which hands it to the <a href="./#assistant">installation assistant</a> with a backup first.</p></section>`;
     const allSounds = async () => { const m = new Map(); for (const s of SOUNDS) m.set(s.id, { sound: s, wavs: await wavs(s) }); return id => m.get(id) || null; };
     $('dlall').onclick = () => download(`NOLA_DRIFT_VOCAL_CHARACTER_LIBRARY_${today()}.zip`, V.zip(V.libraryFiles()), 'application/zip');
     $('dlalls').onclick = async () => { $('dlst').textContent = 'fetching sounds…'; try { const g = await allSounds(); download(`NOLA_DRIFT_VOCAL_CHARACTER_LIBRARY_WITH_SOUNDS_${today()}.zip`, V.zip(V.libraryFiles(null, g)), 'application/zip'); $('dlst').textContent = '✓ saved'; } catch (e) { $('dlst').textContent = 'couldn\'t fetch the sounds (' + e.message + '). the effects-only zip still works.'; } };

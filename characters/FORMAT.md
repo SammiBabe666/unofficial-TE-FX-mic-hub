@@ -11,6 +11,7 @@ The library ([`characters.html`](../characters.html)) has no effect definitions 
 | `data/a-ethereal.js` … `e-transmission.js` | four characters each |
 | `data/sounds.js` | the signature sounds (written by `sounds/generate.py`) |
 | `library-ui.js`, `library.css` | the page |
+| `bridge.js` | read-only link to ND FX Maker (catalog ids `vc:<id>:<0-3>`, `vs:<id>:<0-3>`, `vu:<uid>:<0-3>` for my characters, `vt:` for an unsaved hand-off) and to the installation assistant (validated install files, packages). Defines no characters. |
 
 ## A character
 

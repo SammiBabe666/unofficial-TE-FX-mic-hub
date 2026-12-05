@@ -82,7 +82,7 @@
     let hash = String(str || '').trim(); const i = hash.indexOf('#'); if (i >= 0) hash = hash.slice(i + 1);
     const h = new URLSearchParams(hash); if (!h.has('fx')) return null;
     const fx = (h.get('fx') || '').split(',').slice(0, 4).map(x => text(x, 24) || null); while (fx.length < 4) fx.push(null);
-    const sounds = (h.get('s') || '').split(',').slice(0, 4).map(x => { const [id, m] = x.split(':'); return id ? { id: text(id, 24), mode: PLAYMODES.includes(m) ? m : 'oneshot' } : null; }); while (sounds.length < 4) sounds.push(null);
+    const sounds = (h.get('s') || '').split(',').slice(0, 4).map(x => { const k = x.lastIndexOf(':'), id = k > 0 ? x.slice(0, k) : x, m = k > 0 ? x.slice(k + 1) : ''; return id ? { id: text(id, 24), mode: PLAYMODES.includes(m) ? m : 'oneshot' } : null; }); while (sounds.length < 4) sounds.push(null);
     return { tool: 'fxmaker', name: ascii(h.get('n') || '', LIM.packName), fx, sounds };
   }
   // find catalog effects whose preset is exactly this one (pos and comment aside)

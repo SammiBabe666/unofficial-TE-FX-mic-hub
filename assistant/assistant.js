@@ -1,5 +1,6 @@
 /* FX-MIC INSTALLATION ASSISTANT · interface
  * Needs: forge/forge-core.js (NDForge), assistant/assistant-core.js (NDAssist), assistant/collections.js (ND_COLLECTIONS)
+ * Optional: the Vocal Character Library (characters/library-core.js + data, characters/bridge.js) for the vocal characters category
  * Optional: assistant/usb-core.js (NDUsb) for usb direct install and mobile zip install
  * Mounts into <div id="asst-app"> inside <section id="assistant">.
  *
@@ -25,7 +26,7 @@
   const AVAIL = U ? U.methods(CAPS) : ['manual'];
 
   // ------------------------------------------------------------- state
-  const fresh = () => ({ method: null, type: null, coll: null, pack: null, source: null, step: 1, max: 1, unsure: false, check: null, manual: {}, ack: false, ticks: {}, tested: {}, mticks: {} });
+  const fresh = () => ({ method: null, type: null, coll: null, pack: null, source: null, step: 1, max: 1, unsure: false, check: null, manual: {}, ack: false, ticks: {}, tested: {}, mticks: {}, vc: null, vcFam: null, vcSnd: true });
   let S = fresh();
   try {
     const s = JSON.parse(localStorage.getItem(KEY) || 'null');
@@ -56,6 +57,7 @@
   const TYPES = {
     collection: { ico: '📦', name: 'fx collection', desc: 'a complete pack from one of the hub\'s collections: effects and samples.' },
     config: { ico: '🎛️', name: 'custom fx configuration', desc: 'a pack you made with ND FX Maker or ND Custom FX Forge.' },
+    characters: { ico: '◈', name: 'vocal characters', desc: 'give your voice another identity: one of twenty characters, or one you customised and saved.' },
     samples: { ico: '🔊', name: 'sample pack', desc: 'four sounds only, for example from Sample Forge. your effects stay as they are.' },
     custom: { ico: '🧪', name: 'custom build', desc: 'files you put together yourself, edited, or got from somewhere else.' },
     unsure: { ico: '❓', name: 'i\'m not sure', desc: 'answer one quick question and the assistant works it out with you.' }
@@ -153,11 +155,13 @@
     return head('01 · choose', 'what are you installing?', 'pick the closest match. you can change it later without losing anything.') + choosePanel() +
       `<div class="a-bar"><button type="button" class="a-btn pri" data-go="2" ${chosen() ? '' : 'disabled'}>check my files →</button>${S.type ? '<button type="button" class="a-link" data-act="reset">start over</button>' : ''}</div>`;
   }
-  const chosen = () => !!(S.type && S.type !== 'unsure' && (S.type !== 'collection' || pack()));
+  const chosen = () => !!(S.type && S.type !== 'unsure' && (S.type !== 'collection' || pack()) && (!(S.type === 'config' && S.source === 'characters') || S.vc || live.files));
+  const isVoice = () => S.type === 'config' && S.source === 'characters';
+  const typeOn = k => k === 'characters' ? isVoice() : k === 'config' ? (S.type === 'config' && !isVoice()) : S.type === k;
   function choosePanel() {
     let h =
       `<div class="a-cards types" role="group" aria-label="what are you installing">${Object.entries(TYPES).map(([k, t]) =>
-        `<button type="button" class="a-card" data-type="${k}" aria-pressed="${S.type === k}"><span class="ico" aria-hidden="true">${t.ico}</span><span><strong>${t.name}</strong><small>${t.desc}</small></span></button>`).join('')}</div>`;
+        `<button type="button" class="a-card" data-type="${k}" aria-pressed="${typeOn(k)}"><span class="ico" aria-hidden="true">${t.ico}</span><span><strong>${t.name}</strong><small>${t.desc}</small></span></button>`).join('')}</div>`;
     if (S.type === 'collection') {
       h += `<div class="a-sub"><p class="a-label">which collection?</p><div class="a-cards colls" role="radiogroup" aria-label="collection">${CAT.map(c =>
         `<button type="button" role="radio" class="a-card" data-coll="${c.id}" aria-checked="${S.coll === c.id}"><span><strong>${esc(c.name)}</strong><small>${esc(c.tagline)} · ${c.packs.length} packs</small></span></button>`).join('')}</div></div>`;
@@ -171,6 +175,7 @@
       h += `<div class="a-sub"><p class="a-label">made with</p><div class="a-sets">${opts.map(o =>
         `<button type="button" class="a-chip" data-source="${o || ''}" aria-pressed="${S.source === o}">${o ? esc(SOURCES[o]) : 'something else'}</button>`).join('')}</div></div>`;
     }
+    if (isVoice()) h += voicePanel();
     return h;
   }
   function unsure() {
@@ -1000,7 +1005,8 @@
     if (d.method) { S.method = d.method; S.step = 1; S.max = Math.max(1, S.method === 'usb' && live.files ? 2 : 1); save(); return go(1); }
     if (d.type) {
       if (d.type === 'unsure') { S.unsure = true; S.type = 'unsure'; }
-      else { if (S.type !== d.type) { S.coll = d.type === 'collection' ? S.coll : null; S.pack = d.type === 'collection' ? S.pack : null; S.source = null; S.check = null; live.report = null; live.entries = null; live.files = null; } S.type = d.type; }
+      else if (d.type === 'characters') { if (!isVoice()) { S.coll = null; S.pack = null; S.check = null; live.report = null; live.entries = null; live.files = null; } S.type = 'config'; S.source = 'characters'; voiceMine(); }
+      else { if (d.type === 'config' && isVoice()) S.source = null; if (S.type !== d.type) { S.coll = d.type === 'collection' ? S.coll : null; S.pack = d.type === 'collection' ? S.pack : null; S.source = null; S.check = null; live.report = null; live.entries = null; live.files = null; } S.type = d.type; }
       save(); return render();
     }
     if (d.unsure) {
@@ -1010,7 +1016,10 @@
     }
     if (d.coll) { if (S.coll !== d.coll) { S.pack = null; S.check = null; live.report = null; live.files = null; } S.coll = d.coll; save(); render(); const pk = document.getElementById('a-packs'); if (pk) pk.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); return; }
     if (d.pack) { if (S.pack !== d.pack) { S.check = null; if (S.method && S.method !== 'manual') { live.report = null; live.files = null; live.sets = []; } } S.pack = d.pack; save(); return render(); }
-    if ('source' in d) { S.source = d.source || null; save(); return render(); }
+    if ('source' in d) { S.source = d.source || null; if (isVoice()) voiceMine(); save(); return render(); }
+    if (d.vc) { S.vc = S.vc === d.vc ? null : d.vc; live.vcErr = null; save(); render(); const x = document.getElementById('a-vcd'); if (x && S.vc) x.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); return; }
+    if ('vcfam' in d) { S.vcFam = d.vcfam || null; save(); return render(); }
+    if ('vcsnd' in d) { S.vcSnd = d.vcsnd === '1'; save(); return render(); }
     if (d.set) { await analyse(+d.set); return render(); }
     if (d.prob) { live.prob = live.prob === d.prob ? null : d.prob; return render(); }
     if (d.what) {
@@ -1057,6 +1066,8 @@
       X.mzip = { name: z.name, url: save$(z.zip, z.name), files: U.order(live.files).map(f => f.name) };
       return render();
     }
+    if (act === 'vc-install') return voiceInstall();
+    if (act === 'vc-zip') return voiceZip();
     if (act === 'unsure-back') { S.unsure = false; S.type = null; save(); return render(); }
     if (act === 'manual') { S.check = { mode: 'manual', status: 'ok', label: 'checklist' }; save(); return render(); }
     if (act === 'files') { S.check = null; save(); return render(); }
@@ -1129,6 +1140,7 @@
     else if (kind === 'custom') { S = Object.assign(fresh(), { method: S.method, ticks: S.ticks, type: 'custom', step: loadStep(), max: loadStep() }); }
     else if (kind === 'check') { S = Object.assign(fresh(), { method: S.method || 'manual', ticks: S.ticks, type: 'auto', step: 2, max: 2 }); }
     else if (kind === 'handoff') { receiveHandoff(scroll); return true; }
+    else if (kind === 'characters') { S = Object.assign(fresh(), { method: S.method, ticks: S.ticks, type: 'config', source: 'characters', vc: packId && voiceLib(packId) ? packId : null, step: S.method === 'usb' ? (X.dir ? 2 : 1) : 1, max: S.method === 'usb' ? 2 : 1 }); voiceMine(); }
     else return false;
     if (c && S.pack) { S.step = loadStep(); S.max = Math.max(S.max, S.step); }
     if (c && S.method === 'usb') { S.step = X.dir ? 2 : 1; S.max = Math.max(S.max, 2); }
@@ -1145,11 +1157,97 @@
     if (!item) { S = Object.assign(fresh(), { method: m, ticks: S.ticks, type: 'config', source: 'forge', step: loadStepFor(m), max: loadStepFor(m) }); save(); render(); live.err = 'nothing was handed over (it may have expired, or this browser blocks storage). download the zip from the tool and drop it in here.'; render(); return; }
     // usb: the build is loaded, so start at connect with the pack step already open
     S = Object.assign(fresh(), { method: m, ticks: S.ticks, type: item.source === 'sampleforge' ? 'samples' : 'config', source: item.source || 'forge', step: m === 'usb' ? (X.dir ? 3 : 1) : loadStepFor(m), max: loadStepFor(m) + (m === 'usb' && X.dir ? 1 : 0) });
+    if (item.source === 'characters' && item.meta && item.meta.character) { const k = item.meta.character; S.vc = voiceLib(k) ? k : 'u:' + k; }
+    await loadItem(item);
+    if (scroll !== false) requestAnimationFrame(() => document.getElementById('assistant').scrollIntoView({ block: 'start' }));
+  }
+  // load a finished build (config.json + any wavs) into the assistant: the same checks as a dropped zip
+  async function loadItem(item) {
     live = Object.assign(live, { handoff: { name: item.name, source: item.source }, drive: null });
     const folder = (item.folder || 'FORGE_PACK');
     const entries = item.files.map(f => ({ path: folder + '/' + f.name, size: f.bytes.length, bytes: async () => f.bytes }));
     save(); await takeFiles(null, { entries, zips: [] });
-    if (scroll !== false) requestAnimationFrame(() => document.getElementById('assistant').scrollIntoView({ block: 'start' }));
+  }
+
+  // ============================================================= vocal characters
+  // The library's characters come from characters/data through NDVoice; nothing about them is written here.
+  // "install this character" builds config.json (+ 1.wav–4.wav) with NDVoice, which validates it, then loads it
+  // through loadItem, so it meets exactly the same checks, backup and install steps as any other pack.
+  const VV = () => window.NDVoice || null, VB = () => window.NDVoiceBridge || null, VS = () => window.ND_VOICE_SOUNDS || [];
+  const voiceLib = id => { const V = VV(); return V && V.get(id); };
+  function voiceMine() {
+    if (live.vcMine || !VB() || !VV()) return;
+    live.vcMine = [];
+    VB().loadMine(VV()).then(m => { live.vcMine = m; if (isVoice()) render(); }).catch(() => {});
+  }
+  function voiceChar(key) {
+    if (!key) return null;
+    if (key.startsWith('u:')) { const m = (live.vcMine || []).find(x => x.key === key); return m ? m.character : null; }
+    return voiceLib(key);
+  }
+  function voicePanel() {
+    const V = VV(), B = VB();
+    if (!V || !B || !V.characters.length) return `<div class="a-rec"><b>the character library didn't load</b>reload the page, or open the <a href="characters.html">vocal character library</a> and use its install button.</div>`;
+    const mine = live.vcMine || [];
+    const fams = V.families.map(f => [f.id, f.name.replace(/^the\s+/i, '').replace(/\s+collection$/i, '')]);
+    if (mine.length) fams.push(['mine', 'my characters']);
+    const list = S.vcFam === 'mine' ? mine.map(m => [m.key, m.character]) : V.characters.filter(c => !S.vcFam || c.family === S.vcFam).map(c => [c.id, c]);
+    let h = `<div class="a-sub"><p class="a-label">vocal characters · give your voice another identity</p>
+      <p class="a-mute" style="font-size:13.5px;margin:0 0 6px">each character is one pack: four orange-button presets and four white-button sounds. pick one to see everything in it before installing. <a href="characters.html">open the full library ↗</a></p>
+      <div class="a-sets" role="group" aria-label="character family"><button type="button" class="a-chip" data-vcfam="" aria-pressed="${!S.vcFam}">all</button>${fams.map(([id, n]) => `<button type="button" class="a-chip" data-vcfam="${id}" aria-pressed="${S.vcFam === id}">${esc(n)}</button>`).join('')}</div>
+      <div class="a-cards packs a-vcs" role="list">${list.map(([key, c]) =>
+        `<button type="button" role="listitem" class="a-card" data-vc="${esc(key)}" aria-expanded="${S.vc === key}" aria-pressed="${S.vc === key}"><span class="ico" aria-hidden="true">◈</span><span><strong>${esc(c.name)}</strong><small>${esc(c.tagline || '')}</small><span class="fx">${c.presets.map(p => esc(p.name)).join(' · ')}</span></span></button>`).join('') || '<p class="a-mute">nothing saved yet. characters you save in the library appear here.</p>'}</div></div>`;
+    const ch = voiceChar(S.vc);
+    if (ch) h += voiceDetail(ch);
+    return h;
+  }
+  function voiceDetail(ch) {
+    const V = VV(), B = VB(), snd = B.soundFor(VS(), ch), withS = !!(snd && S.vcSnd), fam = V.family(ch.family), P = ch.performance || {};
+    const v = withS ? { ok: true } : V.check(ch);
+    const roles = ['i', 'ii', 'iii', 'iv'];
+    let h = `<div class="a-sub a-vcd" id="a-vcd" role="region" aria-label="${esc(ch.name)}">
+      <p class="a-label">${esc(fam ? fam.name : 'my characters')}${ch.stage && ch.stage !== 'origin' ? ' · ' + esc(ch.stage) : ''}${ch.uid ? ' · saved in my characters' : ''}</p>
+      <h4>${esc(ch.name)}</h4>${ch.tagline ? `<p class="a-vtl">${esc(ch.tagline)}</p>` : ''}
+      ${ch.description ? `<p>${esc(ch.description)}</p>` : ''}
+      <dl class="a-vkv">${(ch.traits || []).length ? `<dt>sonic personality</dt><dd>${ch.traits.map(esc).join(' · ')}</dd>` : ''}${(ch.genres || []).length ? `<dt>genres</dt><dd>${ch.genres.map(esc).join(' · ')}</dd>` : ''}${ch.difficulty ? `<dt>difficulty</dt><dd>${esc(ch.difficulty)}</dd>` : ''}</dl>
+      ${P.approach || P.handle || P.shake ? `<p class="a-label">how to perform it</p><ul class="a-vperf">${[['approach', P.approach], ['handle', P.handle], ['shake', P.shake], ['switching', P.switching], ['first time', P.beginner]].filter(x => x[1]).map(([k, x]) => `<li><b>${k}</b> ${esc(x)}</li>`).join('')}</ul>` : ''}
+      <p class="a-label">orange button · four fx presets</p>
+      <ol class="a-vlist">${ch.presets.map((p, i) => `<li><b>${esc(p.name)}</b> <span class="a-mute">${roles[i]} · ${esc(p.role || V.SLOT_ROLES[i])}</span><span class="fx">${esc(V.chainWords(p))}</span>${p.comment ? `<small>${esc(p.comment)}</small>` : ''}</li>`).join('')}</ol>
+      <p class="a-label">white button · four sounds</p>`;
+    if (snd) h += `<div class="a-sets" role="group" aria-label="white button sounds"><button type="button" class="a-chip" data-vcsnd="1" aria-pressed="${withS}">signature sounds</button><button type="button" class="a-chip" data-vcsnd="0" aria-pressed="${!withS}">the mic's built-in sounds</button></div>
+      <ol class="a-vlist">${snd.micReady.map((u, i) => `<li><b>${i + 1}.wav</b> ${esc(['', 'a short hit from it', 'reversed', 'an octave down'][i] || snd.sound)}${i === 0 ? ' ' + esc(snd.sound) : ''} <span class="a-mute">${esc(snd.playmodes[i])} · ${snd.seconds[i]} s · ${kb(snd.bytes[i])}</span><audio controls preload="none" src="${esc(u)}" aria-label="preview ${i + 1}.wav"></audio></li>`).join('')}</ol>
+      <p class="a-mute" style="font-size:13px">generated in code, not recorded and never a voice. how they sound through these presets on a real mic hasn't been checked.</p>`;
+    else h += `<p class="a-mute" style="font-size:13.5px">this character has no signature sounds, so it uses the mic's built-in sounds. make your own 1.wav–4.wav in <a href="sample-forge.html">Sample Forge</a>.</p>`;
+    if (!v.ok) h += `<div class="a-rec"><b>this character doesn't pass the ep–2350 checks</b>${esc(v.errors.map(e => e.msg).join('; '))}. it can't be installed.</div>`;
+    if (live.vcErr) h += `<div class="a-rec"><b>couldn't prepare it</b>${esc(live.vcErr)}</div>`;
+    const fxm = ch.uid ? `build.html${B.fxmakerHash(B.fxmakerState(V, VS(), ch, 'vu:' + ch.uid))}` : ch.kind === 'library' ? `build.html${B.fxmakerHash(B.fxmakerState(V, VS(), ch, 'vc:' + ch.id))}` : 'build.html?c=voice';
+    h += `<div class="a-bar" style="margin-top:12px"><button type="button" class="a-btn pri" data-act="vc-install" ${v.ok && !live.busy ? '' : 'disabled'}>${live.busy ? 'preparing…' : 'install this character →'}</button>
+      <button type="button" class="a-btn ghost" data-act="vc-zip" ${v.ok ? '' : 'disabled'}>download character pack ↓</button>
+      <a class="a-link" href="${esc(fxm)}">customize in ND FX Maker ↗</a><a class="a-link" href="characters.html${ch.uid ? '#/u/' + encodeURIComponent(ch.uid) : '#/c/' + encodeURIComponent(ch.id)}">open in the library ↗</a></div>
+      <p class="a-mute" style="font-size:13px">installs ${withS ? 'config.json and 1.wav–4.wav' : 'config.json only (your 1.wav–4.wav stay as they are)'}. the files are built and checked in this browser, then go through the same checks and backup as every other pack.</p></div>`;
+    return h;
+  }
+  async function voiceInstall() {
+    const ch = voiceChar(S.vc), V = VV(), B = VB(); if (!ch || !V || !B || live.busy) return;
+    live.busy = true; live.vcErr = null; render();
+    let item;
+    try { item = await B.handoffItem(V, VS(), ch, S.vcSnd); }
+    catch (e) { live.busy = false; live.vcErr = e.message; return render(); }
+    live.busy = false;
+    const keep = S.vc;
+    await loadItem(item);
+    S.vc = keep;
+    // manual: on to the check report · usb: the files sit in the pack step, ready to inspect the drive · mobile: on to prepare
+    if (S.method === 'manual' && S.step < 2) S.step = 2;
+    if (S.method === 'mobile' && S.step < 3) S.step = 3;
+    S.max = Math.max(S.max, S.step);
+    save(); render();
+    const a = document.getElementById('assistant'); if (a) a.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  async function voiceZip() {
+    const ch = voiceChar(S.vc), V = VV(), B = VB(); if (!ch || !V || !B) return;
+    try { const z = await B.packageZip(V, VS(), ch, S.vcSnd); save$(z.bytes, z.name, 'application/zip'); }
+    catch (e) { live.vcErr = e.message; render(); }
   }
 
   // "install / check" on every collection card that has data

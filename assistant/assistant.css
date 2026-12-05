@@ -258,3 +258,21 @@
   .a-stick .a-link{flex:1 1 auto;text-align:center}
   .a-big h3{font-size:25px}
 }
+/* vocal characters category */
+.a-vcs .a-card{min-height:0}
+.a-vcs .a-card .ico{color:#b9a3e3}
+.a-vcd{background:var(--a-card);border:1px solid #5b3f8c;border-radius:16px;padding:18px}
+.a-vcd h4{font:600 22px var(--sans);margin:2px 0 4px;letter-spacing:-.01em}
+.a-vcd p{margin:6px 0}
+.a-vcd .a-vtl{font-style:italic;color:#d8d2c8}
+.a-vkv{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:10px 0;font-size:14px}
+.a-vkv dt{font:11px var(--mono);color:var(--a-mute);text-transform:uppercase;letter-spacing:.05em;padding-top:2px}
+.a-vkv dd{margin:0}
+.a-vperf{margin:4px 0 10px;padding-left:18px;font-size:14px}
+.a-vperf li{margin:3px 0}
+.a-vlist{margin:6px 0 10px;padding-left:22px;font-size:14px}
+.a-vlist li{margin:6px 0}
+.a-vlist .fx{display:block;font:11px/1.6 var(--mono);color:#cfcfc9}
+.a-vlist small{display:block;color:var(--a-mute);font-size:13px}
+.a-vlist audio{display:block;width:100%;max-width:340px;height:32px;margin-top:4px}
+@media(max-width:560px){.a-vkv{grid-template-columns:1fr}.a-vcd{padding:14px}}

@@ -46,6 +46,8 @@
       const m = /<script id="catalog" type="application\/json">([\s\S]*?)<\/script>/.exec(await r.text());
       if (!m) throw new Error('catalog block not found');
       CAT = JSON.parse(m[1]);
+      // ND FX Maker adds the Vocal Character Library to this catalog in the page; do the same here so its ids resolve
+      if (window.NDVoiceBridge && window.NDVoice) window.NDVoiceBridge.extendCatalog(CAT, window.NDVoice, window.ND_VOICE_SOUNDS || [], window.NDFXMaker);
     } catch (e) { catErr = e.message; }
   }
 
