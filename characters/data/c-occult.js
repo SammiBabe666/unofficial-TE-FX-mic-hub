@@ -17,13 +17,13 @@
           [S(), HP(0.08), HA(0.9, 0.667), RV(0.9, 0.35, 0.75, 0.15)],
           M(2, 'dry-level', -0.4), M(3, 'wet-level', 0.4), LFO(2, 'pitch', 0.006, 'sine', 0.25)),
         P('THREE VOICES', 'spread and chanting', 'An octave-below double spread wide by a short stereo echo, in a deep room. Handle deepens the room. Shake multiplies the copies.',
-          [S(), HP(0.06), HA(0.85, 0.5), DL(0.03, 0.35, 0.3, 0.95, 0.55, 0.15), RV(0.85, 0.45, 0.85, 0.15)],
-          M(4, 'wet-level', 0.4), M(3, 'echo', 0.45), LFO(3, 'time', 0.012, 'sine', 0.3)),
+          [S(), HP(0.06), HA(0.85, 0.5), DL(0.03, 0.28, 0.3, 0.15, 0.55, 0.15), RV(0.85, 0.45, 0.85, 0.15)],
+          M(4, 'wet-level', 0.4), M(3, 'echo', 0.36), LFO(3, 'time', 0.012, 'sine', 0.3)),
         P('INVOCATION', 'ritual and growling', 'The octave-below voice with a growl of drive, long echoes and a breathing hall. Handle adds the growl. Shake feeds the echoes.',
-          [S(), HP(0.05), HA(0.8, 0.5), DI(5.0, 0.45, 0.05, 0.35), DL(0.66, 0.55, 0.3, 0.5, 0.35, 0.15), RV(0.85, 0.5, 0.9, 0.12)],
-          M(3, 'mix', 0.45), M(4, 'echo', 0.3), LFO(5, 'wet-level', 0.15, 'sine', 0.6)),
+          [S(), HP(0.05), HA(0.8, 0.5), DI(5.0, 0.45, 0.05, 0.35), DL(0.66, 0.42, 0.3, 0.15, 0.35, 0.15), RV(0.85, 0.5, 0.9, 0.12)],
+          M(3, 'mix', 0.45), M(4, 'echo', 0.22), LFO(5, 'wet-level', 0.15, 'sine', 0.6)),
         P('SABBATH', 'extreme and possessed', 'A deep pulsing octave-down chorus in an endless dark room. Handle lifts the veil (opens the filter). Shake makes the pulse take over.',
-          [S(), HP(0.05), HA(0.5, 0.5), RI(36.0, 0.3), DI(12.0, 0.4, 0.05, 0.55), RV(0.7, 0.65, 1.0, 0.1, 0.2), LP(0.55)],
+          [S(), HP(0.05), HA(0.5, 0.5), RI(36.0, 0.3), DI(12.0, 0.4, 0.05, 0.55), RV(0.7, 0.65, 0.9, 0.1, 0.2), LP(0.55)],
           M(6, 'cutoff', 0.4), M(3, 'mix', 0.5), LFO(3, 'frequency', 20.0, 'sine', 0.2))
       ],
       performance: {
@@ -61,16 +61,16 @@
       art: { glyph: 'bell', hue: 300, seed: 31 },
       presets: [
         P('OFFERING', 'warm and grounded', 'Chest weight and a long, dark stone room. Handle adds weight. Shake lengthens the room.',
-          [S(), HP(0.05), EQ(0.25, 0.4, 0.35), RV(1.0, 0.35, 0.8, 0.08)],
-          M(2, 'GAIN', 0.4), M(3, 'time', 0.2), LFO(3, 'wet-level', 0.05, 'sine', 0.15)),
+          [S(), HP(0.05), EQ(0.25, 0.4, 0.35), RV(1.0, 0.35, 0.72, 0.08)],
+          M(2, 'GAIN', 0.4), M(3, 'time', 0.18), LFO(3, 'wet-level', 0.05, 'sine', 0.15)),
         P('THE BELL WITHIN', 'resonant and ringing', 'A tuned comb that rings inside your voice, in a temple hall. Handle makes the bell louder. Shake opens the hall.',
-          [S(), HP(0.06), EQ(0.3, 0.5, 0.25), DL(0.005, 0.85, 0.35, 0.5, 0.85, 0.1), RV(0.95, 0.45, 0.9, 0.1)],
+          [S(), HP(0.06), EQ(0.3, 0.5, 0.25), DL(0.005, 0.65, 0.35, 0.15, 0.85, 0.1), RV(0.95, 0.45, 0.9, 0.1)],
           M(3, 'wet-level', 0.45), M(4, 'wet-level', 0.4), LFO(3, 'time', 0.002, 'sine', 0.2)),
         P('PROCESSION', 'ceremonial and slow', 'An octave-below voice, a slow swelling chest and a distant echo. Handle hands the line to the low voice. Shake feeds the echo.',
-          [S(), HP(0.04), HA(1.0, 0.5), EQ(0.2, 0.35, 0.3), DL(0.8, 0.4, 0.25, 0.3, 0.3, 0.1), RV(0.9, 0.5, 0.95, 0.08)],
-          M(2, 'dry-level', -0.5), M(4, 'echo', 0.4), LFO(3, 'GAIN', 0.15, 'sine', 0.1)),
+          [S(), HP(0.04), HA(1.0, 0.5), EQ(0.2, 0.35, 0.3), DL(0.8, 0.32, 0.25, 0.15, 0.3, 0.1), RV(0.9, 0.5, 0.9, 0.08)],
+          M(2, 'dry-level', -0.5), M(4, 'echo', 0.32), LFO(3, 'GAIN', 0.15, 'sine', 0.1)),
         P('COLOSSUS', 'extreme and towering', 'An octave below, heavy drive, a huge low end and a slow throb in the largest room. Handle adds the drive. Shake fills the room.',
-          [S(), HP(0.03), HA(0.6, 0.5), DI(18.0, 0.35, 0.03, 0.5), EQ(0.15, 0.4, 0.45), RI(30.0, 0.2), RV(0.8, 0.6, 1.0, 0.05)],
+          [S(), HP(0.03), HA(0.6, 0.5), DI(18.0, 0.35, 0.03, 0.5), EQ(0.15, 0.4, 0.45), RI(30.0, 0.2), RV(0.8, 0.6, 0.9, 0.05)],
           M(3, 'mix', 0.45), M(6, 'wet-level', 0.4), LFO(5, 'mix', 0.15, 'sine', 0.12))
       ],
       performance: {
@@ -108,17 +108,17 @@
       art: { glyph: 'crescent', hue: 276, seed: 37 },
       presets: [
         P('GLIMPSE', 'subtle and moving', 'A slightly darkened voice with echoes that drift across the stereo field. Handle brings the echoes up. Shake darkens it.',
-          [S(), HP(0.18), LP(0.65), DL(0.52, 0.3, 0.22, 0.7, 0.45, 0.25)],
+          [S(), HP(0.18), LP(0.65), DL(0.52, 0.3, 0.22, 0.5, 0.45, 0.25)],
           M(3, 'wet-level', 0.45), M(2, 'cutoff', -0.3), LFO(3, 'balance', 0.4, 'sine', 0.2)),
         P('FAR SIGHT', 'distant and hollow', 'Hollowed mids and a room that is louder than you. Handle pulls your direct voice away. Shake fills the mids back in.',
           [S(), HP(0.22), EQ(0.45, 0.6, -0.4), RV(0.65, 0.55, 0.9, 0.3)],
           M(3, 'dry-level', -0.5), M(2, 'GAIN', 0.8), LFO(3, 'wet-level', 0.1, 'sine', 0.25)),
         P('THE OTHER ROOM', 'muffled and uncanny', 'Behind a wall: a closed filter, a faint frequency shift and echoes. Handle opens the door. Shake shifts further.',
-          [S(), HP(0.1), SS(-4.0), LP(0.35), DL(0.38, 0.45, 0.3, 0.6, 0.3, 0.1), RV(0.85, 0.4, 0.8, 0.1)],
+          [S(), HP(0.1), SS(-4.0), LP(0.35), DL(0.38, 0.45, 0.3, 0.35, 0.3, 0.1), RV(0.85, 0.4, 0.8, 0.1)],
           M(3, 'cutoff', 0.55), M(2, 'frequency', -10.0), LFO(4, 'time', 0.03, 'sine', 0.15)),
         P('ECLIPSE', 'extreme and visionary', 'A fourth-up voice, a dark shift, wide echoes moving left to right and a vast room. Handle dives the harmony to an octave below. Shake feeds the echoes.',
-          [S(), HP(0.2), HA(0.4, 1.335), SS(-9.0), DL(0.95, 0.6, 0.4, 0.85, 0.4, 0.3), RV(0.6, 0.7, 0.98, 0.3)],
-          M(2, 'pitch', -0.835), M(4, 'echo', 0.25), LFO(4, 'balance', 0.45, 'sine', 0.1))
+          [S(), HP(0.2), HA(0.4, 1.335), SS(-9.0), DL(0.95, 0.45, 0.4, 0.15, 0.4, 0.3), RV(0.6, 0.7, 0.9, 0.3)],
+          M(2, 'pitch', -0.835), M(4, 'echo', 0.19), LFO(4, 'balance', 0.45, 'sine', 0.1))
       ],
       performance: {
         approach: '15–20 cm. The Seer is a distance character: don’t eat the mic.',
@@ -158,14 +158,14 @@
           [S(), HP(0.15), EQ(0.5, 0.7, -0.5), RV(0.8, 0.4, 0.8, 0.2)],
           M(2, 'GAIN', -0.4), M(3, 'wet-level', 0.45), LFO(2, 'CUTOFF', 0.15, 'sine', 0.2)),
         P('THE WELL', 'pipe-like and deep', 'A ringing pipe resonance behind a soft filter in a deep shaft. Handle lengthens the pipe. Shake fills the shaft.',
-          [S(), HP(0.1), LP(0.55), DL(0.012, 0.7, 0.35, 0.3, 0.5, 0.15), RV(0.8, 0.5, 0.95, 0.1)],
+          [S(), HP(0.1), LP(0.55), DL(0.012, 0.65, 0.35, 0.15, 0.5, 0.15), RV(0.8, 0.5, 0.9, 0.1)],
           M(3, 'time', 0.02), M(4, 'wet-level', 0.4), LFO(3, 'time', 0.004, 'sine', 0.1)),
         P('NOTHING ANSWERS', 'unsettling and late', 'An echo that arrives a full second late into a huge, dark room. Handle makes the answer repeat. Shake darkens it.',
-          [S(), HP(0.12), DL(1.05, 0.5, 0.35, 0.4, 0.3, 0.2), RV(0.75, 0.55, 1.0, 0.15), LP(0.5)],
-          M(2, 'echo', 0.35), M(4, 'cutoff', -0.3), LFO(3, 'wet-level', 0.12, 'sine', 0.1)),
+          [S(), HP(0.12), DL(1.05, 0.38, 0.35, 0.15, 0.3, 0.2), RV(0.75, 0.55, 0.9, 0.15), LP(0.5)],
+          M(2, 'echo', 0.26), M(4, 'cutoff', -0.3), LFO(3, 'wet-level', 0.12, 'sine', 0.1)),
         P('ABYSS', 'extreme and sinking', 'An octave below, slightly shifted, closed down and swallowed by echoes and the largest room. Handle lets the abyss take you. Shake feeds it.',
-          [S(), HP(0.03), HA(0.3, 0.5), SS(-2.5), LP(0.3), DL(0.7, 0.7, 0.45, 0.5, 0.25, 0.05, 0.6), RV(0.5, 0.8, 1.0, 0.05)],
-          M(6, 'dry-level', -0.45), M(5, 'echo', 0.15), LFO(4, 'cutoff', 0.12, 'random', 0.5))
+          [S(), HP(0.03), HA(0.3, 0.5), SS(-2.5), LP(0.3), DL(0.7, 0.53, 0.45, 0.15, 0.25, 0.05, 0.6), RV(0.5, 0.8, 0.9, 0.05)],
+          M(6, 'dry-level', -0.45), M(5, 'echo', 0.11), LFO(4, 'cutoff', 0.12, 'random', 0.5))
       ],
       performance: {
         approach: 'Close, 5 cm, and louder than you’d think: the Hollow removes so much that you need a strong source.',

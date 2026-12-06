@@ -17,14 +17,14 @@
           [S(), HP(0.3), SS(3.0), LP(0.5), RV(1.0, 0.15, 0.4, 0.4)],
           M(3, 'cutoff', -0.2), M(2, 'frequency', 25.0), LFO(2, 'frequency', 2.0, 'sine', 0.2)),
         P('CIPHER', 'coded and repeating', 'A pulsing tone beneath the voice and echoes that repeat each digit. Handle brings up the tone. Shake keeps the digits repeating.',
-          [S(), HP(0.28), RI(880.0, 0.18), LP(0.5), DL(0.6, 0.4, 0.25, 0.1, 0.35, 0.4)],
-          M(2, 'mix', 0.45), M(4, 'echo', 0.4), LFO(2, 'mix', 0.15, 'square', 1.0)),
+          [S(), HP(0.28), RI(880.0, 0.18), LP(0.5), DL(0.6, 0.35, 0.25, 0.1, 0.35, 0.4)],
+          M(2, 'mix', 0.45), M(4, 'echo', 0.35), LFO(2, 'mix', 0.15, 'square', 1.0)),
         P('SHORTWAVE NIGHT', 'fading and distant', 'Shifted and driven, fading in and out at random from a distant tower. Handle drags the tuning. Shake opens the night air.',
           [S(), HP(0.35), SS(-7.0), DI(6.0, 0.45, 0.35, 0.4), LP(0.45), RV(0.9, 0.35, 0.85, 0.45)],
           M(2, 'frequency', -30.0), M(5, 'wet-level', 0.45), LFO(4, 'cutoff', 0.15, 'random', 2.5)),
         P('LAST BROADCAST', 'extreme and decaying', 'A wandering shift, a ringing carrier, crushed drive and long echoes. Handle opens the band. Shake feeds the echoes.',
-          [S(), HP(0.4), SS(45.0), RI(1200.0, 0.25), DI(18.0, 0.4, 0.4, 0.6), DL(0.9, 0.65, 0.4, 0.3, 0.3, 0.45), LP(0.4)],
-          M(6, 'cutoff', 0.5), M(5, 'echo', 0.2), LFO(2, 'frequency', 40.0, 'random', 3.0))
+          [S(), HP(0.4), SS(45.0), RI(1200.0, 0.25), DI(18.0, 0.4, 0.4, 0.6), DL(0.9, 0.49, 0.4, 0.15, 0.3, 0.45), LP(0.4)],
+          M(6, 'cutoff', 0.5), M(5, 'echo', 0.15), LFO(2, 'frequency', 40.0, 'random', 3.0))
       ],
       performance: {
         approach: '5–8 cm, steady. Radio voices are compressed and close.',
@@ -67,10 +67,10 @@
           [S(), HP(0.4), LP(0.45), DI(3.0, 0.45, 0.4, 0.25), DL(0.28, 0.2, 0.15, 0.0, 0.4, 0.45)],
           M(4, 'wet-level', 0.4), M(3, 'amount', 12.0), LFO(2, 'cutoff', 0.04, 'sine', 1.5)),
         P('CROSSED WIRES', 'uncanny and doubled', 'A second caller a semitone down, a faint line tone and short echoes. Handle drops the other caller an octave. Shake brings up the tone.',
-          [S(), HP(0.42), RI(425.0, 0.12), HA(1.0, 0.94), LP(0.45), DL(0.06, 0.3, 0.2, 0.9, 0.45, 0.45)],
+          [S(), HP(0.42), RI(425.0, 0.12), HA(1.0, 0.94), LP(0.45), DL(0.06, 0.3, 0.2, 0.5, 0.45, 0.45)],
           M(3, 'pitch', -0.44), M(2, 'mix', 0.4), LFO(3, 'pitch', 0.02, 'random', 1.2)),
         P('DISCONNECTED', 'extreme and dropping', 'A crushed line that cuts in and out, a whine and echoes. Handle closes the line down. Shake brings up the whine.',
-          [S(), HP(0.45), DI(15.0, 0.4, 0.45, 0.55), RI(2600.0, 0.2), LP(0.42), DL(0.5, 0.55, 0.35, 0.5, 0.35, 0.45)],
+          [S(), HP(0.45), DI(15.0, 0.4, 0.45, 0.55), RI(2600.0, 0.2), LP(0.42), DL(0.5, 0.55, 0.35, 0.25, 0.35, 0.45)],
           M(4, 'cutoff', -0.3), M(3, 'mix', 0.5), LFO(2, 'mix', 0.25, 'square', 3.5))
       ],
       performance: {
@@ -117,8 +117,8 @@
           [S(), HP(0.38), DI(10.0, 0.35, 0.4, 0.5), EQ(0.6, 0.6, 0.4), LP(0.38)],
           M(2, 'amount', 18.0), M(4, 'cutoff', -0.2), LFO(3, 'CUTOFF', 0.05, 'sine', 1.3)),
         P('FADED MEMORY', 'extreme and dissolving', 'A wobbling, worn voice almost replaced by its own echoes and a faded room. Handle lets it fade away. Shake feeds the echoes.',
-          [S(), HP(0.2), HA(0.2, 1.0), DI(7.0, 0.4, 0.15, 0.45), LP(0.4), DL(0.45, 0.55, 0.35, 0.4, 0.3, 0.15, 0.8), RV(0.8, 0.45, 0.8, 0.2)],
-          M(6, 'dry-level', -0.5), M(5, 'echo', 0.3), LFO(2, 'pitch', 0.035, 'sine', 0.25))
+          [S(), HP(0.2), HA(0.2, 1.0), DI(7.0, 0.4, 0.15, 0.45), LP(0.4), DL(0.45, 0.42, 0.35, 0.15, 0.3, 0.15, 0.8), RV(0.8, 0.45, 0.8, 0.2)],
+          M(6, 'dry-level', -0.5), M(5, 'echo', 0.22), LFO(2, 'pitch', 0.035, 'sine', 0.25))
       ],
       performance: {
         approach: '10 cm. The Archivist adds its own colour, so a normal distance is fine.',
@@ -158,13 +158,13 @@
           [S(), HP(0.2), SS(1.5), LP(0.65), RV(0.95, 0.25, 0.6, 0.3)],
           M(3, 'cutoff', -0.3), M(2, 'frequency', 40.0), LFO(2, 'frequency', 1.2, 'sine', 0.15)),
         P('DRIFTING BAND', 'sweeping and atmospheric', 'A narrow band that sweeps slowly through your voice, with wide echoes. Handle brings up the echoes. Shake sharpens the band.',
-          [S(), HP(0.25), EQ(0.5, 0.75, 0.5), LP(0.6), DL(0.5, 0.45, 0.28, 0.75, 0.4, 0.3)],
+          [S(), HP(0.25), EQ(0.5, 0.75, 0.5), LP(0.6), DL(0.5, 0.45, 0.28, 0.35, 0.4, 0.3)],
           M(4, 'wet-level', 0.4), M(2, 'GAIN', 0.45), LFO(2, 'CUTOFF', 0.3, 'sine', 0.1)),
         P('SIGNAL GHOSTS', 'flickering and haunted', 'A wandering shift, a slow flutter, long echoes and a room. Handle opens the room. Shake deepens the flutter.',
-          [S(), HP(0.22), SS(-12.0), RI(4.5, 0.3), DL(0.66, 0.55, 0.35, 0.85, 0.35, 0.3), RV(0.85, 0.45, 0.9, 0.3)],
+          [S(), HP(0.22), SS(-12.0), RI(4.5, 0.3), DL(0.66, 0.55, 0.35, 0.25, 0.35, 0.3), RV(0.85, 0.45, 0.9, 0.3)],
           M(5, 'wet-level', 0.45), M(3, 'mix', 0.45), LFO(2, 'frequency', 10.0, 'random', 1.0)),
         P('BETWEEN STATIONS', 'extreme and lost', 'A heterodyne whistle, a wandering shift, drive and a vast room. Handle speeds up the wandering. Shake brings up the drive.',
-          [S(), HP(0.3), SS(70.0), DI(12.0, 0.45, 0.3, 0.45), RI(6000.0, 0.15), LP(0.5), RV(0.7, 0.6, 0.95, 0.35)],
+          [S(), HP(0.3), SS(70.0), DI(12.0, 0.45, 0.3, 0.45), RI(6000.0, 0.15), LP(0.5), RV(0.7, 0.6, 0.9, 0.35)],
           TO_LFO(5.0), M(3, 'mix', 0.5), LFO(2, 'frequency', 60.0, 'random', 0.7))
       ],
       performance: {

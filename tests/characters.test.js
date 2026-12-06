@@ -59,7 +59,7 @@ t('every preset is unique (no renamed copies)', () => {
   });
 });
 
-t('library rules: SAMPLE first, ≤ 8 blocks, handle in every slot, echo < 0.9, names fit', () => {
+t('library rules: SAMPLE first, ≤ 8 blocks, handle in every slot, echo ≤ 0.7, names fit', () => {
   for (const c of V.characters) c.presets.forEach((p, i) => {
     assert.strictEqual(p.list[0].effect, 'SAMPLE', `${c.id} ${i}`);
     assert.ok(p.list.length <= V.MAX_BLOCKS, `${c.id} ${i}`);
@@ -67,8 +67,8 @@ t('library rules: SAMPLE first, ≤ 8 blocks, handle in every slot, echo < 0.9, 
     assert.ok(p.name.length <= F.PRESET_NAME_MAX && /^[\x20-\x7E]+$/.test(p.name), `${c.id} ${i} name`);
     assert.ok(p.comment.length <= F.COMMENT_MAX, `${c.id} ${i} comment ${p.comment.length}`);
     for (const b of p.list) if (b.effect === 'DELAY') {
-      assert.ok(b.echo < V.ECHO_SAFE, `${c.id} ${i} echo ${b.echo}`);
-      for (const k of ['handle', 'shake']) if (p[k] && p[k].param === 'echo' && p.list[p[k].row] === b) assert.ok(b.echo + p[k].depth < V.ECHO_SAFE, `${c.id} ${i} ${k} pushes echo to ${b.echo + p[k].depth}`);
+      assert.ok(b.echo <= V.ECHO_SAFE + 1e-9, `${c.id} ${i} echo ${b.echo}`);
+      for (const k of ['handle', 'shake']) if (p[k] && p[k].param === 'echo' && p.list[p[k].row] === b) assert.ok(b.echo + p[k].depth <= V.ECHO_SAFE + 1e-9, `${c.id} ${i} ${k} pushes echo to ${b.echo + p[k].depth}`);
     }
   });
 });

@@ -8,7 +8,7 @@
 | 1 | MEMORY BLOOM | HIGHPASS → DIST → LOWPASS → DELAY → REVERB | haze: lowpass 0.85 → 0.4 | echo bloom: wet 0.1 → 0.8 |
 | 2 | MIRROR VOICE | HIGHPASS → HARMONY (detuned twin) → DELAY (7 ms comb) → REVERB | your dry voice 1.0 → 0.4 | twin drops an octave |
 | 3 | MELTING HOURS | HIGHPASS → HARMONY (pitch drift) → DELAY → LOWPASS | pitch sags 1.0 → 0.75 | echo time 0.35 → 0.95 s |
-| 4 | WAKELESS | HIGHPASS → SSB (−3 Hz) → DELAY → REVERB → LOWPASS | direct voice dissolves 1.0 → 0.25 | feedback 0.5 → 0.85 |
+| 4 | WAKELESS | HIGHPASS → SSB (−3 Hz) → DELAY → REVERB → LOWPASS | direct voice dissolves 1.0 → 0.25 | feedback 0.38 → 0.64 |
 
 Each FX has a distinct job: **Memory Bloom** is distance and nostalgia, **Mirror Voice** is identity, **Melting Hours** is time, and **Wakeless** is total immersion.
 

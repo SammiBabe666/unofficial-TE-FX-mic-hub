@@ -20,13 +20,13 @@
           [S(), HP(0.12), EQ(0.8, 0.4, 0.25), RV(1.0, 0.18, 0.45, 0.25)],
           M(3, 'wet-level', 0.35), M(2, 'GAIN', 0.3), LFO(2, 'CUTOFF', 0.05, 'sine', 0.2)),
         P('PROPHECY', 'spacious and atmospheric', 'A shadow voice an octave below, long echoes and a deep hall. Handle opens the hall. Shake feeds the echoes.',
-          [S(), HP(0.08), HA(0.85, 0.5), DL(0.48, 0.45, 0.28, 0.6, 0.45, 0.2), RV(0.9, 0.45, 0.88, 0.2)],
-          M(4, 'wet-level', 0.4), M(3, 'echo', 0.3), LFO(3, 'lowpass-cutoff', 0.15, 'sine', 0.15)),
+          [S(), HP(0.08), HA(0.85, 0.5), DL(0.48, 0.39, 0.28, 0.15, 0.45, 0.2), RV(0.9, 0.45, 0.88, 0.2)],
+          M(4, 'wet-level', 0.4), M(3, 'echo', 0.26), LFO(3, 'lowpass-cutoff', 0.15, 'sine', 0.15)),
         P('POSSESSION', 'distorted and unstable', 'A frequency-shifted voice through drive and a twitching filter. Handle pulls the voice further out of tune. Shake throws the drive.',
           [S(), HP(0.1), SS(-14.0), DI(9.0, 0.5, 0.15, 0.45), LP(0.6), RV(0.95, 0.3, 0.6, 0.15)],
           M(2, 'frequency', -26.0), M(3, 'amount', 20.0), LFO(4, 'cutoff', 0.2, 'random', 5.0)),
         P('ASCENSION', 'dramatic and expansive', 'An octave-up voice over wide ping-pong echoes and the biggest room. Handle lets the octave overtake you. Shake floods the hall.',
-          [S(), HP(0.1), HA(0.75, 2.0), DL(0.62, 0.55, 0.3, 0.8, 0.6, 0.3), RV(0.85, 0.55, 1.0, 0.3)],
+          [S(), HP(0.1), HA(0.75, 2.0), DL(0.62, 0.55, 0.3, 0.25, 0.6, 0.3), RV(0.85, 0.55, 0.9, 0.3)],
           M(2, 'dry-level', -0.5), M(4, 'wet-level', 0.4), LFO(3, 'time', 0.03, 'sine', 0.12))
       ],
       performance: {
@@ -64,17 +64,17 @@
       art: { glyph: 'veil', hue: 222, seed: 7 },
       presets: [
         P('FAINT', 'intimate and subtle', 'Thin, softened and set back in a quiet room. Handle withdraws your direct voice. Shake lengthens the room.',
-          [S(), HP(0.25), LP(0.55), RV(0.55, 0.45, 0.7, 0.3)],
-          M(3, 'dry-level', -0.4), M(3, 'time', 0.25), LFO(2, 'cutoff', 0.08, 'sine', 0.25)),
+          [S(), HP(0.25), LP(0.55), RV(0.55, 0.45, 0.66, 0.3)],
+          M(3, 'dry-level', -0.4), M(3, 'time', 0.23), LFO(2, 'cutoff', 0.08, 'sine', 0.25)),
         P('APPARITION', 'spectral and hollow', 'A barely detuned double inside a hollow comb echo. Handle makes the tube ring. Shake drops the double an octave.',
-          [S(), HP(0.2), HA(0.9, 0.97), DL(0.009, 0.5, 0.25, 0.9, 0.7, 0.3), RV(0.7, 0.5, 0.82, 0.25)],
-          M(3, 'echo', 0.35), M(2, 'pitch', -0.47), LFO(2, 'pitch', 0.015, 'sine', 0.3)),
+          [S(), HP(0.2), HA(0.9, 0.97), DL(0.009, 0.38, 0.25, 0.15, 0.7, 0.3), RV(0.7, 0.5, 0.82, 0.25)],
+          M(3, 'echo', 0.26), M(2, 'pitch', -0.47), LFO(2, 'pitch', 0.015, 'sine', 0.3)),
         P('POLTERGEIST', 'unstable and unpredictable', 'A slow ring-mod tremble and echoes that jump in time. Handle makes it shake harder. Shake feeds the echoes.',
-          [S(), HP(0.15), RI(7.0, 0.4), DL(0.31, 0.5, 0.3, 0.7, 0.5, 0.2), RV(0.8, 0.4, 0.75, 0.2)],
-          M(2, 'mix', 0.5), M(3, 'echo', 0.35), LFO(3, 'time', 0.2, 'random', 3.0)),
+          [S(), HP(0.15), RI(7.0, 0.4), DL(0.31, 0.38, 0.3, 0.15, 0.5, 0.2), RV(0.8, 0.4, 0.75, 0.2)],
+          M(2, 'mix', 0.5), M(3, 'echo', 0.26), LFO(3, 'time', 0.2, 'random', 3.0)),
         P('THE VEIL', 'extreme and hollow', 'A gently shifted, darkened voice almost lost in long echoes and a vast room. Handle takes the last of you away. Shake feeds the echoes.',
-          [S(), HP(0.3), SS(6.0), LP(0.45), DL(0.75, 0.6, 0.4, 0.5, 0.35, 0.25, 0.6), RV(0.4, 0.7, 0.97, 0.35)],
-          M(5, 'dry-level', -0.35), M(4, 'echo', 0.25), LFO(2, 'frequency', 4.0, 'sine', 0.1))
+          [S(), HP(0.3), SS(6.0), LP(0.45), DL(0.75, 0.45, 0.4, 0.15, 0.35, 0.25, 0.6), RV(0.4, 0.7, 0.9, 0.35)],
+          M(5, 'dry-level', -0.35), M(4, 'echo', 0.19), LFO(2, 'frequency', 4.0, 'sine', 0.1))
       ],
       performance: {
         approach: 'Further away than feels natural: 20–30 cm. The Ghost already thins the voice; distance makes it airy instead of harsh.',
@@ -114,13 +114,13 @@
           [S(), HP(0.12), EQ(0.88, 0.35, 0.35), RV(1.0, 0.3, 0.7, 0.4)],
           M(3, 'wet-level', 0.4), M(2, 'GAIN', 0.35), LFO(2, 'GAIN', 0.1, 'sine', 0.3)),
         P('CHOIR OF LIGHT', 'shimmering and harmonised', 'A fifth above you, a shimmering double and a bright hall. Handle lifts the harmony to an octave. Shake floods the hall.',
-          [S(), HP(0.1), HA(0.8, 1.5), DL(0.022, 0.3, 0.2, 0.9, 0.8, 0.4), RV(0.9, 0.45, 0.85, 0.35)],
+          [S(), HP(0.1), HA(0.8, 1.5), DL(0.022, 0.3, 0.2, 0.5, 0.8, 0.4), RV(0.9, 0.45, 0.85, 0.35)],
           M(2, 'pitch', 0.5), M(4, 'wet-level', 0.4), LFO(3, 'time', 0.008, 'sine', 0.4)),
         P('RADIANCE', 'bright and expansive', 'An octave above, glowing presence and wide bright echoes. Handle hands the melody to the octave voice. Shake feeds the echoes.',
-          [S(), HP(0.15), HA(0.7, 2.0), EQ(0.75, 0.3, 0.3), DL(0.5, 0.5, 0.3, 0.85, 0.75, 0.4), RV(0.85, 0.5, 0.92, 0.4)],
-          M(2, 'dry-level', -0.55), M(4, 'echo', 0.35), LFO(3, 'CUTOFF', 0.1, 'sine', 0.2)),
+          [S(), HP(0.15), HA(0.7, 2.0), EQ(0.75, 0.3, 0.3), DL(0.5, 0.38, 0.3, 0.15, 0.75, 0.4), RV(0.85, 0.5, 0.9, 0.4)],
+          M(2, 'dry-level', -0.55), M(4, 'echo', 0.26), LFO(3, 'CUTOFF', 0.1, 'sine', 0.2)),
         P('SERAPH', 'dramatic and otherworldly', 'A fifth above, a faint bell glint, long echoes and an endless room. Handle lets the room take you. Shake rings the bell.',
-          [S(), HP(0.2), HA(0.5, 1.5), RI(1760.0, 0.12), DL(0.8, 0.65, 0.4, 0.9, 0.7, 0.45), RV(0.7, 0.75, 1.0, 0.45)],
+          [S(), HP(0.2), HA(0.5, 1.5), RI(1760.0, 0.12), DL(0.8, 0.65, 0.4, 0.15, 0.7, 0.45), RV(0.7, 0.75, 0.9, 0.45)],
           M(5, 'dry-level', -0.5), M(3, 'mix', 0.35), LFO(3, 'frequency', 220.0, 'sine', 0.15))
       ],
       performance: {
@@ -167,8 +167,8 @@
           [S(), HP(0.07), HA(0.0, 1.0), LP(0.55), DL(0.42, 0.5, 0.3, 0.3, 0.4, 0.1)],
           M(2, 'pitch', -0.15), M(4, 'time', 0.4), LFO(2, 'pitch', 0.025, 'sine', 0.5)),
         P('DEEP REM', 'deep and expansive', 'An octave-below shadow behind a closed filter, long dark echoes and a huge soft room. Handle wakes the filter up. Shake feeds the echoes.',
-          [S(), HP(0.05), HA(0.6, 0.5), LP(0.4), DL(0.9, 0.62, 0.38, 0.6, 0.3, 0.1, 0.9), RV(0.8, 0.6, 0.95, 0.1)],
-          M(3, 'cutoff', 0.45), M(4, 'echo', 0.23), LFO(4, 'time', 0.05, 'sine', 0.1))
+          [S(), HP(0.05), HA(0.6, 0.5), LP(0.4), DL(0.9, 0.47, 0.38, 0.15, 0.3, 0.1, 0.9), RV(0.8, 0.6, 0.9, 0.1)],
+          M(3, 'cutoff', 0.45), M(4, 'echo', 0.17), LFO(4, 'time', 0.05, 'sine', 0.1))
       ],
       performance: {
         approach: 'Relaxed and close, 5–10 cm, the way you would sing when someone is asleep in the next room.',

@@ -27,14 +27,14 @@
       "echo": 0.35,
       "wet-level": 0.15,
       "dry-level": 1.0,
-      "cross-feed": 0.5,
+      "cross-feed": 0.45,
       "lowpass-cutoff": 0.7,
       "highpass-cutoff": 0.4,
       "balance": 0.5
     },
     {
       "effect": "REVERB",
-      "time": 0.8,
+      "time": 0.75,
       "wet-level": 0.3,
       "dry-level": 1.0,
       "spring-mix": 0.0,
@@ -49,7 +49,7 @@
   "shake": {
     "row": 5,
     "param": "time",
-    "depth": 0.15
+    "depth": 0.14
   },
   "lfo": {
     "row": 2,

@@ -78,7 +78,7 @@ The voice pitched down and buzzing, like it's being pushed through an enormous m
 
 A huge, metallic space: steel-girder slapback into a long reverb with a spring's metal ring.
 
-- **Handle:** Stretches the reverb decay from a big hall toward an endless steel cavern. (REVERB time 0.6 → 0.98)
+- **Handle:** Stretches the reverb decay from a big hall toward an endless steel cavern. (REVERB time 0.55 → 0.89)
 - **Shake:** Floods the sound with reverb, a wall of wash that settles back. (REVERB wet-level 0.4 → 1)
 - **LFO:** Very slow drift on a faint high ring shimmer, like metal creaking in the cold. (sine, speed 0.15, RING frequency ±60)
 - **Use it for:** Intros, outros, long held notes, ghostly lines between sections.
@@ -95,9 +95,9 @@ A huge, metallic space: steel-girder slapback into a long reverb with a spring's
 | 1 | `HIGHPASS` | cutoff 0.05 |
 | 2 | `RING` | frequency 2600, mix 0.08 |
 | 3 | `DELAY` | time 0.32, echo 0.3, lowpass-cutoff 0.4, highpass-cutoff 0.2, wet-level 0.22, dry-level 1, cross-feed 0.4, balance 0.5 |
-| 4 | `REVERB` | time 0.6, wet-level 0.4, dry-level 0.85, spring-mix 0.55, highpass-cutoff 0.15 |
+| 4 | `REVERB` | time 0.55, wet-level 0.4, dry-level 0.85, spring-mix 0.55, highpass-cutoff 0.15 |
 
-- **Handle:** REVERB time 0.6 → 0.98
+- **Handle:** REVERB time 0.55 → 0.89
 - **Shake:** REVERB wet-level 0.4 → 1
 - **LFO:** sine, speed 0.15, RING frequency ±60
 

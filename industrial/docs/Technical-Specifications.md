@@ -100,9 +100,9 @@ Generated from the configs by `tools/docs.py`.
 | 1 | `HIGHPASS` | cutoff 0.05 |
 | 2 | `RING` | frequency 2600, mix 0.08 |
 | 3 | `DELAY` | time 0.32, echo 0.3, lowpass-cutoff 0.4, highpass-cutoff 0.2, wet-level 0.22, dry-level 1, cross-feed 0.4, balance 0.5 |
-| 4 | `REVERB` | time 0.6, wet-level 0.4, dry-level 0.85, spring-mix 0.55, highpass-cutoff 0.15 |
+| 4 | `REVERB` | time 0.55, wet-level 0.4, dry-level 0.85, spring-mix 0.55, highpass-cutoff 0.15 |
 
-- **Handle:** REVERB time 0.6 → 0.98
+- **Handle:** REVERB time 0.55 → 0.89
 - **Shake:** REVERB wet-level 0.4 → 1
 - **LFO:** sine, speed 0.15, RING frequency ±60
 
@@ -148,11 +148,11 @@ Generated from the configs by `tools/docs.py`.
 | 0 | `SAMPLE` | (defaults) |
 | 1 | `HIGHPASS` | cutoff 0.05 |
 | 2 | `RING` | frequency 320, mix 0.45 |
-| 3 | `DELAY` | time 0.125, echo 0.2, lowpass-cutoff 0.7, highpass-cutoff 0.2, wet-level 0.35, dry-level 1, cross-feed 0.3, balance 0.5 |
+| 3 | `DELAY` | time 0.125, echo 0.16, lowpass-cutoff 0.7, highpass-cutoff 0.2, wet-level 0.35, dry-level 1, cross-feed 0.15, balance 0.5 |
 | 4 | `LOWPASS` | cutoff 0.85 |
 
 - **Handle:** LFO speed 4 → 16
-- **Shake:** DELAY echo 0.2 → 0.8
+- **Shake:** DELAY echo 0.16 → 0.64
 - **LFO:** square, speed 4, RING mix ±0.4
 
 **FX3 EMERGENCY TRANSMISSION**
@@ -181,11 +181,11 @@ Generated from the configs by `tools/docs.py`.
 | 1 | `HARMONY` | pitch 1, dry-level 0 |
 | 2 | `DIST` | amount 14, lowpass-cutoff 0.6, highpass-cutoff 0.05, mix 0.6 |
 | 3 | `RING` | frequency 90, mix 0.3 |
-| 4 | `DELAY` | time 0.18, echo 0.3, lowpass-cutoff 0.55, highpass-cutoff 0.1, wet-level 0.45, dry-level 0.9, cross-feed 0.5, balance 0.5 |
+| 4 | `DELAY` | time 0.18, echo 0.21, lowpass-cutoff 0.55, highpass-cutoff 0.1, wet-level 0.45, dry-level 0.9, cross-feed 0.15, balance 0.5 |
 | 5 | `REVERB` | time 0.7, wet-level 0.3, dry-level 1, spring-mix 0.3, highpass-cutoff 0.1 |
 | 6 | `LOWPASS` | cutoff 0.9 |
 
-- **Handle:** DELAY echo 0.3 → 0.92
+- **Handle:** DELAY echo 0.21 → 0.64
 - **Shake:** HARMONY pitch 1 → 0.5
 - **LFO:** random, speed 5, DELAY time ±0.06
 

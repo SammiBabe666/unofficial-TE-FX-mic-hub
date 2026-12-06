@@ -60,7 +60,7 @@ A celebration of house music. Inspired by Chicago house, classic 90s house, disc
 2. **Musical purpose:** Makes sustained vocals and pads percussive: the chopped-diva sound of 90s vocal house.
 3. **Sonic description:** The voice cuts on and off in 8th notes; a short 16th-note echo fills the gaps with ghost syllables until you push the handle.
 4. **Technical processing chain:** SAMPLE → HIGHPASS (clears handling rumble) → DELAY whose dry level is switched by a square LFO at 8th notes while its short wet echo fills the gaps.
-5. **EP-2350 parameters used:** SAMPLE → HIGHPASS (cutoff 0.08) → DELAY (time 0.121, echo 0.2, wet-level 0.5, dry-level 0.5, lowpass-cutoff 0.7, highpass-cutoff 0.2, cross-feed 0.3, balance 0.5). Handle `{"row": 2, "param": "wet-level", "depth": -0.5}`; shake `{"row": 2, "param": "echo", "depth": 0.5}`; LFO `{"row": 2, "param": "dry-level", "depth": 0.5, "shape": "square", "speed": 4.13, "phase": 0}`; trigger row 0.
+5. **EP-2350 parameters used:** SAMPLE → HIGHPASS (cutoff 0.08) → DELAY (time 0.121, echo 0.18, wet-level 0.5, dry-level 0.5, lowpass-cutoff 0.7, highpass-cutoff 0.2, cross-feed 0.15, balance 0.5). Handle `{"row": 2, "param": "wet-level", "depth": -0.5}`; shake `{"row": 2, "param": "echo", "depth": 0.5}`; LFO `{"row": 2, "param": "dry-level", "depth": 0.5, "shape": "square", "speed": 4.13, "phase": 0}`; trigger row 0.
 6. **Handle behaviour:**
    - Minimum: Echo wet 0.5: soft chop, gaps filled with ghost repeats.
    - Midpoint: Wet 0.25: clearly chopped with a faint tail.
@@ -146,9 +146,9 @@ A darker approach to house music. Inspired by underground warehouses, deep house
 2. **Musical purpose:** A deep, dark dub echo: hypnotic repeats that get murkier with every pass, like tape in a basement.
 3. **Sonic description:** Dotted-8th echoes that bounce across the stereo field, rolling off highs on each repeat, with a faint dark room behind them.
 4. **Technical processing chain:** SAMPLE → HIGHPASS → dotted-8th DELAY with a dark low-pass on the repeats (slowly moved by a sine LFO) → small dark REVERB.
-5. **EP-2350 parameters used:** SAMPLE → HIGHPASS (cutoff 0.06) → DELAY (time 0.363, echo 0.4, wet-level 0.45, dry-level 1.0, cross-feed 0.3, lowpass-cutoff 0.3, highpass-cutoff 0.2, balance 0.5) → REVERB (time 0.6, wet-level 0.15, dry-level 1.0, highpass-cutoff 0.3). Handle `{"row": 2, "param": "echo", "depth": 0.38}`; shake `{"row": 2, "param": "wet-level", "depth": 0.5}`; LFO `{"row": 2, "param": "lowpass-cutoff", "depth": 0.1, "shape": "sine", "speed": 0.25, "phase": 0}`; trigger row 0.
+5. **EP-2350 parameters used:** SAMPLE → HIGHPASS (cutoff 0.06) → DELAY (time 0.363, echo 0.33, wet-level 0.45, dry-level 1.0, cross-feed 0.15, lowpass-cutoff 0.3, highpass-cutoff 0.2, balance 0.5) → REVERB (time 0.6, wet-level 0.15, dry-level 1.0, highpass-cutoff 0.3). Handle `{"row": 2, "param": "echo", "depth": 0.38}`; shake `{"row": 2, "param": "wet-level", "depth": 0.5}`; LFO `{"row": 2, "param": "lowpass-cutoff", "depth": 0.1, "shape": "sine", "speed": 0.25, "phase": 0}`; trigger row 0.
 6. **Handle behaviour:**
-   - Minimum: Feedback 0.40: a few dark repeats.
+   - Minimum: Feedback 0.33: a few dark repeats.
    - Midpoint: Feedback 0.59: long dub trails.
    - Maximum: Feedback 0.78: near-endless, still decaying.
    - Curve: Linear, capped well below self-oscillation.
@@ -166,7 +166,7 @@ A darker approach to house music. Inspired by underground warehouses, deep house
 2. **Musical purpose:** The lights go out: a huge, dark atmospheric wash for breakdowns and endings.
 3. **Sonic description:** Slightly gritty, dark dotted-quarter echoes feeding a giant reverb, the top end smothered and flickering, the source dissolving into black.
 4. **Technical processing chain:** SAMPLE → HIGHPASS → light dark DIST → dotted-quarter DELAY → the longest REVERB in the collection (handle) → LOWPASS with a slow random flicker.
-5. **EP-2350 parameters used:** SAMPLE → HIGHPASS (cutoff 0.05) → DIST (amount 3.0, mix 0.15, lowpass-cutoff 0.4, highpass-cutoff 0.0) → DELAY (time 0.726, echo 0.5, wet-level 0.3, dry-level 1.0, cross-feed 0.5, lowpass-cutoff 0.25, highpass-cutoff 0.2, balance 0.5) → REVERB (time 0.95, wet-level 0.35, dry-level 0.8, highpass-cutoff 0.25) → LOWPASS (cutoff 0.6). Handle `{"row": 4, "param": "wet-level", "depth": 0.5}`; shake `{"row": 3, "param": "echo", "depth": 0.3}`; LFO `{"row": 5, "param": "cutoff", "depth": 0.1, "shape": "random", "speed": 0.3, "phase": 0}`; trigger row 0.
+5. **EP-2350 parameters used:** SAMPLE → HIGHPASS (cutoff 0.05) → DIST (amount 3.0, mix 0.15, lowpass-cutoff 0.4, highpass-cutoff 0.0) → DELAY (time 0.726, echo 0.4, wet-level 0.3, dry-level 1.0, cross-feed 0.15, lowpass-cutoff 0.25, highpass-cutoff 0.2, balance 0.5) → REVERB (time 0.90, wet-level 0.35, dry-level 0.8, highpass-cutoff 0.25) → LOWPASS (cutoff 0.6). Handle `{"row": 4, "param": "wet-level", "depth": 0.5}`; shake `{"row": 3, "param": "echo", "depth": 0.3}`; LFO `{"row": 5, "param": "cutoff", "depth": 0.1, "shape": "random", "speed": 0.3, "phase": 0}`; trigger row 0.
 6. **Handle behaviour:**
    - Minimum: Reverb wet 0.35: deep, dark atmosphere.
    - Midpoint: Wet 0.60: the source starts sinking.

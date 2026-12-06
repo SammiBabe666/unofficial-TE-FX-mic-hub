@@ -18,7 +18,8 @@
     const name = (st.name.trim() || 'MY PACK').toUpperCase();
     const presets = st.fx.map((id, i) => { const f = FX[id]; return Object.assign({ pos: i, name: f.preset.name, comment: `${f.desc} [from Nola Drift ${C[f.c].name} / ${f.pack}]` }, JSON.parse(JSON.stringify(Object.fromEntries(Object.entries(f.preset).filter(([k]) => k !== 'name'))))); });
     const samples = st.s.map((x, i) => ({ pos: i, file: `${i + 1}.wav`, playmode: x.mode }));
-    return { name, samples, presets };
+    const safe = (typeof NDForge !== 'undefined' && NDForge.feedbackSafe) ? NDForge.feedbackSafe : (x => x);
+    return { name, samples, presets: presets.map(safe) };
   }
 
   // one preset against the strict EP-2350 rules → list of problems (empty = fine)

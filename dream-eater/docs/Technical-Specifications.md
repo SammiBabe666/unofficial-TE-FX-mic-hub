@@ -60,10 +60,10 @@ Handle: DELAY wet-level +0.6 (0 → 0.6). · Shake: REVERB wet-level +0.6 (0.12 
 | Row | Effect | Settings |
 |---|---|---|
 | 1 | HIGHPASS | cutoff 0.04 |
-| 2 | DELAY | time 0.42, echo 0.45, wet 0.2, dry 1.0, lp 0.85, hp 0.3, cross-feed 0.7, balance 0.5 |
+| 2 | DELAY | time 0.42, echo 0.35, wet 0.2, dry 1.0, lp 0.85, hp 0.3, cross-feed 0.15, balance 0.5 |
 | 3 | REVERB | dry 1.0, wet 0.22, time 0.6 |
 
-Handle: DELAY wet-level +0.55 (0.2 → 0.75). · Shake: DELAY echo +0.38 (0.45 → 0.83). · LFO: DELAY balance ±0.35, sine, speed 0.25.
+Handle: DELAY wet-level +0.55 (0.2 → 0.75). · Shake: DELAY echo +0.29 (0.35 → 0.64). · LFO: DELAY balance ±0.35, sine, speed 0.25.
 
 **FX3 WEIGHTLESS**: SAMPLE → HIGHPASS → HARMONY → SSB → DELAY → REVERB → LOWPASS
 
@@ -72,7 +72,7 @@ Handle: DELAY wet-level +0.55 (0.2 → 0.75). · Shake: DELAY echo +0.38 (0.45 �
 | 1 | HIGHPASS | cutoff 0.05 |
 | 2 | HARMONY | dry-level 0.85, pitch 1.0 |
 | 3 | SSB | frequency 0 Hz |
-| 4 | DELAY | time 0.06, echo 0.25, wet 0.2, dry 1.0, lp 0.8, hp 0.2, cross-feed 0.8, balance 0.5 |
+| 4 | DELAY | time 0.06, echo 0.25, wet 0.2, dry 1.0, lp 0.8, hp 0.2, cross-feed 0.55, balance 0.5 |
 | 5 | REVERB | dry 1.0, wet 0.3, time 0.65 |
 | 6 | LOWPASS | cutoff 0.92 |
 
@@ -98,7 +98,7 @@ Handle: LOWPASS cutoff −0.6 (0.95 → 0.35). · Shake: REVERB wet-level +0.55 
 | 1 | HIGHPASS | cutoff 0.1 (thins the body, like an old recording) |
 | 2 | DIST | amount 1.5, lowpass-cutoff 0.55, highpass-cutoff 0.0, mix 0.2 |
 | 3 | LOWPASS | cutoff 0.85 |
-| 4 | DELAY | time 0.3, echo 0.35, wet 0.1, dry 1.0, lp 0.45, hp 0.15, cross-feed 0.5, balance 0.5 |
+| 4 | DELAY | time 0.3, echo 0.35, wet 0.1, dry 1.0, lp 0.45, hp 0.15, cross-feed 0.45, balance 0.5 |
 | 5 | REVERB | dry 1.0, wet 0.3, time 0.55 |
 
 Handle: LOWPASS cutoff −0.45 (0.85 → 0.4). · Shake: DELAY wet-level +0.7 (0.1 → 0.8). · LFO: LOWPASS cutoff ±0.08, random, speed 0.5 (focus flickers).
@@ -109,7 +109,7 @@ Handle: LOWPASS cutoff −0.45 (0.85 → 0.4). · Shake: DELAY wet-level +0.7 (0
 |---|---|---|
 | 1 | HIGHPASS | cutoff 0.05 |
 | 2 | HARMONY | dry-level 1.0, pitch 0.97 (twin about 53 cents flat) |
-| 3 | DELAY | time 0.007, echo 0.55, wet 0.3, dry 1.0, lp 0.9, hp 0.2, cross-feed 0.9, balance 0.5 |
+| 3 | DELAY | time 0.007, echo 0.55, wet 0.3, dry 1.0, lp 0.9, hp 0.2, cross-feed 0.25, balance 0.5 |
 | 4 | REVERB | dry 1.0, wet 0.15, time 0.3 |
 
 Handle: HARMONY dry-level −0.6 (1.0 → 0.4: your own voice recedes behind the twin). · Shake: HARMONY pitch −0.47 (0.97 → 0.5, one octave down). · LFO: DELAY time ±0.002 (5–9 ms), sine, speed 0.3 (glassy flange shimmer).
@@ -131,11 +131,11 @@ Handle: HARMONY pitch −0.25 (1.0 → 0.75, about −5 semitones). · Shake: DE
 |---|---|---|
 | 1 | HIGHPASS | cutoff 0.05 |
 | 2 | SSB | frequency −3 Hz (the world is very slightly wrong) |
-| 3 | DELAY | time 0.6, echo 0.5, wet 0.25, dry 1.0, lp 0.45, hp 0.15, cross-feed 0.6, balance 0.5 |
+| 3 | DELAY | time 0.6, echo 0.38, wet 0.25, dry 1.0, lp 0.45, hp 0.15, cross-feed 0.15, balance 0.5 |
 | 4 | REVERB | dry 1.0, wet 0.35, time 0.85 |
 | 5 | LOWPASS | cutoff 0.9 |
 
-Handle: REVERB dry-level −0.75 (1.0 → 0.25: the direct voice dissolves until mostly the dream is left). · Shake: DELAY echo +0.35 (0.5 → 0.85). · LFO: DELAY time ±0.02, sine, speed 0.1 (echoes bend in slow pitch waves).
+Handle: REVERB dry-level −0.75 (1.0 → 0.25: the direct voice dissolves until mostly the dream is left). · Shake: DELAY echo +0.26 (0.38 → 0.64). · LFO: DELAY time ±0.02, sine, speed 0.1 (echoes bend in slow pitch waves).
 
 ## 4. Assumptions to confirm on hardware
 

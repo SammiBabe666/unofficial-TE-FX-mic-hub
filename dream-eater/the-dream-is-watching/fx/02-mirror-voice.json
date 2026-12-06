@@ -23,7 +23,7 @@
       "dry-level": 1.0,
       "lowpass-cutoff": 0.9,
       "highpass-cutoff": 0.2,
-      "cross-feed": 0.9,
+      "cross-feed": 0.25,
       "balance": 0.5
     },
     {

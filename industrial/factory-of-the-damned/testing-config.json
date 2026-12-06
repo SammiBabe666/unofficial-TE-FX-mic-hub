@@ -134,7 +134,7 @@
         },
         {
           "effect": "REVERB",
-          "time": 0.6,
+          "time": 0.55,
           "wet-level": 0.4,
           "dry-level": 0.85,
           "spring-mix": 0.55,
@@ -144,7 +144,7 @@
       "handle": {
         "row": 4,
         "param": "time",
-        "depth": 0.38
+        "depth": 0.34
       },
       "shake": {
         "row": 4,

@@ -228,6 +228,60 @@
     return notes;
   }
 
+  // ---------------------------------------------------------------- feedback safety
+  // The delay's two feedback paths (echo and cross-feed) add up: when echo + cross-feed reaches 1
+  // the repeats never die away and keep getting louder until you switch preset. Every preset this
+  // hub writes is held under these limits in its worst case (handle fully pushed, shake at its
+  // peak, lfo at its top), and the validator refuses anything over them.
+  const FEEDBACK = { echo: 0.7, loop: 0.8, crossFloor: 0.15, reverb: 0.9 };
+  const fbMods = (p, row, param) => ['handle', 'shake', 'lfo'].map(k => [k, p[k]]).filter(([k, m]) =>
+    m && typeof m === 'object' && !('target' in m) && m.row === row && m.param === param && isNum(m.depth) && (k === 'lfo' || m.depth > 0));
+  const fbWorst = (b, mods) => (isNum(b) ? b : 0) + mods.reduce((a, [, m]) => a + Math.abs(m.depth), 0);
+  const floor2 = x => Math.floor(x * 100 + 1e-6) / 100;
+  // worst-case numbers for every DELAY and REVERB row
+  function feedbackReport(p) {
+    const out = [];
+    (p && Array.isArray(p.list) ? p.list : []).forEach((x, r) => {
+      if (!x) return;
+      if (x.effect === 'DELAY') {
+        const e = fbWorst(x.echo, fbMods(p, r, 'echo')), c = fbWorst(x['cross-feed'], fbMods(p, r, 'cross-feed'));
+        out.push({ row: r, effect: 'DELAY', echo: e, loop: e + c, ok: e <= FEEDBACK.echo + EPS && e + c <= FEEDBACK.loop + EPS });
+      } else if (x.effect === 'REVERB') {
+        const tm = fbWorst(x.time, fbMods(p, r, 'time'));
+        out.push({ row: r, effect: 'REVERB', time: tm, ok: tm <= FEEDBACK.reverb + EPS });
+      }
+    });
+    return out;
+  }
+  // returns a copy held under the limits (base and modulation scaled together, cross-feed trimmed first)
+  function feedbackSafe(p) {
+    if (!p || typeof p !== 'object') return p;
+    if (Array.isArray(p.presets)) return Object.assign({}, p, { presets: p.presets.map(feedbackSafe) });
+    if (!Array.isArray(p.list)) return p;
+    const q = clone(p), scale = (row, param, k) => {
+      if (k >= 1) return;
+      if (isNum(q.list[row][param])) q.list[row][param] = floor2(q.list[row][param] * k);
+      for (const [, m] of fbMods(q, row, param)) m.depth = Math.sign(m.depth) * floor2(Math.abs(m.depth) * k);
+    };
+    q.list.forEach((x, r) => {
+      if (!x) return;
+      if (x.effect === 'DELAY') {
+        const E = fbWorst(x.echo, fbMods(q, r, 'echo')), C = fbWorst(x['cross-feed'], fbMods(q, r, 'cross-feed'));
+        let ke = E > FEEDBACK.echo ? FEEDBACK.echo / E : 1, kc = 1;
+        if (E * ke + C > FEEDBACK.loop) {
+          const Ct = Math.max(FEEDBACK.loop - E * ke, Math.min(C, FEEDBACK.crossFloor));
+          kc = C ? Ct / C : 1;
+          if (E * ke + Ct > FEEDBACK.loop) ke = (FEEDBACK.loop - Ct) / E;
+        }
+        scale(r, 'echo', ke); scale(r, 'cross-feed', kc);
+      } else if (x.effect === 'REVERB') {
+        const T = fbWorst(x.time, fbMods(q, r, 'time'));
+        if (T > FEEDBACK.reverb) scale(r, 'time', FEEDBACK.reverb / T);
+      }
+    });
+    return q;
+  }
+
   // ---------------------------------------------------------------- build config
   function buildPreset(slot, pos) {
     const live = liveChain(slot);
@@ -253,7 +307,7 @@
     if (lfoOn) pr.lfo = { row: rowOf(slot, l.ref), param: l.param, depth: l.depth, shape: l.shape, speed: l.speed, phase: LFO_PHASE };
     const srow = live.findIndex(b => b.effect === 'SAMPLE');
     if (srow >= 0) pr.trigger = { row: srow };
-    return pr;
+    return feedbackSafe(pr);
   }
   function buildConfig(pack) {
     const cfg = { name: (ascii(pack.name, NAME_MAX).trim() || 'MY FORGE PACK').toUpperCase() };
@@ -273,6 +327,7 @@
     return s.includes('.') ? s : s + '.0';
   }
   function serialize(cfg) {
+    cfg = feedbackSafe(cfg);
     const out = (v, k, ind) => {
       const pad = '  '.repeat(ind + 1), end = '  '.repeat(ind);
       if (Array.isArray(v)) return v.length ? '[\n' + v.map(x => pad + out(x, k, ind + 1)).join(',\n') + '\n' + end + ']' : '[]';
@@ -404,6 +459,9 @@
       if (!t || !Number.isInteger(t.row) || names[t.row] !== 'SAMPLE' || Object.keys(t).length !== 1) err(`${w} trigger`, 'trigger must point at the SAMPLE row');
     } else if (names.includes('SAMPLE')) err(`${w} trigger`, 'missing trigger for the SAMPLE row');
     if (!p.handle) warn(w, 'the handle does nothing in this slot');
+    for (const fb of feedbackReport(p)) if (!fb.ok) err(`${w} row ${fb.row}`, fb.effect === 'DELAY'
+      ? `feedback can run away: at full handle/shake/lfo the delay reaches echo ${+fb.echo.toFixed(2)} and echo + cross-feed ${+fb.loop.toFixed(2)} (keep echo ≤ ${FEEDBACK.echo} and echo + cross-feed ≤ ${FEEDBACK.loop})`
+      : `reverb time reaches ${+fb.time.toFixed(2)} at full handle/shake/lfo (keep it ≤ ${FEEDBACK.reverb})`);
   }
 
   // ---------------------------------------------------------------- storage
@@ -566,7 +624,7 @@
     REGISTRY, ORDER, CATEGORIES, LFO_SHAPES, LFO_SPEED, LFO_PHASE, LFO_TARGET_DEPTH, PLAYMODES, STORAGE,
     NAME_MAX, PRESET_NAME_MAX, COMMENT_MAX,
     newPack, newSlot, newBlock, canAdd, liveChain, rowOf, blockOf, emitsParam, modTargets, modRoom, settle,
-    buildPreset, buildConfig, serialize, validate, storage, parseWav, zip, crc32,
+    buildPreset, buildConfig, serialize, validate, FEEDBACK, feedbackReport, feedbackSafe, storage, parseWav, zip, crc32,
     slotFromPreset, TEMPLATES, templatePreset, ARCHITECTURES, architecturePreset, MISSING, copySlot, ascii, roundTo, clone, uid
   };
 });

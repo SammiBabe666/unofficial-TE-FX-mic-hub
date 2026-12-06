@@ -28,7 +28,7 @@
   // so the library never writes more than 8: one past what has been played, no further.
   const MAX_BLOCKS = 8;
   // Feedback above this on DELAY echo starts to run away on a live mic; generated presets stay under it.
-  const ECHO_SAFE = 0.9;
+  const ECHO_SAFE = 0.7;  // and echo + cross-feed stays ≤ 0.8: NDForge.feedbackSafe holds every exported preset to both
   const LOWPASS_FLOOR = 0.08;
   const SLOT_ROLES = ['subtle', 'atmospheric', 'unstable', 'extreme'];
   const DIFFICULTY = ['beginner', 'intermediate', 'advanced'];
@@ -403,7 +403,7 @@
   // How two of the same block become one. Each rule is written out so the page can show it.
   const RULES = {
     REVERB: { why: 'one reverb per chain: the bigger space wins, the wet levels meet in the middle', merge: (a, b) => ({ time: Math.max(a.time, b.time), 'wet-level': mean(a['wet-level'], b['wet-level']), 'dry-level': Math.min(a['dry-level'], b['dry-level']), 'spring-mix': mean(a['spring-mix'], b['spring-mix']), 'highpass-cutoff': mean(a['highpass-cutoff'], b['highpass-cutoff']) }) },
-    DELAY: { why: 'one delay per chain: the lead keeps its timing, feedback and levels are averaged (and held under ' + ECHO_SAFE + ')', merge: (a, b) => ({ time: a.time, echo: Math.min(mean(a.echo, b.echo), 0.85), 'wet-level': mean(a['wet-level'], b['wet-level']), 'dry-level': Math.min(a['dry-level'], b['dry-level']), 'lowpass-cutoff': Math.min(a['lowpass-cutoff'], b['lowpass-cutoff']), 'highpass-cutoff': Math.max(a['highpass-cutoff'], b['highpass-cutoff']), 'cross-feed': mean(a['cross-feed'], b['cross-feed']), balance: mean(a.balance, b.balance) }) },
+    DELAY: { why: 'one delay per chain: the lead keeps its timing, feedback and levels are averaged (and held under ' + ECHO_SAFE + ')', merge: (a, b) => ({ time: a.time, echo: Math.min(mean(a.echo, b.echo), ECHO_SAFE), 'wet-level': mean(a['wet-level'], b['wet-level']), 'dry-level': Math.min(a['dry-level'], b['dry-level']), 'lowpass-cutoff': Math.min(a['lowpass-cutoff'], b['lowpass-cutoff']), 'highpass-cutoff': Math.max(a['highpass-cutoff'], b['highpass-cutoff']), 'cross-feed': mean(a['cross-feed'], b['cross-feed']), balance: mean(a.balance, b.balance) }) },
     HARMONY: { why: 'one harmony voice per chain: a real interval beats a detuned double, and the lower dry level wins', merge: (a, b) => ({ pitch: Math.abs(a.pitch - 1) < 0.05 && Math.abs(b.pitch - 1) >= 0.05 ? b.pitch : a.pitch, 'dry-level': Math.min(a['dry-level'], b['dry-level']) }) },
     SSB: { why: 'one frequency shifter per chain: shifts in the same direction are averaged, opposite shifts keep the lead\'s', merge: (a, b) => ({ frequency: Math.sign(a.frequency) === Math.sign(b.frequency) ? mean(a.frequency, b.frequency) : a.frequency }) },
     HIGHPASS: { why: 'two highpasses would stack: one is kept, at the higher (thinner) cutoff', merge: (a, b) => ({ cutoff: Math.max(a.cutoff, b.cutoff) }) },
@@ -461,7 +461,7 @@
       notes.push({ slot: i, effect: victim.effect, rule: `the chain would pass ${MAX_BLOCKS} blocks, so ${other}'s ${blockWord(victim.effect)} was left out` });
     }
     // safety: feedback and stacked harshness
-    const dl = find('DELAY'); if (dl && dl.params.echo > 0.85) { dl.params.echo = 0.85; notes.push({ slot: i, effect: 'DELAY', rule: 'feedback held at 0.85 so the merged echoes can\'t run away' }); }
+    const dl = find('DELAY'); if (dl && dl.params.echo > ECHO_SAFE) { dl.params.echo = ECHO_SAFE; notes.push({ slot: i, effect: 'DELAY', rule: 'feedback held at ' + ECHO_SAFE + ' so the merged echoes can\'t run away' }); }
     const ds = find('DIST'), rg = find('RING');
     if (ds && rg && ds.params.amount * ds.params.mix > 14 && rg.params.mix > 0.35) { rg.params.mix = 0.3; notes.push({ slot: i, effect: 'RING', rule: 'heavy drive and a strong ring mod together bury the voice: ring mix lowered to 0.3' }); }
     // modulation: the lead keeps the handle and the lfo, the other character brings its shake

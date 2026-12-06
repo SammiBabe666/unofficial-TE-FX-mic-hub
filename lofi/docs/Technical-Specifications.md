@@ -97,23 +97,23 @@ Handle: DIST amount, +27 (3 → 30). · Shake: RING mix, +0.5 (0.1 → 0.6). · 
 | Row | Effect | Settings |
 |---|---|---|
 | 1 | HIGHPASS | cutoff 0.08 (stops low-end build-up in the repeats) |
-| 2 | DELAY | time 0.09, echo 0.45, wet-level 0.05, dry-level 1.0, lowpass-cutoff 0.9, highpass-cutoff 0.1, cross-feed 0.0, balance 0.5 |
-Handle: DELAY wet-level, +0.85 (0.05 → 0.9). · Shake: DELAY time, −0.06 (0.09 → 0.03). · LFO: DELAY echo ±0.4 (0.05 ↔ 0.85), square, speed 4.0.
+| 2 | DELAY | time 0.09, echo 0.37, wet-level 0.05, dry-level 1.0, lowpass-cutoff 0.9, highpass-cutoff 0.1, cross-feed 0.0, balance 0.5 |
+Handle: DELAY wet-level, +0.85 (0.05 → 0.9). · Shake: DELAY time, −0.06 (0.09 → 0.03). · LFO: DELAY echo ±0.32 (0.05 ↔ 0.85), square, speed 4.0.
 
 **FX3 BROKEN STEREO**: SAMPLE → DELAY
 | Row | Effect | Settings |
 |---|---|---|
-| 1 | DELAY | time 0.012, echo 0.35, wet-level 0.45, dry-level 0.85, lowpass-cutoff 0.9, highpass-cutoff 0.05, cross-feed 0.6, balance 0.5 |
+| 1 | DELAY | time 0.012, echo 0.35, wet-level 0.45, dry-level 0.85, lowpass-cutoff 0.9, highpass-cutoff 0.05, cross-feed 0.45, balance 0.5 |
 Handle: LFO speed, +6.0 (0.5 → 6.5). · Shake: DELAY time, +0.02 (12 → 32 ms). · LFO: DELAY balance ±0.3, sine, speed 0.5.
 
 **FX4 DIGITAL HAZE**: SAMPLE → HIGHPASS → DELAY → REVERB → LOWPASS
 | Row | Effect | Settings |
 |---|---|---|
 | 1 | HIGHPASS | cutoff 0.05 |
-| 2 | DELAY | time 0.33, echo 0.45, wet-level 0.25, dry-level 1.0, lowpass-cutoff 0.45, highpass-cutoff 0.15, cross-feed 0.4, balance 0.5 |
+| 2 | DELAY | time 0.33, echo 0.34, wet-level 0.25, dry-level 1.0, lowpass-cutoff 0.45, highpass-cutoff 0.15, cross-feed 0.15, balance 0.5 |
 | 3 | REVERB | dry-level 1.0, wet-level 0.2, time 0.7 |
 | 4 | LOWPASS | cutoff 0.8 |
-Handle: REVERB wet-level, +0.6 (0.2 → 0.8). · Shake: DELAY echo, +0.4 (0.45 → 0.85). · LFO: DELAY lowpass-cutoff ±0.15, random, speed 0.4.
+Handle: REVERB wet-level, +0.6 (0.2 → 0.8). · Shake: DELAY echo, +0.3 (0.34 → 0.64). · LFO: DELAY lowpass-cutoff ±0.15, random, speed 0.4.
 
 ## 5. Level and safety design
 - No feedback value ever exceeds 0.85, even with shake and LFO combined, so the delays always decay.

@@ -15,7 +15,7 @@ Install the character (with signature sounds) and, for each orange position 1–
 
 ## Library-specific questions
 
-- [ ] **Feedback**: delays with high echo plus a shake on echo (Ghost · Poltergeist, Oracle · Prophecy, Hollow · Abyss) stay under control at 0.85.
+- [ ] **Feedback**: delays with high echo plus a shake on echo (Ghost · Poltergeist, Oracle · Prophecy, Hollow · Abyss) stay under control: every exported delay is held at echo ≤ 0.7 and echo + cross-feed ≤ 0.8 in its worst case.
 - [ ] **Comb resonators**: Vessel · The Bell Within (0.005 s at 0.85 feedback) and Hollow · The Well ring musically rather than whistling.
 - [ ] **Fast lfos at 7–8 Hz** (Glitch · Stutter Code, System Crash) behave as on the Forge's proven packs.
 - [ ] **Handle → lfo speed** (Android · Override, Raver · 6AM, Lost Frequency · Between Stations) speeds the lfo up.

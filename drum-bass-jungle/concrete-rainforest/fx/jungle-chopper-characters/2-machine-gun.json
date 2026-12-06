@@ -36,7 +36,7 @@
   "handle": {
     "target": "lfo",
     "param": "speed",
-    "depth": 3
+    "depth": 1.5
   },
   "shake": {
     "row": 2,
@@ -48,7 +48,7 @@
     "param": "dry-level",
     "depth": 0.5,
     "shape": "square",
-    "speed": 8,
+    "speed": 6.5,
     "phase": 0
   },
   "trigger": {

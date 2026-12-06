@@ -40,7 +40,7 @@
   "handle": {
     "target": "lfo",
     "param": "speed",
-    "depth": 5.5
+    "depth": 2.5
   },
   "shake": {
     "row": 3,

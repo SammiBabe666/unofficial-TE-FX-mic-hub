@@ -24,7 +24,7 @@
     },
     {
       "effect": "REVERB",
-      "time": 0.6,
+      "time": 0.56,
       "wet-level": 0.2,
       "dry-level": 1.0,
       "spring-mix": 0.0,
@@ -39,7 +39,7 @@
   "shake": {
     "row": 4,
     "param": "time",
-    "depth": 0.35
+    "depth": 0.33
   },
   "lfo": {
     "row": 2,

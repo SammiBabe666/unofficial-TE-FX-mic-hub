@@ -1,7 +1,7 @@
 {
   "pos": 0,
   "name": "SUB PRESSURE",
-  "comment": "Low-end vocal pressure: bass shelf, a resonant peak at the filter edge, warm saturation. Handle thickens the bass colour, shake punches a pressure accent.",
+  "comment": "Low-end vocal pressure: bass shelf and warm saturation into a dark filter. Handle thickens the bass colour, shake punches a pressure accent.",
   "list": [
     {
       "effect": "SAMPLE"
@@ -20,14 +20,8 @@
       "effect": "DIST",
       "amount": 8,
       "mix": 0.2,
-      "lowpass-cutoff": 0.45,
+      "lowpass-cutoff": 0.5,
       "highpass-cutoff": 0.05
-    },
-    {
-      "effect": "EQUALISER",
-      "CUTOFF": 0.48,
-      "Q": 0.8,
-      "GAIN": 0.25
     },
     {
       "effect": "LOWPASS",
@@ -45,7 +39,7 @@
     "depth": 0.5
   },
   "lfo": {
-    "row": 5,
+    "row": 4,
     "param": "cutoff",
     "depth": 0.05,
     "shape": "sine",
