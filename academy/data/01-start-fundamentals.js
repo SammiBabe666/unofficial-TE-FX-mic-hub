@@ -280,7 +280,7 @@
     advanced: [
       N('LFO fields: `row`, `param`, `depth`, `shape`, `speed`, `phase`. Shapes: `sine`, `square`, `sawtooth`, `random`.'),
       N('The handle can target the LFO (`"target": "lfo"`, e.g. `param: "speed"`), so pushing changes how fast it moves.'),
-      'The unit of `speed` is not stated in the guide. The Forge uses 0.1–8 as a cycles-per-second planning range.'
+      'The unit of `speed` is not stated in the guide. The Forge uses 0.05–10 as a cycles-per-second planning range.'
     ],
     sections: [
       { h: 'Shapes and uses', list: ['`sine` on HARMONY `pitch` with small depth: vibrato or tape wow (Wow & Flutter, lo-fi).', '`square` on DELAY `wet-level`: rhythmic on/off echoes (Glitch Repeat).', '`sawtooth` on a filter `cutoff`: repeating sweeps.', '`random` on RING `frequency`: unstable machine tones (Steel Pulse).'] }

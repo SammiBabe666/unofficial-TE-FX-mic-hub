@@ -196,7 +196,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <h3>what the ep‑2350 doesn't have</h3>
 <p>there's no separate chorus, bit-crusher, glitch or stutter block on the mic, so the forge doesn't pretend there is. it gets close with the blocks that exist: a slowly detuned HARMONY for chorus, heavy DIST and filtering for lo-fi, a fast square or random lfo for glitches. the lfo has four shapes, the ones the guide documents: sine, square, sawtooth and random.</p>
 <h3>the rules it enforces</h3>
-<p>only the ten documented effect blocks and their documented parameters and ranges. delay, reverb, harmony, sample and ssb once per chain (the guide marks delay, reverb, harmony and ssb "use once per effect chain"; one sample block per slot keeps the grey button simple). every slot needs a SAMPLE block or the grey button makes no sound there. handle and shake can never push a parameter outside its range, and an lfo can never swing outside it. lfo speed stays at 0.1–8 and phase at 0, handle → lfo depth at up to 12: the guide gives no ranges for these, so the forge sticks to values proven in the <span class="nd">Nola Drift</span> packs. modulation always follows its effect when you reorder the chain.</p>
+<p>only the ten documented effect blocks and their documented parameters and ranges. delay, reverb, harmony, sample and ssb once per chain (the guide marks delay, reverb, harmony and ssb "use once per effect chain"; one sample block per slot keeps the grey button simple). every slot needs a SAMPLE block or the grey button makes no sound there. handle and shake can never push a parameter outside its range, and an lfo can never swing outside it. lfo speed stays at 0.05–10 and phase at 0, handle → lfo depth at up to 12: the guide gives no ranges for these, so the forge sticks to values proven in the <span class="nd">Nola Drift</span> packs. modulation always follows its effect when you reorder the chain.</p>
 <h3>sounds</h3>
 <p>built-in: the pack leaves out the samples section and the mic uses its own sounds. custom: fill all four white-button slots with your own WAVs (mono or stereo, 8/16/24-bit or 32-bit float, up to 96 kHz) or any sound from the <span class="nd">Nola Drift</span> collections. everything has to fit in about 1 MB.</p>
 <h3>install</h3>
@@ -210,7 +210,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="explain" id="explain" role="dialog" aria-modal="false" hidden></div>
 <input type="file" id="importfile" accept=".json,application/json" hidden>
 <input type="file" id="file" accept=".wav,audio/wav,audio/x-wav" hidden>
-<script src="forge/forge-core.js?v=4"></script><script src="forge/forge-help.js?v=2"></script>
+<script src="forge/forge-core.js?v=5"></script><script src="forge/forge-help.js?v=2"></script>
 <script>
 (()=>{
 const F=NDForge,R=F.REGISTRY,$=id=>document.getElementById(id);

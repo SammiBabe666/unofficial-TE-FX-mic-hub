@@ -122,8 +122,8 @@
   // The guide names these four shapes, lowercase (7.8).
   const LFO_SHAPES = ['sine', 'square', 'sawtooth', 'random'];
   // The guide gives no range for lfo speed, phase or handle→lfo depth (7.8, 7.9), so the
-  // forge only allows values already proven on hardware in the Nola Drift packs.
-  const LFO_SPEED = { min: 0.1, max: 8.0, def: 1.0, step: 0.01 };
+  // forge allows the range the published Nola Drift packs use (software-checked, not hardware-tested).
+  const LFO_SPEED = { min: 0.05, max: 10.0, def: 1.0, step: 0.01 };  // wide enough for every published pack (0.07 to 9.33)
   const LFO_PHASE = 0;
   const LFO_TARGET_DEPTH = { min: 0.1, max: 12.0, def: 4.0, step: 0.1 };
   const PLAYMODES = ['oneshot', 'hold', 'startstop'];
@@ -362,7 +362,8 @@
     if (!cfg || typeof cfg !== 'object' || Array.isArray(cfg)) { err('config', 'the root must be an object'); return { ok: false, errors, warnings, checks }; }
     for (const k of Object.keys(cfg)) if (!ROOT_KEYS.has(k)) err('config', `unknown top-level field "${k}"`);
     if (typeof cfg.name !== 'string' || !cfg.name.trim()) err('pack', 'the pack needs a name');
-    else if (cfg.name.length > NAME_MAX || /[^\x20-\x7E]/.test(cfg.name)) err('pack', `pack name must be plain letters/numbers, max ${NAME_MAX} characters`);
+    else if (/[^\x20-\x7E]/.test(cfg.name)) err('pack', 'pack name must be plain letters/numbers');
+    else if (cfg.name.length > NAME_MAX) warn('pack', `pack name is longer than ${NAME_MAX} characters (the forge writes shorter names; the guide sets no limit)`);
 
     // samples
     if ('samples' in cfg) {
