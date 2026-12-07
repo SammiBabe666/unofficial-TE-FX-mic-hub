@@ -1,0 +1,18 @@
+{
+  "pos": 0,
+  "name": "YHARNAMS LAST BREATH",
+  "comment": "Dark gothic vocal chamber. A distant, cathedral-like atmosphere that makes ordinary speech feel as though it is echoing through an abandoned stone city.",
+  "list": [
+    {
+      "effect": "REVERB",
+      "dry-level": 0.85,
+      "wet-level": 0.25,
+      "time": 0.48,
+      "spring-mix": 0
+    },
+    {
+      "effect": "LOWPASS",
+      "cutoff": 0.58
+    }
+  ]
+}

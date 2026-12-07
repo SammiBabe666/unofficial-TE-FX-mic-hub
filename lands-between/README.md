@@ -8,7 +8,7 @@ Four vocal effects for the teenage engineering EP-2350 FX-MIC, inspired by the a
 
 This collection was planned around four sound effects from the game. **They are not included.** Those recordings belong to their rights holders, and nothing gives this project permission to redistribute them, processed or not. So this pack ships **effects only**.
 
-Its `config.json` has no `"samples"` block. On the EP-2350 that means the white button plays the **mic's own built-in sounds**, and they run through every preset here (each chain starts with `SAMPLE`). If you have your own recordings or sounds you have the rights to use, you can add them with the hub's [Sample Forge](https://sammibabe666.github.io/unofficial-TE-FX-mic-hub/sample-forge.html) or [ND FX Maker](https://sammibabe666.github.io/unofficial-TE-FX-mic-hub/build.html).
+Its `config.json` has no `"samples"` block, and no preset contains a `SAMPLE` effect: the pack is **voice only**. TE's guide says a chain without `SAMPLE` generates no sample sound, so **the grey button is silent in all four presets**, whatever sounds are on the mic. Your voice always works.
 
 ## The four presets (orange button)
 
@@ -23,28 +23,28 @@ The orange button steps through the mic's own clean position (slot 0, not part o
 
 Signal chains (top to bottom, processed in order, serial, no `BUS` routing):
 
-- TARNISHED VOICE: `SAMPLE → HIGHPASS → EQUALISER → LOWPASS → REVERB`
-- GRACE ECHO: `SAMPLE → HIGHPASS → DELAY → REVERB → EQUALISER`
-- SPIRIT VESSEL: `SAMPLE → HIGHPASS → RING → REVERB (spring) → LOWPASS`
-- THE LANDS BETWEEN: `SAMPLE → HIGHPASS → DIST → LOWPASS → REVERB`
+- TARNISHED VOICE: `HIGHPASS → EQUALISER → LOWPASS → REVERB`
+- GRACE ECHO: `HIGHPASS → DELAY → REVERB → EQUALISER`
+- SPIRIT VESSEL: `HIGHPASS → RING → REVERB (spring) → LOWPASS`
+- THE LANDS BETWEEN: `HIGHPASS → DIST → LOWPASS → REVERB`
 
-`SAMPLE` is row 0 in every chain and each preset has `"trigger": {"row": 0}`, so the white/grey button sounds play through the effects as well as your voice.
+There is no `SAMPLE` block and no `trigger` in any preset: only your voice goes through these effects.
 
 ## Hardware compatibility
 
 - teenage engineering **EP-2350 FX-MIC** (and the EP-2350 ting), latest firmware recommended; reloading a config by ejecting needs firmware 1.0.5 or newer.
-- Only documented effects and parameters: `SAMPLE`, `HIGHPASS`, `LOWPASS`, `EQUALISER`, `DIST`, `RING`, `DELAY`, `REVERB` (spring via `spring-mix`). `DELAY` and `REVERB` appear at most once per chain. No `BUS` routing, no undocumented keys.
+- Only documented effects and parameters: `HIGHPASS`, `LOWPASS`, `EQUALISER`, `DIST`, `RING`, `DELAY`, `REVERB` (spring via `spring-mix`). `DELAY` and `REVERB` appear at most once per chain. No `BUS` routing, no undocumented keys.
 - Built against the [official EP-2350 guide](https://teenage.engineering/guides/ep-2350) and checked with the hub's own validator (the same rules as ND Custom FX Forge and ND FX Maker).
 
 ## Audio and storage
 
 | item | value |
 |---|---|
-| samples in this pack | none: the white button uses the mic's built-in sounds |
-| config.json | 5,183 bytes (two 4 KB blocks on the drive) |
+| samples in this pack | none, and no `SAMPLE` effect: voice only, the grey button is silent |
+| config.json | 4,803 bytes (two 4 KB blocks on the drive) |
 | total on the drive | about 8 KB of the mic's ~1 MB, under 1% |
 
-If you add your own samples, use WAV (mono is fine), 16-bit, 22,050 Hz and keep all four under ~1 MB together. Sample Forge converts and checks them for you.
+No sample files are needed.
 
 ## Install
 
@@ -54,9 +54,9 @@ If you add your own samples, use WAV (mono is fine), 16-bit, 22,050 Hz and keep 
 4. **Back up** everything on the drive to a folder on your computer.
 5. Copy **config.json** to the top level (root) of the drive, replacing the one there. Leave this readme and the `fx` folder off the mic. On a Mac, run `dot_clean "/Volumes/fx-mic disk"` before ejecting.
 6. Eject. The mic restarts and loads the pack.
-7. Orange: clean → fx 1 → 2 → 3 → 4. White picks a built-in sound, grey plays it. Push the handle, shake the mic.
+7. Orange: clean → fx 1 → 2 → 3 → 4. Speak or sing. Push the handle, shake the mic.
 
-Any `1.wav`–`4.wav` already on the drive are ignored by this config (it has no samples block), so you can leave them or remove them. Not sure? Drop the zip on the hub's [installation assistant](https://sammibabe666.github.io/unofficial-TE-FX-mic-hub/#assistant) first.
+Any `1.wav`–`4.wav` already on the drive stay there, but these presets don't play them. Not sure? Drop the zip on the hub's [installation assistant](https://sammibabe666.github.io/unofficial-TE-FX-mic-hub/#assistant) first.
 
 **Restore:** copy your backup back to the root of the drive and eject.
 
@@ -77,7 +77,7 @@ Any `1.wav`–`4.wav` already on the drive are ignored by this config (it has no
 | problem | fix |
 |---|---|
 | mic won't start after copying | connect it and hold **white + grey** while it powers on: it skips the config so you can fix or replace it |
-| white button plays the built-in sounds | that's expected: this pack has no samples (see above) |
+| the grey button makes no sound | that's expected: this pack is voice only (see above) |
 | no change after copying | config.json must be at the drive's top level, not inside a folder; eject properly |
 | too loud with the handle pushed | there's no limiter on the mic: set the volume knob under the lid with the handle fully pushed |
 | a ringing howl builds up | that's acoustic feedback: see audio safety above |

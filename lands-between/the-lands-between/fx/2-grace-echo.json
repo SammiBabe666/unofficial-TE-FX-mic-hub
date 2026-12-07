@@ -4,9 +4,6 @@
   "comment": "Soft golden echoes that fade quickly into a gentle hall, with a little air on top. Echo feedback is kept very low so repeats always die away. Handle brings the echoes forward, shake blooms the hall.",
   "list": [
     {
-      "effect": "SAMPLE"
-    },
-    {
       "effect": "HIGHPASS",
       "cutoff": 0.08
     },
@@ -37,24 +34,21 @@
     }
   ],
   "handle": {
-    "row": 2,
+    "row": 1,
     "param": "wet-level",
     "depth": 0.3
   },
   "shake": {
-    "row": 3,
+    "row": 2,
     "param": "wet-level",
     "depth": 0.25
   },
   "lfo": {
-    "row": 2,
+    "row": 1,
     "param": "lowpass-cutoff",
     "depth": 0.05,
     "shape": "sine",
     "speed": 0.15,
     "phase": 0
-  },
-  "trigger": {
-    "row": 0
   }
 }

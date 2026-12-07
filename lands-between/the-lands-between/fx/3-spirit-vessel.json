@@ -4,9 +4,6 @@
   "comment": "Ceremonial voice with a restrained spring and a faint metallic halo, darkened so nothing rings harshly. Handle lets the spring sing, shake brightens the halo for a moment, a slow lfo makes it beat like an old bell.",
   "list": [
     {
-      "effect": "SAMPLE"
-    },
-    {
       "effect": "HIGHPASS",
       "cutoff": 0.1
     },
@@ -29,24 +26,21 @@
     }
   ],
   "handle": {
-    "row": 3,
+    "row": 2,
     "param": "spring-mix",
     "depth": 0.3
   },
   "shake": {
-    "row": 2,
+    "row": 1,
     "param": "mix",
     "depth": 0.12
   },
   "lfo": {
-    "row": 2,
+    "row": 1,
     "param": "frequency",
     "depth": 8.0,
     "shape": "sine",
     "speed": 0.2,
     "phase": 0
-  },
-  "trigger": {
-    "row": 0
   }
 }

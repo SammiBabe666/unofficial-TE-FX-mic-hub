@@ -1,0 +1,23 @@
+{
+  "pos": 3,
+  "name": "THE RED MOON DESCENDS",
+  "comment": "Dark cinematic vocal processing with restrained saturation, softened high frequencies, and subtle atmospheric depth.",
+  "list": [
+    {
+      "effect": "DIST",
+      "amount": 5,
+      "mix": 0.2
+    },
+    {
+      "effect": "LOWPASS",
+      "cutoff": 0.48
+    },
+    {
+      "effect": "REVERB",
+      "dry-level": 0.9,
+      "wet-level": 0.15,
+      "time": 0.3,
+      "spring-mix": 0
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "pos": 2,
+  "name": "EYES BEYOND THE VEIL",
+  "comment": "Cosmic horror vocal transformation. A strange metallic texture suggesting something incomprehensible beyond human perception.",
+  "list": [
+    {
+      "effect": "RING",
+      "frequency": 420,
+      "mix": 0.12
+    },
+    {
+      "effect": "LOWPASS",
+      "cutoff": 0.72
+    }
+  ]
+}

@@ -49,11 +49,11 @@ test('config.json parses and has only "name" and "presets" (no samples block)', 
   assert.ok(!/\.wav/i.test(text), 'config must not reference any wav file');
 });
 
-test('passes ND Custom FX Forge validation with no errors and no warnings', () => {
+test('ND Custom FX Forge validation: only the intended voice-only flag, no warnings', () => {
+  // voice only by design: the forge flags a chain without SAMPLE (grey button silent), nothing else
   const r = F.validate(text);
-  assert.deepStrictEqual(r.errors, []);
+  assert.deepStrictEqual(r.errors.map(e => e.msg), Array(4).fill('no SAMPLE block: the grey button would make no sound in this slot'));
   assert.deepStrictEqual(r.warnings, []);
-  assert.ok(r.ok);
 });
 
 test('four presets at pos 0–3 with the planned names, required fields present', () => {
@@ -63,7 +63,7 @@ test('four presets at pos 0–3 with the planned names, required fields present'
     assert.strictEqual(p.name, NAMES[i]);
     assert.ok(typeof p.comment === 'string' && p.comment.length > 20);
     assert.ok(Array.isArray(p.list) && p.list.length >= 2);
-    for (const k of ['handle', 'shake', 'lfo', 'trigger']) assert.ok(p[k], `${p.name} has ${k}`);
+    for (const k of ['handle', 'shake', 'lfo']) assert.ok(p[k], `${p.name} has ${k}`);
   });
 });
 
@@ -83,11 +83,10 @@ test('effect identifiers are uppercase EP-2350 effects; parameters documented an
   }
 });
 
-test('SAMPLE is row 0 of every chain with the trigger on it (built-in sounds play through)', () => {
+test('voice only: no SAMPLE block and no trigger in any chain', () => {
   for (const p of cfg.presets) {
-    assert.strictEqual(p.list[0].effect, 'SAMPLE', p.name);
-    assert.strictEqual(p.list.filter(x => x.effect === 'SAMPLE').length, 1, p.name);
-    assert.deepStrictEqual(p.trigger, { row: 0 }, p.name);
+    assert.ok(!p.list.some(x => x.effect === 'SAMPLE'), p.name);
+    assert.ok(!('trigger' in p), p.name);
   }
 });
 
@@ -158,7 +157,8 @@ test('ND FX Maker preset rules pass for every preset', () => {
     const p = cfg.presets[i];
     assert.strictEqual(f.preset.name, p.name);
     assert.deepStrictEqual(f.preset.list, p.list, `${p.name}: FX Maker chain matches the pack`);
-    for (const k of ['handle', 'shake', 'lfo', 'trigger']) assert.deepStrictEqual(f.preset[k], p[k]);
+    for (const k of ['handle', 'shake', 'lfo']) assert.deepStrictEqual(f.preset[k], p[k]);
+    assert.ok(f.voice && C.rules.VOICE_ONLY.includes(p.name), `${p.name} marked voice only`);
   });
   assert.strictEqual(C.sounds.filter(s => s.c === 'lands').length, 0, 'no sounds offered: none are provided');
   // a pack built in FX Maker from these four fx (with sounds from elsewhere) is still valid
@@ -166,7 +166,7 @@ test('ND FX Maker preset rules pass for every preset', () => {
   const out = M.config(C, st);
   assert.strictEqual(out.presets.length, 4);
   const v = F.validate(JSON.stringify(out));
-  assert.deepStrictEqual(v.errors.filter(e => !/^sound /.test(e.where)), [], 'only the (unattached) wavs are missing');
+  assert.deepStrictEqual(v.errors.filter(e => !/^sound /.test(e.where) && !/no SAMPLE block/.test(e.msg)), [], 'only the (unattached) wavs and the voice-only flag');
 });
 
 test('fx/*.json files match the presets in config.json', () => {
@@ -205,7 +205,7 @@ test('Installation Assistant: zip recognised, config-only, no failures', async (
   for (const type of ['collection', 'auto', 'config']) {
     const r = await A.checkSet(sets[0], A.readZip(zipBytes), { type }, CAT);
     assert.notStrictEqual(r.status, 'fail', `${type}: ${JSON.stringify(r.rows.filter(x => x.state === 'fail'))}`);
-    assert.ok(r.usesBuiltIn, 'uses the built-in sounds');
+    assert.ok(r.rows.some(x => x.state === 'warn' && /no SAMPLE block/.test(x.text || x.msg || JSON.stringify(x))), 'voice-only noted as a warning');
     assert.ok(r.recognised && r.recognised.collection.id === 'lands-between' && r.recognised.exact, 'recognised as this pack');
     assert.deepStrictEqual(r.presets, NAMES);
   }

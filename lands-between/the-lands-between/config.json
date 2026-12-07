@@ -7,9 +7,6 @@
       "comment": "Warm, slightly distant voice in a dim stone room. Clear words, low rumble trimmed. Handle steps further into the hall, shake lengthens the room, a slow lfo flickers the top end like torchlight.",
       "list": [
         {
-          "effect": "SAMPLE"
-        },
-        {
           "effect": "HIGHPASS",
           "cutoff": 0.06
         },
@@ -33,25 +30,22 @@
         }
       ],
       "handle": {
-        "row": 4,
+        "row": 3,
         "param": "wet-level",
         "depth": 0.25
       },
       "shake": {
-        "row": 4,
+        "row": 3,
         "param": "time",
         "depth": 0.2
       },
       "lfo": {
-        "row": 3,
+        "row": 2,
         "param": "cutoff",
         "depth": 0.03,
         "shape": "sine",
         "speed": 0.1,
         "phase": 0
-      },
-      "trigger": {
-        "row": 0
       }
     },
     {
@@ -59,9 +53,6 @@
       "name": "GRACE ECHO",
       "comment": "Soft golden echoes that fade quickly into a gentle hall, with a little air on top. Echo feedback is kept very low so repeats always die away. Handle brings the echoes forward, shake blooms the hall.",
       "list": [
-        {
-          "effect": "SAMPLE"
-        },
         {
           "effect": "HIGHPASS",
           "cutoff": 0.08
@@ -93,25 +84,22 @@
         }
       ],
       "handle": {
-        "row": 2,
+        "row": 1,
         "param": "wet-level",
         "depth": 0.3
       },
       "shake": {
-        "row": 3,
+        "row": 2,
         "param": "wet-level",
         "depth": 0.25
       },
       "lfo": {
-        "row": 2,
+        "row": 1,
         "param": "lowpass-cutoff",
         "depth": 0.05,
         "shape": "sine",
         "speed": 0.15,
         "phase": 0
-      },
-      "trigger": {
-        "row": 0
       }
     },
     {
@@ -119,9 +107,6 @@
       "name": "SPIRIT VESSEL",
       "comment": "Ceremonial voice with a restrained spring and a faint metallic halo, darkened so nothing rings harshly. Handle lets the spring sing, shake brightens the halo for a moment, a slow lfo makes it beat like an old bell.",
       "list": [
-        {
-          "effect": "SAMPLE"
-        },
         {
           "effect": "HIGHPASS",
           "cutoff": 0.1
@@ -145,25 +130,22 @@
         }
       ],
       "handle": {
-        "row": 3,
+        "row": 2,
         "param": "spring-mix",
         "depth": 0.3
       },
       "shake": {
-        "row": 2,
+        "row": 1,
         "param": "mix",
         "depth": 0.12
       },
       "lfo": {
-        "row": 2,
+        "row": 1,
         "param": "frequency",
         "depth": 8.0,
         "shape": "sine",
         "speed": 0.2,
         "phase": 0
-      },
-      "trigger": {
-        "row": 0
       }
     },
     {
@@ -171,9 +153,6 @@
       "name": "THE LANDS BETWEEN",
       "comment": "Ancient, slightly corrupted voice: gentle drive under a dark filter with a little space. Words stay readable. Handle lets the corruption creep in, shake roughens it for a moment, a slow random lfo makes the darkness waver.",
       "list": [
-        {
-          "effect": "SAMPLE"
-        },
         {
           "effect": "HIGHPASS",
           "cutoff": 0.08
@@ -199,25 +178,22 @@
         }
       ],
       "handle": {
-        "row": 2,
+        "row": 1,
         "param": "mix",
         "depth": 0.25
       },
       "shake": {
-        "row": 2,
+        "row": 1,
         "param": "amount",
         "depth": 6.0
       },
       "lfo": {
-        "row": 3,
+        "row": 2,
         "param": "cutoff",
         "depth": 0.04,
         "shape": "random",
         "speed": 0.3,
         "phase": 0
-      },
-      "trigger": {
-        "row": 0
       }
     }
   ]

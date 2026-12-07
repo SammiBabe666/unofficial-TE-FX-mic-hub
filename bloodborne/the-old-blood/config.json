@@ -1,0 +1,80 @@
+{
+  "name": "BLOODBORNE - THE OLD BLOOD",
+  "presets": [
+    {
+      "pos": 0,
+      "name": "YHARNAMS LAST BREATH",
+      "comment": "Dark gothic vocal chamber. A distant, cathedral-like atmosphere that makes ordinary speech feel as though it is echoing through an abandoned stone city.",
+      "list": [
+        {
+          "effect": "REVERB",
+          "dry-level": 0.85,
+          "wet-level": 0.25,
+          "time": 0.48,
+          "spring-mix": 0
+        },
+        {
+          "effect": "LOWPASS",
+          "cutoff": 0.58
+        }
+      ]
+    },
+    {
+      "pos": 1,
+      "name": "CHOIR OF THE HEALING CHURCH",
+      "comment": "An unnatural sacred vocal atmosphere with subtle metallic and spectral qualities.",
+      "list": [
+        {
+          "effect": "HIGHPASS",
+          "cutoff": 0.12
+        },
+        {
+          "effect": "REVERB",
+          "dry-level": 0.9,
+          "wet-level": 0.2,
+          "time": 0.35,
+          "spring-mix": 0.12
+        }
+      ]
+    },
+    {
+      "pos": 2,
+      "name": "EYES BEYOND THE VEIL",
+      "comment": "Cosmic horror vocal transformation. A strange metallic texture suggesting something incomprehensible beyond human perception.",
+      "list": [
+        {
+          "effect": "RING",
+          "frequency": 420,
+          "mix": 0.12
+        },
+        {
+          "effect": "LOWPASS",
+          "cutoff": 0.72
+        }
+      ]
+    },
+    {
+      "pos": 3,
+      "name": "THE RED MOON DESCENDS",
+      "comment": "Dark cinematic vocal processing with restrained saturation, softened high frequencies, and subtle atmospheric depth.",
+      "list": [
+        {
+          "effect": "DIST",
+          "amount": 5,
+          "mix": 0.2
+        },
+        {
+          "effect": "LOWPASS",
+          "cutoff": 0.48
+        },
+        {
+          "effect": "REVERB",
+          "dry-level": 0.9,
+          "wet-level": 0.15,
+          "time": 0.3,
+          "spring-mix": 0
+        }
+      ]
+    }
+  ]
+}

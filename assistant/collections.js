@@ -153,12 +153,22 @@
     {
       id: 'lands-between', name: 'the lands between', tagline: 'an elden ring inspired fx collection.',
       page: 'lands-between.html', repository: 'https://github.com/SammiBabe666/unofficial-TE-FX-mic-hub/tree/main/lands-between',
-      download: 'lands-between/THE_LANDS_BETWEEN.zip?v=ec47b7fe',
+      download: 'lands-between/THE_LANDS_BETWEEN.zip?v=3a698d10',
       layout: 'flat',
       packs: [
-        { id: 'the-lands-between', name: 'the lands between', configName: 'THE LANDS BETWEEN', presets: ['TARNISHED VOICE', 'GRACE ECHO', 'SPIRIT VESSEL', 'THE LANDS BETWEEN'], playmodes: [], download: 'lands-between/THE_LANDS_BETWEEN.zip?v=ec47b7fe' }
+        { id: 'the-lands-between', name: 'the lands between', configName: 'THE LANDS BETWEEN', presets: ['TARNISHED VOICE', 'GRACE ECHO', 'SPIRIT VESSEL', 'THE LANDS BETWEEN'], playmodes: [], download: 'lands-between/THE_LANDS_BETWEEN.zip?v=3a698d10' }
       ],
-      notes: ['effects only: no samples are included, for legal reasons. the config has no samples block, so the white button plays the mic\'s built-in sounds through every effect.', 'copy only config.json to the root of the drive. leave the readme, licence and fx folder off the mic. any 1.wav–4.wav already there are ignored.', 'unofficial fan project, not endorsed by fromsoftware, bandai namco or teenage engineering.']
+      notes: ['effects only: no samples are included, for legal reasons. voice only: the config has no samples block and no SAMPLE effect, so the grey button is silent in all four presets. your voice always works.', 'copy only config.json to the root of the drive. leave the readme, licence and fx folder off the mic. any 1.wav–4.wav already there stay, but these presets don\'t play them.', 'unofficial fan project, not endorsed by fromsoftware, bandai namco or teenage engineering.']
+    },
+    {
+      id: 'bloodborne', name: 'bloodborne: the old blood', tagline: 'the night is long. the hunt is eternal.',
+      page: 'bloodborne.html', repository: 'https://github.com/SammiBabe666/unofficial-TE-FX-mic-hub/tree/main/bloodborne',
+      download: 'bloodborne/BLOODBORNE_THE_OLD_BLOOD.zip?v=fbc49008',
+      layout: 'flat',
+      packs: [
+        { id: 'the-old-blood', name: 'the old blood', configName: 'BLOODBORNE - THE OLD BLOOD', presets: ['YHARNAMS LAST BREATH', 'CHOIR OF THE HEALING CHURCH', 'EYES BEYOND THE VEIL', 'THE RED MOON DESCENDS'], playmodes: [], download: 'bloodborne/BLOODBORNE_THE_OLD_BLOOD.zip?v=fbc49008' }
+      ],
+      notes: ['effects only: no samples are included, for legal reasons. voice only: no sample files needed. the config has no samples block and no SAMPLE effect, so the grey button is silent in all four presets. your voice always works.', 'copy only config.json to the root of the drive. leave the readme, licence and fx folder off the mic. any 1.wav–4.wav already there stay, but these presets don\'t play them.', 'fixed settings: no handle, shake or lfo modulation, no delay or echo.', 'unofficial fan-made collection inspired by the atmosphere of bloodborne. not affiliated with or endorsed by fromsoftware or sony interactive entertainment.']
     }
   ];
   root.ND_COLLECTIONS = C;

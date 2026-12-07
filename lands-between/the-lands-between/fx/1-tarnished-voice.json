@@ -4,9 +4,6 @@
   "comment": "Warm, slightly distant voice in a dim stone room. Clear words, low rumble trimmed. Handle steps further into the hall, shake lengthens the room, a slow lfo flickers the top end like torchlight.",
   "list": [
     {
-      "effect": "SAMPLE"
-    },
-    {
       "effect": "HIGHPASS",
       "cutoff": 0.06
     },
@@ -30,24 +27,21 @@
     }
   ],
   "handle": {
-    "row": 4,
+    "row": 3,
     "param": "wet-level",
     "depth": 0.25
   },
   "shake": {
-    "row": 4,
+    "row": 3,
     "param": "time",
     "depth": 0.2
   },
   "lfo": {
-    "row": 3,
+    "row": 2,
     "param": "cutoff",
     "depth": 0.03,
     "shape": "sine",
     "speed": 0.1,
     "phase": 0
-  },
-  "trigger": {
-    "row": 0
   }
 }

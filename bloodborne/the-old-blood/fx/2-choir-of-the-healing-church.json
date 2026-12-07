@@ -1,0 +1,18 @@
+{
+  "pos": 1,
+  "name": "CHOIR OF THE HEALING CHURCH",
+  "comment": "An unnatural sacred vocal atmosphere with subtle metallic and spectral qualities.",
+  "list": [
+    {
+      "effect": "HIGHPASS",
+      "cutoff": 0.12
+    },
+    {
+      "effect": "REVERB",
+      "dry-level": 0.9,
+      "wet-level": 0.2,
+      "time": 0.35,
+      "spring-mix": 0.12
+    }
+  ]
+}

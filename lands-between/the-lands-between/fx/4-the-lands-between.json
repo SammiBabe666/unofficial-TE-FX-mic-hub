@@ -4,9 +4,6 @@
   "comment": "Ancient, slightly corrupted voice: gentle drive under a dark filter with a little space. Words stay readable. Handle lets the corruption creep in, shake roughens it for a moment, a slow random lfo makes the darkness waver.",
   "list": [
     {
-      "effect": "SAMPLE"
-    },
-    {
       "effect": "HIGHPASS",
       "cutoff": 0.08
     },
@@ -31,24 +28,21 @@
     }
   ],
   "handle": {
-    "row": 2,
+    "row": 1,
     "param": "mix",
     "depth": 0.25
   },
   "shake": {
-    "row": 2,
+    "row": 1,
     "param": "amount",
     "depth": 6.0
   },
   "lfo": {
-    "row": 3,
+    "row": 2,
     "param": "cutoff",
     "depth": 0.04,
     "shape": "random",
     "speed": 0.3,
     "phase": 0
-  },
-  "trigger": {
-    "row": 0
   }
 }

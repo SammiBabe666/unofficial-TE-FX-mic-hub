@@ -26,7 +26,8 @@
   function presetErrors(rules, p) {
     const RR = rules.R, ONCE = new Set(rules.ONCE), SHAPES = new Set(rules.SHAPES);
     const e = [], L = p.list || []; if (!L.length) return ['empty chain']; const names = L.map(x => x.effect);
-    if (!names.includes('SAMPLE')) e.push('no SAMPLE block');
+    // voice-only presets (rules.VOICE_ONLY, by preset name) leave SAMPLE out on purpose: the grey button is silent there
+    if (!names.includes('SAMPLE') && !(rules.VOICE_ONLY || []).includes(p.name)) e.push('no SAMPLE block');
     for (const x of L) {
       const r = RR[x.effect]; if (!r) { e.push('unknown effect ' + x.effect); continue; }
       for (const [k, v] of Object.entries(x)) {
