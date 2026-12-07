@@ -2,7 +2,7 @@
 
 📖 **[Open the hub](https://sammibabe666.github.io/unofficial-TE-FX-mic-hub/)**
 
-Free custom FX and sample packs for the Teenage Engineering **EP-2350 FX-MIC**, by **Nola Drift**. Twelve collections, 26 packs, 102 effects. New packs are added often, so check back.
+Free custom FX and sample packs for the Teenage Engineering **EP-2350 FX-MIC**, by **Nola Drift**. Thirteen collections, 27 packs, 106 effects, 100 samples. New packs are added often, so check back.
 
 | Collection | What it is | Guide | Repo |
 |---|---|---|---|
@@ -48,6 +48,12 @@ ND FX Maker, ND Custom FX Forge, the Signal Chain Designer and Sample Forge all 
 In manual install, pick what you're installing, drop in your download and get a compatibility report (file structure verified in your browser, nothing uploaded), a backup reminder, install steps for just your pack and a quick test. Every collection card has an **install / check** button, and the three tools link to it after you download. Collection data lives in `assistant/collections.js`: add a collection there (same id as its card) and the assistant picks it up.
 
 **[Recovery & Safety Center](https://sammibabe666.github.io/unofficial-TE-FX-mic-hub/recovery.html)**: *experiment boldly. back up first. know your way home.* A guided recovery wizard, a backup assistant (check the fx-mic disk and save a backup zip through your browser), a config.json checker that points at the broken line and offers a corrected copy only after you've read every change, a sample checker (format, names, ~1 MB), a restore assistant, the white + grey recovery start-up, firmware safety, "not enough disk space" help with formatting as the last resort, and hardware care. Everything runs in your browser and every result says whether it's a file check or something only the mic can confirm. Checks live in `recovery/recovery-core.js` and reuse the Forge's parameter registry and the assistant's file rules, so the tools never disagree.
+
+## The numbers (collections, packs, effects, samples)
+
+Every count on the hub comes from **`assistant/collections.js`**, the same list the Installation Assistant and Download All use. `hub/stats.js` counts it in the browser and fills in anything marked `data-stat="collections|packs|effects|samples"` or `data-stat-word="collections"`, so adding a collection there updates the front page by itself. The figures written into the HTML (and the line at the top of this README) are only the no-JavaScript fallback; `node tests/stats.test.js` fails if they fall out of step.
+
+Counting rules: a **collection** needs a download and at least one valid pack; a **pack** needs a config name and 1–4 presets; an **effect** is a preset slot that isn't a "clean signal" position; a **sample** is one sound on the white button. NolaDrift.com reads the same file with the same rules (its `scripts/sync-hub-stats.mjs`, refreshed daily), so the artist site and the hub always agree.
 
 ## Install any pack
 
