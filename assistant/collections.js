@@ -149,6 +149,16 @@
         { id: 'jungle-fx-arsenal', name: 'jungle fx arsenal', configName: 'JUNGLE FX ARSENAL', presets: ['SOUND SYSTEM', 'DUB SIREN', 'REWIND', 'DROP ZONE'], playmodes: ['oneshot', 'oneshot', 'oneshot', 'oneshot'], download: 'https://github.com/SammiBabe666/Drum-Bass-Jungle-for-Ep2350/raw/main/Downloads/Jungle-FX-Arsenal.zip' }
       ],
       notes: ['each pack folder holds config.json and 1.wav–4.wav next to its readme and an fx folder. copy only the five files; leave the readme and fx folder off the mic.', 'jungle fx arsenal: the five files are in its install-ready folder. it puts the four performance hits on the white button with four sound-system effects of its own.', 'positions 1–4 are the custom effects, after the mic\'s own no-effect position.', 'bassline warfare is aimed at 170–176 bpm and concrete rainforest at 160–170 bpm, free-running: the fx-mic has no tempo sync.']
+    },
+    {
+      id: 'lands-between', name: 'the lands between', tagline: 'an elden ring inspired fx collection.',
+      page: 'lands-between.html', repository: 'https://github.com/SammiBabe666/unofficial-TE-FX-mic-hub/tree/main/lands-between',
+      download: 'lands-between/THE_LANDS_BETWEEN.zip?v=ec47b7fe',
+      layout: 'flat',
+      packs: [
+        { id: 'the-lands-between', name: 'the lands between', configName: 'THE LANDS BETWEEN', presets: ['TARNISHED VOICE', 'GRACE ECHO', 'SPIRIT VESSEL', 'THE LANDS BETWEEN'], playmodes: [], download: 'lands-between/THE_LANDS_BETWEEN.zip?v=ec47b7fe' }
+      ],
+      notes: ['effects only: no samples are included, for legal reasons. the config has no samples block, so the white button plays the mic\'s built-in sounds through every effect.', 'copy only config.json to the root of the drive. leave the readme, licence and fx folder off the mic. any 1.wav–4.wav already there are ignored.', 'unofficial fan project, not endorsed by fromsoftware, bandai namco or teenage engineering.']
     }
   ];
   root.ND_COLLECTIONS = C;

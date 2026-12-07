@@ -306,7 +306,7 @@ test('corrupted ZIP files are caught', async () => {
 });
 
 test('every published hub pack config passes validation', async () => {
-  const roots = ['dj-booth', 'dream-eater', 'hip-hop', 'house-music', 'industrial', 'lofi', 'techno'];
+  const roots = ['dj-booth', 'dream-eater', 'hip-hop', 'house-music', 'industrial', 'lands-between', 'lofi', 'techno'];
   for (const r of roots) for (const p of fs.readdirSync(path.join(__dirname, '..', r))) {
     const f = path.join(__dirname, '..', r, p, 'config.json'); if (!fs.existsSync(f)) continue;
     const { r: rep } = await check(packEntries(p, fs.readFileSync(f), fourWavs(0.5)), 'collection');

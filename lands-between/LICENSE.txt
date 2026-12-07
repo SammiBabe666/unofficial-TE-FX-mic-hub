@@ -1,0 +1,16 @@
+THE LANDS BETWEEN — EP-2350 FX Collection — Copyright (c) 2026 Nola Drift
+
+Configuration files (config.json and fx/*.json) and documentation are
+licensed under the Creative Commons Attribution 4.0 International License
+(CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
+
+You may use the presets in any music, including commercial releases.
+Please credit "Nola Drift" where credits are listed.
+
+No samples are included. This collection contains no game audio, artwork,
+logos or other assets. It is an unofficial fan project, not made, endorsed,
+sponsored or supported by FromSoftware, Bandai Namco or teenage engineering.
+"Elden Ring" is a trademark of its owners, used only to describe the
+inspiration.
+
+EP-2350, TING and FX MIC are trademarks of teenage engineering AB.

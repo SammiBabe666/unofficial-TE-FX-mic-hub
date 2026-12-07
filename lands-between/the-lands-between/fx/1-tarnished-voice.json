@@ -1,0 +1,53 @@
+{
+  "pos": 0,
+  "name": "TARNISHED VOICE",
+  "comment": "Warm, slightly distant voice in a dim stone room. Clear words, low rumble trimmed. Handle steps further into the hall, shake lengthens the room, a slow lfo flickers the top end like torchlight.",
+  "list": [
+    {
+      "effect": "SAMPLE"
+    },
+    {
+      "effect": "HIGHPASS",
+      "cutoff": 0.06
+    },
+    {
+      "effect": "EQUALISER",
+      "CUTOFF": 0.3,
+      "Q": 0.4,
+      "GAIN": 0.15
+    },
+    {
+      "effect": "LOWPASS",
+      "cutoff": 0.78
+    },
+    {
+      "effect": "REVERB",
+      "time": 0.5,
+      "wet-level": 0.22,
+      "dry-level": 0.95,
+      "spring-mix": 0.0,
+      "highpass-cutoff": 0.2
+    }
+  ],
+  "handle": {
+    "row": 4,
+    "param": "wet-level",
+    "depth": 0.25
+  },
+  "shake": {
+    "row": 4,
+    "param": "time",
+    "depth": 0.2
+  },
+  "lfo": {
+    "row": 3,
+    "param": "cutoff",
+    "depth": 0.03,
+    "shape": "sine",
+    "speed": 0.1,
+    "phase": 0
+  },
+  "trigger": {
+    "row": 0
+  }
+}

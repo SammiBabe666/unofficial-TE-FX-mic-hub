@@ -164,7 +164,7 @@
         `<button type="button" class="a-card" data-type="${k}" aria-pressed="${typeOn(k)}"><span class="ico" aria-hidden="true">${t.ico}</span><span><strong>${t.name}</strong><small>${t.desc}</small></span></button>`).join('')}</div>`;
     if (S.type === 'collection') {
       h += `<div class="a-sub"><p class="a-label">which collection?</p><div class="a-cards colls" role="radiogroup" aria-label="collection">${CAT.map(c =>
-        `<button type="button" role="radio" class="a-card" data-coll="${c.id}" aria-checked="${S.coll === c.id}"><span><strong>${esc(c.name)}</strong><small>${esc(c.tagline)} · ${c.packs.length} packs</small></span></button>`).join('')}</div></div>`;
+        `<button type="button" role="radio" class="a-card" data-coll="${c.id}" aria-checked="${S.coll === c.id}"><span><strong>${esc(c.name)}</strong><small>${esc(c.tagline)} · ${c.packs.length} pack${c.packs.length === 1 ? '' : 's'}</small></span></button>`).join('')}</div></div>`;
       const c = coll();
       if (c) h += `<div class="a-sub" id="a-packs"><p class="a-label">which pack? only one fits on the mic at a time</p><div class="a-cards packs" role="radiogroup" aria-label="pack">${c.packs.map(p =>
         `<button type="button" role="radio" class="a-card" data-pack="${p.id}" aria-checked="${S.pack === p.id}"><span><strong>${esc(p.name)}</strong><span class="fx">${p.presets.map(esc).join(' · ')}</span></span></button>`).join('')}</div>

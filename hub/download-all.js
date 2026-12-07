@@ -108,6 +108,7 @@
         'to the top level of the "fx-mic disk", replacing what\'s there, then eject.',
         '(some packs keep them in a samples or fx-mic-disk folder: copy the files, not the folder.)',
         'back up the files already on the mic first.',
+        'THE LANDS BETWEEN is effects only (no samples, for legal reasons): copy just its config.json.',
         '',
         'installation assistant: https://sammibabe666.github.io/unofficial-TE-FX-mic-hub/#assistant',
         'recovery & safety center: https://sammibabe666.github.io/unofficial-TE-FX-mic-hub/recovery.html',

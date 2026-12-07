@@ -1,0 +1,54 @@
+{
+  "pos": 3,
+  "name": "THE LANDS BETWEEN",
+  "comment": "Ancient, slightly corrupted voice: gentle drive under a dark filter with a little space. Words stay readable. Handle lets the corruption creep in, shake roughens it for a moment, a slow random lfo makes the darkness waver.",
+  "list": [
+    {
+      "effect": "SAMPLE"
+    },
+    {
+      "effect": "HIGHPASS",
+      "cutoff": 0.08
+    },
+    {
+      "effect": "DIST",
+      "amount": 3.0,
+      "mix": 0.22,
+      "lowpass-cutoff": 0.55,
+      "highpass-cutoff": 0.12
+    },
+    {
+      "effect": "LOWPASS",
+      "cutoff": 0.6
+    },
+    {
+      "effect": "REVERB",
+      "time": 0.45,
+      "wet-level": 0.18,
+      "dry-level": 0.95,
+      "spring-mix": 0.0,
+      "highpass-cutoff": 0.25
+    }
+  ],
+  "handle": {
+    "row": 2,
+    "param": "mix",
+    "depth": 0.25
+  },
+  "shake": {
+    "row": 2,
+    "param": "amount",
+    "depth": 6.0
+  },
+  "lfo": {
+    "row": 3,
+    "param": "cutoff",
+    "depth": 0.04,
+    "shape": "random",
+    "speed": 0.3,
+    "phase": 0
+  },
+  "trigger": {
+    "row": 0
+  }
+}

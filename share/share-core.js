@@ -65,7 +65,8 @@
   function collectionPacks(CAT) {
     const out = [];
     CAT.collections.forEach(c => {
-      [...new Set(CAT.fx.filter(f => f.c === c.id).map(f => f.pack))].forEach(p => {
+      // same as FX Maker's starting points: a pack with no sounds of its own (the lands between) isn't a complete pack
+      [...new Set(CAT.fx.filter(f => f.c === c.id).map(f => f.pack))].filter(p => CAT.sounds.some(x => x.c === c.id && x.pack === p)).forEach(p => {
         const fx = CAT.fx.filter(f => f.c === c.id && f.pack === p), s = CAT.sounds.filter(x => x.c === c.id && x.pack === p);
         out.push({ key: c.id + '/' + p, collection: c, pack: p, fx: fx.map(f => f.bad.length ? null : f.id), sounds: s.map(x => ({ id: x.id, mode: x.mode })), dropped: fx.filter(f => f.bad.length).map(f => f.name) });
       });
