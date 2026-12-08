@@ -17,7 +17,7 @@
     {
       "effect": "DELAY",
       "time": 0.347,
-      "echo": 0.47,
+      "echo": 0.44,
       "wet-level": 0.3,
       "dry-level": 1.0,
       "cross-feed": 0.15,
@@ -27,7 +27,7 @@
     },
     {
       "effect": "REVERB",
-      "time": 0.9,
+      "time": 0.75,
       "wet-level": 0.22,
       "dry-level": 1.0,
       "spring-mix": 0.0,
@@ -42,7 +42,7 @@
   "shake": {
     "row": 3,
     "param": "echo",
-    "depth": 0.17
+    "depth": 0.15
   },
   "lfo": {
     "row": 3,

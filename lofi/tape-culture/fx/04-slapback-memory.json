@@ -16,7 +16,7 @@
     {
       "effect": "DELAY",
       "time": 0.12,
-      "echo": 0.15,
+      "echo": 0.13,
       "wet-level": 0.2,
       "dry-level": 1.0,
       "lowpass-cutoff": 0.55,
@@ -33,7 +33,7 @@
   "shake": {
     "row": 2,
     "param": "echo",
-    "depth": 0.5
+    "depth": 0.46
   },
   "trigger": {
     "row": 0

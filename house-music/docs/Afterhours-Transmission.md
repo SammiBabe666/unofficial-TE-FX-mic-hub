@@ -32,7 +32,7 @@ Turns ordinary sounds (a voice, a hum, a bassline) into a squelching acid line.
 
 A deep, dark dub echo: hypnotic repeats that get murkier with every pass, like tape in a basement.
 
-- **Handle:** Raises the feedback from a few repeats to near-endless dub trails. (Feedback 0.40 → Feedback 0.78)
+- **Handle:** Raises the feedback from a few repeats to long dub trails. (Feedback 0.30 → Feedback 0.59)
 - **Shake:** A dub throw: the echo leaps to 0.95 wet so one hit flies into the delay.
 - **LFO:** Slowly opens and closes the tone of the repeats, like a tape echo drifting.
 - **Try it on:** Vocals, spoken word, percussion near the mic, and chord-stab or rimshot samples.
@@ -42,7 +42,7 @@ A deep, dark dub echo: hypnotic repeats that get murkier with every pass, like t
 The lights go out: a huge, dark atmospheric wash for breakdowns and endings.
 
 - **Handle:** Drowns the source in the wash, from deep atmosphere to total blackout. (Reverb wet 0.35 → Wet 0.85)
-- **Shake:** A surge: echo feedback swells to 0.8, pushing a wave of dark repeats into the wash.
+- **Shake:** A surge: echo feedback swells to 0.59, pushing a wave of dark repeats into the wash.
 - **LFO:** A slow, random flicker on the final low-pass, like failing lights.
 - **Try it on:** Vocals, spoken word, and pad, drone or ambient-texture samples.
 

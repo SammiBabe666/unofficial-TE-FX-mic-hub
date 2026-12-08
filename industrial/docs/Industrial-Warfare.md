@@ -49,7 +49,7 @@ Dense, squashed, pressurised. The voice pushed right up against the walls.
 Ring-mod metal pulsing on and off in rhythm, with short repeats following each pulse.
 
 - **Handle:** Speeds up the pulse, from a slow march to a fast industrial tremolo. (LFO speed 4 → 16)
-- **Shake:** Rapid escalation: the repeats pile up and roll into each other like a machine gun. (DELAY echo 0.16 → 0.64)
+- **Shake:** Rapid escalation: the repeats pile up and roll into each other like a machine gun. (DELAY echo 0.15 → 0.60)
 - **LFO:** Square wave on the ring mix. This is the pulse. (square, speed 4, RING mix ±0.4)
 - **Use it for:** Rhythmic vocal hooks, chants, layering over a beat.
 - **How it works:** A square LFO on RING mix switches the metal on and off. A 125 ms DELAY doubles each pulse; shake raises its feedback so the rhythm multiplies.
@@ -64,11 +64,11 @@ Ring-mod metal pulsing on and off in rhythm, with short repeats following each p
 | 0 | `SAMPLE` | (defaults) |
 | 1 | `HIGHPASS` | cutoff 0.05 |
 | 2 | `RING` | frequency 320, mix 0.45 |
-| 3 | `DELAY` | time 0.125, echo 0.16, lowpass-cutoff 0.7, highpass-cutoff 0.2, wet-level 0.35, dry-level 1, cross-feed 0.15, balance 0.5 |
+| 3 | `DELAY` | time 0.125, echo 0.15, lowpass-cutoff 0.7, highpass-cutoff 0.2, wet-level 0.35, dry-level 1, cross-feed 0.15, balance 0.5 |
 | 4 | `LOWPASS` | cutoff 0.85 |
 
 - **Handle:** LFO speed 4 → 16
-- **Shake:** DELAY echo 0.16 → 0.64
+- **Shake:** DELAY echo 0.15 → 0.60
 - **LFO:** square, speed 4, RING mix ±0.4
 
 </details>
@@ -106,7 +106,7 @@ A narrow, broken radio. Thin, crackling bandwidth, ready to fall apart.
 
 Everything at once: distortion, a low ring growl, warping feedback repeats and a reverb behind it.
 
-- **Handle:** Escalation: the delay feedback climbs toward runaway, so the repeats build into a wall. (DELAY echo 0.21 → 0.64)
+- **Handle:** Escalation: the delay feedback climbs toward runaway, so the repeats build into a wall. (DELAY echo 0.19 → 0.59)
 - **Shake:** The final collapse: the whole structure drops an octave. (HARMONY pitch 1 → 0.5)
 - **LFO:** Random wobble on the delay time, so the repeats warp and glitch in pitch. (random, speed 5, DELAY time ±0.06)
 - **Use it for:** The climax of a set, final choruses, the last line before silence.
@@ -123,11 +123,11 @@ Everything at once: distortion, a low ring growl, warping feedback repeats and a
 | 1 | `HARMONY` | pitch 1, dry-level 0 |
 | 2 | `DIST` | amount 14, lowpass-cutoff 0.6, highpass-cutoff 0.05, mix 0.6 |
 | 3 | `RING` | frequency 90, mix 0.3 |
-| 4 | `DELAY` | time 0.18, echo 0.21, lowpass-cutoff 0.55, highpass-cutoff 0.1, wet-level 0.45, dry-level 0.9, cross-feed 0.15, balance 0.5 |
+| 4 | `DELAY` | time 0.18, echo 0.19, lowpass-cutoff 0.55, highpass-cutoff 0.1, wet-level 0.45, dry-level 0.9, cross-feed 0.15, balance 0.5 |
 | 5 | `REVERB` | time 0.7, wet-level 0.3, dry-level 1, spring-mix 0.3, highpass-cutoff 0.1 |
 | 6 | `LOWPASS` | cutoff 0.9 |
 
-- **Handle:** DELAY echo 0.21 → 0.64
+- **Handle:** DELAY echo 0.19 → 0.59
 - **Shake:** HARMONY pitch 1 → 0.5
 - **LFO:** random, speed 5, DELAY time ±0.06
 

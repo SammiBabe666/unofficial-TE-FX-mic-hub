@@ -28,8 +28,8 @@
     },
     {
       "effect": "REVERB",
-      "time": 0.55,
-      "wet-level": 0.4,
+      "time": 0.46,
+      "wet-level": 0.24,
       "dry-level": 0.85,
       "spring-mix": 0.55,
       "highpass-cutoff": 0.15
@@ -38,12 +38,12 @@
   "handle": {
     "row": 4,
     "param": "time",
-    "depth": 0.34
+    "depth": 0.28
   },
   "shake": {
     "row": 4,
     "param": "wet-level",
-    "depth": 0.6
+    "depth": 0.36
   },
   "lfo": {
     "row": 2,

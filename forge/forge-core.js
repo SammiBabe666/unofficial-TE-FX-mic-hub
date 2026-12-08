@@ -233,7 +233,8 @@
   // the repeats never die away and keep getting louder until you switch preset. Every preset this
   // hub writes is held under these limits in its worst case (handle fully pushed, shake at its
   // peak, lfo at its top), and the validator refuses anything over them.
-  const FEEDBACK = { echo: 0.7, loop: 0.8, crossFloor: 0.15, reverb: 0.9 };
+  // held to what stays stable on real hardware: a reverb at time 0.9 / wet 0.6 rang on by itself on the mic
+  const FEEDBACK = { echo: 0.6, loop: 0.75, crossFloor: 0.15, reverb: 0.75, wet: 0.6 };
   const fbMods = (p, row, param) => ['handle', 'shake', 'lfo'].map(k => [k, p[k]]).filter(([k, m]) =>
     m && typeof m === 'object' && !('target' in m) && m.row === row && m.param === param && isNum(m.depth) && (k === 'lfo' || m.depth > 0));
   const fbWorst = (b, mods) => (isNum(b) ? b : 0) + mods.reduce((a, [, m]) => a + Math.abs(m.depth), 0);
@@ -247,8 +248,8 @@
         const e = fbWorst(x.echo, fbMods(p, r, 'echo')), c = fbWorst(x['cross-feed'], fbMods(p, r, 'cross-feed'));
         out.push({ row: r, effect: 'DELAY', echo: e, loop: e + c, ok: e <= FEEDBACK.echo + EPS && e + c <= FEEDBACK.loop + EPS });
       } else if (x.effect === 'REVERB') {
-        const tm = fbWorst(x.time, fbMods(p, r, 'time'));
-        out.push({ row: r, effect: 'REVERB', time: tm, ok: tm <= FEEDBACK.reverb + EPS });
+        const tm = fbWorst(x.time, fbMods(p, r, 'time')), wt = fbWorst(x['wet-level'], fbMods(p, r, 'wet-level'));
+        out.push({ row: r, effect: 'REVERB', time: tm, wet: wt, ok: tm <= FEEDBACK.reverb + EPS && wt <= FEEDBACK.wet + EPS });
       }
     });
     return out;
@@ -261,7 +262,7 @@
     const q = clone(p), scale = (row, param, k) => {
       if (k >= 1) return;
       if (isNum(q.list[row][param])) q.list[row][param] = floor2(q.list[row][param] * k);
-      for (const [, m] of fbMods(q, row, param)) m.depth = Math.sign(m.depth) * floor2(Math.abs(m.depth) * k);
+      for (const [, m] of fbMods(q, row, param)) m.depth = Math.sign(m.depth) * Math.max(0.01, floor2(Math.abs(m.depth) * k));
     };
     q.list.forEach((x, r) => {
       if (!x) return;
@@ -277,6 +278,8 @@
       } else if (x.effect === 'REVERB') {
         const T = fbWorst(x.time, fbMods(q, r, 'time'));
         if (T > FEEDBACK.reverb) scale(r, 'time', FEEDBACK.reverb / T);
+        const W = fbWorst(x['wet-level'], fbMods(q, r, 'wet-level'));
+        if (W > FEEDBACK.wet) scale(r, 'wet-level', FEEDBACK.wet / W);
       }
     });
     return q;
@@ -462,7 +465,7 @@
     if (!p.handle) warn(w, 'the handle does nothing in this slot');
     for (const fb of feedbackReport(p)) if (!fb.ok) err(`${w} row ${fb.row}`, fb.effect === 'DELAY'
       ? `feedback can run away: at full handle/shake/lfo the delay reaches echo ${+fb.echo.toFixed(2)} and echo + cross-feed ${+fb.loop.toFixed(2)} (keep echo ≤ ${FEEDBACK.echo} and echo + cross-feed ≤ ${FEEDBACK.loop})`
-      : `reverb time reaches ${+fb.time.toFixed(2)} at full handle/shake/lfo (keep it ≤ ${FEEDBACK.reverb})`);
+      : `reverb can ring on by itself: at full handle/shake/lfo it reaches time ${+fb.time.toFixed(2)} and wet ${+fb.wet.toFixed(2)} (keep time ≤ ${FEEDBACK.reverb} and wet ≤ ${FEEDBACK.wet})`);
   }
 
   // ---------------------------------------------------------------- storage

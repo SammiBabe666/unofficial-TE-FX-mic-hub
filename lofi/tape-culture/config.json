@@ -1,10 +1,26 @@
 {
   "name": "TAPE CULTURE",
   "samples": [
-    { "pos": 0, "file": "1.wav", "playmode": "startstop" },
-    { "pos": 1, "file": "2.wav", "playmode": "oneshot" },
-    { "pos": 2, "file": "3.wav", "playmode": "startstop" },
-    { "pos": 3, "file": "4.wav", "playmode": "oneshot" }
+    {
+      "pos": 0,
+      "file": "1.wav",
+      "playmode": "startstop"
+    },
+    {
+      "pos": 1,
+      "file": "2.wav",
+      "playmode": "oneshot"
+    },
+    {
+      "pos": 2,
+      "file": "3.wav",
+      "playmode": "startstop"
+    },
+    {
+      "pos": 3,
+      "file": "4.wav",
+      "playmode": "oneshot"
+    }
   ],
   "presets": [
     {
@@ -12,57 +28,170 @@
       "name": "TAPE MACHINE",
       "comment": "Warm saturation and high-frequency rolloff. Handle drives the tape. Shake muffles like a worn head.",
       "list": [
-        { "effect": "SAMPLE" },
-        { "effect": "HIGHPASS", "cutoff": 0.02 },
-        { "effect": "DIST", "amount": 2.0, "lowpass-cutoff": 0.75, "highpass-cutoff": 0.0, "mix": 0.35 },
-        { "effect": "LOWPASS", "cutoff": 0.85 }
+        {
+          "effect": "SAMPLE"
+        },
+        {
+          "effect": "HIGHPASS",
+          "cutoff": 0.02
+        },
+        {
+          "effect": "DIST",
+          "amount": 2.0,
+          "lowpass-cutoff": 0.75,
+          "highpass-cutoff": 0.0,
+          "mix": 0.35
+        },
+        {
+          "effect": "LOWPASS",
+          "cutoff": 0.85
+        }
       ],
-      "handle": { "row": 2, "param": "amount", "depth": 10.0 },
-      "shake": { "row": 3, "param": "cutoff", "depth": -0.3 },
-      "lfo": { "row": 3, "param": "cutoff", "depth": 0.03, "shape": "sine", "speed": 0.3, "phase": 0 },
-      "trigger": { "row": 0 }
+      "handle": {
+        "row": 2,
+        "param": "amount",
+        "depth": 10.0
+      },
+      "shake": {
+        "row": 3,
+        "param": "cutoff",
+        "depth": -0.3
+      },
+      "lfo": {
+        "row": 3,
+        "param": "cutoff",
+        "depth": 0.03,
+        "shape": "sine",
+        "speed": 0.3,
+        "phase": 0
+      },
+      "trigger": {
+        "row": 0
+      }
     },
     {
       "pos": 1,
       "name": "WOW & FLUTTER",
       "comment": "Tape-speed pitch drift. Handle sweeps from slow wow to fast flutter. Shake drags the tape.",
       "list": [
-        { "effect": "SAMPLE" },
-        { "effect": "HARMONY", "dry-level": 0.0, "pitch": 1.0 },
-        { "effect": "LOWPASS", "cutoff": 0.8 }
+        {
+          "effect": "SAMPLE"
+        },
+        {
+          "effect": "HARMONY",
+          "dry-level": 0.0,
+          "pitch": 1.0
+        },
+        {
+          "effect": "LOWPASS",
+          "cutoff": 0.8
+        }
       ],
-      "handle": { "target": "lfo", "param": "speed", "depth": 5.0 },
-      "shake": { "row": 1, "param": "pitch", "depth": -0.04 },
-      "lfo": { "row": 1, "param": "pitch", "depth": 0.008, "shape": "sine", "speed": 0.6, "phase": 0 },
-      "trigger": { "row": 0 }
+      "handle": {
+        "target": "lfo",
+        "param": "speed",
+        "depth": 5.0
+      },
+      "shake": {
+        "row": 1,
+        "param": "pitch",
+        "depth": -0.04
+      },
+      "lfo": {
+        "row": 1,
+        "param": "pitch",
+        "depth": 0.008,
+        "shape": "sine",
+        "speed": 0.6,
+        "phase": 0
+      },
+      "trigger": {
+        "row": 0
+      }
     },
     {
       "pos": 2,
       "name": "DUSTY SAMPLER",
       "comment": "Band-limited vintage sampler tone. Handle adds aliasing-style grit. Shake crunches.",
       "list": [
-        { "effect": "SAMPLE" },
-        { "effect": "HIGHPASS", "cutoff": 0.06 },
-        { "effect": "LOWPASS", "cutoff": 0.6 },
-        { "effect": "DIST", "amount": 4.0, "lowpass-cutoff": 0.7, "highpass-cutoff": 0.0, "mix": 0.4 },
-        { "effect": "RING", "frequency": 6500.0, "mix": 0.0 }
+        {
+          "effect": "SAMPLE"
+        },
+        {
+          "effect": "HIGHPASS",
+          "cutoff": 0.06
+        },
+        {
+          "effect": "LOWPASS",
+          "cutoff": 0.6
+        },
+        {
+          "effect": "DIST",
+          "amount": 4.0,
+          "lowpass-cutoff": 0.7,
+          "highpass-cutoff": 0.0,
+          "mix": 0.4
+        },
+        {
+          "effect": "RING",
+          "frequency": 6500.0,
+          "mix": 0.0
+        }
       ],
-      "handle": { "row": 4, "param": "mix", "depth": 0.35 },
-      "shake": { "row": 3, "param": "amount", "depth": 15.0 },
-      "trigger": { "row": 0 }
+      "handle": {
+        "row": 4,
+        "param": "mix",
+        "depth": 0.35
+      },
+      "shake": {
+        "row": 3,
+        "param": "amount",
+        "depth": 15.0
+      },
+      "trigger": {
+        "row": 0
+      }
     },
     {
       "pos": 3,
       "name": "SLAPBACK MEMORY",
       "comment": "Short tape-coloured slapback. Handle brings the repeats forward. Shake throws extra feedback.",
       "list": [
-        { "effect": "SAMPLE" },
-        { "effect": "DIST", "amount": 1.5, "lowpass-cutoff": 0.8, "highpass-cutoff": 0.0, "mix": 0.25 },
-        { "effect": "DELAY", "time": 0.12, "echo": 0.15, "wet-level": 0.2, "dry-level": 1.0, "lowpass-cutoff": 0.55, "highpass-cutoff": 0.1, "cross-feed": 0.0, "balance": 0.5 }
+        {
+          "effect": "SAMPLE"
+        },
+        {
+          "effect": "DIST",
+          "amount": 1.5,
+          "lowpass-cutoff": 0.8,
+          "highpass-cutoff": 0.0,
+          "mix": 0.25
+        },
+        {
+          "effect": "DELAY",
+          "time": 0.12,
+          "echo": 0.13,
+          "wet-level": 0.2,
+          "dry-level": 1.0,
+          "lowpass-cutoff": 0.55,
+          "highpass-cutoff": 0.1,
+          "cross-feed": 0.0,
+          "balance": 0.5
+        }
       ],
-      "handle": { "row": 2, "param": "wet-level", "depth": 0.55 },
-      "shake": { "row": 2, "param": "echo", "depth": 0.5 },
-      "trigger": { "row": 0 }
+      "handle": {
+        "row": 2,
+        "param": "wet-level",
+        "depth": 0.55
+      },
+      "shake": {
+        "row": 2,
+        "param": "echo",
+        "depth": 0.46
+      },
+      "trigger": {
+        "row": 0
+      }
     }
   ]
 }

@@ -28,7 +28,7 @@
   // so the library never writes more than 8: one past what has been played, no further.
   const MAX_BLOCKS = 8;
   // Feedback above this on DELAY echo starts to run away on a live mic; generated presets stay under it.
-  const ECHO_SAFE = 0.7;  // and echo + cross-feed stays ≤ 0.8: NDForge.feedbackSafe holds every exported preset to both
+  const ECHO_SAFE = 0.6;  // and echo + cross-feed stays ≤ 0.75: NDForge.feedbackSafe holds every exported preset to both
   const LOWPASS_FLOOR = 0.08;
   const SLOT_ROLES = ['subtle', 'atmospheric', 'unstable', 'extreme'];
   const DIFFICULTY = ['beginner', 'intermediate', 'advanced'];
@@ -54,7 +54,8 @@
     for (const c of list) {
       if (byId[c.id]) throw new Error('duplicate character ' + c.id);
       const ch = Object.assign({ kind: 'library', family: familyId, author: 'Nola Drift' }, c);
-      ch.presets = c.presets.map((p, i) => Object.assign({ pos: i }, p));
+      // every library preset is held to the hub's feedback limits at load, so what the page shows is what the mic gets
+      ch.presets = c.presets.map((p, i) => F.feedbackSafe(Object.assign({ pos: i }, p)));
       characters.push(ch); fam.characters.push(ch.id); byId[ch.id] = ch;
     }
   }

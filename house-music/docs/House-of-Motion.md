@@ -33,7 +33,7 @@ Turns plain material into a bright, saturated, moving disco sample: the filtered
 Makes sustained vocals and pads percussive: the chopped-diva sound of 90s vocal house.
 
 - **Handle:** Hardens the chop: pushing in removes the ghost echoes until only dry, percussive chops remain. (Echo wet 0.5 → Wet 0)
-- **Shake:** A stutter fill: echo feedback jumps to 0.7, so the last chop repeats several times and fades.
+- **Shake:** A stutter fill: echo feedback jumps to 0.59, so the last chop repeats several times and fades.
 - **LFO:** The chopper: a square wave switching the dry voice on and off in 8th notes.
 - **Try it on:** Sung lines, spoken word, and vocal, organ, pad or synth-chord samples.
 

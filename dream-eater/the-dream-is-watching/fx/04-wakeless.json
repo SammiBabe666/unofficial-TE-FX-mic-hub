@@ -17,7 +17,7 @@
     {
       "effect": "DELAY",
       "time": 0.6,
-      "echo": 0.38,
+      "echo": 0.35,
       "wet-level": 0.25,
       "dry-level": 1.0,
       "lowpass-cutoff": 0.45,
@@ -29,7 +29,7 @@
       "effect": "REVERB",
       "dry-level": 1.0,
       "wet-level": 0.35,
-      "time": 0.85
+      "time": 0.75
     },
     {
       "effect": "LOWPASS",
@@ -44,7 +44,7 @@
   "shake": {
     "row": 3,
     "param": "echo",
-    "depth": 0.26
+    "depth": 0.24
   },
   "lfo": {
     "row": 3,

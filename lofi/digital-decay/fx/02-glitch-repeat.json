@@ -13,7 +13,7 @@
     {
       "effect": "DELAY",
       "time": 0.09,
-      "echo": 0.37,
+      "echo": 0.32,
       "wet-level": 0.05,
       "dry-level": 1.0,
       "lowpass-cutoff": 0.9,
@@ -35,7 +35,7 @@
   "lfo": {
     "row": 2,
     "param": "echo",
-    "depth": 0.32,
+    "depth": 0.27,
     "shape": "square",
     "speed": 4.0,
     "phase": 0

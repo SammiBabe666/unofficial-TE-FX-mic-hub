@@ -152,7 +152,7 @@
         {
           "effect": "DELAY",
           "time": 0.273,
-          "echo": 0.42,
+          "echo": 0.39,
           "wet-level": 0.3,
           "dry-level": 1.0,
           "cross-feed": 0.15,
@@ -181,7 +181,7 @@
       "shake": {
         "row": 2,
         "param": "echo",
-        "depth": 0.22
+        "depth": 0.2
       },
       "lfo": {
         "row": 2,
@@ -215,7 +215,7 @@
         {
           "effect": "DELAY",
           "time": 0.091,
-          "echo": 0.38,
+          "echo": 0.35,
           "wet-level": 0.5,
           "dry-level": 0.5,
           "cross-feed": 0.15,
@@ -236,7 +236,7 @@
       "shake": {
         "row": 3,
         "param": "echo",
-        "depth": 0.26
+        "depth": 0.24
       },
       "lfo": {
         "row": 3,

@@ -13,7 +13,7 @@
     {
       "effect": "DELAY",
       "time": 0.363,
-      "echo": 0.3,
+      "echo": 0.28,
       "wet-level": 0.0,
       "dry-level": 1.0,
       "cross-feed": 0.15,
@@ -30,7 +30,7 @@
   "shake": {
     "row": 2,
     "param": "echo",
-    "depth": 0.34
+    "depth": 0.31
   },
   "trigger": {
     "row": 0

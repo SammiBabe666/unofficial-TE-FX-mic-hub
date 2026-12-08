@@ -1,10 +1,26 @@
 {
   "name": "THE DREAM IS WATCHING",
   "samples": [
-    { "pos": 0, "file": "1.wav", "playmode": "startstop" },
-    { "pos": 1, "file": "2.wav", "playmode": "startstop" },
-    { "pos": 2, "file": "3.wav", "playmode": "oneshot" },
-    { "pos": 3, "file": "4.wav", "playmode": "hold" }
+    {
+      "pos": 0,
+      "file": "1.wav",
+      "playmode": "startstop"
+    },
+    {
+      "pos": 1,
+      "file": "2.wav",
+      "playmode": "startstop"
+    },
+    {
+      "pos": 2,
+      "file": "3.wav",
+      "playmode": "oneshot"
+    },
+    {
+      "pos": 3,
+      "file": "4.wav",
+      "playmode": "hold"
+    }
   ],
   "presets": [
     {
@@ -12,66 +28,235 @@
       "name": "MEMORY BLOOM",
       "comment": "Band-limited, softly saturated voice whose focus flickers like an old memory. Handle thickens the haze. Shake blooms a cloud of echoes.",
       "list": [
-        { "effect": "SAMPLE" },
-        { "effect": "HIGHPASS", "cutoff": 0.1 },
-        { "effect": "DIST", "amount": 1.5, "lowpass-cutoff": 0.55, "highpass-cutoff": 0.0, "mix": 0.2 },
-        { "effect": "LOWPASS", "cutoff": 0.85 },
-        { "effect": "DELAY", "time": 0.3, "echo": 0.35, "wet-level": 0.1, "dry-level": 1.0, "lowpass-cutoff": 0.45, "highpass-cutoff": 0.15, "cross-feed": 0.45, "balance": 0.5 },
-        { "effect": "REVERB", "dry-level": 1.0, "wet-level": 0.3, "time": 0.55 }
+        {
+          "effect": "SAMPLE"
+        },
+        {
+          "effect": "HIGHPASS",
+          "cutoff": 0.1
+        },
+        {
+          "effect": "DIST",
+          "amount": 1.5,
+          "lowpass-cutoff": 0.55,
+          "highpass-cutoff": 0.0,
+          "mix": 0.2
+        },
+        {
+          "effect": "LOWPASS",
+          "cutoff": 0.85
+        },
+        {
+          "effect": "DELAY",
+          "time": 0.3,
+          "echo": 0.35,
+          "wet-level": 0.1,
+          "dry-level": 1.0,
+          "lowpass-cutoff": 0.45,
+          "highpass-cutoff": 0.15,
+          "cross-feed": 0.4,
+          "balance": 0.5
+        },
+        {
+          "effect": "REVERB",
+          "dry-level": 1.0,
+          "wet-level": 0.3,
+          "time": 0.55
+        }
       ],
-      "handle": { "row": 3, "param": "cutoff", "depth": -0.45 },
-      "shake": { "row": 4, "param": "wet-level", "depth": 0.7 },
-      "lfo": { "row": 3, "param": "cutoff", "depth": 0.08, "shape": "random", "speed": 0.5, "phase": 0 },
-      "trigger": { "row": 0 }
+      "handle": {
+        "row": 3,
+        "param": "cutoff",
+        "depth": -0.45
+      },
+      "shake": {
+        "row": 4,
+        "param": "wet-level",
+        "depth": 0.7
+      },
+      "lfo": {
+        "row": 3,
+        "param": "cutoff",
+        "depth": 0.08,
+        "shape": "random",
+        "speed": 0.5,
+        "phase": 0
+      },
+      "trigger": {
+        "row": 0
+      }
     },
     {
       "pos": 1,
       "name": "MIRROR VOICE",
       "comment": "A slightly-wrong twin behind glass: detuned double through a shimmering metallic comb. Handle lets the reflection replace you. Shake drops the reflection an octave.",
       "list": [
-        { "effect": "SAMPLE" },
-        { "effect": "HIGHPASS", "cutoff": 0.05 },
-        { "effect": "HARMONY", "dry-level": 1.0, "pitch": 0.97 },
-        { "effect": "DELAY", "time": 0.007, "echo": 0.55, "wet-level": 0.3, "dry-level": 1.0, "lowpass-cutoff": 0.9, "highpass-cutoff": 0.2, "cross-feed": 0.25, "balance": 0.5 },
-        { "effect": "REVERB", "dry-level": 1.0, "wet-level": 0.15, "time": 0.3 }
+        {
+          "effect": "SAMPLE"
+        },
+        {
+          "effect": "HIGHPASS",
+          "cutoff": 0.05
+        },
+        {
+          "effect": "HARMONY",
+          "dry-level": 1.0,
+          "pitch": 0.97
+        },
+        {
+          "effect": "DELAY",
+          "time": 0.007,
+          "echo": 0.55,
+          "wet-level": 0.3,
+          "dry-level": 1.0,
+          "lowpass-cutoff": 0.9,
+          "highpass-cutoff": 0.2,
+          "cross-feed": 0.2,
+          "balance": 0.5
+        },
+        {
+          "effect": "REVERB",
+          "dry-level": 1.0,
+          "wet-level": 0.15,
+          "time": 0.3
+        }
       ],
-      "handle": { "row": 2, "param": "dry-level", "depth": -0.6 },
-      "shake": { "row": 2, "param": "pitch", "depth": -0.47 },
-      "lfo": { "row": 3, "param": "time", "depth": 0.002, "shape": "sine", "speed": 0.3, "phase": 0 },
-      "trigger": { "row": 0 }
+      "handle": {
+        "row": 2,
+        "param": "dry-level",
+        "depth": -0.6
+      },
+      "shake": {
+        "row": 2,
+        "param": "pitch",
+        "depth": -0.47
+      },
+      "lfo": {
+        "row": 3,
+        "param": "time",
+        "depth": 0.002,
+        "shape": "sine",
+        "speed": 0.3,
+        "phase": 0
+      },
+      "trigger": {
+        "row": 0
+      }
     },
     {
       "pos": 2,
       "name": "MELTING HOURS",
       "comment": "Slow seasick pitch drift over smeared repeats. Handle sags the voice downward. Shake throws the delay time so the echoes stretch and dive.",
       "list": [
-        { "effect": "SAMPLE" },
-        { "effect": "HIGHPASS", "cutoff": 0.04 },
-        { "effect": "HARMONY", "dry-level": 0.0, "pitch": 1.0 },
-        { "effect": "DELAY", "time": 0.35, "echo": 0.5, "wet-level": 0.35, "dry-level": 1.0, "lowpass-cutoff": 0.55, "highpass-cutoff": 0.1, "cross-feed": 0.3, "balance": 0.5 },
-        { "effect": "LOWPASS", "cutoff": 0.85 }
+        {
+          "effect": "SAMPLE"
+        },
+        {
+          "effect": "HIGHPASS",
+          "cutoff": 0.04
+        },
+        {
+          "effect": "HARMONY",
+          "dry-level": 0.0,
+          "pitch": 1.0
+        },
+        {
+          "effect": "DELAY",
+          "time": 0.35,
+          "echo": 0.5,
+          "wet-level": 0.35,
+          "dry-level": 1.0,
+          "lowpass-cutoff": 0.55,
+          "highpass-cutoff": 0.1,
+          "cross-feed": 0.25,
+          "balance": 0.5
+        },
+        {
+          "effect": "LOWPASS",
+          "cutoff": 0.85
+        }
       ],
-      "handle": { "row": 2, "param": "pitch", "depth": -0.25 },
-      "shake": { "row": 3, "param": "time", "depth": 0.6 },
-      "lfo": { "row": 2, "param": "pitch", "depth": 0.03, "shape": "sine", "speed": 0.12, "phase": 0 },
-      "trigger": { "row": 0 }
+      "handle": {
+        "row": 2,
+        "param": "pitch",
+        "depth": -0.25
+      },
+      "shake": {
+        "row": 3,
+        "param": "time",
+        "depth": 0.6
+      },
+      "lfo": {
+        "row": 2,
+        "param": "pitch",
+        "depth": 0.03,
+        "shape": "sine",
+        "speed": 0.12,
+        "phase": 0
+      },
+      "trigger": {
+        "row": 0
+      }
     },
     {
       "pos": 3,
       "name": "WAKELESS",
       "comment": "Slightly frequency-shifted voice into bending echoes and a long hall. Handle dissolves the direct voice into the dream. Shake swells the echoes until they envelop everything.",
       "list": [
-        { "effect": "SAMPLE" },
-        { "effect": "HIGHPASS", "cutoff": 0.05 },
-        { "effect": "SSB", "frequency": -3.0 },
-        { "effect": "DELAY", "time": 0.6, "echo": 0.38, "wet-level": 0.25, "dry-level": 1.0, "lowpass-cutoff": 0.45, "highpass-cutoff": 0.15, "cross-feed": 0.15, "balance": 0.5 },
-        { "effect": "REVERB", "dry-level": 1.0, "wet-level": 0.35, "time": 0.85 },
-        { "effect": "LOWPASS", "cutoff": 0.9 }
+        {
+          "effect": "SAMPLE"
+        },
+        {
+          "effect": "HIGHPASS",
+          "cutoff": 0.05
+        },
+        {
+          "effect": "SSB",
+          "frequency": -3.0
+        },
+        {
+          "effect": "DELAY",
+          "time": 0.6,
+          "echo": 0.35,
+          "wet-level": 0.25,
+          "dry-level": 1.0,
+          "lowpass-cutoff": 0.45,
+          "highpass-cutoff": 0.15,
+          "cross-feed": 0.15,
+          "balance": 0.5
+        },
+        {
+          "effect": "REVERB",
+          "dry-level": 1.0,
+          "wet-level": 0.35,
+          "time": 0.75
+        },
+        {
+          "effect": "LOWPASS",
+          "cutoff": 0.9
+        }
       ],
-      "handle": { "row": 4, "param": "dry-level", "depth": -0.75 },
-      "shake": { "row": 3, "param": "echo", "depth": 0.26 },
-      "lfo": { "row": 3, "param": "time", "depth": 0.02, "shape": "sine", "speed": 0.1, "phase": 0 },
-      "trigger": { "row": 0 }
+      "handle": {
+        "row": 4,
+        "param": "dry-level",
+        "depth": -0.75
+      },
+      "shake": {
+        "row": 3,
+        "param": "echo",
+        "depth": 0.24
+      },
+      "lfo": {
+        "row": 3,
+        "param": "time",
+        "depth": 0.02,
+        "shape": "sine",
+        "speed": 0.1,
+        "phase": 0
+      },
+      "trigger": {
+        "row": 0
+      }
     }
   ]
 }

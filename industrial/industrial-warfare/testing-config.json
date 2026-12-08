@@ -59,7 +59,7 @@
         {
           "effect": "DELAY",
           "time": 0.125,
-          "echo": 0.16,
+          "echo": 0.15,
           "lowpass-cutoff": 0.7,
           "highpass-cutoff": 0.2,
           "wet-level": 0.35,
@@ -80,7 +80,7 @@
       "shake": {
         "row": 3,
         "param": "echo",
-        "depth": 0.48
+        "depth": 0.45
       },
       "lfo": {
         "row": 2,
@@ -173,7 +173,7 @@
         {
           "effect": "DELAY",
           "time": 0.18,
-          "echo": 0.21,
+          "echo": 0.19,
           "lowpass-cutoff": 0.55,
           "highpass-cutoff": 0.1,
           "wet-level": 0.45,
@@ -197,7 +197,7 @@
       "handle": {
         "row": 4,
         "param": "echo",
-        "depth": 0.43
+        "depth": 0.4
       },
       "shake": {
         "row": 1,

@@ -67,42 +67,42 @@
     {
       id: 'lofi', name: 'ep–2350 lo‑fi collection', tagline: 'warm tape, broken bits.',
       page: 'lofi.html', repository: 'https://github.com/SammiBabe666/ep2350-lofi-FX-set-by-Nola-Drift',
-      download: 'lofi/EP2350_LOFI_FX_COLLECTION.zip?v=bb3339b0',
+      download: 'lofi/EP2350_LOFI_FX_COLLECTION.zip?v=35ff15ee',
       layout: 'flat',
       packs: [
-        { id: 'tape-culture', name: 'tape culture', configName: 'TAPE CULTURE', presets: ['TAPE MACHINE', 'WOW & FLUTTER', 'DUSTY SAMPLER', 'SLAPBACK MEMORY'], playmodes: ['startstop', 'oneshot', 'startstop', 'oneshot'], download: 'lofi/TAPE_CULTURE.zip?v=f27ab0af' },
-        { id: 'digital-decay', name: 'digital decay', configName: 'DIGITAL DECAY', presets: ['BIT CRUSHER', 'GLITCH REPEAT', 'BROKEN STEREO', 'DIGITAL HAZE'], playmodes: ['oneshot', 'oneshot', 'oneshot', 'oneshot'], download: 'lofi/DIGITAL_DECAY.zip?v=5ed0197f' }
+        { id: 'tape-culture', name: 'tape culture', configName: 'TAPE CULTURE', presets: ['TAPE MACHINE', 'WOW & FLUTTER', 'DUSTY SAMPLER', 'SLAPBACK MEMORY'], playmodes: ['startstop', 'oneshot', 'startstop', 'oneshot'], download: 'lofi/TAPE_CULTURE.zip?v=e58a2f49' },
+        { id: 'digital-decay', name: 'digital decay', configName: 'DIGITAL DECAY', presets: ['BIT CRUSHER', 'GLITCH REPEAT', 'BROKEN STEREO', 'DIGITAL HAZE'], playmodes: ['oneshot', 'oneshot', 'oneshot', 'oneshot'], download: 'lofi/DIGITAL_DECAY.zip?v=ae353309' }
       ]
     },
     {
       id: 'industrial', name: 'industrial nightmare', tagline: 'mechanical horror. beautiful destruction.',
       page: 'industrial.html', repository: 'https://github.com/SammiBabe666/PROJECT-EP-2350-INDUSTRIAL-NIGHTMARE',
-      download: 'industrial/INDUSTRIAL_NIGHTMARE_COLLECTION.zip?v=61754133',
+      download: 'industrial/INDUSTRIAL_NIGHTMARE_COLLECTION.zip?v=993f8650',
       layout: 'disk-folder',
       packs: [
-        { id: 'factory', name: 'factory of the damned', configName: 'NOLA DRIFT - FACTORY OF THE DAMNED', presets: ['FACTORY FLOOR', 'HYDRAULIC VOICE', 'RUST CATHEDRAL', 'BROKEN MACHINERY'], playmodes: ['oneshot', 'oneshot', 'startstop', 'hold'], download: 'industrial/FACTORY_OF_THE_DAMNED.zip?v=1ba68ac7' },
-        { id: 'warfare', name: 'industrial warfare', configName: 'NOLA DRIFT - INDUSTRIAL WARFARE', presets: ['PRESSURE SYSTEM', 'STEEL PULSE', 'EMERGENCY TRANSMISSION', 'COLLAPSE PROTOCOL'], playmodes: ['oneshot', 'oneshot', 'hold', 'startstop'], download: 'industrial/INDUSTRIAL_WARFARE.zip?v=65efbe72' }
+        { id: 'factory', name: 'factory of the damned', configName: 'NOLA DRIFT - FACTORY OF THE DAMNED', presets: ['FACTORY FLOOR', 'HYDRAULIC VOICE', 'RUST CATHEDRAL', 'BROKEN MACHINERY'], playmodes: ['oneshot', 'oneshot', 'startstop', 'hold'], download: 'industrial/FACTORY_OF_THE_DAMNED.zip?v=198810c1' },
+        { id: 'warfare', name: 'industrial warfare', configName: 'NOLA DRIFT - INDUSTRIAL WARFARE', presets: ['PRESSURE SYSTEM', 'STEEL PULSE', 'EMERGENCY TRANSMISSION', 'COLLAPSE PROTOCOL'], playmodes: ['oneshot', 'oneshot', 'hold', 'startstop'], download: 'industrial/INDUSTRIAL_WARFARE.zip?v=87694767' }
       ],
       notes: ['the whole-collection zip also has a <b>Testing</b> folder per pack with a config that uses the mic\'s built-in sounds. it\'s for testing, not the one to install.']
     },
     {
       id: 'dream-eater', name: 'dream eater', tagline: 'beautiful dreams. unsettling realities.',
       page: 'dream-eater.html', repository: 'https://github.com/SammiBabe666/PROJECT-EP-2350-DREAM-EATER',
-      download: 'dream-eater/DREAM_EATER_COLLECTION.zip?v=a9b50bb0',
+      download: 'dream-eater/DREAM_EATER_COLLECTION.zip?v=b6bd2dc8',
       layout: 'disk-folder',
       packs: [
-        { id: 'lucid-dreams', name: 'lucid dreams', configName: 'LUCID DREAMS', presets: ['PILLOW TALK', 'LUCID ECHO', 'WEIGHTLESS', 'SLEEP PARALYSIS'], playmodes: ['startstop', 'oneshot', 'oneshot', 'hold'], download: 'dream-eater/LUCID_DREAMS.zip?v=920264e4' },
-        { id: 'dream-is-watching', name: 'the dream is watching', configName: 'THE DREAM IS WATCHING', presets: ['MEMORY BLOOM', 'MIRROR VOICE', 'MELTING HOURS', 'WAKELESS'], playmodes: ['startstop', 'startstop', 'oneshot', 'hold'], download: 'dream-eater/THE_DREAM_IS_WATCHING.zip?v=40764612' }
+        { id: 'lucid-dreams', name: 'lucid dreams', configName: 'LUCID DREAMS', presets: ['PILLOW TALK', 'LUCID ECHO', 'WEIGHTLESS', 'SLEEP PARALYSIS'], playmodes: ['startstop', 'oneshot', 'oneshot', 'hold'], download: 'dream-eater/LUCID_DREAMS.zip?v=d384e0fa' },
+        { id: 'dream-is-watching', name: 'the dream is watching', configName: 'THE DREAM IS WATCHING', presets: ['MEMORY BLOOM', 'MIRROR VOICE', 'MELTING HOURS', 'WAKELESS'], playmodes: ['startstop', 'startstop', 'oneshot', 'hold'], download: 'dream-eater/THE_DREAM_IS_WATCHING.zip?v=1f8c3bcd' }
       ]
     },
     {
       id: 'house-music', name: 'house music', tagline: 'two approaches to the dance floor.',
       page: 'house-music.html', repository: 'https://github.com/SammiBabe666/EP2350-HOUSE-MUSIC-FX-COLLECTION',
-      download: 'house-music/HOUSE_MUSIC_COLLECTION.zip?v=8b032a3c',
+      download: 'house-music/HOUSE_MUSIC_COLLECTION.zip?v=cfa09dea',
       layout: 'disk-folder',
       packs: [
-        { id: 'house-of-motion', name: 'house of motion', configName: 'HOUSE OF MOTION', presets: ['CLUB PUMP', 'DISCO FEVER', 'VOCAL CHOPPER', 'HANDS UP'], playmodes: ['startstop', 'oneshot', 'hold', 'oneshot'], download: 'house-music/HOUSE_OF_MOTION.zip?v=fd9b82a8' },
-        { id: 'afterhours', name: 'afterhours transmission', configName: 'AFTERHOURS TRANSMISSION', presets: ['SUB PRESSURE', 'ACID CIRCUIT', 'MIDNIGHT DUB', 'BLACKOUT'], playmodes: ['startstop', 'oneshot', 'oneshot', 'hold'], download: 'house-music/AFTERHOURS_TRANSMISSION.zip?v=b0a7913f' }
+        { id: 'house-of-motion', name: 'house of motion', configName: 'HOUSE OF MOTION', presets: ['CLUB PUMP', 'DISCO FEVER', 'VOCAL CHOPPER', 'HANDS UP'], playmodes: ['startstop', 'oneshot', 'hold', 'oneshot'], download: 'house-music/HOUSE_OF_MOTION.zip?v=facb348e' },
+        { id: 'afterhours', name: 'afterhours transmission', configName: 'AFTERHOURS TRANSMISSION', presets: ['SUB PRESSURE', 'ACID CIRCUIT', 'MIDNIGHT DUB', 'BLACKOUT'], playmodes: ['startstop', 'oneshot', 'oneshot', 'hold'], download: 'house-music/AFTERHOURS_TRANSMISSION.zip?v=701fd140' }
       ],
       notes: ['the house pumps and chops are set for about 124 bpm and run freely: the fx‑mic has no tempo sync.']
     },

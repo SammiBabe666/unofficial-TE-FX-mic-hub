@@ -37,7 +37,7 @@ Adding a family: `V.addFamily()` in `families.js`. Adding characters: a data fil
 ## Library rules on top of the guide
 
 - At most **8 blocks** per chain. The guide gives no maximum; the longest published Nola Drift chain is 7.
-- Generated delay feedback stays under **0.9**, and mashups cap it at 0.85, so echoes can't run away on a live mic.
+- Every exported preset is held to the hub's feedback limits (delay echo ≤ 0.6, echo + cross-feed ≤ 0.75, reverb time ≤ 0.75 and wet ≤ 0.6, counting full handle/shake/lfo), so nothing can run away or ring on by itself on a live mic.
 - The four presets of a character must all differ.
 
 ## Personality editor (`personalize`, `customize`)
@@ -55,7 +55,7 @@ Each setting maps to documented parameters on a Forge slot model, so modulation 
 Slot by slot: the lead's chain is the base; the other character's blocks are added if new, or merged by an explicit rule if the block already exists (`RULES`):
 
 - reverb: bigger space wins, wet levels averaged
-- delay: lead's timing, averaged feedback held under 0.85
+- delay: lead's timing, averaged feedback held under 0.6
 - harmony: a real interval beats a detuned double, lower dry level wins
 - frequency shifter: same-direction shifts averaged, otherwise the lead's
 - highpass: higher cutoff · lowpass: lower cutoff

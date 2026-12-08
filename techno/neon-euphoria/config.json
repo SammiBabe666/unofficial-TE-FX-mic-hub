@@ -65,15 +65,15 @@
           "echo": 0.35,
           "wet-level": 0.15,
           "dry-level": 1.0,
-          "cross-feed": 0.45,
+          "cross-feed": 0.4,
           "lowpass-cutoff": 0.7,
           "highpass-cutoff": 0.4,
           "balance": 0.5
         },
         {
           "effect": "REVERB",
-          "time": 0.75,
-          "wet-level": 0.3,
+          "time": 0.63,
+          "wet-level": 0.22,
           "dry-level": 1.0,
           "spring-mix": 0.0,
           "highpass-cutoff": 0.45
@@ -82,12 +82,12 @@
       "handle": {
         "row": 5,
         "param": "wet-level",
-        "depth": 0.5
+        "depth": 0.37
       },
       "shake": {
         "row": 5,
         "param": "time",
-        "depth": 0.14
+        "depth": 0.11
       },
       "lfo": {
         "row": 2,
@@ -186,7 +186,7 @@
         {
           "effect": "DELAY",
           "time": 0.322,
-          "echo": 0.36,
+          "echo": 0.33,
           "wet-level": 0.3,
           "dry-level": 1.0,
           "cross-feed": 0.15,
@@ -211,7 +211,7 @@
       "shake": {
         "row": 3,
         "param": "echo",
-        "depth": 0.28
+        "depth": 0.26
       },
       "lfo": {
         "row": 3,

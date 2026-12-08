@@ -134,7 +134,7 @@
         {
           "effect": "DELAY",
           "time": 0.121,
-          "echo": 0.18,
+          "echo": 0.16,
           "wet-level": 0.5,
           "dry-level": 0.5,
           "lowpass-cutoff": 0.7,
@@ -151,7 +151,7 @@
       "shake": {
         "row": 2,
         "param": "echo",
-        "depth": 0.46
+        "depth": 0.43
       },
       "lfo": {
         "row": 2,
@@ -190,8 +190,8 @@
         },
         {
           "effect": "REVERB",
-          "time": 0.85,
-          "wet-level": 0.25,
+          "time": 0.75,
+          "wet-level": 0.2,
           "dry-level": 1.0,
           "highpass-cutoff": 0.3
         }
@@ -199,7 +199,7 @@
       "handle": {
         "row": 3,
         "param": "wet-level",
-        "depth": 0.5
+        "depth": 0.4
       },
       "shake": {
         "row": 2,
