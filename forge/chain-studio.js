@@ -20,7 +20,7 @@
   const sess = { set: (k, v) => { try { sessionStorage.setItem(k, JSON.stringify(v)); return true; } catch (_) { return false; } }, take: k => { try { const v = JSON.parse(sessionStorage.getItem(k) || 'null'); sessionStorage.removeItem(k); return v; } catch (_) { return null; } } };
   const lib = C.library(store);
   const WORK = 'nd-chain-work-v1';
-  const BASE = 'https://sammibabe666.github.io/unofficial-TE-FX-mic-hub/';
+  const BASE = 'https://fx.noladrift.com/';
 
   let ch, sel = null, dirty = false, undo = [], redo = [], CAT = null, CATIDX = null, libCat = '', libQ = '', picks = [], anim = {};
 
@@ -244,7 +244,7 @@
     pill('OUTPUT', y); y += 100;
     g.fillStyle = '#8d8b84'; g.font = `20px ${mono}`;
     g.fillText('checked in a browser against the EP-2350 guide. not hardware-tested.', 70, H - 92);
-    g.fillText('sammibabe666.github.io/unofficial-TE-FX-mic-hub/chain.html', 70, H - 60);
+    g.fillText('fx.noladrift.com/chain.html', 70, H - 60);
   }
 
   // my signal chains

@@ -71,7 +71,7 @@
           const dir = 'SIGNAL CHAIN EXAMPLES', enc = new TextEncoder(), ex = Object.keys(CH.EXAMPLES).map(CH.example);
           files.push([dir + '/signal-chain-examples.ndchain.json', enc.encode(CH.recipeText(ex))]);
           ex.forEach(c => { const k = CH.check(c); if (k.exportable) files.push([`${dir}/effects/${c.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.json`, enc.encode(k.presetText)]); });
-          files.push([dir + '/README.txt', enc.encode(['SIGNAL CHAIN EXAMPLES · ND CUSTOM FX FORGE 2.5', '', 'five example chains from the Signal Chain Designer. they are starting points, not finished packs.', 'signal-chain-examples.ndchain.json: import it in the designer (my signal chains > import chains).', 'effects/: each compatible example as a single effect, the same format as the FX folders in the collections. not installable on their own: put them in a pack with the Forge or the designer.', 'Underground Warehouse uses a conceptual tremolo stage, so it is only in the recipe file.', '', 'designer: https://sammibabe666.github.io/unofficial-TE-FX-mic-hub/chain.html', 'checked in a browser against the EP-2350 guide. not tested on hardware.', ''].join('\n'))]);
+          files.push([dir + '/README.txt', enc.encode(['SIGNAL CHAIN EXAMPLES · ND CUSTOM FX FORGE 2.5', '', 'five example chains from the Signal Chain Designer. they are starting points, not finished packs.', 'signal-chain-examples.ndchain.json: import it in the designer (my signal chains > import chains).', 'effects/: each compatible example as a single effect, the same format as the FX folders in the collections. not installable on their own: put them in a pack with the Forge or the designer.', 'Underground Warehouse uses a conceptual tremolo stage, so it is only in the recipe file.', '', 'designer: https://fx.noladrift.com/chain.html', 'checked in a browser against the EP-2350 guide. not tested on hardware.', ''].join('\n'))]);
           chainsAdded = ex.length;
         }
       } catch (_) {}
@@ -97,7 +97,7 @@
       const date = new Date().toISOString().slice(0, 10);
       const readme = [
         'NOLA DRIFT · EP-2350 FX-MIC · ALL COLLECTIONS',
-        `downloaded ${date} from https://sammibabe666.github.io/unofficial-TE-FX-mic-hub/`,
+        `downloaded ${date} from https://fx.noladrift.com/`,
         '',
         ...got.map((c, i) => `${folder(CAT.indexOf(c), c.name)}  ·  ${c.packs.map(p => p.name).join(', ')}`),
         ...(chainsAdded ? ['SIGNAL CHAIN EXAMPLES  ·  ' + chainsAdded + ' example chains for the signal chain designer (forge 2.5)'] : []),
@@ -111,8 +111,8 @@
         'THE LANDS BETWEEN is voice only (no samples, for legal reasons): copy just its config.json.',
         'BLOODBORNE: THE OLD BLOOD is voice only (no samples, for legal reasons): copy just its config.json.',
         '',
-        'installation assistant: https://sammibabe666.github.io/unofficial-TE-FX-mic-hub/#assistant',
-        'recovery & safety center: https://sammibabe666.github.io/unofficial-TE-FX-mic-hub/recovery.html',
+        'installation assistant: https://fx.noladrift.com/#assistant',
+        'recovery & safety center: https://fx.noladrift.com/recovery.html',
         '',
         'unofficial fan project. ep-2350 and fx-mic are products of teenage engineering.',
         'free forever. if they bring you joy: https://buymeacoffee.com/sammibabe666',

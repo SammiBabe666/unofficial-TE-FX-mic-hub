@@ -56,7 +56,7 @@ No sample files are needed.
 6. Eject. The mic restarts and loads the pack.
 7. Orange: clean → fx 1 → 2 → 3 → 4. Speak or sing. Push the handle, shake the mic.
 
-Any `1.wav`–`4.wav` already on the drive stay there, but these presets don't play them. Not sure? Drop the zip on the hub's [installation assistant](https://sammibabe666.github.io/unofficial-TE-FX-mic-hub/#assistant) first.
+Any `1.wav`–`4.wav` already on the drive stay there, but these presets don't play them. Not sure? Drop the zip on the hub's [installation assistant](https://fx.noladrift.com/#assistant) first.
 
 **Restore:** copy your backup back to the root of the drive and eject.
 

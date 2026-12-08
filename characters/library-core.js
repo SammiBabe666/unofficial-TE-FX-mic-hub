@@ -22,7 +22,7 @@
   if (!F) throw new Error('the Vocal Character Library needs forge/forge-core.js');
 
   const FORMAT = 'nd-vocal-character', COLLECTION = 'nd-vocal-character-collection', SCHEMA = 1;
-  const HUB = 'https://sammibabe666.github.io/unofficial-TE-FX-mic-hub/';
+  const HUB = 'https://fx.noladrift.com/';
   const PAGE = HUB + 'characters.html';
   // The longest chain in any published Nola Drift pack is 7 blocks. The guide gives no maximum,
   // so the library never writes more than 8: one past what has been played, no further.

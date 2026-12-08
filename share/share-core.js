@@ -420,7 +420,7 @@
     const md = env.metadata, L = [
       md.title.toUpperCase() || 'FX RECIPE', `by ${md.creator || 'unknown'}${md.genre ? ' · ' + md.genre : ''}`, '',
       'A portable EP-2350 FX-MIC recipe made with FX Share Studio on the Nola Drift FX-MIC hub:',
-      'https://sammibabe666.github.io/unofficial-TE-FX-mic-hub/share.html', ''];
+      'https://fx.noladrift.com/share.html', ''];
     if (md.description) L.push(md.description, '');
     L.push('WHAT\'S IN HERE', '  recipe.json   the portable recipe (format nola-fx-share, schema ' + SCHEMA + '). open it in FX Share Studio.');
     if (extra.config) L.push('  config.json   the EP-2350 config, ready for the root of the fx-mic disk.');

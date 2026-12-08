@@ -889,7 +889,7 @@ function renderDash() {
 
 /* ---------- export ---------- */
 function readme() {
-  const L = ['NOLA DRIFT · SAMPLE FORGE · EP-2350 SAMPLE PACK', 'made with https://sammibabe666.github.io/unofficial-TE-FX-mic-hub/sample-forge.html', 'built ' + new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC', '',
+  const L = ['NOLA DRIFT · SAMPLE FORGE · EP-2350 SAMPLE PACK', 'made with https://fx.noladrift.com/sample-forge.html', 'built ' + new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC', '',
     'INSTALL', '1. Remove the lower lid and connect the EP-2350 to your computer with a USB-C data cable.', '2. Turn it on by pressing the handle.', '3. Wait for the "fx-mic disk" drive to appear.', '4. Copy 1.wav, 2.wav, 3.wav and 4.wav to the ROOT of the disk (replace the old ones).', '   You do not need to copy this README.', '5. Eject the disk safely (mac tip: dot_clean "/Volumes/fx-mic disk" first).', '6. The mic restarts and loads the samples.', '   White button = pick sample slot. Grey button = play it.', '',
     'FILES (combined ' + state.total + ' bytes of a conservative 1,000,000 byte budget)'];
   state.slots.forEach((s, i) => { const c = s.cfg, p = s.proc, x = []; if (p.ts || p.te != null) x.push('trimmed'); if (p.lead || p.trail || (state.mode === 'auto' && $('autoSil').checked)) x.push('silence trim'); if (p.norm) x.push('normalized ' + p.normDb + ' dBFS'); if (p.fin) x.push('fade in ' + p.fin + ' ms'); if (p.fout) x.push('fade out ' + p.fout + ' ms');

@@ -10,7 +10,7 @@ const S = require('../share/share-core.js'), Q = require('../share/qr.js'), MK =
 const CAT = JSON.parse(/<script id="catalog" type="application\/json">([\s\S]*?)<\/script>/.exec(fs.readFileSync(path.join(ROOT, 'build.html'), 'utf8'))[1]);
 const results = [];
 const test = async (name, fn) => { try { await fn(); results.push(['✓', name]); } catch (e) { results.push(['✗', name, e.message.split('\n')[0]]); } };
-const BASE = 'https://sammibabe666.github.io/unofficial-TE-FX-mic-hub/';
+const BASE = 'https://fx.noladrift.com/';
 const META = { metadata: { title: 'Haunted Static Lullaby', creator: 'Nola Drift', genre: 'witch house', description: 'Whispered vocals into a drowned cathedral.', license: 'remix' }, controls: { handle: 'pull to open the room', shake: 'shake floods the hall' }, hardwareTested: true };
 const packs = S.collectionPacks(CAT).filter(p => p.fx.length === 4 && p.fx.every(Boolean));
 const fxm = p => ({ tool: 'fxmaker', name: p.pack.toUpperCase().slice(0, 32), fx: p.fx, sounds: p.sounds });

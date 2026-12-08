@@ -440,7 +440,7 @@
       files.push([base + '.nolafx.json', enc.encode(JSON.stringify(Object.assign(S.forFile(x.env), { _local: { origin: x.origin, savedAt: x.savedAt } }), null, 2))]);
       if (x.art) { const b = await IDB.get(x.id); if (b) files.push([base + '-artwork.jpg', new Uint8Array(await b.arrayBuffer())]); }
     }
-    files.push(['README.txt', enc.encode(`FX SHARE STUDIO BACKUP\n${items.length} recipes, made ${new Date().toISOString()}\n\nRestore: FX Share Studio → 05 my local recipes → restore / import, and choose this zip.\nhttps://sammibabe666.github.io/unofficial-TE-FX-mic-hub/share.html\n`)]);
+    files.push(['README.txt', enc.encode(`FX SHARE STUDIO BACKUP\n${items.length} recipes, made ${new Date().toISOString()}\n\nRestore: FX Share Studio → 05 my local recipes → restore / import, and choose this zip.\nhttps://fx.noladrift.com/share.html\n`)]);
     download(new Blob([F.zip(files)], { type: 'application/zip' }), `fx-share-backup-${new Date().toISOString().slice(0, 10)}.zip`);
     try { localStorage.setItem(BKEY, JSON.stringify({ at: new Date().toISOString(), count: items.length })); } catch (_) {}
     renderMine();

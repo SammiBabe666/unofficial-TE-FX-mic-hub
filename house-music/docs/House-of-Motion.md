@@ -80,7 +80,7 @@ If the mic won't start after copying, connect it and **hold white + grey while i
 
 ## Credits
 
-Guide: https://sammibabe666.github.io/unofficial-TE-FX-mic-hub/house-music.html  
+Guide: https://fx.noladrift.com/house-music.html  
 Source: https://github.com/SammiBabe666/EP2350-HOUSE-MUSIC-FX-COLLECTION
 
 Samples (synthesized from scratch), presets and docs: CC BY 4.0, credit "Nola Drift". Free for any music, including commercial releases. No teenage engineering factory samples or other proprietary assets are included. Unofficial: EP-2350 and FX MIC are products of teenage engineering; this pack is not made, endorsed or supported by them.

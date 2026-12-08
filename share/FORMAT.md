@@ -47,7 +47,7 @@ Limits: title 60 characters, creator 40, genre 32, description 400, handle/shake
 ## Share links
 
 ```
-https://sammibabe666.github.io/unofficial-TE-FX-mic-hub/#fxshare=1z.<base64url>
+https://fx.noladrift.com/#fxshare=1z.<base64url>
 ```
 
 - `1` is the schema. `z` means deflate-raw (`CompressionStream`). `j` means uncompressed JSON, used by browsers without compression.
