@@ -1,0 +1,31 @@
+name: Tests
+
+# The hub is published straight from main by GitHub Pages (no build step), so this
+# workflow can't stop a publish. It runs the hub's own unit tests on every push and
+# pull request so a red ✗ shows on the commit when a count, a pack or a format breaks.
+# The browser end-to-end tests (tests/*-e2e.js) need Chrome and stay manual.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Unit tests
+        run: |
+          set -e
+          for t in tests/*.test.js; do
+            echo "── $t"
+            node "$t"
+          done

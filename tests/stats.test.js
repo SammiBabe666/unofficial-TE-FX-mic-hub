@@ -30,4 +30,22 @@ ok('README figures match', () => {
   assert.deepStrictEqual([+m[2], +m[3], +m[4]], [t.packs, t.effects, t.samples]);
   for (const x of r.matchAll(/all (\w+) collections/g)) assert.strictEqual(x[1], word(t.collections));
 });
+ok('index.html description and loose number words match', () => {
+  const h = read('index.html');
+  const d = /<meta name="description" content="([^"]+)"/.exec(h)[1];
+  const m = d.match(/(\d+) effects in (\d+) packs across (\w+) collections/);
+  assert.ok(m, 'index.html description should state effects, packs and collections');
+  assert.deepStrictEqual([+m[1], +m[2], m[3]], [t.effects, t.packs, word(t.collections)], 'index.html description: ' + m[0]);
+  // A collection count written as a word outside data-stat-word goes stale silently ("download all twelve").
+  const visible = h.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<span data-stat-word="collections">[a-z]+<\/span>/g, '');
+  const WORDS = 'ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty';
+  for (const x of visible.matchAll(new RegExp(`\\b(?:all|see all|download all) (${WORDS})\\b`, 'g')))
+    assert.strictEqual(x[1], word(t.collections), `index.html says "${x[0]}" but there are ${word(t.collections)} collections; wrap it in data-stat-word`);
+});
+ok('every page has one canonical address on fx.noladrift.com', () => {
+  for (const f of fs.readdirSync(path.join(__dirname, '..')).filter((x) => x.endsWith('.html'))) {
+    const c = [...read(f).matchAll(/<link rel="canonical" href="([^"]+)">/g)].map((x) => x[1]);
+    assert.deepStrictEqual(c, ['https://fx.noladrift.com/' + (f === 'index.html' ? '' : f)], f + ' canonical');
+  }
+});
 console.log(`\n✓ ${n} checks passed`);

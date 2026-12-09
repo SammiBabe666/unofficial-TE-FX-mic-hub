@@ -243,3 +243,6 @@ footer{font:12px/1.8 var(--mono);color:var(--mute);padding:40px 0 90px;text-alig
 [hidden]{display:none!important}
 .toast:empty{display:none}
 @media(max-width:900px){.workline .tools,.workline .tools select{width:100%}.workline .tools select{flex:1 1 100%}}
+
+/* narrow phones: show the coffee cup only, as the other hub pages do */
+@media(max-width:560px){.ctext{display:none}}
