@@ -1,5 +1,10 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
+<!-- Consent defaults: must run before Google Tag Manager (see /js/consent.js) -->
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',wait_for_update:500,region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});
+gtag('consent','default',{analytics_storage:'granted',ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted'});
+(function(m){if(m){var v=m[1];gtag('consent','update',{analytics_storage:v,ad_storage:v,ad_user_data:v,ad_personalization:v});}})(document.cookie.match(/(?:^|;\s*)nd_consent=(granted|denied)/));</script>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -307,4 +312,5 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </main></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="forge/forge-core.js?v=5"></script><script src="assistant/assistant-core.js?v=3"></script><script src="assistant/collections.js?v=5"></script><script src="assistant/handoff.js?v=2"></script><script src="recovery/recovery-core.js?v=1"></script><script src="recovery/recovery.js?v=3"></script>
+<script src="/hub/consent.js?v=2" data-theme="auto" defer></script>
 </body></html>

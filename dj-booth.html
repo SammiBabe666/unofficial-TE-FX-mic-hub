@@ -1,5 +1,10 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
+<!-- Consent defaults: must run before Google Tag Manager (see /js/consent.js) -->
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',wait_for_update:500,region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});
+gtag('consent','default',{analytics_storage:'granted',ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted'});
+(function(m){if(m){var v=m[1];gtag('consent','update',{analytics_storage:v,ad_storage:v,ad_user_data:v,ad_personalization:v});}})(document.cookie.match(/(?:^|;\s*)nd_consent=(granted|denied)/));</script>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -358,4 +363,5 @@ const els=[...document.querySelectorAll('[data-dl]')];if(!els.length)return;
 const keys=new Set();els.forEach(e=>{const k=e.dataset.dl;(SUM[k]?SUM[k].flat():[k]).forEach(x=>keys.add(x))});
 Promise.all([...keys].map(k=>fetch(A+'get/'+P+k).then(r=>r.status===404?{value:0}:r.ok?r.json():Promise.reject()).then(j=>[k,+j.value||0]).catch(()=>[k,null]))).then(rs=>{
 const v=Object.fromEntries(rs);for(const s in SUM){const[req,opt]=SUM[s],r=req.map(k=>v[k]),o=opt.map(k=>v[k]).filter(n=>n!==null&&n!==undefined);v[s]=r.some(n=>n===null||n===undefined)||(!req.length&&!o.length)?null:[...r,...o].reduce((a,b)=>a+b,0)}
-els.forEach(e=>{const n=v[e.dataset.dl];if(n===null||n===undefined)return;e.textContent=n.toLocaleString();const w=e.closest('[data-dlwrap]');if(w)w.hidden=false})})})()</script></body></html>
+els.forEach(e=>{const n=v[e.dataset.dl];if(n===null||n===undefined)return;e.textContent=n.toLocaleString();const w=e.closest('[data-dlwrap]');if(w)w.hidden=false})})})()</script><script src="/hub/consent.js?v=2" data-theme="auto" defer></script>
+</body></html>

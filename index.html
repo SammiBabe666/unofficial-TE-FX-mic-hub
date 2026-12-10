@@ -1,5 +1,10 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
+<!-- Consent defaults: must run before Google Tag Manager (see /js/consent.js) -->
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',wait_for_update:500,region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});
+gtag('consent','default',{analytics_storage:'granted',ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted'});
+(function(m){if(m){var v=m[1];gtag('consent','update',{analytics_storage:v,ad_storage:v,ad_user_data:v,ad_personalization:v});}})(document.cookie.match(/(?:^|;\s*)nd_consent=(granted|denied)/));</script>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -680,4 +685,5 @@ function shut(){m.hidden=true;b.setAttribute('aria-expanded','false');clearTimeo
 var say=['Can you find the hidden path?','you lost?','download your packs','Still not telling :P'],n=0;
 b.addEventListener('click',function(e){e.stopPropagation();m.textContent=say[n];n=(n+1)%say.length;m.hidden=true;void m.offsetWidth;m.hidden=false;b.setAttribute('aria-expanded','true');clearTimeout(t);t=setTimeout(shut,5000)});
 document.addEventListener('click',function(e){if(!m.hidden&&!m.contains(e.target))shut()});document.addEventListener('keydown',function(e){if(e.key==='Escape')shut()})})();</script>
+<script src="/hub/consent.js?v=2" data-theme="auto" defer></script>
 </body></html>

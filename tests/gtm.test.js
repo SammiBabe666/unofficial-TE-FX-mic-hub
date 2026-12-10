@@ -23,7 +23,11 @@ for (const p of pages) {
   assert.ok(h.slice(0, h.indexOf('</head>')).includes(`'dataLayer','${GTM}'`), `${at}: GTM script should be in <head> with ${GTM}`);
   assert.strictEqual((h.match(/googletagmanager\.com\/ns\.html\?id=/g) || []).length, 1, `${at}: GTM noscript should appear exactly once`);
   assert.ok(new RegExp(`<body[^>]*>\\s*(<!--[^>]*-->\\s*)?<noscript><iframe src="https://www\\.googletagmanager\\.com/ns\\.html\\?id=${GTM}"`).test(h), `${at}: GTM noscript should come right after <body>`);
+  const cDefault = h.indexOf("gtag('consent','default'");
+  assert.ok(cDefault > -1 && cDefault < h.indexOf(`'dataLayer','${GTM}'`), `${at}: consent defaults must come before the GTM script`);
+  assert.ok(/<script src="\/hub\/consent\.js[^"]*"/.test(h), `${at}: missing the privacy-choices banner (/hub/consent.js)`);
+  assert.ok(!/gtag\/js|gtag\('config'/.test(h), `${at}: no direct gtag.js Analytics tag (Analytics belongs inside GTM)`);
   const others = [...h.matchAll(/\b(GTM-[A-Z0-9]+|G-[A-Z0-9]{6,}|UA-\d{4,}-\d+)\b/g)].map((m) => m[1]).filter((id) => id !== GTM);
   assert.deepStrictEqual(others, [], `${at}: only ${GTM} belongs here`);
 }
-console.log(`  ✓ ${GTM} once on each of ${pages.length} pages (head script + noscript after <body>)`);
+console.log(`  ✓ ${GTM} once on each of ${pages.length} pages (consent defaults first, head script, noscript after <body>, privacy banner)`);

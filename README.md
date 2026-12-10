@@ -69,3 +69,5 @@ Unofficial fan project. EP-2350, EP-1320 and FX-MIC are products of Teenage Engi
 ## Google Tag Manager (required)
 
 Every page must include the Nola Drift Google Tag Manager container `GTM-NVW5WT8J`: the script high in `<head>` and the `<noscript>` iframe immediately after `<body>`, exactly once each. These pages are plain HTML, so **a new page needs both parts added by hand**. Copy them from `index.html`. `node tests/gtm.test.js` (run by the tests workflow) fails if any page is missing them, has them twice, or carries another container or Analytics ID.
+
+**Consent.** Above the GTM snippet, every page also has the Nola Drift consent defaults (Google Consent Mode v2: denied in the EU/EEA, UK and Switzerland until the visitor chooses, granted elsewhere). Before `</body>` it loads the privacy-choices banner, `<script src="/hub/consent.js?v=2" data-theme="auto" defer></script>`, which also adds a "privacy choices" link to the footer. A new page needs all four pieces: copy them from `index.html`. `hub/consent.js` is a copy of noladrift.com's `public/js/consent.js`, so keep them identical. `tests/gtm.test.js` checks every page.
