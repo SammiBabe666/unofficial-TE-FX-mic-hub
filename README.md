@@ -65,3 +65,7 @@ On Chrome or Edge on a computer, the easiest way is **⚡ easy install** on the 
 4. Eject. The mic restarts with the pack loaded.
 
 Unofficial fan project. EP-2350, EP-1320 and FX-MIC are products of Teenage Engineering; these packs are not made, endorsed or supported by them.
+
+## Google Tag Manager (required)
+
+Every page must include the Nola Drift Google Tag Manager container `GTM-NVW5WT8J`: the script high in `<head>` and the `<noscript>` iframe immediately after `<body>`, exactly once each. These pages are plain HTML, so **a new page needs both parts added by hand**. Copy them from `index.html`. `node tests/gtm.test.js` (run by the tests workflow) fails if any page is missing them, has them twice, or carries another container or Analytics ID.
