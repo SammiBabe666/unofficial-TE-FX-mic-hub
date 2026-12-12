@@ -1,0 +1,362 @@
+{
+  "version": "1.0.0",
+  "feedback": {
+    "echo": 0.6,
+    "loop": 0.75,
+    "crossFloor": 0.15,
+    "reverb": 0.75,
+    "wet": 0.6
+  },
+  "gain": {
+    "driveProduct": 30,
+    "distBlocks": 1,
+    "stages": 3,
+    "eqBoost": 1
+  },
+  "chain": {
+    "played": 8,
+    "hard": 24
+  },
+  "lfo": {
+    "speedMin": 0.05,
+    "speedMax": 10,
+    "phase": 0,
+    "handleDepthMin": 0.1,
+    "handleDepthMax": 12
+  },
+  "ranges": {
+    "DELAY": {
+      "time": [
+        0,
+        1.1
+      ],
+      "lowpass-cutoff": [
+        0,
+        1
+      ],
+      "highpass-cutoff": [
+        0,
+        1
+      ],
+      "wet-level": [
+        0,
+        1
+      ],
+      "dry-level": [
+        0,
+        1
+      ],
+      "echo": [
+        0,
+        1
+      ],
+      "cross-feed": [
+        0,
+        1
+      ],
+      "balance": [
+        0,
+        1
+      ]
+    },
+    "REVERB": {
+      "dry-level": [
+        0,
+        1
+      ],
+      "wet-level": [
+        0,
+        1
+      ],
+      "time": [
+        0,
+        1
+      ],
+      "spring-mix": [
+        0,
+        1
+      ],
+      "highpass-cutoff": [
+        0,
+        1
+      ]
+    },
+    "DIST": {
+      "amount": [
+        0,
+        40
+      ],
+      "lowpass-cutoff": [
+        0,
+        1
+      ],
+      "highpass-cutoff": [
+        0,
+        1
+      ],
+      "mix": [
+        0,
+        1
+      ]
+    },
+    "HARMONY": {
+      "dry-level": [
+        0,
+        1
+      ],
+      "pitch": [
+        0.5,
+        2
+      ]
+    },
+    "EQUALISER": {
+      "CUTOFF": [
+        0,
+        1
+      ],
+      "Q": [
+        0,
+        1
+      ],
+      "GAIN": [
+        -1,
+        1
+      ]
+    },
+    "LOWPASS": {
+      "cutoff": [
+        0,
+        1
+      ]
+    },
+    "HIGHPASS": {
+      "cutoff": [
+        0,
+        1
+      ]
+    },
+    "SAMPLE": {
+      "speed": [
+        0,
+        4
+      ],
+      "pitch": [
+        -24,
+        24
+      ],
+      "level": [
+        0,
+        1
+      ],
+      "balance": [
+        0,
+        1
+      ]
+    },
+    "RING": {
+      "frequency": [
+        0,
+        20000
+      ],
+      "mix": [
+        0,
+        1
+      ]
+    },
+    "SSB": {
+      "frequency": [
+        -20000,
+        20000
+      ]
+    }
+  },
+  "once": [
+    "DELAY",
+    "REVERB",
+    "HARMONY",
+    "SAMPLE",
+    "SSB"
+  ],
+  "rules": {
+    "ST-JSON": {
+      "severity": "block",
+      "profile": null
+    },
+    "ST-SHAPE": {
+      "severity": "block",
+      "profile": null
+    },
+    "ST-SLOTS": {
+      "severity": "block",
+      "profile": null
+    },
+    "ST-NAMES": {
+      "severity": "block",
+      "profile": null
+    },
+    "ST-CHAIN": {
+      "severity": "block",
+      "profile": null
+    },
+    "ST-TRIGGER": {
+      "severity": "block",
+      "profile": null
+    },
+    "ST-TRIGGER-MISSING": {
+      "severity": "note",
+      "profile": null
+    },
+    "ST-VOICE-ONLY": {
+      "severity": "note",
+      "profile": null
+    },
+    "PR-EFFECT": {
+      "severity": "block",
+      "profile": null
+    },
+    "PR-UNKNOWN": {
+      "severity": "block",
+      "profile": null
+    },
+    "PR-TYPE": {
+      "severity": "block",
+      "profile": null
+    },
+    "PR-RANGE-DELAY": {
+      "severity": "block",
+      "profile": null
+    },
+    "PR-RANGE-REVERB": {
+      "severity": "block",
+      "profile": null
+    },
+    "PR-RANGE-DIST": {
+      "severity": "block",
+      "profile": null
+    },
+    "PR-RANGE-HARMONY": {
+      "severity": "block",
+      "profile": null
+    },
+    "PR-RANGE-EQUALISER": {
+      "severity": "block",
+      "profile": null
+    },
+    "PR-RANGE-LOWPASS": {
+      "severity": "block",
+      "profile": null
+    },
+    "PR-RANGE-HIGHPASS": {
+      "severity": "block",
+      "profile": null
+    },
+    "PR-RANGE-SAMPLE": {
+      "severity": "block",
+      "profile": null
+    },
+    "PR-RANGE-RING": {
+      "severity": "block",
+      "profile": null
+    },
+    "PR-RANGE-SSB": {
+      "severity": "block",
+      "profile": null
+    },
+    "PR-ONCE": {
+      "severity": "block",
+      "profile": null
+    },
+    "MD-TARGET": {
+      "severity": "block",
+      "profile": null
+    },
+    "MD-RANGE": {
+      "severity": "block",
+      "profile": null
+    },
+    "MD-LFO": {
+      "severity": "block",
+      "profile": null
+    },
+    "MD-HANDLE-LFO": {
+      "severity": "block",
+      "profile": null
+    },
+    "MD-STACK-GAIN": {
+      "severity": "review",
+      "profile": "experimental"
+    },
+    "MD-STACK-OTHER": {
+      "severity": "note",
+      "profile": null
+    },
+    "FB-DELAY-ECHO": {
+      "severity": "block",
+      "profile": null
+    },
+    "FB-DELAY-LOOP": {
+      "severity": "block",
+      "profile": null
+    },
+    "FB-REVERB-TIME": {
+      "severity": "block",
+      "profile": null
+    },
+    "FB-REVERB-WET": {
+      "severity": "block",
+      "profile": null
+    },
+    "FB-PAIR": {
+      "severity": "note",
+      "profile": null
+    },
+    "FB-ROUTING": {
+      "severity": "block",
+      "profile": null
+    },
+    "GN-DRIVE": {
+      "severity": "review",
+      "profile": "experimental"
+    },
+    "GN-DIST-STACK": {
+      "severity": "review",
+      "profile": "experimental"
+    },
+    "GN-STAGES": {
+      "severity": "review",
+      "profile": "experimental"
+    },
+    "GN-EQ-BOOST": {
+      "severity": "review",
+      "profile": "creative"
+    },
+    "RT-BUS-USE": {
+      "severity": "review",
+      "profile": "creative"
+    },
+    "CH-LENGTH": {
+      "severity": "review",
+      "profile": "creative"
+    },
+    "CH-LENGTH-HARD": {
+      "severity": "block",
+      "profile": null
+    },
+    "SM-BLOCK": {
+      "severity": "block",
+      "profile": null
+    },
+    "SM-FILES": {
+      "severity": "block",
+      "profile": null
+    },
+    "SM-UNCHECKED": {
+      "severity": "note",
+      "profile": null
+    },
+    "SM-STORAGE": {
+      "severity": "block",
+      "profile": null
+    }
+  }
+}

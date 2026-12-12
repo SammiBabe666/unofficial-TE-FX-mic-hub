@@ -245,7 +245,7 @@ t('hub integration: download-all, index, academy and the assistant know the libr
   const page = fs.readFileSync(path.join(ROOT, 'characters.html'), 'utf8');
   for (const f of ['families', 'a-ethereal', 'b-synthetic', 'c-occult', 'd-underground', 'e-transmission']) assert.ok(page.includes(`characters/data/${f}.js`), f);
   assert.ok(/characters: 'Vocal Character Library'/.test(fs.readFileSync(path.join(ROOT, 'assistant/assistant.js'), 'utf8')));
-  assert.ok(/from=\(share\|chain\|voice\)/.test(fs.readFileSync(path.join(ROOT, 'forge/forge-studio.js'), 'utf8')));
+  assert.ok(/from=\(share\|chain\|voice[|)]/.test(fs.readFileSync(path.join(ROOT, 'forge/forge-studio.js'), 'utf8')));
   assert.ok(fs.readFileSync(path.join(ROOT, 'academy.html'), 'utf8').includes('09-vocal-characters.js'));
 });
 

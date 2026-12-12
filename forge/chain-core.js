@@ -140,9 +140,20 @@
       Object.assign(s.lfo, { on: true, ref: h.id, param: 'pitch', depth: 0.015, shape: 'sine', speed: 0.4 });
       notes.push('added HARMONY at pitch 1.0 (a copy at the same pitch) with a slow sine lfo of ±0.015 on its pitch: a detuned double.');
     } else if (b.concept === 'bitcrush') {
-      const d = F.newBlock('DIST'); Object.assign(d.params, { amount: 20.0, 'lowpass-cutoff': 0.5, 'highpass-cutoff': 0.1, mix: 0.5 });
-      const l = F.newBlock('LOWPASS'); l.params.cutoff = 0.35; put([d, l]);
-      notes.push('added heavy DIST (amount 20, mix 0.5) into a LOWPASS at 0.35: crunch with the top rolled off. it isn\'t real bit reduction, which the mic doesn\'t do.');
+      const l = F.newBlock('LOWPASS'); l.params.cutoff = 0.35;
+      // a chain that already distorts is pushed harder instead of getting a second DIST: two distortions in a row
+      // amplify the same signal twice, which no published pack does (FX Stability Guard rule GN-DIST-STACK)
+      const have = view.chain.find(x => x.effect === 'DIST');
+      if (have) {
+        const was = { amount: have.params.amount, lp: have.params['lowpass-cutoff'] };
+        have.params.amount = Math.max(have.params.amount, 20.0); have.params['lowpass-cutoff'] = Math.min(have.params['lowpass-cutoff'], 0.5);
+        put([l]);
+        notes.push(`this chain already has a DIST, so instead of adding a second one (two distortions in a row is something no pack has played on the mic) its amount went ${was.amount} → ${have.params.amount} and its lowpass ${was.lp} → ${have.params['lowpass-cutoff']}, into a new LOWPASS at 0.35: crunch with the top rolled off. it isn't real bit reduction, which the mic doesn't do.`);
+      } else {
+        const d = F.newBlock('DIST'); Object.assign(d.params, { amount: 20.0, 'lowpass-cutoff': 0.5, 'highpass-cutoff': 0.1, mix: 0.5 });
+        put([d, l]);
+        notes.push('added heavy DIST (amount 20, mix 0.5) into a LOWPASS at 0.35: crunch with the top rolled off. it isn\'t real bit reduction, which the mic doesn\'t do.');
+      }
     } else if (b.concept === 'glitch') {
       if (!lfoFree) return lfoBusy();
       const l = F.newBlock('LOWPASS'); l.params.cutoff = 0.5; put([l]);

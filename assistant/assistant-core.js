@@ -208,6 +208,8 @@
   // ------------------------------------------------------------------ check one set
   // expect: { type: 'collection'|'config'|'samples'|'custom'|'auto', pack?: {…from catalog}, collection? }
   // Every row says what was actually inspected: verify:'file'.
+  // the guard is loaded next to this file in the browser and required here in node
+  const guardRef = () => { try { return (typeof module === 'object' && module.exports) ? require('../forge/stability-guard.js') : (typeof self !== 'undefined' ? self.NDGuard : null); } catch (_) { return null; } };
   async function checkSet(set, all, expect, catalog) {
     expect = expect || {};
     const rows = [], add = (state, label, msg, extra) => rows.push(Object.assign({ state, label, msg, verify: 'file' }, extra || {}));
@@ -261,6 +263,18 @@
           if (unknown.size) add('warn', 'effects', `uses ${[...unknown].join(', ')}, which none of the packs on this hub use. check the name against the ep–2350 guide.`);
           if (rowsOut.length) add('warn', 'effects', `${rowsOut.join(', ')} points at a row that isn't in its chain.`);
           if (noSample.length) add('warn', 'sample routing', `effect ${noSample.join(', ')} has no SAMPLE block, so the grey button makes no sound there. your voice still works.`);
+        }
+        // FX Stability Guard: the same validator every tool uses. Imports are untrusted: a pack
+        // exported by another tool or another version of the hub is checked again from scratch.
+        const G = guardRef();
+        if (!G) add('fail', 'stability', 'the FX Stability Guard isn\'t loaded, so this pack can\'t be checked. reload the page.');
+        else {
+          const rep = G.check(cfg), prof = G.profile(), need = rep.minProfile && G.PROFILES[rep.minProfile];
+          r.guard = rep;
+          if (rep.outcome === 'blocked') { r.guardBlocked = true; add('fail', 'stability', `${rep.summary} ${rep.blocks.slice(0, 3).map(i => i.msg).join(' ')}`, { guard: true }); r.recs.push('open it in the forge (it imports and repairs a config.json) or the config checker in the recovery center; both show the guard\'s repair with every change listed.'); }
+          else if (rep.outcome === 'warning' && G.PROFILES[prof].rank < need.rank) { r.guardBlocked = true; add('fail', 'stability', `${rep.summary} you're in the ${G.PROFILES[prof].label} profile, which only installs configurations that pass every check. switch the stability profile to ${need.label} to install it as a reviewed configuration.`, { guard: true }); }
+          else if (rep.outcome === 'warning') add('warn', 'stability', `${rep.summary} ${rep.reviews.slice(0, 3).map(i => i.msg).join(' ')} this is a reviewed install, not a normal one: tick the review box before installing.`, { guard: true });
+          else add('ok', 'stability', `FX Stability Guard: stable. feedback, gain, routing and every parameter range checked (rules ${rep.rulesVersion}).`, { guard: true });
         }
         // samples block
         if ('samples' in cfg) {

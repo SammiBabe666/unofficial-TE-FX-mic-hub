@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<!-- Consent defaults: must run before Google Tag Manager (see /js/consent.js) -->
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',wait_for_update:500,region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});
+gtag('consent','default',{analytics_storage:'granted',ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted'});
+(function(m){if(m){var v=m[1];gtag('consent','update',{analytics_storage:v,ad_storage:v,ad_user_data:v,ad_personalization:v});}})(document.cookie.match(/(?:^|;\s*)nd_consent=(granted|denied)/));</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-NVW5WT8J');</script>
+<!-- End Google Tag Manager -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Workshop · Nola Drift fx‑mic hub</title>
+<meta name="description" content="My Workshop: one place for everything you make on the Nola Drift FX-MIC hub. Saved FX configurations, signal chains, modified presets, your own collections, sample assignments, vocal characters and performance setups, with favourites, version history, backups and the FX Stability Guard. Saved on your device, no account. Unofficial.">
+<link rel="canonical" href="https://fx.noladrift.com/workshop.html">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="workshop/workshop.css?v=1">
+</head><body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NVW5WT8J"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<div class="top"><span class="logo"><a href="https://noladrift.com/" title="Back to the Nola Drift threshold" aria-label="Nola Drift — back to the threshold" style="display:inline-flex;align-items:center;gap:8px;color:inherit;text-decoration:none"><span class="dot"></span><span class="nd">Nola Drift</span></a><a href="./" style="color:inherit;text-decoration:none">· fx‑mic hub</a></span>
+<button class="navtoggle" type="button" aria-expanded="false" aria-controls="topnav">menu</button>
+<nav id="topnav"><a href="./">← all collections</a><a href="workshop.html" aria-current="page" class="ws-link">✦ my workshop</a><a href="forge.html">fx forge 2.5</a><a href="chain.html">signal chains</a><a href="build.html"><span class="nd">ND FX Maker</span></a><a href="characters.html">characters</a><a href="sample-forge.html"><span class="nd">Sample Forge</span></a><a href="./#assistant">install</a><a class="coffee" href="https://buymeacoffee.com/sammibabe666" target="_blank" rel="noopener" aria-label="buy me a coffee">☕<span class="ctext"> buy me a coffee</span></a></nav></div>
+
+<div class="wrap"><main>
+<header class="hero">
+  <div class="sigil" aria-hidden="true"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54"/><circle cx="60" cy="60" r="38"/><path d="M60 6 L60 114 M6 60 L114 60 M22 22 L98 98 M98 22 L22 98"/><circle cx="60" cy="60" r="6"/></svg></div>
+  <div class="eyebrow">nola drift fx laboratory · your creative library</div>
+  <h1>my <em>workshop</em></h1>
+  <p class="lead">everything you make on the hub, in one place: configurations from the forge, signal chains, presets you've reworked, your own collections, sample sets, vocal characters and performance setups. come back to it, change it, keep the versions that mattered. <b>develop your own sound identity.</b></p>
+  <div class="device" id="device" role="status">checking where your workshop is stored…</div>
+  <div class="quick" aria-label="start something">
+    <a class="qa" href="#library"><b>◈ duplicate &amp; modify</b><small>start from a Nola Drift preset</small></a>
+    <a class="qa" href="forge.html"><b>⬢ the forge</b><small>design a pack from scratch</small></a>
+    <a class="qa" href="chain.html"><b>⟿ signal chain</b><small>build the journey of the sound</small></a>
+    <button class="qa" type="button" data-a="newcoll"><b>❖ new collection</b><small>gather presets and sounds</small></button>
+    <button class="qa" type="button" data-a="import"><b>↥ import</b><small>a My Workshop backup</small></button>
+  </div>
+</header>
+
+<section id="recent" class="sec"><div class="sh"><h2>recent creations</h2><span class="small">the ten you changed last · updates as you save</span></div><div class="rail" id="recentList"></div></section>
+
+<section id="creations" class="sec"><div class="sh"><h2>my creations</h2><span class="small" id="ccount"></span></div>
+  <div class="tools">
+    <input type="search" id="q" placeholder="search names, descriptions, tags, effects…" aria-label="search my creations">
+    <select id="fkind" aria-label="filter by kind"><option value="">every kind</option></select>
+    <select id="fcat" aria-label="filter by category"><option value="">every category</option></select>
+    <select id="fstat" aria-label="filter by status"><option value="">any status</option><option value="draft">drafts</option><option value="finished">finished</option><option value="pass">stable</option><option value="warning">review required</option><option value="blocked">blocked</option><option value="fav">★ favourites</option></select>
+    <select id="sort" aria-label="sort"><option value="modified">last modified</option><option value="created">date created</option><option value="name">name a–z</option><option value="kind">kind</option></select>
+  </div>
+  <div class="grid" id="cards" aria-live="polite"></div>
+</section>
+
+<section id="favorites" class="sec"><div class="sh"><h2>favourites</h2><span class="small">presets, characters, collections, chains, sounds and your own creations</span></div>
+  <div class="tools"><div class="chips" id="ftabs" role="tablist" aria-label="favourite type"></div>
+    <input type="search" id="fq" placeholder="search favourites…" aria-label="search favourites">
+    <select id="fsort" aria-label="sort favourites"><option value="at">recently added</option><option value="name">name a–z</option><option value="type">type</option></select></div>
+  <div class="favs" id="favList"></div>
+</section>
+
+<section id="collections" class="sec"><div class="sh"><h2>my collections</h2><button class="btn v" type="button" data-a="newcoll">+ new collection</button></div>
+  <p class="small">combine Nola Drift presets, your own creations and compatible sounds into named collections. up to four presets and four sounds become an installable pack; every preset is checked by the stability guard first.</p>
+  <div class="grid" id="collList"></div>
+</section>
+
+<section id="library" class="sec"><div class="sh"><h2>nola drift library</h2><span class="small">favourite anything, duplicate a preset to make it yours. the originals are never changed.</span></div>
+  <div class="tools"><div class="chips" id="ltabs" role="tablist" aria-label="library section"></div>
+    <input type="search" id="lq" placeholder="search the library…" aria-label="search the library">
+    <select id="lcoll" aria-label="collection"><option value="">every collection</option></select></div>
+  <div class="libgrid" id="libList"><p class="small">loading the library…</p></div>
+</section>
+
+<section id="bring" class="sec"><div class="sh"><h2>bring in from your tools</h2><span class="small">copies only: your saved builds, chains and characters stay where they are</span></div><div class="grid" id="bringList"></div></section>
+
+<section id="backup" class="sec"><div class="sh"><h2>backup &amp; restore</h2></div>
+  <div class="cols">
+    <div class="panel"><div class="pb">
+      <p><b>where your workshop lives.</b> <span id="where">in this browser's storage (IndexedDB), on this device. no account, nothing uploaded.</span> it does <b>not</b> sync to your phone or another computer: export a backup and import it there.</p>
+      <div class="row"><button class="btn o" type="button" data-a="exportall">export all creations</button><button class="btn" type="button" data-a="import">import a backup…</button><button class="btn" type="button" data-a="restore">restore from a backup…</button></div>
+      <div class="row"><button class="btn" type="button" data-a="undo" id="undoBtn" disabled>restore the local backup</button><button class="btn" type="button" data-a="persist" id="persistBtn">ask the browser to keep it</button></div>
+      <p class="small" id="usage"></p>
+      <p class="small">the local backup is made automatically before every delete, import and restore, so one step back is always possible. a browser can still clear site storage (private windows, "clear browsing data", very low disk space): an exported file is the only copy you fully control.</p>
+    </div></div>
+    <div class="panel"><div class="pb"><p><b>imported files are untrusted.</b> every creation in a backup is read, validated and checked again by the FX Stability Guard, whichever version of the hub exported it. anything malformed is listed and left out; nothing is changed until you choose.</p><div id="impResult"></div></div></div>
+  </div>
+</section>
+
+<section id="guard" class="sec"><div class="sh"><h2>fx stability guard</h2><span class="small" id="gver"></span></div>
+  <div class="cols"><div class="panel"><div class="pb" id="gprof"></div></div><div class="panel"><div class="pb" id="glimits"></div></div></div>
+  <details class="panel" style="margin-top:14px"><summary class="ph"><h2>every rule</h2><span class="small">one source of truth: forge/stability-rules.js</span></summary><div class="pb" id="grules"></div></details>
+  <details class="panel" style="margin-top:14px"><summary class="ph"><h2>ranges the guide doesn't document</h2><span class="small">held to what has been played, never unrestricted</span></summary><div class="pb" id="gunver"></div></details>
+  <details class="panel" style="margin-top:14px"><summary class="ph"><h2>rule changes</h2></summary><div class="pb" id="glog"></div></details>
+</section>
+
+<footer><span class="nd">Nola Drift</span> · <a href="./">fx‑mic hub</a> · <a href="forge.html"><span class="nd">ND Custom FX Forge 2.5</span></a> · <a href="build.html"><span class="nd">ND FX Maker</span></a> · <a href="recovery.html">recovery &amp; safety</a> · <a href="https://teenage.engineering/guides/ep-2350">official ep–2350 guide</a><br>unofficial fan project. ep–2350 and fx‑mic are products of teenage engineering. these tools are not made, endorsed or supported by them.<br>software checks a file, not a sound: only your mic can confirm how a preset behaves. keep the volume down the first time.<br><a href="https://buymeacoffee.com/sammibabe666">☕ buy me a coffee</a></footer>
+</main></div>
+
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle" hidden><div class="dpanel" id="dpanel"></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="impfile" accept=".json,.ndworkshop.json,application/json" hidden>
+
+<script src="forge/stability-rules.js?v=1"></script><script src="forge/forge-core.js?v=6"></script><script src="forge/stability-guard.js?v=1"></script><script src="hub/guard-ui.js?v=1"></script>
+<script src="characters/library-core.js?v=2"></script>
+<script src="characters/data/families.js?v=1"></script>
+<script src="characters/data/a-ethereal.js?v=2"></script>
+<script src="characters/data/b-synthetic.js?v=2"></script>
+<script src="characters/data/c-occult.js?v=2"></script>
+<script src="characters/data/d-underground.js?v=2"></script>
+<script src="characters/data/e-transmission.js?v=2"></script>
+<script src="characters/data/sounds.js?v=1"></script>
+<script src="forge/forge-repair.js?v=2"></script>
+<script src="forge/chain-core.js?v=2"></script>
+<script src="assistant/handoff.js?v=3"></script>
+<script src="workshop/workshop-core.js?v=1"></script>
+<script src="hub/workshop-save.js?v=1"></script>
+<script src="workshop/workshop.js?v=1"></script>
+<script src="/hub/consent.js?v=2" data-theme="auto" defer></script>
+</body></html>

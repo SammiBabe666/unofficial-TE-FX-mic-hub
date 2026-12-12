@@ -473,7 +473,15 @@
     if (!quiet) $('config').scrollIntoView({ behavior: 'smooth', block: 'start' });
     if (sampleState.files) sampleRender();
   }
-  let lastCheck = null;
+  let lastCheck = null, cfgOriginal = null;
+  // FX Stability Guard: the same eight-step import check every tool uses (untrusted file, checked from scratch)
+  function guardHtml(text) {
+    if (!window.NDGuard || !window.NDGuardUI) return '<div class="callout amber">the fx stability guard isn\'t loaded on this page, so stability can\'t be checked. reload the page.</div>';
+    const ir = NDGuard.importReport(text), rep = ir.report, sym = { ok: '✓', warn: '▲', fail: '■' };
+    return `<h4 style="margin:16px 0 4px">fx stability guard</h4>${NDGuardUI.panel(rep, { repair: false })}
+      <ol class="ndg-list">${ir.steps.map(x => `<li class="${x.state === 'fail' ? 'block' : x.state === 'warn' ? 'review' : 'note'}"><b>${sym[x.state]} ${x.n}. ${esc(x.label)}</b> <span class="small muted">${esc(x.detail)}</span></li>`).join('')}</ol>
+      <div class="btns">${rep.outcome !== 'pass' ? '<button type="button" class="btn" id="cf-grepair">repair with the stability guard…</button>' : ''}${cfgOriginal != null ? '<button type="button" class="btn ghost" id="cf-gorig">restore my original</button>' : ''}</div>`;
+  }
   function cfgRun(focus) {
     const text = $('cfg-text').value, out = $('cf-out');
     const r = R.check(text, cfgRef.files ? { files: cfgRef.files } : {});
@@ -502,7 +510,10 @@
     if (canSyntax || fixable) h += `<div class="fixbox" id="cf-fixbox"><h4>a corrected copy is possible</h4><p class="small" style="margin:0">${canSyntax ? 'the syntax problem has exactly one sensible fix' : `${fixable} of these have exactly one sensible fix`}. see every change before you decide. your original stays as it is.</p><div class="btns"><button type="button" class="btn" id="cf-prep">show the corrections</button></div><div id="cf-fix"></div></div>`;
     else if (!r.syntax.ok) h += `<div class="callout amber" style="margin-top:12px">this one needs you: the checker won't guess where a quote or bracket belongs, because a wrong guess could quietly change your effects. the line above is where it got stuck.</div>`;
     if (r.syntax.ok && s.status !== 'syntax') h += `<div class="btns"><a class="btn ghost" href="forge.html">edit it in ND Custom FX Forge (import) →</a>${s.fail ? '<a class="btn ghost" href="#wont-start">mic won\'t start? recovery start‑up →</a>' : ''}</div>`;
+    if (r.syntax.ok) h += guardHtml(text);
     out.innerHTML = h;
+    const gr = $('cf-grepair'); if (gr) gr.onclick = async () => { const x = await NDGuardUI.repairDialog(text); if (!x) return; cfgOriginal = cfgOriginal || text; $('cfg-text').value = x.text; cfgRun(); toast('the guard\'s repaired copy is in the box. your original is kept: "restore my original" brings it back.'); };
+    const go = $('cf-gorig'); if (go) go.onclick = () => { if (cfgOriginal == null) return; $('cfg-text').value = cfgOriginal; cfgOriginal = null; cfgRun(); toast('your original is back in the box'); };
     if (focus) { const st = $('cf-status'); st && st.focus({ preventScroll: true }); }
     const j = $('cf-jump'); if (j) j.onclick = () => jump(text, r.syntax.at);
     const p = $('cf-prep'); if (p) p.onclick = () => prepare(text);
@@ -531,7 +542,7 @@
       <p class="tiny" style="margin-top:6px">saves as <span class="files">config.json</span>. keep your original somewhere safe too; the box above still holds it, unchanged.</p>`;
     const acc = $('cf-accept'), dl = $('cf-dl'), cp = $('cf-copy');
     acc.onchange = () => { dl.disabled = cp.disabled = !acc.checked; };
-    dl.onclick = () => { if (!acc.checked) return; download(c.text, 'config.json', 'application/json'); toast('corrected copy saved as config.json'); };
+    dl.onclick = async () => { if (!acc.checked) return; if (window.NDGuardUI) { const g = await NDGuardUI.require(c.text, { action: 'export', onRepair: () => { const b = $('cf-grepair'); if (b) b.click(); } }); if (!g.allowed) return; } download(c.text, 'config.json', 'application/json'); toast('corrected copy saved as config.json'); };
     cp.onclick = async () => { if (!acc.checked) return; try { await navigator.clipboard.writeText(c.text); toast('corrected text copied'); } catch (_) { toast('couldn\'t copy: use the download instead'); } };
   }
 

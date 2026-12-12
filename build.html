@@ -256,7 +256,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
 <div class="top"><span class="logo"><a href="https://noladrift.com/" title="Back to the Nola Drift threshold" aria-label="Nola Drift — back to the threshold" style="display:inline-flex;align-items:center;gap:8px;color:inherit;text-decoration:none"><span class="dot"></span><span class="nd">Nola Drift</span></a><a href="./" style="color:inherit;text-decoration:none">· fx‑mic hub</a></span>
-<nav><a href="./">← all collections</a><a href="#build">build</a><a href="#rules">how it works</a><a href="forge.html"><span class="nd">ND Custom FX Forge</span></a><a href="chain.html">signal chains</a><a href="sample-forge.html">sample forge</a><a href="academy.html">academy</a><a href="./#help">not working?</a><a class="coffee" href="https://buymeacoffee.com/sammibabe666" target="_blank" rel="noopener" aria-label="buy me a coffee" data-goatcounter-click="buy-me-a-coffee" data-goatcounter-title="Buy me a coffee">☕<span class="ctext"> buy me a coffee</span></a></nav></div>
+<nav><a href="./">← all collections</a><a href="workshop.html" class="ws-nav" style="color:#cbb8ff">✦ my workshop</a><a href="#build">build</a><a href="#rules">how it works</a><a href="forge.html"><span class="nd">ND Custom FX Forge</span></a><a href="chain.html">signal chains</a><a href="sample-forge.html">sample forge</a><a href="academy.html">academy</a><a href="./#help">not working?</a><a class="coffee" href="https://buymeacoffee.com/sammibabe666" target="_blank" rel="noopener" aria-label="buy me a coffee" data-goatcounter-click="buy-me-a-coffee" data-goatcounter-title="Buy me a coffee">☕<span class="ctext"> buy me a coffee</span></a></nav></div>
 <div class="wrap single"><main>
 <div class="hero"><div>
 <div class="eyebrow">tool · unofficial fx packs for the ep–2350 fx‑mic</div>
@@ -278,7 +278,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="space" id="space" aria-live="polite"><div class="big"><b id="sfree">—</b><span id="stxt">free for sounds</span></div><div class="seg" id="seg"></div><div class="legend" id="legend"></div></div>
 <div class="notes" id="notes"></div>
 <div class="pact">
-<button class="button big" id="dl" disabled>download pack ↓</button>
+<button class="button big" id="dl" disabled>download pack ↓</button><button class="button" id="tows" disabled style="margin-top:8px;width:100%;border-color:#a98bff;color:#7a5cff">✦ save to my workshop</button>
 <button class="button" id="sendasst" disabled style="grid-column:1/-1;background:var(--ink);color:#fff;border-color:var(--ink)">install your creation → installation assistant</button>
 <button class="button" id="rand">✦ surprise me</button>
 <button class="button" id="share">copy share link</button>
@@ -332,9 +332,9 @@ unofficial fan project. ep–2350, ep–1320 and fx‑mic are products of teenag
 </main></div>
 <div class="mini-bar" id="minibar"><span id="mini">0/4 fx · 0/4 sounds</span><a href="#yourpack">your pack ↑</a></div>
 <div class="toast" id="toast" role="status"></div>
-<script src="assistant/handoff.js?v=2"></script>
+<script src="assistant/handoff.js?v=3"></script><script src="workshop/workshop-core.js?v=1"></script><script src="hub/workshop-save.js?v=1"></script>
 <script src="hub/fxmaker-core.js?v=3"></script>
-<script src="forge/forge-core.js?v=5"></script><script src="characters/library-core.js?v=2"></script><script src="characters/data/families.js?v=1"></script><script src="characters/data/a-ethereal.js?v=2"></script><script src="characters/data/b-synthetic.js?v=2"></script><script src="characters/data/c-occult.js?v=2"></script><script src="characters/data/d-underground.js?v=2"></script><script src="characters/data/e-transmission.js?v=2"></script><script src="characters/data/sounds.js?v=1"></script><script src="characters/bridge.js?v=1"></script>
+<script src="forge/stability-rules.js?v=1"></script><script src="forge/forge-core.js?v=6"></script><script src="forge/stability-guard.js?v=1"></script><script src="hub/guard-ui.js?v=1"></script><script src="characters/library-core.js?v=2"></script><script src="characters/data/families.js?v=1"></script><script src="characters/data/a-ethereal.js?v=2"></script><script src="characters/data/b-synthetic.js?v=2"></script><script src="characters/data/c-occult.js?v=2"></script><script src="characters/data/d-underground.js?v=2"></script><script src="characters/data/e-transmission.js?v=2"></script><script src="characters/data/sounds.js?v=1"></script><script src="characters/bridge.js?v=1"></script>
 <script>
 /* FX Share Studio actions: hand the current pack (already kept in the page address) to the studio */
 document.addEventListener('click',e=>{const a=e.target.closest('[data-sharedo]');if(!a)return;e.preventDefault();location.href='share.html?from=fxmaker&do='+a.dataset.sharedo+location.hash});
@@ -410,8 +410,8 @@ function renderPack(){
   if(skip.length)n.push(['warn',`samples skip part of the chain in ${skip.join(', ')} (the sample block isn't first). your voice still gets the whole effect.`]);
   if(nf<4||ns<4)n.push(['',`pick ${[nf<4?`${4-nf} more effect${4-nf>1?'s':''}`:'',ns<4?`${4-ns} more sound${4-ns>1?'s':''}`:''].filter(Boolean).join(' and ')} to download.`]);
   const pe=(nf===4&&ns===4)?packErrors():[];pe.forEach(x=>n.push(['bad','won\'t work on the mic: '+x]));
-  $('notes').innerHTML=n.map(([c,t])=>`<div class="${c}">${esc(t)}</div>`).join('');
-  $('dl').disabled=!(nf===4&&ns===4&&!pe.length);$('sendasst').disabled=$('dl').disabled;
+  $('notes').innerHTML=n.map(([c,t])=>`<div class="${c}">${esc(t)}</div>`).join('')+(nf===4&&ns===4&&!pe.length&&window.NDGuardUI?`<div>${NDGuardUI.badge(NDGuard.check(cfgText()))} <span style="font-size:12px">fx stability guard · feedback, gain and routing</span></div>`:'');
+  $('dl').disabled=!(nf===4&&ns===4&&!pe.length);$('sendasst').disabled=$('dl').disabled;if($('tows'))$('tows').disabled=$('dl').disabled;
   renderCards();
 }
 // ---------- library ----------
@@ -429,7 +429,7 @@ function renderCards(){
     <h3>${esc(x.name)}</h3><p>${esc(x.desc)}</p><div class="mchain">${x.chain.map(e=>`<span class="${e==='sample'?'s':''}">${e}</span>`).join('')}</div>
     ${x.voice?'<span class="flag">voice only: the grey button is silent in this slot</span>':x.sfirst?'':'<span class="flag">samples skip part of this chain</span>'}
     ${x.bad.length?`<span class="lock">locked: breaks the mic's rules. ${esc(x.bad[0])}</span>`:''}
-    ${x.bad.length||x.voice?'':`<a class="chainlink" href="chain.html#ndfx=${encodeURIComponent(x.id)}" style="font:11px var(--mono,monospace);color:var(--mute,#8d8b84);text-decoration:underline;align-self:flex-start">see its signal chain ↗</a>`}
+    ${x.bad.length||x.voice?'':`<a class="chainlink" href="chain.html#ndfx=${encodeURIComponent(x.id)}" style="font:11px var(--mono,monospace);color:var(--mute,#8d8b84);text-decoration:underline;align-self:flex-start">see its signal chain ↗</a>${x.vc?'':`<a class="chainlink" href="workshop.html#dup=${encodeURIComponent(x.id)}" style="font:11px var(--mono,monospace);color:#7a5cff;text-decoration:underline;align-self:flex-start">✦ duplicate &amp; modify in my workshop ↗</a>`}`}
     <button class="add ${inFx.has(x.id)?'on':''}" data-add="${x.id}" ${x.bad.length&&!inFx.has(x.id)?'disabled':''}>${inFx.has(x.id)?'in your pack ✓':x.bad.length?'not allowed':'+ add effect'}</button></article>`
    :(()=>{const ok=inS.has(x.id)||fits(x.id),full=st.s.every(Boolean)&&!inS.has(x.id);return `<article class="card2 ${inS.has(x.id)?'in':''} ${ok?'':'locked'}"><div class="top2">${glyph(x.c)}<span>${where(x)}</span></div>
     <h3>${esc(x.name)}</h3><div class="srow"><button class="play" data-src="${esc(x.url)}" aria-label="play ${esc(x.name)}"><span class="tri"></span></button><div class="bar"><i></i></div></div>
@@ -498,16 +498,22 @@ function readme(cfg){const L=['YOUR CUSTOM PACK: '+cfg.name,'Built with ND FX Ma
   if(st.s.some(x=>SN[x.id].c==='medieval'))L.push('','NON-COMMERCIAL: this pack includes Medieval FX sounds taken from teenage engineering\'s EP-1320.','They are (c) teenage engineering and may only be used non-commercially.');
   L.push('','Unofficial fan project. EP-2350 and FX MIC are products of teenage engineering; this pack is','not made, endorsed or supported by them.','');return L.join('\n')}
 // hands the finished pack to the installation assistant (usb direct install, mobile zip or manual) without a download
+// ✦ save to my workshop: the mix (its config.json, its FX Maker link and its four hub sounds)
+$('tows').onclick=()=>{if(!window.NDWorkshopSave)return toast('my workshop isn\'t loaded: reload the page');const cfg=config();
+  NDWorkshopSave.open({kind:'fx-config',tool:'fxmaker',name:(st.name||cfg.name||'my fx maker pack').toLowerCase(),description:'mixed in ND FX Maker: '+st.fx.map(id=>FX[id].name).join(', ')+'.',category:'other',
+    payload:{config:JSON.parse(cfgText()),fxmaker:location.hash.slice(1),sounds:st.s.map(x=>({name:SN[x.id].name,mode:x.mode,url:SN[x.id].url,size:SN[x.id].bytes,ref:x.id}))},source:{kind:'tool',tool:'fxmaker',title:'ND FX Maker'}})};
+async function guardGo(action){if(!window.NDGuardUI){toast('the stability guard isn\'t loaded: reload the page');return null}const g=await NDGuardUI.require(cfgText(),{action});return g.allowed?g:null}
 $('sendasst').onclick=async()=>{const pe=packErrors();if(pe.length){toast('this pack won\'t work on the mic yet');return renderPack()}
+  const g=await guardGo('install');if(!g)return;
   if(!window.NDHandoff){$('status').textContent='the hand-off isn\'t available in this browser: download the pack and drop it into the installation assistant.';return}
   const b=$('sendasst');b.disabled=true;$('status').textContent='gathering your sounds…';
   try{const cfg=config(),enc=new TextEncoder();const wavs=await Promise.all(st.s.map(async x=>{const r=await fetch(SN[x.id].url);if(!r.ok)throw new Error(SN[x.id].name);return new Uint8Array(await r.arrayBuffer())}));
     const folder=(cfg.name.replace(/[^A-Z0-9]+/g,'_').replace(/^_|_$/g,'')||'MY_PACK');
     const files=[{name:'config.json',bytes:enc.encode(cfgText())},...wavs.map((w,i)=>({name:`${i+1}.wav`,bytes:w})),{name:'README.txt',bytes:enc.encode(readme(cfg))}];
-    await window.NDHandoff.put({source:'fxmaker',name:cfg.name,folder,files,meta:{presets:cfg.presets.map(p=>p.name)}});
+    await window.NDHandoff.put({source:'fxmaker',name:cfg.name,folder,files,guardAck:g.mode!=='normal',meta:{presets:cfg.presets.map(p=>p.name)}});
     location.href='index.html?assist=handoff#assistant';
   }catch(err){$('status').textContent='couldn\'t hand it over ('+err.message+'). you can still download the pack and drop it into the assistant.';b.disabled=false}};
-$('dl').onclick=async()=>{const pe=packErrors();if(pe.length){toast('this pack won\'t work on the mic yet');return renderPack()}const b=$('dl');b.disabled=true;$('status').textContent='gathering your sounds…';
+$('dl').onclick=async()=>{const pe=packErrors();if(pe.length){toast('this pack won\'t work on the mic yet');return renderPack()}if(!await guardGo('export'))return;const b=$('dl');b.disabled=true;$('status').textContent='gathering your sounds…';
   try{const cfg=config(),enc=new TextEncoder();const wavs=await Promise.all(st.s.map(async x=>{const r=await fetch(SN[x.id].url);if(!r.ok)throw new Error(SN[x.id].name);return new Uint8Array(await r.arrayBuffer())}));
     const folder=(cfg.name.replace(/[^A-Z0-9]+/g,'_').replace(/^_|_$/g,'')||'MY_PACK');
     const files=[[folder+'/config.json',enc.encode(cfgText())],...wavs.map((w,i)=>[`${folder}/${i+1}.wav`,w]),[folder+'/README.txt',enc.encode(readme(cfg))]];

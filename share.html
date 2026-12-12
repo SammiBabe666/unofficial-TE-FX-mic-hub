@@ -27,7 +27,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
 <div class="top"><span class="logo"><a href="https://noladrift.com/" title="Back to the Nola Drift threshold" aria-label="Nola Drift — back to the threshold" style="display:inline-flex;align-items:center;gap:8px;color:inherit;text-decoration:none"><span class="dot"></span><span class="nd">Nola Drift</span></a><a href="./" style="color:inherit;text-decoration:none">· fx‑mic hub</a></span>
-<nav><a href="./">← all collections</a><a href="build.html"><span class="nd">ND FX Maker</span></a><a href="forge.html">forge</a><a href="chain.html">signal chains</a><a href="sample-forge.html">sample forge</a><a href="#create">create</a><a href="#import">import</a><a href="#mine">my recipes</a><a class="coffee" href="https://buymeacoffee.com/sammibabe666" target="_blank" rel="noopener" aria-label="buy me a coffee">☕<span class="ctext"> buy me a coffee</span></a></nav></div>
+<nav><a href="./">← all collections</a><a href="workshop.html" class="ws-nav" style="color:#cbb8ff">✦ my workshop</a><a href="build.html"><span class="nd">ND FX Maker</span></a><a href="forge.html">forge</a><a href="chain.html">signal chains</a><a href="sample-forge.html">sample forge</a><a href="#create">create</a><a href="#import">import</a><a href="#mine">my recipes</a><a class="coffee" href="https://buymeacoffee.com/sammibabe666" target="_blank" rel="noopener" aria-label="buy me a coffee">☕<span class="ctext"> buy me a coffee</span></a></nav></div>
 <div class="wrap"><main>
 
 <div class="hero">
@@ -175,7 +175,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <label class="lab" for="zAudio">audio demos (mp3, m4a, wav, ogg; up to 3 files, 10 MB each)</label>
 <input type="file" id="zAudio" accept=".mp3,.m4a,.wav,.ogg,.aac,audio/*" multiple>
 <div id="zInfo" class="zinfo"></div>
-<button class="btn o" id="dlZip" disabled>download zip</button>
+<button class="btn o" id="dlZip" disabled>download zip</button><button class="btn" id="toWs" style="border-color:#a98bff;color:#cbb8ff">✦ save to my workshop</button>
 </div></div>
 <div class="panel"><div class="ph"><h3>C · png card</h3></div><div class="pb"><p>the visual recipe card with its qr code, designed in section 02.</p><a class="btn" href="#card">go to the card designer →</a></div></div>
 </div>
@@ -212,14 +212,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </main></div>
 <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="mbox"><div id="mTitle" class="mtitle"></div><div id="mBody" class="mbody"></div><div id="mBtns" class="btns"></div></div></div>
 <div class="toast" id="toast" role="status"></div>
-<script src="forge/forge-core.js?v=5"></script>
-<script src="assistant/assistant-core.js?v=2"></script>
-<script src="assistant/handoff.js?v=2"></script>
+<script src="forge/stability-rules.js?v=1"></script><script src="forge/forge-core.js?v=6"></script><script src="forge/stability-guard.js?v=1"></script><script src="hub/guard-ui.js?v=1"></script>
+<script src="assistant/assistant-core.js?v=4"></script>
+<script src="assistant/handoff.js?v=3"></script>
 <script src="hub/fxmaker-core.js?v=3"></script>
 <script src="share/qr.js?v=1"></script>
 <script src="share/share-core.js?v=2"></script>
 <script src="characters/library-core.js?v=2"></script><script src="characters/data/families.js?v=1"></script><script src="characters/data/a-ethereal.js?v=2"></script><script src="characters/data/b-synthetic.js?v=2"></script><script src="characters/data/c-occult.js?v=2"></script><script src="characters/data/d-underground.js?v=2"></script><script src="characters/data/e-transmission.js?v=2"></script><script src="characters/data/sounds.js?v=1"></script><script src="characters/bridge.js?v=1"></script>
 <script src="share/share-card.js?v=1"></script>
-<script src="share/share-studio.js?v=3"></script>
+<script src="workshop/workshop-core.js?v=1"></script><script src="hub/workshop-save.js?v=1"></script><script src="share/share-studio.js?v=4"></script>
 <script src="/hub/consent.js?v=2" data-theme="auto" defer></script>
 </body></html>

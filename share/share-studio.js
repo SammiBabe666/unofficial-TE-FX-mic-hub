@@ -112,6 +112,12 @@
       const note = S.text($('fChanges').value, S.LIM.change);
       cur.env.attribution.changes = [...S.diff(varBase, cur.env, CAT), ...(note ? [note] : [])].slice(0, S.LIM.changes);
     }
+    // FX Stability Guard: a blocked configuration can't become a link, a QR card, a file or a package
+    if (window.NDGuard && cur.env.recipe && cur.env.recipe.configuration) {
+      cur.guard = NDGuard.check(cur.env.recipe.configuration);
+      if (cur.guard.outcome === 'blocked') needs.push('the fx stability guard blocked this configuration: ' + cur.guard.summary);
+      else if (cur.guard.outcome === 'warning' && NDGuard.PROFILES[NDGuard.profile()].rank < NDGuard.PROFILES[cur.guard.minProfile].rank) needs.push(`the fx stability guard needs a review (${NDGuard.PROFILES[cur.guard.minProfile].label} profile): ${cur.guard.summary}`);
+    } else if (!window.NDGuard) needs.push('the fx stability guard isn\'t loaded: reload the page');
     cur.needs = needs;
     cur.valid = !cur.errors.length && !cur.unsupported.length && !needs.length;
     if (art) cur.env.assets.artwork = { file: 'artwork.jpg' };
@@ -310,7 +316,9 @@
     const refs = env.recipe.references.audio.length ? `<dt>listen</dt><dd>${env.recipe.references.audio.map(r => r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer nofollow">${esc(r.label || r.url)}</a> <span class="small">(${esc(new URL(r.url).hostname)})</span>` : esc(r.label)).join('<br>')}</dd>` : '';
     const canAsst = ok && files.samples && files.samples.length === 4 && files.samples.every(s => s.info.ok) && env.recipe.configuration && Array.isArray(env.recipe.configuration.samples);
     const fxmPossible = ok && (env.recipe.source.tool === 'fxmaker' || (S.matchCatalog(env.recipe.configuration, CAT) || []).every(Boolean));
-    box.innerHTML = `<div class="panel"><div class="pb"><div class="recipe"><div>
+    // every received recipe is untrusted: the guard re-checks its configuration from scratch
+    const gRep = window.NDGuard && env.recipe.configuration ? NDGuard.importReport(JSON.stringify(env.recipe.configuration)).report : null;
+    box.innerHTML = `<div class="panel"><div class="pb">${gRep ? NDGuardUI.panel(gRep, { repair: false, compact: true, profile: false }) : ''}<div class="recipe"><div>
       <h3 class="t">${esc(md.title || 'untitled recipe')}</h3><div class="by">by ${esc(md.creator || 'unknown')}${md.genre ? ' · ' + esc(md.genre) : ''} · recipe v${env.version} · ${esc(env.id)}</div>
       ${md.description ? `<p style="white-space:pre-wrap">${esc(md.description)}</p>` : ''}
       <dl class="kv"><dt>handle</dt><dd>${esc(env.recipe.controls.handle || '—')}</dd><dt>shake</dt><dd>${esc(env.recipe.controls.shake || '—')}</dd>${env.recipe.references.notes ? `<dt>notes</dt><dd>${esc(env.recipe.references.notes)}</dd>` : ''}${refs}
@@ -327,6 +335,7 @@
         <button class="btn" data-act="dl">download recipe</button>
         <button class="btn" data-act="var" ${ok && S.canRemix(env) ? '' : 'disabled'} title="${S.canRemix(env) ? '' : 'the creator chose no remixing'}">create variation</button>
         <button class="btn" data-act="save" ${ok ? '' : 'disabled'}>save to my local recipes</button>
+        <button class="btn" data-act="ws" ${ok && env.recipe.configuration ? '' : 'disabled'} style="border-color:#a98bff;color:#cbb8ff">✦ save to my workshop</button>
         ${ok && !fxmPossible ? '<button class="btn" data-act="forge">open in ND Custom FX Forge</button>' : ''}
         ${canAsst ? '<button class="btn" data-act="asst">send package to installation assistant</button>' : ''}
       </div>
@@ -336,8 +345,18 @@
     if (!target) box.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
+  // ✦ save to my workshop: a recipe's configuration as an fx configuration, credited to its creator
+  function toWorkshop(env, how) {
+    if (!window.NDWorkshopSave) return toast('my workshop isn\'t loaded: reload the page');
+    const md = env.metadata || {};
+    return NDWorkshopSave.open({ kind: 'fx-config', tool: 'share', name: md.title || 'shared recipe', description: [md.description, md.creator ? 'by ' + md.creator : ''].filter(Boolean).join(' · ').slice(0, 500), category: md.genre || 'other',
+      payload: { config: env.recipe.configuration }, source: how === 'import' ? { kind: 'import', tool: 'share', title: md.title, note: 'FX Share recipe by ' + (md.creator || 'unknown') } : { kind: 'tool', tool: 'share', title: 'FX Share Studio' } });
+  }
+  async function guardGo(action, cfg) { if (!window.NDGuardUI) { toast('the stability guard isn\'t loaded: reload the page'); return null; } const g = await NDGuardUI.require(cfg, { action }); return g.allowed ? g : null; }
   async function importAction(act, res, ctx) {
     const env = res.env, files = (ctx && ctx.files) || {};
+    let gk = null;
+    if (act === 'dl' || act === 'asst') { gk = await guardGo(act === 'asst' ? 'install' : 'share', env.recipe.configuration); if (!gk) return; }
     if (act === 'dl') return download(jsonBlob(S.forFile(env)), S.fileName(env));
     if (act === 'fxm') return toFxMaker(env);
     if (act === 'forge') {
@@ -346,6 +365,7 @@
       try { sessionStorage.setItem('nd-share-to-forge', JSON.stringify({ name: S.slug(env.metadata.title) + '.json', text: JSON.stringify(env.recipe.configuration, null, 2) })); } catch (_) { return toast('this browser blocked the hand-off. download the recipe, then import its config in the Forge.'); }
       location.href = 'forge.html?from=share'; return;
     }
+    if (act === 'ws') return toWorkshop(env, 'import');
     if (act === 'save') return saveLocal(env, { origin: ctx && ctx.origin === 'bench' ? 'mine' : 'imported', artwork: files.artwork });
     if (act === 'var') return startVariation(env, files.artwork);
     if (act === 'asst') {
@@ -353,7 +373,7 @@
       const go = await ask('send to the installation assistant?', '<p>the assistant opens with this package\'s config.json and four sounds. it checks everything, backs up your mic and asks before it writes anything.</p>', [['send', true, 'o'], ['cancel', false]]);
       if (!go) return;
       const enc = new TextEncoder(), cfg = JSON.stringify(env.recipe.configuration, null, 2) + '\n';
-      await window.NDHandoff.put({ source: env.recipe.source.tool === 'fxmaker' ? 'fxmaker' : 'forge', name: env.recipe.configuration.name, folder: S.slug(env.metadata.title).toUpperCase().replace(/-/g, '_'), files: [{ name: 'config.json', bytes: enc.encode(cfg) }, ...files.samples.map(s => ({ name: s.name, bytes: s.bytes }))], meta: { presets: env.recipe.effects.map(e => e.name) } });
+      await window.NDHandoff.put({ source: env.recipe.source.tool === 'fxmaker' ? 'fxmaker' : 'forge', name: env.recipe.configuration.name, folder: S.slug(env.metadata.title).toUpperCase().replace(/-/g, '_'), files: [{ name: 'config.json', bytes: enc.encode(cfg) }, ...files.samples.map(s => ({ name: s.name, bytes: s.bytes }))], guardAck: gk.mode !== 'normal', meta: { presets: env.recipe.effects.map(e => e.name) } });
       location.href = 'index.html?assist=handoff#assistant';
     }
   }
@@ -590,13 +610,13 @@
     $('cAccentReset').onclick = () => { card.accent = null; card.accentCustom = false; $('cAccent').value = CARD.THEMES[card.theme].accent; renderCard(); };
     $('cArt').onchange = e => { card.showArt = e.target.checked; renderCard(); };
     $('cCredit').onchange = e => { card.showCredit = e.target.checked; renderCard(); };
-    $('copyLink').onclick = () => { if (!link || !link.url) return; (navigator.clipboard ? navigator.clipboard.writeText(link.url) : Promise.reject()).then(() => toast('share link copied'), () => ask('copy this link', `<textarea rows="5" readonly style="width:100%">${esc(link.url)}</textarea>`, [['done', true, 'o']])); };
-    $('nativeShare').onclick = () => link && link.url && navigator.share({ title: cur.env.metadata.title + ' · fx‑mic recipe', text: `"${cur.env.metadata.title}" by ${cur.env.metadata.creator}: an EP‑2350 fx recipe. open it in FX Share Studio:`, url: link.url }).catch(() => {});
-    $('dlQR').onclick = async () => { if (!link || !link.plan.ok) return; const c = Q.toCanvas(link.plan.qr, Math.max(8, Math.ceil(1200 / (link.plan.modules + 8))), 4); download(await canvasBlob(c), S.slug(cur.env.metadata.title) + '-qr.png'); };
+    $('copyLink').onclick = async () => { if (!link || !link.url || !(await shareOk())) return; (navigator.clipboard ? navigator.clipboard.writeText(link.url) : Promise.reject()).then(() => toast('share link copied'), () => ask('copy this link', `<textarea rows="5" readonly style="width:100%">${esc(link.url)}</textarea>`, [['done', true, 'o']])); };
+    $('nativeShare').onclick = async () => link && link.url && (await shareOk()) && navigator.share({ title: cur.env.metadata.title + ' · fx‑mic recipe', text: `"${cur.env.metadata.title}" by ${cur.env.metadata.creator}: an EP‑2350 fx recipe. open it in FX Share Studio:`, url: link.url }).catch(() => {});
+    $('dlQR').onclick = async () => { if (!link || !link.plan.ok || !(await shareOk())) return; const c = Q.toCanvas(link.plan.qr, Math.max(8, Math.ceil(1200 / (link.plan.modules + 8))), 4); download(await canvasBlob(c), S.slug(cur.env.metadata.title) + '-qr.png'); };
     const cardFile = async scale => { await CARD.loadFonts(BASE); const c = document.createElement('canvas'); CARD.render(c, cur.env, cardOpts(scale)); return new File([await canvasBlob(c)], `${S.slug(cur.env.metadata.title)}-card${scale > 1 ? '@2x' : ''}.png`, { type: 'image/png' }); };
-    $('dlCard').onclick = async () => { const f = await cardFile(1); download(f, f.name); };
-    $('dlCardHi').onclick = async () => { const f = await cardFile(2); download(f, f.name); };
-    $('shareCard').onclick = async () => { const f = await cardFile(1); navigator.share({ files: [f], title: cur.env.metadata.title, text: link && link.url ? link.url : '' }).catch(() => {}); };
+    $('dlCard').onclick = async () => { if (!(await shareOk())) return; const f = await cardFile(1); download(f, f.name); };
+    $('dlCardHi').onclick = async () => { if (!(await shareOk())) return; const f = await cardFile(2); download(f, f.name); };
+    $('shareCard').onclick = async () => { if (!(await shareOk())) return; const f = await cardFile(1); navigator.share({ files: [f], title: cur.env.metadata.title, text: link && link.url ? link.url : '' }).catch(() => {}); };
     document.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (!g) return; if (g.dataset.go === 'json') $('dlJson').click(); else $('export').scrollIntoView({ behavior: 'smooth' }); });
     // import
     const drop = $('drop');
@@ -607,11 +627,13 @@
     $('impGo').onclick = () => openText($('impPaste').value).catch(er => fail(er));
     $('scanStart').onclick = startScan; $('scanStop').onclick = stopScan; $('scanImg').onchange = e => { if (e.target.files[0]) scanImage(e.target.files[0]); e.target.value = ''; };
     // export
-    $('dlJson').onclick = () => cur && cur.valid && download(jsonBlob(S.forFile(cur.env)), S.fileName(cur.env));
+    const shareOk = async () => cur && cur.valid && !!(await guardGo('share', cur.env.recipe.configuration));
+    $('dlJson').onclick = async () => (await shareOk()) && download(jsonBlob(S.forFile(cur.env)), S.fileName(cur.env));
     $('zWavs').onchange = async e => { zWavs = await pickWavs(e.target.files); renderExport(); };
     $('zAudio').onchange = async e => { zAudio = await pickAudio(e.target.files); renderExport(); };
     ['zHub', 'zArt'].forEach(id => $(id).onchange = renderExport);
-    $('dlZip').onclick = async () => { const b = $('dlZip'); b.disabled = true; try { const z = await buildZip(); download(z.blob, z.name); toast(`downloaded ${z.name} (${kb(z.blob.size)})`); } catch (e) { toast(e.message); } b.disabled = false; };
+    if ($('toWs')) $('toWs').onclick = () => cur && cur.env && cur.env.recipe && cur.env.recipe.configuration ? toWorkshop(cur.env, 'bench') : toast('make a recipe in 01 first');
+    $('dlZip').onclick = async () => { if (!(await shareOk())) return; const b = $('dlZip'); b.disabled = true; try { const z = await buildZip(); download(z.blob, z.name); toast(`downloaded ${z.name} (${kb(z.blob.size)})`); } catch (e) { toast(e.message); } b.disabled = false; };
     // mine
     $('mineList').onclick = e => { const b = e.target.closest('[data-m]'); if (b) mineAction(b.dataset.m, b.dataset.id); };
     $('backupAll').onclick = backupAll;

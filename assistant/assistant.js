@@ -62,7 +62,7 @@
     custom: { ico: '🧪', name: 'custom build', desc: 'files you put together yourself, edited, or got from somewhere else.' },
     unsure: { ico: '❓', name: 'i\'m not sure', desc: 'answer one quick question and the assistant works it out with you.' }
   };
-  const SOURCES = { fxmaker: 'ND FX Maker', forge: 'ND Custom FX Forge', sampleforge: 'Sample Forge', characters: 'Vocal Character Library' };
+  const SOURCES = { fxmaker: 'ND FX Maker', forge: 'ND Custom FX Forge', sampleforge: 'Sample Forge', characters: 'Vocal Character Library', workshop: 'My Workshop' };
   const MODES = { oneshot: 'one-shot: plays once', hold: 'hold: plays while you hold grey', startstop: 'start/stop: press grey to start, again to stop' };
 
   // what a pack changes on the mic, by type (and by what the check found)
@@ -70,7 +70,7 @@
     const r = S.check;
     if (S.type === 'samples') return { cfg: false, wav: true };
     if (r && r.mode === 'files') return { cfg: !!r.hasConfig, wav: r.wavCount > 0 };
-    if (S.type === 'config' && (S.source === 'forge' || S.source === 'characters')) return { cfg: true, wav: null };
+    if (S.type === 'config' && (S.source === 'forge' || S.source === 'characters' || S.source === 'workshop')) return { cfg: true, wav: null };
     return { cfg: true, wav: true };
   }
 
@@ -211,7 +211,7 @@
     if (live.err) h += `<div class="a-rec"><b>couldn't open that</b>${esc(live.err)}</div>`;
     if (live.report) h += report();
     else if (S.check && S.check.mode === 'files') h += `<div class="a-rec"><b>checked earlier on this device</b>${esc(S.check.label)}: ${statusWord(S.check.status)}. add the files again to see the full report.</div>`;
-    h += `<div class="a-bar">${(live.report || S.check) ? `<button type="button" class="a-btn pri" data-go="3">${(live.report || S.check).status === 'fail' ? 'continue anyway →' : 'prepare to install →'}</button>` : ''}
+    h += `<div class="a-bar">${(live.report || S.check) ? `${(live.report || S.check).guardBlocked ? '' : `<button type="button" class="a-btn pri" data-go="3">${(live.report || S.check).status === 'fail' ? 'continue anyway →' : 'prepare to install →'}</button>`}` : ''}
       <button type="button" class="a-btn ghost" data-act="manual">no files on this device? use the checklist</button>
       <button type="button" class="a-link" data-go="1">← back</button></div>`;
     return h;

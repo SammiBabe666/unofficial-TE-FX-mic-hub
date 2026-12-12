@@ -215,6 +215,7 @@
     if (e.target.id !== 'importfile' || !e.target.files[0]) return;
     const f = e.target.files[0];
     f.text().then(text => {
+      lastImport = text;
       let j = null; try { j = JSON.parse(text); } catch (_) {}
       if (j && j.ndforge && (j.builds || j.pack)) {
         if (j.kind === 'project' && j.pack) return reviewImport({ kind: 'backup', pack: j.pack, changes: [], title: j.title || j.pack.name });
@@ -227,17 +228,31 @@
   // FX Share Studio hands a recipe's config.json over in sessionStorage (same tab, nothing in the URL)
   // and it goes through the same review as a file import: nothing loads without a choice.
   setTimeout(() => {
-    const src = /[?&]from=(share|chain|voice)\b/.exec(location.search); if (!src) return;
+    const src = /[?&]from=(share|chain|voice|workshop)\b/.exec(location.search); if (!src) return;
     // the Signal Chain Designer hands over an effect or a pack the same way, under its own key
-    const key = src[1] === 'chain' ? 'nd-chain-to-forge' : src[1] === 'voice' ? 'nd-voice-to-forge' : 'nd-share-to-forge';
+    const key = src[1] === 'chain' ? 'nd-chain-to-forge' : src[1] === 'voice' ? 'nd-voice-to-forge' : src[1] === 'workshop' ? 'nd-workshop-to-forge' : 'nd-share-to-forge';
     let h = null; try { h = JSON.parse(sessionStorage.getItem(key) || 'null'); sessionStorage.removeItem(key); } catch (_) {}
     history.replaceState(null, '', location.pathname + location.hash);
+    // My Workshop sends a Forge build as it was saved (lossless), or a config / single effect as text
+    if (h && src[1] === 'workshop' && h.pack && Array.isArray(h.pack.slots)) { lastImport = null; return reviewImport({ kind: 'backup', pack: h.pack, changes: [], title: String(h.name || 'my workshop creation') }); }
     if (!h || typeof h.text !== 'string') return;
+    lastImport = h.text;
     try { reviewImport(RP.importText(h.text, String(h.name || (src[1] === 'chain' ? 'signal chain' : src[1] === 'voice' ? 'vocal character' : 'shared recipe')))); } catch (er) { NDStudio.ask(`couldn't import the ${src[1] === 'chain' ? 'signal chain' : src[1] === 'voice' ? 'vocal character' : 'shared recipe'}: ${esc(er.message)}`, [['ok', () => {}]]); }
   }, 0);
+  // every import is untrusted: the guard checks the file as it arrived, then the pack after the Forge's corrections
+  let lastImport = null;
+  function guardLine(r) {
+    if (!window.NDGuard || !window.NDGuardUI) return '';
+    let before = null, after = null;
+    try { if (lastImport) before = NDGuard.importReport(lastImport).report; } catch (_) {}
+    try { after = NDGuard.check(F.serialize(F.buildConfig(r.pack))); } catch (_) {}
+    lastImport = null;
+    if (!after) return '';
+    return `<div class="ndg-panel ${after.outcome}" style="margin-top:10px"><b>fx stability guard</b> · ${before ? 'the file as it arrived: ' + NDGuardUI.badge(before) + ' · ' : ''}after loading: ${NDGuardUI.badge(after)}<p class="small" style="margin:6px 0 0">${esc(after.summary)}${before && before.outcome === 'blocked' && after.outcome !== 'blocked' ? ' the problems in the file are among the corrections listed above.' : ''}</p>${after.outcome !== 'pass' ? NDGuardUI.issueList(after, false) : ''}</div>`;
+  }
   function reviewImport(r) {
-    const ch = r.changes;
-    const list = ch.length ? `<ul class="changes">${ch.map(c => `<li><i>${esc(c.where)}</i> ${c.before !== undefined ? `<s>${esc(c.before)}</s> → ` : ''}${c.after !== undefined ? `<b>${esc(c.after)}</b> ` : ''}<span>${esc(c.why)}</span></li>`).join('')}</ul>` : '<p class="small">no changes needed: it loads exactly as written.</p>';
+    const ch = r.changes, gl = guardLine(r);
+    const list = (ch.length ? `<ul class="changes">${ch.map(c => `<li><i>${esc(c.where)}</i> ${c.before !== undefined ? `<s>${esc(c.before)}</s> → ` : ''}${c.after !== undefined ? `<b>${esc(c.after)}</b> ` : ''}<span>${esc(c.why)}</span></li>`).join('')}</ul>` : '<p class="small">no changes needed: it loads exactly as written.</p>') + gl;
     const head = `<b>${esc(r.kind === 'effect' ? 'single effect' : r.kind === 'backup' ? 'forge backup' : 'config.json')}: ${esc(r.title)}</b> · ${ch.length ? ch.length + ' correction' + (ch.length > 1 ? 's' : '') + ' before it can load:' : ''}`;
     if (r.kind === 'effect') {
       const sl = r.pack.slots[0], empty = X.state().slots.findIndex(isBlank);
@@ -283,10 +298,12 @@
     let curSet = false;
     el.querySelectorAll('li').forEach(li => { const k = li.dataset.st, d = done[k]; li.classList.toggle('done', !!d); const c = !d && !curSet; if (c) curSet = true; li.classList.toggle('now', c); });
   }
-  $('dlfx') && ($('dlfx').onclick = () => {
+  $('dlfx') && ($('dlfx').onclick = async () => {
     const sl = X.slot(), v = X.validate(), bad = v.errors.filter(e => e.where.startsWith('slot 0' + (X.cur + 1)));
     if (bad.length) return toast(`fix SLOT 0${X.cur + 1} first: ${bad[0].msg}`);
-    const pr = F.buildPreset(sl, X.cur), name = `0${X.cur + 1}-${pr.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'effect'}.json`;
+    const pr = F.buildPreset(sl, X.cur);
+    const g = await X.guardGo('export', pr); if (!g) return;
+    const name = `0${X.cur + 1}-${pr.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'effect'}.json`;
     download(F.serialize(pr), name); toast(`${name}: one effect, same format as the FX folders in the collections`);
   });
   // open the current slot in the Signal Chain Designer (2.5): same preset, through its import preview
@@ -305,15 +322,31 @@
     X.renderOut(); const v = X.validate();
     if (!v.ok) { toast('fix the issues first: the assistant only takes a valid build'); return $('export').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
     if (!window.NDHandoff) return toast('the hand-off isn\'t available here: download the zip and open the installation assistant.');
+    const g = await X.guardGo('install'); if (!g) return;
     const text = X.config(), cfg = JSON.parse(text), enc = new TextEncoder(), files = [{ name: 'config.json', bytes: enc.encode(text) }];
     $('expmsg').textContent = 'packing your build…';
     try {
       if (cfg.samples) for (let i = 0; i < 4; i++) { const b = await X.sampleBytes(i); if (!b) throw new Error(`sound ${i + 1} is missing: add it again`); files.push({ name: `${i + 1}.wav`, bytes: b }); }
       files.push({ name: 'README.txt', bytes: enc.encode(X.readme(cfg)) });
-      await window.NDHandoff.put({ source: 'forge', name: cfg.name, folder: X.folder(), files, meta: { presets: cfg.presets.map(p => p.name), sounds: cfg.samples ? 'custom' : 'builtin' } });
+      await window.NDHandoff.put({ source: 'forge', name: cfg.name, folder: X.folder(), files, guardAck: g.mode !== 'normal', meta: { presets: cfg.presets.map(p => p.name), sounds: cfg.samples ? 'custom' : 'builtin' } });
       sent = true; clean(); X.countForged(cfg, true);
       location.href = 'index.html?assist=handoff#assistant';
     } catch (e) { $('expmsg').textContent = 'couldn\'t hand it over: ' + e.message + '. you can still download the zip and drop it into the assistant.'; }
+  });
+
+  // ✦ save to my workshop: the build as the Forge holds it (lossless), its config.json and its sounds
+  $('tows') && ($('tows').onclick = async () => {
+    if (!window.NDWorkshopSave) return toast('my workshop isn\'t loaded: reload the page');
+    X.renderOut();
+    let text = X.config(), cfg;
+    try { cfg = JSON.parse(text); } catch (_) { return toast('the forge couldn\'t write this build yet: ' + ((X.validate().errors[0] || {}).msg || 'check the export panel')); }
+    const st = X.state(), sounds = [];
+    if (cfg.samples) for (let i = 0; i < 4; i++) {
+      const x = st.samples[i]; if (!x) { sounds.push(null); continue; }
+      if (x.src === 'library') sounds.push({ name: x.name, mode: x.mode, url: x.url, size: x.bytes, ref: x.id });
+      else { const b = await X.sampleBytes(i).catch(() => null); sounds.push(b ? { name: x.name, mode: x.mode, bytes: b } : { name: x.name, mode: x.mode }); }
+    }
+    await NDWorkshopSave.open({ kind: 'fx-config', tool: 'forge', name: (st.name || cfg.name || 'my forge pack').toLowerCase(), payload: { config: cfg, forge: L ? L.portable(st).pack : st, sounds: cfg.samples ? sounds : undefined }, source: { kind: 'tool', tool: 'forge', title: 'ND Custom FX Forge 2.5' } });
   });
 
   // the recovery & safety center runs its own (guide-based) checks, so it takes the build as it is
@@ -327,7 +360,8 @@
     try {
       const cfg = JSON.parse(text);
       if (cfg.samples) for (let i = 0; i < 4; i++) { const b = await X.sampleBytes(i); if (b) files.push({ name: `${i + 1}.wav`, bytes: b }); }
-      await window.NDHandoff.put({ source: 'forge', name: cfg.name, folder: X.folder(), files, meta: { presets: (cfg.presets || []).map(p => p.name), sounds: cfg.samples ? 'custom' : 'builtin' } });
+      // purpose 'check': the recovery center only inspects it; the assistant re-runs the guard before any install
+      await window.NDHandoff.put({ source: 'forge', purpose: 'check', name: cfg.name, folder: X.folder(), files, meta: { presets: (cfg.presets || []).map(p => p.name), sounds: cfg.samples ? 'custom' : 'builtin' } });
       location.href = 'recovery.html?from=handoff#config';
     } catch (e) { $('expmsg').textContent = 'couldn\'t hand it over: ' + e.message + '. download config.json and open it in the recovery center.'; }
   });

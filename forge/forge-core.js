@@ -5,10 +5,14 @@
  * the working config.json files of every Nola Drift collection on this hub.
  */
 (function (root, factory) {
-  if (typeof module === 'object' && module.exports) module.exports = factory();
-  else root.NDForge = factory();
-})(typeof self !== 'undefined' ? self : this, function () {
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('./stability-rules.js'), () => require('./stability-guard.js'));
+  else root.NDForge = factory(root.NDGuardRules, () => root.NDGuard);
+})(typeof self !== 'undefined' ? self : this, function (GUARD_RULES, guardRef) {
   'use strict';
+  // The FX Stability Guard's rules (forge/stability-rules.js) are the one source of the feedback
+  // limits, and validate() asks the guard (forge/stability-guard.js) for its stability review.
+  // Without them the Forge refuses to start, so no page can skip the guard by forgetting a file.
+  if (!GUARD_RULES) throw new Error('ND Forge needs forge/stability-rules.js (the FX Stability Guard rules) loaded before forge-core.js');
 
   // ---------------------------------------------------------------- registry
   // min/max: guide 7.7. def: a musical starting point inside the range.
@@ -234,7 +238,7 @@
   // hub writes is held under these limits in its worst case (handle fully pushed, shake at its
   // peak, lfo at its top), and the validator refuses anything over them.
   // held to what stays stable on real hardware: a reverb at time 0.9 / wet 0.6 rang on by itself on the mic
-  const FEEDBACK = { echo: 0.6, loop: 0.75, crossFloor: 0.15, reverb: 0.75, wet: 0.6 };
+  const FEEDBACK = Object.freeze(Object.assign({}, GUARD_RULES.LIMITS.feedback));  // echo 0.6, loop 0.75, crossFloor 0.15, reverb 0.75, wet 0.6
   const fbMods = (p, row, param) => ['handle', 'shake', 'lfo'].map(k => [k, p[k]]).filter(([k, m]) =>
     m && typeof m === 'object' && !('target' in m) && m.row === row && m.param === param && isNum(m.depth) && (k === 'lfo' || m.depth > 0));
   const fbWorst = (b, mods) => (isNum(b) ? b : 0) + mods.reduce((a, [, m]) => a + Math.abs(m.depth), 0);
@@ -286,7 +290,8 @@
   }
 
   // ---------------------------------------------------------------- build config
-  function buildPreset(slot, pos) {
+  // raw = the slot exactly as the sliders say, before the feedback limits (used to show what was held back)
+  function buildPreset(slot, pos, raw) {
     const live = liveChain(slot);
     const list = live.map(b => {
       const o = { effect: b.effect };
@@ -310,13 +315,13 @@
     if (lfoOn) pr.lfo = { row: rowOf(slot, l.ref), param: l.param, depth: l.depth, shape: l.shape, speed: l.speed, phase: LFO_PHASE };
     const srow = live.findIndex(b => b.effect === 'SAMPLE');
     if (srow >= 0) pr.trigger = { row: srow };
-    return feedbackSafe(pr);
+    return raw ? pr : feedbackSafe(pr);
   }
-  function buildConfig(pack) {
+  function buildConfig(pack, raw) {
     const cfg = { name: (ascii(pack.name, NAME_MAX).trim() || 'MY FORGE PACK').toUpperCase() };
     if (pack.sampleMode === 'custom')
       cfg.samples = pack.samples.map((x, i) => ({ pos: i, file: `${i + 1}.wav`, playmode: x && PLAYMODES.includes(x.mode) ? x.mode : 'oneshot' }));
-    cfg.presets = pack.slots.map((s, i) => buildPreset(s, i));
+    cfg.presets = pack.slots.map((s, i) => buildPreset(s, i, raw));
     return cfg;
   }
 
@@ -399,6 +404,13 @@
     const sp = storage(new TextEncoder().encode(text).length, 'samples' in cfg ? wavBytes : []);
     checks.storage = sp;
     if (sp.free < 0) err('storage', `the pack is ${Math.ceil(-sp.free / 1024)} kb bigger than the mic can hold (~1 MB)`);
+
+    // FX Stability Guard: gain, routing and length review (feedback is checked above, per preset)
+    if (!opts.noGuard && Array.isArray(cfg.presets)) {
+      let G = null; try { G = guardRef(); } catch (_) {}
+      if (!G || !G.forValidator) err('stability', 'the FX Stability Guard isn\'t loaded, so this configuration can\'t be checked or exported. reload the page.');
+      else { const g = G.forValidator(cfg); g.errors.forEach(e => err(e.where, e.msg)); g.warnings.forEach(w => warn(w.where, w.msg)); checks.guard = G.VERSION; }
+    }
     return { ok: errors.length === 0, errors, warnings, checks, config: cfg };
   }
 

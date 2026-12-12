@@ -173,6 +173,19 @@
 
   // compatibility
   let lastCheck = null;
+  // FX Stability Guard: the same checks as every other tool, plus anything the feedback limits held back
+  async function guardGo(action, input) { if (!window.NDGuardUI) { toast('the stability guard isn\'t loaded: reload the page'); return null; } const g = await NDGuardUI.require(input, { action }); return g.allowed ? g : null; }
+  function guardBox(c) {
+    if (!window.NDGuard || !c.presetText) return '';
+    let held = [];
+    try {
+      const raw = F.buildPreset(ch.slot, 0, true), out = JSON.parse(c.presetText);
+      raw.list.forEach((x, r) => { for (const k of Object.keys(x)) if (typeof x[k] === 'number' && out.list[r] && out.list[r][k] !== x[k]) held.push(`${x.effect} ${k}: <s>${x[k]}</s> → <b>${out.list[r][k]}</b>`); });
+      for (const m of ['handle', 'shake', 'lfo']) if (raw[m] && out[m] && raw[m].depth !== out[m].depth) held.push(`${m} depth: <s>${raw[m].depth}</s> → <b>${out[m].depth}</b>`);
+    } catch (_) {}
+    const rep = NDGuard.check(JSON.parse(c.presetText));
+    return NDGuardUI.panel(rep, { repair: false, compact: true }) + (held.length ? `<div class="ndg-panel warning"><b>held back by the stability guard</b><p class="small" style="margin:4px 0">these settings ask for more feedback than the mic stays stable with, so the exported effect uses lower values:</p><ul class="ndg-list">${held.map(h => `<li class="review">${h}</li>`).join('')}</ul><div class="ndg-row"><button type="button" class="ndg-btn v" data-x="matchheld">set the controls to these values</button></div></div>` : '');
+  }
   function renderCompat() {
     const c = lastCheck = C.check(ch);
     const order = { error: 0, concept: 1, warn: 2, info: 3 };
@@ -180,7 +193,7 @@
     $('compatb').innerHTML = `<div class="state ${c.state}" role="status"><i aria-hidden="true"></i>${esc(c.label)}</div><p class="statesay">${esc(c.say)}</p>
       ${rs.length ? `<ul class="reasons">${rs.map(r => `<li class="${r.level}">${esc(r.msg)}</li>`).join('')}</ul>` : '<p class="small">no notes: every check passed.</p>'}
       <p class="hwline">the mic would run: <b>${c.hardware.length ? c.hardware.join(' → ') : 'nothing'}</b>${c.concepts.length ? `<br>kept as design notes: <b style="color:var(--v)">${c.concepts.map(k => C.CONCEPTS[k].name).join(', ')}</b>` : ''}${c.state === 'conceptual' ? `<br>the hardware part on its own: <b>${c.hardwareOnly ? 'valid' : 'not valid'}</b>` : ''}</p>
-      <p class="small">browser checks only. compatible means "follows the guide", not "tested on a mic".</p>`;
+      <p class="small">browser checks only. compatible means "follows the guide", not "tested on a mic".</p>${guardBox(c)}`;
   }
 
   // export
@@ -195,6 +208,8 @@
       ${why ? `<p class="why">${esc(why)}</p>` : '<p class="why">the assistant gets a pack: this chain in slot 01, a clean voice in 02–04. for four chains, use <a href="#mine">my signal chains</a>.</p>'}
       <div class="grp">share</div>
       <div class="row"><button class="btn" data-x="share" ${ok ? '' : 'disabled'}>FX Share Studio</button>${fx ? `<a class="btn" href="build.html#fx=${encodeURIComponent(fx.id)}" title="this chain is the hub effect ${esc(fx.name)}">open in ND FX Maker</a>` : ''}</div>
+      <div class="grp">keep</div>
+      <div class="row"><button class="btn v" data-x="workshop">✦ save to my workshop</button></div>
       <div class="row"><button class="btn" data-x="recipe">recipe .ndchain.json</button><button class="btn" data-x="copy">copy summary</button></div>
       <div class="row"><button class="btn" data-x="card">download share card</button><button class="btn" data-x="import">import…</button></div>
       ${fx ? `<p class="why">this is <b>${esc(fx.name)}</b> from ${esc(fx.pack)}, unchanged, so ND FX Maker can open it with the hub's sounds.</p>` : ''}
@@ -301,10 +316,11 @@
   async function toAssistant(chains, name) {
     const p = packOf(chains, name);
     if (!p.ok) return toast(p.problems[0] || (p.validation.errors[0] || {}).msg || 'this pack doesn\'t pass the checks');
+    const g = await guardGo('install', p.text); if (!g) return;
     if (!window.NDHandoff) return toast('the hand-off isn\'t available in this browser: download config.json and open the installation assistant.');
     const enc = new TextEncoder();
     try {
-      await window.NDHandoff.put({ source: 'forge', name: p.config.name, folder: p.config.name.replace(/[^A-Z0-9]+/g, '_').replace(/^_|_$/g, '') || 'SIGNAL_CHAINS', files: [{ name: 'config.json', bytes: enc.encode(p.text) }, { name: 'README.txt', bytes: enc.encode(readme(p.config, chains)) }], meta: { presets: p.config.presets.map(x => x.name), sounds: 'builtin', from: 'signal chain designer' } });
+      await window.NDHandoff.put({ source: 'forge', name: p.config.name, folder: p.config.name.replace(/[^A-Z0-9]+/g, '_').replace(/^_|_$/g, '') || 'SIGNAL_CHAINS', files: [{ name: 'config.json', bytes: enc.encode(p.text) }, { name: 'README.txt', bytes: enc.encode(readme(p.config, chains)) }], guardAck: g.mode !== 'normal', meta: { presets: p.config.presets.map(x => x.name), sounds: 'builtin', from: 'signal chain designer' } });
       location.href = 'index.html?assist=handoff#assistant';
     } catch (e) { toast('couldn\'t hand it over: ' + e.message); }
   }
@@ -312,9 +328,10 @@
     if (!sess.set('nd-chain-to-forge', { name, text })) return toast('this browser blocked the hand-off. download the .json and import it in the Forge.');
     location.href = 'forge.html?from=chain';
   }
-  function toShare(chains, name, meta) {
+  async function toShare(chains, name, meta) {
     const p = packOf(chains, name);
     if (!p.ok) return toast(p.problems[0] || 'this pack doesn\'t pass the checks');
+    if (!await guardGo('share', p.text)) return;
     const one = chains.length === 1 ? chains[0] : null;
     const descr = one ? (one.description || '') : 'a pack of signal chains: ' + chains.map(c => c.name || 'untitled').join(', ') + '.';
     const s = one && one.slot;
@@ -325,7 +342,8 @@
   // ---------------------------------------------------------------- import preview
   function previewImport(res, mode) {
     const acc = res.accepted, rej = res.rejected;
-    const li = acc.map(a => `<li><b>${esc(a.chain.name)}</b> <span class="badge ${a.check.state}">${esc(a.check.label)}</span> <span class="sub">${a.chain.slot.chain.map(C.labelOf).join(' → ')}</span>${a.changes.length ? `<span class="sub">${a.changes.length} correction${a.changes.length > 1 ? 's' : ''} by the Forge's importer:</span>${a.changes.map(x => `<span class="sub">· ${esc(x.where)}: ${x.before !== undefined ? `<s>${esc(x.before)}</s> → ` : ''}${x.after !== undefined ? esc(x.after) + ' · ' : ''}${esc(x.why)}</span>`).join('')}` : ''}</li>`).join('')
+    const gb = a => { try { return window.NDGuardUI && a.check.presetText ? ' ' + NDGuardUI.badge(NDGuard.check(JSON.parse(a.check.presetText))) : ''; } catch (_) { return ''; } };
+    const li = acc.map(a => `<li><b>${esc(a.chain.name)}</b> <span class="badge ${a.check.state}">${esc(a.check.label)}</span>${gb(a)} <span class="sub">${a.chain.slot.chain.map(C.labelOf).join(' → ')}</span>${a.changes.length ? `<span class="sub">${a.changes.length} correction${a.changes.length > 1 ? 's' : ''} by the Forge's importer:</span>${a.changes.map(x => `<span class="sub">· ${esc(x.where)}: ${x.before !== undefined ? `<s>${esc(x.before)}</s> → ` : ''}${x.after !== undefined ? esc(x.after) + ' · ' : ''}${esc(x.why)}</span>`).join('')}` : ''}</li>`).join('')
       + rej.map(r => `<li style="border-left:3px solid var(--bad)"><b>${esc(r.name)}</b> <span class="badge invalid">not imported</span>${r.reasons.map(x => `<span class="sub">× ${esc(x)}</span>`).join('')}</li>`).join('')
       + res.notes.map(n => `<li><span class="sub">${esc(n)}</span></li>`).join('');
     const head = `<b>${acc.length} chain${acc.length === 1 ? '' : 's'} ready to import</b>${rej.length ? `, <b style="color:var(--bad)">${rej.length} rejected</b> (shown with the reason: nothing is dropped silently)` : ''}. nothing has been added yet.`;
@@ -447,22 +465,34 @@
     return p;
   }
   $('packname').addEventListener('input', e => { const v = e.target.value.replace(/[^\x20-\x7E]/g, '').slice(0, 32); if (v !== e.target.value) e.target.value = v; });
-  $('packJson').onclick = () => { const p = packCheck(); if (!p.ok) return; download(p.text, 'config.json'); toast('config.json downloaded. back up the mic, then copy it to the top level of the fx-mic disk.'); };
+  $('packJson').onclick = async () => { const p = packCheck(); if (!p.ok) return; if (!await guardGo('export', p.text)) return; download(p.text, 'config.json'); toast('config.json downloaded. back up the mic, then copy it to the top level of the fx-mic disk.'); };
   $('packForge').onclick = () => { const p = packCheck(); if (p.ok) toForge(p.text, p.config.name.toLowerCase() + '.json'); };
   $('packShare').onclick = () => { const p = packCheck(); if (p.ok) toShare(pickedChains(), packName(), { title: packName().replace(/\b\w+/g, w => w[0] + w.slice(1).toLowerCase()), genre: '' }); };
   $('packAsst').onclick = () => { const p = packCheck(); if (p.ok) toAssistant(pickedChains(), packName()); };
 
-  function exportAction(x) {
+  async function exportAction(x) {
     const c = C.check(ch), name = ch.name || 'Untitled chain';
-    if (x === 'fxjson') { if (!c.exportable) return; download(c.presetText, slug(name) + '.json'); return toast('one effect, the same format as the FX folders in the collections'); }
+    if (x === 'matchheld') {
+      const raw = F.buildPreset(ch.slot, 0, true), out = JSON.parse(c.presetText), live = F.liveChain(ch.slot); snap();
+      raw.list.forEach((y, r) => { for (const k of Object.keys(y)) if (typeof y[k] === 'number' && out.list[r] && out.list[r][k] !== y[k] && live[r]) live[r].params[k] = out.list[r][k]; });
+      for (const m of ['handle', 'shake']) if (raw[m] && out[m] && raw[m].depth !== out[m].depth) ch.slot[m].amount = Math.abs(out[m].depth);
+      if (raw.lfo && out.lfo && raw.lfo.depth !== out.lfo.depth) ch.slot.lfo.depth = Math.abs(out.lfo.depth);
+      change(); return toast('controls now match the exported effect');
+    }
+    if (x === 'fxjson') { if (!c.exportable) return; if (!await guardGo('export', JSON.parse(c.presetText))) return; download(c.presetText, slug(name) + '.json'); return toast('one effect, the same format as the FX folders in the collections'); }
     if (x === 'forge') { if (c.exportable) toForge(c.presetText, slug(name) + '.json'); return; }
     if (x === 'asst') { if (c.exportable) toAssistant([ch], name); return; }
     if (x === 'share') { if (c.exportable) toShare([ch], name, { title: name, genre: ch.tag }); return; }
     if (x === 'hwonly') {
       if (!c.hardwareOnly) return;
+      if (!await guardGo('export', JSON.parse(c.presetText))) return;
       return ask(`export the hardware part of <b>${esc(name)}</b> on its own? these conceptual stages are <b>left out</b> of the file (they stay in your design):`, [['download effect .json without them', () => { download(c.presetText, slug(name) + '-hardware.json'); toast('exported the hardware part only'); }, 'o'], ['open it in the Forge', () => toForge(c.presetText, slug(name) + '-hardware.json')], ['cancel', () => {}]], `<ul>${c.concepts.map(k => `<li>◇ ${esc(C.CONCEPTS[k].name)}<span class="sub">closest route: ${esc(C.CONCEPTS[k].route)}</span></li>`).join('')}</ul>`);
     }
-    if (x === 'recipe') { download(C.recipeText([ch]), slug(name) + '.ndchain.json'); return toast('recipe saved: anyone can import it in the signal chain designer'); }
+    if (x === 'workshop') {
+      if (!window.NDWorkshopSave) return toast('my workshop isn\'t loaded: reload the page');
+      return NDWorkshopSave.open({ kind: 'signal-chain', tool: 'chain', name: name, description: ch.description || '', category: ch.tag || 'experimental', payload: { chain: C.toRecipe(ch) }, source: { kind: 'tool', tool: 'chain', title: 'Signal Chain Designer' } });
+    }
+    if (x === 'recipe') { if (c.exportable && !await guardGo('share', JSON.parse(c.presetText))) return; download(C.recipeText([ch]), slug(name) + '.ndchain.json'); return toast('recipe saved: anyone can import it in the signal chain designer'); }
     if (x === 'copy') { copy(C.summary(ch, BASE + 'chain.html')).then(ok => toast(ok ? 'summary copied' : 'couldn\'t copy in this browser')); return; }
     if (x === 'card') { const cv = document.createElement('canvas'); drawCard(cv); if (cv.toBlob) cv.toBlob(b => b && download(b, slug(name) + '-signal-chain.png', 'image/png'), 'image/png'); return; }
     if (x === 'import') { impMode = 'import'; $('impfile').click(); }
@@ -511,6 +541,13 @@
   }
   async function arrivals() {
     const q = new URLSearchParams(location.search), h = new URLSearchParams(location.hash.slice(1));
+    if (q.get('from') === 'workshop') {
+      // My Workshop hands a saved chain (or a modified preset) back through the same import preview as a file
+      history.replaceState(null, '', location.pathname + '#designer');
+      const x = sess.take('nd-workshop-to-chain');
+      if (x && typeof x.text === 'string') { try { previewImport(C.importText(x.text, x.name || 'my workshop'), 'import'); } catch (e) { toast('couldn\'t open it from my workshop: ' + e.message); } }
+      return;
+    }
     if (q.get('from') === 'forge') {
       history.replaceState(null, '', location.pathname + '#designer');
       const x = sess.take('nd-forge-to-chain');
