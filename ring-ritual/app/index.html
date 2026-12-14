@@ -125,14 +125,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <section class="screen" id="screen" aria-label="oracle screen">
       <div class="glass">
         <div class="empty" id="empty">
-          <p class="lead">prepare your track for the<br>k.o.–amp 35 looper</p>
+          <p class="lead">bring a track to the ring</p>
           <ol>
-            <li><b>load a sound file</b><br>tempo and bars are found for you</li>
-            <li><b>set the looper length</b> in bars</li>
-            <li><b>save the file</b> to your usb drive</li>
+            <li><b>open it</b>: ring ritual listens for the tempo and counts the bars</li>
+            <li><b>choose how many bars</b> the amp's looper should circle</li>
+            <li><b>save the loop</b> and copy it onto your usb drive</li>
           </ol>
-          <p class="adjust">if needed you can adjust:<br>· beats per bar: 3 or 4<br>· the found tempo (half or double)<br>· total bars</p>
-          <p class="drop-hint">or drop a file anywhere</p>
+          <p class="adjust">something sound off? the four rows on the left let you fix it: the loop's length, 3 or 4 beats to a bar, a tempo heard twice too fast or slow, and the track's length in bars.</p>
+          <p class="drop-hint">or let a file fall onto the window</p>
           <svg class="eye" aria-hidden="true"><use href="#eye"/></svg>
         </div>
         <div class="readout" id="readout" hidden>
@@ -141,9 +141,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <div class="big dim"><span id="r-out">0.0</span><small>sec saved</small></div>
         </div>
         <canvas id="wave" aria-label="waveform with loop points" role="img"></canvas>
-        <div class="warning" id="warning" role="alert" hidden><b id="w-title"></b><span id="w-msg"></span><span class="w-hint">adjust looper length</span></div>
+        <div class="warning" id="warning" role="alert" hidden><b id="w-title"></b><span id="w-msg"></span><span class="w-hint">try ◀ ▶ beside looper length</span></div>
         <div class="message" id="message" aria-live="polite"></div>
-        <div class="dropzone" id="dropzone" hidden><span>drop to load</span></div>
+        <div class="dropzone" id="dropzone" hidden><span>let go to open</span></div>
       </div>
     </section>
 
@@ -174,13 +174,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <h2 id="help-h">how it works</h2>
   <p>the k.o.–amp 35 plays loops from the usb drive, and its looper can lock onto them. this tool makes a file the looper understands: a 48 kHz wav that knows its own tempo and where the loop wraps.</p>
   <ol>
-    <li><b>load track.</b> pick a wav (or aiff, mp3, flac where your system can read it), or drop it on the window. it must be at least 10 seconds long. anything that isn't 48 kHz is converted for you.</li>
+    <li><b>load track.</b> pick a wav (or aiff, mp3, flac where your system can read it), or drop it on the window. it must be at least 5 seconds long. anything that isn't 48 kHz is converted for you.</li>
     <li><b>listen.</b> press play (or space). the screen shows the loop: the bright part is one loop, the thin lines show where each repeat starts.</li>
-    <li><b>looper length.</b> how many bars the looper repeats. aim for 5 to 20 seconds. the screen tells you if it is too long (can't save), too short, or doesn't divide the track evenly (the loop will drift).</li>
+    <li><b>looper length.</b> how many bars the looper repeats. aim for 5 to 20 seconds. the screen tells you if it's too long to save, very short, or if the track isn't a whole number of loops (the looper will slip).</li>
     <li><b>beats per bar.</b> most music counts 4 (one‑two‑three‑four). if it sways like a waltz (one‑two‑three), choose 3.</li>
-    <li><b>tempo.</b> how fast the track is, in beats per minute. it is read from the file or found by listening. if the loop feels twice too fast or slow, press ½ or ×2. <b>detect tempo</b> listens again.</li>
+    <li><b>tempo.</b> how fast the track is, in beats per minute. it is read from the file or found by listening. if the loop feels twice too fast or slow, press ½ or ×2 (anywhere from 30 to 300 bpm). <b>detect tempo</b> listens again.</li>
     <li><b>total bars.</b> how long the track is, in bars. when the looper length divides it evenly, the saved file is trimmed or padded with silence to a whole number of loops.</li>
-    <li><b>save to usb drive.</b> the file is named like <code>mytrack_120bpm_4bars.wav</code>. save it onto the usb drive (or anywhere, then copy it over).</li>
+    <li><b>save to usb drive.</b> the file is named like <code>mytrack_120bpm_4bar-loop.wav</code>. save it onto the usb drive (or anywhere, then copy it over).</li>
   </ol>
   <p>when your loops are ready, <b>stage 2 · configure your usb</b> makes the drive's playback settings file (autoplay, shuffle, playmode, volume).</p>
   <p class="small">nothing leaves your device. files are read and written locally.</p>

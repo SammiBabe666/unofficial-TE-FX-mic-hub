@@ -58,7 +58,7 @@ export function detectBpm(channels, sampleRate) {
   const { env, fps } = onsetEnvelope(mono, sampleRate);
   if (env.length < fps * 4) throw new Error('not enough audio to find a beat');
   let energy = 0; for (const v of env) energy += v;
-  if (energy < 1e-6) throw new Error('no beat found');
+  if (energy < 1e-6) throw new Error('couldn’t hear a steady beat');
 
   const maxLag = Math.ceil(fps * 60 / 40 * 4), ac = autocorr(env, maxLag);
   let best = 0, bestScore = -Infinity;
@@ -68,7 +68,7 @@ export function detectBpm(channels, sampleRate) {
     s *= Math.exp(-0.5 * (Math.log2(bpm / 120) / 0.9) ** 2); // gentle preference for the middle tempos
     if (s > bestScore) { bestScore = s; best = bpm; }
   }
-  if (!(bestScore > 0)) throw new Error('no beat found');
+  if (!(bestScore > 0)) throw new Error('couldn’t hear a steady beat');
 
   // refine on the comb, then settle on a clean number when it's within reach
   let fine = best, fineScore = -Infinity;

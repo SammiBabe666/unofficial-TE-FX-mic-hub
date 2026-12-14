@@ -14,24 +14,14 @@ const FORM = id('FORM'), AIFF = id('AIFF'), AIFC = id('AIFC'), COMM = id('COMM')
 export const TARGET_RATE = 48000;
 
 const fourcc = (v) => String.fromCharCode(v >>> 24, (v >>> 16) & 255, (v >>> 8) & 255, v & 255);
-const looksLikeId = (dv, at) => {
-  if (at + 4 > dv.byteLength) return false;
-  for (let i = 0; i < 4; i++) { const c = dv.getUint8(at + i); if (c < 32 || c > 126) return false; }
-  return dv.getUint8(at) !== 32;
-};
 
-// RIFF chunks are padded to even sizes, but some writers forget the pad byte.
-// Skip it only when what follows doesn't already look like the next chunk id.
-function nextChunk(dv, bodyAt, size) {
-  const end = bodyAt + size;
-  if (size % 2 === 1 && !looksLikeId(dv, end)) return end + 1;
-  return end;
-}
+// RIFF rule: a chunk with an odd size is followed by one pad byte.
+const after = (bodyAt, size) => bodyAt + size + (size & 1);
 
 /** Reads a WAV file's layout and any loop/tempo metadata. Throws on anything that isn't a usable WAV. */
 export function parseWav(buffer) {
   const dv = new DataView(buffer);
-  if (dv.byteLength < 12 || dv.getUint32(0) !== RIFF || dv.getUint32(8) !== WAVE) throw new Error('not a wav file');
+  if (dv.byteLength < 12 || dv.getUint32(0) !== RIFF || dv.getUint32(8) !== WAVE) throw new Error("this isn't a wav file");
   const out = {
     format: 0, channels: 0, sampleRate: 0, bitsPerSample: 0, blockAlign: 0,
     dataOffset: -1, dataLength: 0, totalSamples: 0, chunks: [],
@@ -61,7 +51,7 @@ export function parseWav(buffer) {
       out.loopStart = dv.getUint32(body + 44, true);
       out.loopEnd = dv.getUint32(body + 48, true);
     }
-    at = nextChunk(dv, body, size);
+    at = after(body, size);
   }
   if (out.channels < 1 || out.sampleRate < 1 || out.blockAlign < 1) throw new Error('unsupported wav format');
   if (out.dataOffset < 0) throw new Error('no audio data in file');
@@ -127,54 +117,69 @@ export function encodePcmWav(channels, sampleRate, bits) {
   return buf;
 }
 
+// ---------- the loop file ----------
+// The two chunks that tell the looper about the loop. Their layouts are the public RIFF ones:
+//   smpl (Microsoft RIFF "sampler" chunk): manufacturer, product, sample period (ns), MIDI unity note, pitch fraction,
+//        SMPTE format, SMPTE offset, number of loops, sampler data; then per loop: cue id, type, start, end,
+//        fraction, play count.
+//   acid (Sony ACID chunk): flags, root note, two reserved fields, number of beats, meter denominator,
+//        meter numerator, tempo as a 32-bit float.
+// Only the loop end, beats, meter and tempo carry this tool's settings; the rest hold plain default values.
+const ACID_FLAG_DISK_BASED = 0x08; // "stream from disk", as a long backing loop is
+const MIDDLE_C = 60;
+
+function samplerChunk(sampleRate, loopEnd) {
+  const fields = [
+    0, 0, Math.round(1e9 / sampleRate), MIDDLE_C, 0, 0, 0, 1, 0, // header (9 × u32)
+    0, 0, 0, loopEnd, 0, 0,                                      // the loop: id 0, forward, 0 → loopEnd, forever
+  ];
+  return chunk('smpl', fields.length * 4, (v) => fields.forEach((x, i) => v.setUint32(i * 4, x, true)));
+}
+
+function acidChunk({ beats, meter, bpm }) {
+  return chunk('acid', 24, (v) => {
+    v.setUint32(0, ACID_FLAG_DISK_BASED, true);
+    v.setUint16(4, MIDDLE_C, true);
+    v.setUint32(12, beats, true);
+    v.setUint16(16, 4, true);      // the beat is a quarter note
+    v.setUint16(18, meter, true);  // beats per bar
+    v.setFloat32(20, bpm, true);
+  });
+}
+
+/** One chunk: id, size, body written by `fill`, and the pad byte when the size is odd. */
+function chunk(name, size, fill) {
+  const bytes = new Uint8Array(8 + size + (size & 1)), v = new DataView(bytes.buffer);
+  v.setUint32(0, id(name)); v.setUint32(4, size, true);
+  if (fill) fill(new DataView(bytes.buffer, 8, size), bytes.subarray(8, 8 + size));
+  return bytes;
+}
+
 /**
- * Builds the file that goes onto the USB drive.
- *  - keeps every chunk of the source except old smpl/acid chunks
- *  - resizes the audio to totalSamples (silence is added at the end, or the tail is cut)
- *  - appends a smpl chunk looping 0..loopEndSample and an acid chunk with tempo, beats and meter
+ * Builds the file that goes onto the USB drive, as a new file:
+ *   RIFF/WAVE · fmt and the source's other chunks (titles, artist…) · the audio, made exactly `totalSamples` long
+ *   (silence added at the end, or the tail trimmed) · smpl (loop 0 → loopEndSample) · acid (tempo, beats, meter).
+ * Loop data already in the source is dropped, so a file can be prepared again.
  */
 export function buildLoopWav(buffer, info, { loopEndSample, totalSamples, bpm, beats, meter }) {
-  if (!(loopEndSample >= 1 && totalSamples >= 1 && bpm > 0 && meter >= 1)) throw new Error('bad loop settings');
-  const src = new Uint8Array(buffer), dv = new DataView(buffer), parts = [src.subarray(0, 12)];
-  const silence = info.bitsPerSample === 8 ? 128 : 0, want = totalSamples * info.blockAlign;
-  for (const c of info.chunks) {
-    if (c.id === 'smpl' || c.id === 'acid') continue;
-    const body = c.offset + 8;
-    if (c.id === 'data') {
-      const head = new Uint8Array(8), h = new DataView(head.buffer);
-      h.setUint32(0, DATA); h.setUint32(4, want, true);
-      const audio = new Uint8Array(want + (want % 2)).fill(silence, 0, want);
-      audio.set(src.subarray(body, body + Math.min(want, c.available)));
-      if (want % 2) audio[want] = 0;
-      parts.push(head, audio);
-    } else {
-      const head = new Uint8Array(8);
-      head.set(src.subarray(c.offset, c.offset + 4));
-      new DataView(head.buffer).setUint32(4, c.available, true);
-      parts.push(head, src.subarray(body, body + c.available));
-      if (c.available % 2) parts.push(new Uint8Array(1));
-    }
-  }
-  // smpl: 36-byte header + one 24-byte loop
-  const smpl = new Uint8Array(68), s = new DataView(smpl.buffer);
-  s.setUint32(0, SMPL); s.setUint32(4, 60, true);
-  s.setUint32(16, Math.round(1e9 / info.sampleRate), true); // sample period in ns
-  s.setUint32(20, 60, true);                                  // unity note (unused by the looper)
-  s.setUint32(36, 1, true);                                   // one loop
-  // loop: cue id @44, type @48 (0 = forward), start @52, end @56, fraction @60, play count @64
-  s.setUint32(52, 0, true); s.setUint32(56, loopEndSample, true);
-  // acid: flags, root note, beats, meter, tempo
-  const acid = new Uint8Array(32), a = new DataView(acid.buffer);
-  a.setUint32(0, ACID); a.setUint32(4, 24, true);
-  a.setUint32(8, 8, true); a.setUint16(12, 60, true);
-  a.setUint32(20, beats, true); a.setUint16(24, 4, true); a.setUint16(26, meter, true);
-  a.setFloat32(28, bpm, true);
-  parts.push(smpl, acid);
-  const total = parts.reduce((n, p) => n + p.byteLength, 0), out = new Uint8Array(total);
-  let at = 0;
-  for (const p of parts) { out.set(p, at); at += p.byteLength; }
-  new DataView(out.buffer).setUint32(4, total - 8, true);
-  void dv;
+  if (!(loopEndSample >= 1 && totalSamples >= 1 && bpm > 0 && meter >= 1 && beats >= 1)) throw new Error("the loop settings don't add up");
+  const src = new Uint8Array(buffer);
+  const keep = info.chunks.filter((c) => c.id !== 'data' && c.id !== 'smpl' && c.id !== 'acid');
+  const audio = info.chunks.find((c) => c.id === 'data');
+  const bytes = totalSamples * info.blockAlign, have = audio ? Math.min(bytes, audio.available) : 0;
+  const silence = info.bitsPerSample === 8 ? 128 : 0; // 8-bit wav is unsigned: its silence is the middle value
+
+  const pieces = [
+    ...keep.map((c) => chunk(c.id, c.available, (_, body) => body.set(src.subarray(c.offset + 8, c.offset + 8 + c.available)))),
+    chunk('data', bytes, (_, body) => { body.fill(silence); body.set(src.subarray(audio.offset + 8, audio.offset + 8 + have)); }),
+    samplerChunk(info.sampleRate, loopEndSample),
+    acidChunk({ beats, meter, bpm }),
+  ];
+  const size = 4 + pieces.reduce((n, p) => n + p.length, 0);
+  const out = new Uint8Array(8 + size), v = new DataView(out.buffer);
+  v.setUint32(0, RIFF); v.setUint32(4, size, true); v.setUint32(8, WAVE);
+  let at = 12;
+  for (const p of pieces) { out.set(p, at); at += p.length; }
   return out;
 }
 

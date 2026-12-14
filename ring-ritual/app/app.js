@@ -75,7 +75,7 @@ async function loadFile(f) {
   const mine = () => state.token === token;
   closeFile(true);
   state.busy = true; render();
-  say('loading…');
+  say('opening…');
   setLed('busy');
   try {
     let input;
@@ -93,10 +93,10 @@ async function loadFile(f) {
     state.s = initialSettings(r.info, r.detectedBpm, state.s ? state.s.meter : 4);
     player.load(r.channels, r.info.sampleRate);
     state.previewLen = r.channels[0].length;
-    const how = r.info.bpm ? 'tempo from file' : r.detectedBpm ? 'tempo detected' : 'tempo detection failed, set it by ear';
-    say(`ready. ${how}.${r.converted ? ` ${r.converted}.` : ''}`, 5000, !r.info.bpm && !r.detectedBpm);
+    const how = r.info.bpm ? 'the file knew its own tempo' : r.detectedBpm ? 'tempo found by listening' : 'no steady beat heard, so set the tempo by ear';
+    say(`opened: ${how}.${r.converted ? ` ${r.converted}.` : ''}`, 5000, !r.info.bpm && !r.detectedBpm);
   } catch (err) {
-    if (mine()) { closeFile(true); say(`could not read file: ${err.message}`, 0, true); }
+    if (mine()) { closeFile(true); say(`this track won’t open: ${err.message}`, 0, true); }
   } finally {
     if (mine()) { state.busy = false; render(); }
     refreshLed();
@@ -155,16 +155,16 @@ async function detectTempo() {
 async function save() {
   if (!state.file || state.busy) return;
   const f = state.file, s = state.s, d = derive({ sampleRate: f.info.sampleRate, totalSamples: f.info.totalSamples, ...s });
-  if (!d.canSave) { say('loop too long to save. make the looper length shorter.', 4000, true); return; }
+  if (!d.canSave) { say(`the loop is over ${20} seconds, so it can’t be saved. press ◀ beside looper length.`, 4000, true); return; }
   try {
     const bytes = buildLoopWav(f.buffer, f.info, { loopEndSample: d.loopSamples, totalSamples: d.outSamples, bpm: d.effectiveBpm, beats: s.bars * s.meter, meter: s.meter });
     const name = outputName(f.name, d.effectiveBpm, s.loopBars);
     say('saving…');
     const r = await saveFile(name, bytes);
-    if (r.saved) say(`saved: ${s.bars} bars, loop ${s.loopBars} ${s.loopBars === 1 ? 'bar' : 'bars'}, ${d.effectiveBpm.toFixed(3)} bpm → ${name}`, 6000);
+    if (r.saved) say(`saved ${name}: a ${s.loopBars}-bar loop at ${+d.effectiveBpm.toFixed(3)} bpm, across ${s.bars} bars`, 6000);
     else say('save cancelled.', 2500);
   } catch (err) {
-    say(`could not save: ${err.message}`, 0, true);
+    say(`the file wasn’t saved: ${err.message}`, 0, true);
   }
 }
 

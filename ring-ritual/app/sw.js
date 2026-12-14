@@ -1,6 +1,6 @@
 // Nola Drift Ring Ritual · service worker.
 // The build step (scripts/build-web.mjs) fills in VERSION and the list of files to keep offline.
-const VERSION = '1.2.0-31d7a9b8a3';
+const VERSION = '1.2.1-3d85ee087d';
 const ASSETS = [
   "./",
   "./usb/",

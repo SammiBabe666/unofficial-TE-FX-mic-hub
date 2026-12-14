@@ -21,8 +21,8 @@ export function prepare(input, onProgress = () => {}) {
 
   if (input.buffer && isWav(input.buffer)) {
     const src = parseWav(input.buffer);
-    if (src.totalSamples < 1) throw new Error('no audio in file');
-    if (src.totalSamples / src.sampleRate < MIN_FILE_SEC) throw new Error(`file too short: ${(src.totalSamples / src.sampleRate).toFixed(2)}s, min ${MIN_FILE_SEC}s`);
+    if (src.totalSamples < 1) throw new Error('there’s no sound in this file');
+    if (src.totalSamples / src.sampleRate < MIN_FILE_SEC) throw new Error(`this track is only ${(src.totalSamples / src.sampleRate).toFixed(1)} seconds; it needs at least ${MIN_FILE_SEC} to hold one loop`);
     if (isPassThrough(src)) {
       buffer = input.buffer; info = src;
       channels = decodePcm(buffer, info);
@@ -40,7 +40,7 @@ export function prepare(input, onProgress = () => {}) {
     if (input.buffer && isAiff(input.buffer)) dec = { ...decodeAiff(input.buffer) };
     else if (input.decoded) dec = { ...input.decoded, bits: 16 };
     else throw new Error('this file type could not be read');
-    if (dec.channels[0].length / dec.sampleRate < MIN_FILE_SEC) throw new Error(`file too short: ${(dec.channels[0].length / dec.sampleRate).toFixed(2)}s, min ${MIN_FILE_SEC}s`);
+    if (dec.channels[0].length / dec.sampleRate < MIN_FILE_SEC) throw new Error(`this track is only ${(dec.channels[0].length / dec.sampleRate).toFixed(1)} seconds; it needs at least ${MIN_FILE_SEC} to hold one loop`);
     onProgress(dec.sampleRate !== TARGET_RATE ? 'converting to 48k' : 'converting to wav');
     channels = dec.sampleRate === TARGET_RATE ? dec.channels : resampleChannels(dec.channels, dec.sampleRate, TARGET_RATE);
     if (channels.length > 2) channels = [channels[0], channels[1]];
