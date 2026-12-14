@@ -41,6 +41,21 @@ h1::after { content: " ✶"; font-style: normal; font-size: .5em; vertical-align
 .links button { background: none; border: 1px solid var(--edge); color: var(--cream-lo); border-radius: 999px; padding: 6px 12px; cursor: pointer; text-transform: lowercase; }
 .links button:hover, .links button:focus-visible { color: var(--cream); border-color: var(--cream-sh); }
 
+/* ---------- the two stages (shared by stage 1 and stage 2) ---------- */
+.stages { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: stretch; gap: 10px; margin: -4px 0 18px; }
+.stage { display: grid; gap: 2px; padding: 10px 16px; border-radius: 14px; text-decoration: none; color: var(--cream-lo);
+  background: rgba(0,0,0,.25); border: 1px solid var(--edge); transition: border-color .2s, box-shadow .2s, color .2s; }
+.stage:hover, .stage:focus-visible { color: var(--cream); border-color: var(--cream-sh); }
+.stage:focus-visible { outline: 2px solid var(--violet); outline-offset: 3px; }
+.stage[aria-current="page"] { color: var(--cream); border-color: var(--violet); box-shadow: 0 0 22px -6px rgba(181,140,255,.55), inset 0 0 0 1px rgba(181,140,255,.25); }
+.stage-no { font-size: 10px; letter-spacing: .24em; text-transform: uppercase; color: var(--cream-sh); }
+.stage[aria-current="page"] .stage-no { color: var(--violet); }
+.stage-name { font: italic 600 18px/1.1 var(--serif); }
+.stage-sub { font-size: 11px; color: var(--cream-sh); }
+.stage-arrow { align-self: center; color: var(--violet); font-size: 18px; }
+.stage-tip { margin: -10px 0 16px; font-size: 11px; color: var(--cream-sh); text-align: center; }
+@media (max-width: 560px) { .stages { grid-template-columns: minmax(0, 1fr); } .stage-arrow { display: none; } .stage-sub { display: none; } }
+
 /* ---------- the device ---------- */
 .device {
   position: relative; display: grid; grid-template-columns: 330px minmax(0, 1fr); grid-template-areas: "controls screen" "deck deck";

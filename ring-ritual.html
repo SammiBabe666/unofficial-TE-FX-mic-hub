@@ -14,7 +14,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- End Google Tag Manager -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nola Drift Ring Ritual | Offline Loop Preparation Tool</title>
-<meta name="description" content="Explore Nola Drift Ring Ritual, an independent offline-capable audio tool for preparing loops for the EP-35 K.O.-AMP's USB drive on macOS, Windows and in the browser.">
+<meta name="description" content="Explore Nola Drift Ring Ritual, an independent offline-capable audio tool in two stages: prepare loops for the EP-35 K.O.-AMP's USB drive, then make the drive's playback settings file with the USB Configurator. macOS, Windows and the browser.">
 <link rel="canonical" href="https://fx.noladrift.com/ring-ritual.html">
 <meta property="og:title" content="Nola Drift Ring Ritual | Offline Loop Preparation Tool">
 <meta property="og:type" content="website">
@@ -69,10 +69,17 @@ section{padding:46px 0;border-top:1px solid var(--line)}
 table{width:100%;border-collapse:collapse;font-size:14px;background:var(--paper);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
 th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}th{font:12px var(--mono);text-transform:lowercase;color:var(--mute);font-weight:400}
 tr:last-child td{border-bottom:0}
+.stages{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:16px;align-items:stretch}
+.stage{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.stage .os{font:12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--v)}
+.stage ul{margin:0;padding-left:18px;font-size:14px}.stage li{margin:3px 0}
+.stage .button{align-self:flex-start;margin-top:auto}
+.arrow{align-self:center;font:24px var(--mono);color:var(--v)}
+.shared{background:#f1ebff;border:1px solid #d6c6f7;border-radius:14px;padding:14px 16px;font-size:14px;margin-top:18px}
 .note{background:#fff7d6;border:1px solid #eedd8a;border-radius:14px;padding:14px 16px;font-size:14px}
 .notes{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 20px;font-size:14px;white-space:pre-wrap;font-family:var(--sans)}
 footer{font:12px/1.8 var(--mono);color:var(--mute);padding:40px 28px 60px;text-align:center;max-width:1080px;margin:0 auto}
-@media(max-width:900px){.editions,.steps,.cols{grid-template-columns:minmax(0,1fr)}h1{font-size:42px}h2{font-size:30px}main{padding:22px 18px}.top{padding:12px 18px}}
+@media(max-width:900px){.editions,.steps,.cols,.stages{grid-template-columns:minmax(0,1fr)}.arrow{display:none}h1{font-size:42px}h2{font-size:30px}main{padding:22px 18px}.top{padding:12px 18px}}
 @media(max-width:560px){.top nav a:not(.keep){display:none}}
 </style>
 </head><body>
@@ -82,15 +89,38 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
 <div class="top"><span class="logo"><a href="https://noladrift.com/" title="Back to the Nola Drift threshold" aria-label="Nola Drift — back to the threshold" style="display:inline-flex;align-items:center;gap:8px;color:inherit;text-decoration:none"><span class="dot"></span><span class="nd">Nola Drift</span></a><a href="./" style="color:inherit;text-decoration:none">· fx‑mic hub</a></span>
-<nav><a href="./" class="keep">← hub</a><a href="#download" class="keep">download</a><a href="#how">how it works</a><a href="#install">install</a><a href="#offline">offline</a><a href="#about">about</a></nav></div>
+<nav><a href="./" class="keep">← hub</a><a href="#download" class="keep">download</a><a href="#stages">two stages</a><a href="#how">how it works</a><a href="#install">install</a><a href="#offline">offline</a><a href="#about">about</a></nav></div>
 
 <main>
 <section class="hero">
-<div class="eyebrow">creative tools · part of the fx hub collection · version 1.1.0 <span class="new">new name</span></div>
+<div class="eyebrow">creative tools · part of the fx hub collection · browser edition 1.2.0 <span class="new">new: usb configurator</span></div>
 <h1><span class="nd">Nola Drift</span> ring <em>ritual</em></h1>
 <p class="lead">An independent, offline creative audio tool for preparing loops. Load your own track, let it find the tempo and bars, set how many bars the looper repeats, and save a 48 kHz loop to copy onto the <a href="https://teenage.engineering/store/usb-drive-16gb" target="_blank" rel="noopener" data-loopset="te_usb_drive">16GB usb drive</a> that Teenage Engineering sells for the EP‑35 K.O.‑AMP, so the looper locks onto it. It works the way Teenage Engineering's own web tool for the EP‑35 works, keeps working with the internet switched off, and comes in three editions: macOS, Windows and the browser.</p>
-<div class="cta"><a class="button primary" href="#download">download ↓</a><a class="button" href="ring-ritual/app/" data-loopset="launch_browser">launch in your browser →</a></div>
+<p class="lead" style="font-size:16px">Then, in <b>stage 2</b>, the companion <b>USB Configurator</b> makes the drive's playback settings file for you: autoplay, shuffle, playmode and volume, explained in plain words, with no JSON to write. <a href="#stages">two stages ↓</a></p>
+<div class="cta"><a class="button primary" href="#download">download ↓</a><a class="button" href="ring-ritual/app/" data-loopset="launch_browser">stage 1 · prepare your audio →</a><a class="button" href="ring-ritual/app/usb/" data-loopset="launch_usb_configurator">stage 2 · configure your usb →</a></div>
 <img class="shot" src="media/loopset_screen.webp" width="2480" height="1640" alt="The Nola Drift Ring Ritual: cream keys on a charcoal faceplate, a green phosphor screen showing a waveform with the first loop highlighted in violet, looper length 4 bars, tempo 128.">
+</section>
+
+<section id="stages">
+<h2>two stages, one workflow</h2>
+<p class="lead" style="font-size:16px">Ring Ritual comes with a companion tool. Use the two in order, or go straight to stage 2 if your audio is already ready. Stage 2 never asks you to process your audio again.</p>
+<div class="stages">
+  <div class="stage">
+    <div class="os">stage 1 · prepare your audio</div>
+    <h3>ring ritual</h3>
+    <ul><li>load a track, let it find the tempo and bars</li><li>set how many bars the looper repeats</li><li>save a 48 kHz loop the looper locks onto</li></ul>
+    <a class="button dark" href="ring-ritual/app/" data-loopset="launch_browser">open stage 1 →</a>
+  </div>
+  <div class="arrow" aria-hidden="true">→</div>
+  <div class="stage">
+    <div class="os">stage 2 · configure your usb</div>
+    <h3>k.o.‑amp 35 usb configurator</h3>
+    <ul><li><b>autoplay</b>: start playing as soon as the drive is plugged in, or wait for the mode button</li><li><b>shuffle</b>: random order, on both the a side and the b side</li><li><b>playmode</b>: what the playing track does at its end: <b>loop</b> (repeat it), <b>oneshot</b> (stop), <b>normal</b> (next track)</li><li><b>volume</b>: 0–100, compared with the amp's other inputs</li><li>a sentence that says what your drive will do, a live preview, then download the .json</li></ul>
+    <a class="button dark" href="ring-ritual/app/usb/" data-loopset="launch_usb_configurator">open stage 2 →</a>
+  </div>
+</div>
+<p class="shared"><b>one shared set of settings for the whole drive.</b> the settings file is not a setting per loop. autoplay, shuffle and volume apply to the drive as a whole; playmode is one rule for whichever track is playing. choosing <b>loop</b> repeats the current track: it doesn't play every loop at once or repeat your whole collection as one piece. the documented format has no per-track settings.</p>
+<p class="meta">the four settings come from teenage engineering's <a href="https://teenage.engineering/guides/ep-35" target="_blank" rel="noopener">K.O.–AMP 35 guide</a> (section 15.2). it says the file sits in the drive's root folder; it doesn't give the file's name or the drive's folder layout, so the configurator doesn't guess them. downloading the file doesn't change your amp: you copy it onto the drive. checked against the guide, not yet on a real k.o.–amp 35. <a href="https://github.com/SammiBabe666/nola-drift-ring-ritual/blob/main/docs/USB-CONFIGURATOR.md" target="_blank" rel="noopener">usb configurator guide</a>.</p>
 </section>
 
 <section id="download">
@@ -124,7 +154,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="os">browser · offline‑capable</div>
     <h3>browser edition</h3>
     <p class="req">current chrome, edge, safari or firefox, on a computer, phone or tablet. nothing to download.</p>
-    <div class="btns"><a class="button dark" href="ring-ritual/app/" data-loopset="launch_browser"><span>launch the browser edition →</span><small>version <span data-webver>1.1.0</span></small></a></div>
+    <div class="btns"><a class="button dark" href="ring-ritual/app/" data-loopset="launch_browser"><span>launch the browser edition →</span><small>version <span data-webver>1.2.0</span></small></a><a class="button" href="ring-ritual/app/usb/" data-loopset="launch_usb_configurator"><span>stage 2 · usb configurator →</span></a></div>
     <p class="status">open it once online and wait for the light to say <b>offline ready</b>; after that it works with no connection.</p>
     <details><summary>install it like an app</summary><ol><li><b>chrome / edge (computer):</b> the install icon at the right of the address bar.</li><li><b>safari (mac):</b> file → add to dock.</li><li><b>android:</b> menu → install app.</li><li><b>iphone / ipad:</b> share → add to home screen (this also keeps it offline reliably).</li></ol></details>
   </div>
@@ -184,8 +214,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </section>
 
 <section id="notes">
-<h2>release notes · 1.1.0</h2>
-<div class="notes" id="notes-body"><b>1.1.0 · december 14, 2026.</b> a new name: <span class="nd">Nola Drift</span> Offline Loopset is now <span class="nd">Nola Drift</span> Ring Ritual, so it carries its own name and can't be mistaken for teenage engineering's tool. same tool, same files. "save to ep‑plug" is now <b>save to usb drive</b>, and the browser edition lives at ring‑ritual/app/ (the old address forwards). on mac and windows, 1.1.0 installs as a new app; you can delete the old one.<br><br><b>1.0.1 · december 14, 2026.</b> the first release of the desktop editions (1.0.0 was the browser edition only).
+<h2>release notes</h2>
+<div class="notes" id="notes-body"><b>1.2.0 · december 14, 2026 · browser edition.</b> new: <b>stage 2, the k.o.‑amp 35 usb configurator</b>, a companion tool that makes the usb drive's playback settings file (autoplay, shuffle, playmode, volume) without any json to write, and makes clear it's one shared set of settings for the whole drive. stage 1 is unchanged. the mac and windows apps get it with their next release.<br><br><b>1.1.0 · december 14, 2026.</b> a new name: <span class="nd">Nola Drift</span> Offline Loopset is now <span class="nd">Nola Drift</span> Ring Ritual, so it carries its own name and can't be mistaken for teenage engineering's tool. same tool, same files. "save to ep‑plug" is now <b>save to usb drive</b>, and the browser edition lives at ring‑ritual/app/ (the old address forwards). on mac and windows, 1.1.0 installs as a new app; you can delete the old one.<br><br><b>1.0.1 · december 14, 2026.</b> the first release of the desktop editions (1.0.0 was the browser edition only).
 · a universal macOS app for apple silicon and intel, as a .dmg and a .zip
 · a windows installer and a portable windows app
 · load a track (wav or aiff; mp3, flac, ogg and m4a where supported), at least 10 seconds long

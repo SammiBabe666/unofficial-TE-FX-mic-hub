@@ -1,8 +1,9 @@
 // Nola Drift Ring Ritual · service worker.
 // The build step (scripts/build-web.mjs) fills in VERSION and the list of files to keep offline.
-const VERSION = '1.1.0-979ce5ebd7';
+const VERSION = '1.2.0-31d7a9b8a3';
 const ASSETS = [
   "./",
+  "./usb/",
   "./app.js",
   "./assets/nd-wordmark.png",
   "./core/bpm.js",
@@ -10,6 +11,7 @@ const ASSETS = [
   "./core/loopmath.js",
   "./core/prepare.js",
   "./core/resample.js",
+  "./core/usbconfig.js",
   "./core/wav.js",
   "./icons/apple-touch-icon.png",
   "./icons/icon-192.png",
@@ -20,6 +22,9 @@ const ASSETS = [
   "./platform.js",
   "./player.js",
   "./styles.css",
+  "./usb/index.html",
+  "./usb/usb.css",
+  "./usb/usb.js",
   "./version.js"
 ];
 const OPTIONAL = ["/hub/consent.js?v=2"]; // nice to have offline, never required (e.g. the hub's privacy banner)

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Consent defaults: must run before Google Tag Manager (see /hub/consent.js) -->
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',wait_for_update:500,region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});
+gtag('consent','default',{analytics_storage:'granted',ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted'});
+(function(m){if(m){var v=m[1];gtag('consent','update',{analytics_storage:v,ad_storage:v,ad_user_data:v,ad_personalization:v});}})(document.cookie.match(/(?:^|;\s*)nd_consent=(granted|denied)/));</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-NVW5WT8J');</script>
+<!-- End Google Tag Manager -->
+<link rel="canonical" href="https://fx.noladrift.com/ring-ritual/app/usb/index.html">
+<meta property="og:title" content="Nola Drift Ring Ritual · USB Configurator">
+<meta property="og:description" content="Make the playback settings file for the K.O.-AMP 35 USB drive, explained in plain words.">
+<meta property="og:image" content="https://fx.noladrift.com/ring-ritual/app/icons/icon-512.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>USB Configurator · Nola Drift Ring Ritual</title>
+<meta name="description" content="Make the playback settings file for the K.O.-AMP 35 USB drive: autoplay, shuffle, playmode and volume, explained in plain words. Stage 2 of Nola Drift Ring Ritual, an unofficial companion tool.">
+<meta name="theme-color" content="#0d0c0e">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.googletagmanager.com; frame-src https://www.googletagmanager.com">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" type="image/png" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="usb.css">
+</head>
+<body class="usb-page">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NVW5WT8J"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="room">
+  <header class="brand">
+    <a class="mark" href="../index.html" aria-label="Nola Drift Ring Ritual, stage 1"><img src="../assets/nd-wordmark.png" alt="Nola Drift" width="600" height="379"></a>
+    <div class="title">
+      <span class="eyebrow">static oracle tools · no.35 · companion tool</span>
+      <h1>usb configurator</h1>
+    </div>
+    <div class="status">
+      <span class="led" id="offline-led" data-state="idle" aria-hidden="true"></span>
+      <span id="offline-text">checking…</span>
+    </div>
+    <nav class="links">
+      <button type="button" data-open="guide">guide</button>
+      <button type="button" data-open="about">about</button>
+    </nav>
+  </header>
+
+  <nav class="stages" aria-label="ring ritual workflow">
+    <a class="stage" href="../index.html"><span class="stage-no">stage 1</span><span class="stage-name">prepare your audio</span><span class="stage-sub">ring ritual · loops and export</span></a>
+    <span class="stage-arrow" aria-hidden="true">→</span>
+    <a class="stage" href="index.html" aria-current="page"><span class="stage-no">stage 2</span><span class="stage-name">configure your usb</span><span class="stage-sub">k.o.–amp 35 usb configurator · json download</span></a>
+  </nav>
+
+  <main class="device usb-device" id="device">
+    <span class="screw tl" aria-hidden="true"></span><span class="screw tr" aria-hidden="true"></span>
+    <span class="screw bl" aria-hidden="true"></span><span class="screw br" aria-hidden="true"></span>
+    <div class="plate-label" aria-hidden="true">nola drift · ring ritual · usb configurator · k.o.–amp 35</div>
+
+    <section class="truth" aria-labelledby="truth-h">
+      <div class="sigil" aria-hidden="true">
+        <div class="sigil-file"><span>{ }</span><small>one settings file</small></div>
+        <div class="sigil-lines"><i></i><i></i></div>
+        <div class="sigil-sides">
+          <div><b>a side</b><small>every track</small></div>
+          <div><b>b side</b><small>every track</small></div>
+        </div>
+      </div>
+      <div class="truth-text">
+        <h2 id="truth-h">one shared set of settings for the whole drive</h2>
+        <p class="truth-lead">Your USB configuration controls how the K.O.-AMP 35 plays audio from the drive. <b>These settings are not individual settings for every loop.</b></p>
+        <p>Autoplay, shuffle, and volume are USB-wide playback settings. Playmode determines what happens to the currently playing track.</p>
+        <p>For example, choosing Loop repeats the current track. It does not make every loop play at once or repeat your entire collection as one continuous sequence.</p>
+        <p>The JSON file contains one shared set of playback preferences. If you want different playback behavior for different tracks, this documented configuration format does not currently provide individual per-track settings.</p>
+        <details class="how" id="how">
+          <summary>how does this work?</summary>
+          <div class="how-body">
+            <p>Teenage Engineering's K.O.–AMP 35 guide says the usb drive keeps a small <b>.json</b> text file in its <b>root folder</b> (the top level of the drive, not inside another folder). The amp reads it to decide how to play the drive. That file holds exactly four settings, and each one has a single value:</p>
+            <ul>
+              <li><b>autoplay</b>, <b>shuffle</b> and <b>volume</b> describe the drive as a whole.</li>
+              <li><b>playmode</b> describes what happens when <em>whichever track is playing</em> reaches its end. it's the same rule for every track.</li>
+            </ul>
+            <p>So if you choose <b>loop</b>, every track on the drive loops when it's the one playing. You can't make track 3 loop and track 4 play once: the format has no place to say that.</p>
+            <p>This page writes that file for you. Downloading it doesn't change your amp or your drive by itself: you copy it onto the drive yourself (see <a href="#place">putting it on the drive</a>).</p>
+            <p class="small">source: teenage engineering, K.O.–AMP 35 user guide, section 15.2 "usb–drive" → "json file". this tool is unofficial.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="settings" aria-label="playback settings">
+      <fieldset class="group" aria-describedby="group-a-note">
+        <legend><span class="group-tag">A</span> usb-wide playback settings</legend>
+        <p class="group-note" id="group-a-note">these apply to the drive as a whole: one value for everything on it.</p>
+
+        <div class="setting" data-key="autoplay">
+          <div class="setting-head">
+            <span class="setting-label" id="lbl-autoplay">autoplay</span>
+            <button type="button" class="switch" role="switch" id="autoplay" aria-checked="true" aria-labelledby="lbl-autoplay" aria-describedby="d-autoplay"><span class="knob-dot"></span></button>
+            <output class="lcd small-lcd" id="v-autoplay" aria-live="polite"></output>
+          </div>
+          <p class="setting-desc" id="d-autoplay">start playing the moment the drive is plugged into the amp.</p>
+          <p class="setting-effect" id="e-autoplay"></p>
+          <p class="setting-default">default: on</p>
+        </div>
+
+        <div class="setting" data-key="shuffle">
+          <div class="setting-head">
+            <span class="setting-label" id="lbl-shuffle">shuffle</span>
+            <button type="button" class="switch" role="switch" id="shuffle" aria-checked="false" aria-labelledby="lbl-shuffle" aria-describedby="d-shuffle"><span class="knob-dot"></span></button>
+            <output class="lcd small-lcd" id="v-shuffle" aria-live="polite"></output>
+          </div>
+          <p class="setting-desc" id="d-shuffle">play the drive's tracks in a random order. teenage engineering says this applies to both the a side and the b side.</p>
+          <p class="setting-effect" id="e-shuffle"></p>
+          <details class="tip"><summary>is this per loop?</summary><p>no. shuffle is one switch for the whole drive. you are not choosing a shuffle setting for each audio file; it decides the order the amp moves through all of them.</p></details>
+          <p class="setting-default">default: off</p>
+        </div>
+
+        <div class="setting" data-key="volume">
+          <div class="setting-head">
+            <label class="setting-label" for="volume-num" id="lbl-volume">volume</label>
+            <input class="vol-num lcd small-lcd" id="volume-num" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" aria-describedby="d-volume err-volume" value="90">
+          </div>
+          <input class="vol-range" id="volume" type="range" min="0" max="100" step="1" value="90" aria-labelledby="lbl-volume" aria-describedby="d-volume">
+          <div class="vol-marks" aria-hidden="true"><span>0 · minimum</span><span>90 · default</span><span>100 · maximum</span></div>
+          <p class="setting-desc" id="d-volume">how loud the drive plays compared with the amp's other inputs (guitar, mic, line‑in, bluetooth), from 0 to 100.</p>
+          <p class="setting-error" id="err-volume" role="alert" hidden></p>
+          <details class="tip"><summary>is this per loop?</summary><p>no. it's one level for everything the drive plays. if one of your tracks is much louder than the others, even it out before you copy it to the drive. this number can't do that per track.</p></details>
+          <p class="setting-default">default: 90</p>
+        </div>
+      </fieldset>
+
+      <fieldset class="group group-b" aria-describedby="group-b-note">
+        <legend><span class="group-tag">B</span> track playback behavior</legend>
+        <p class="group-note" id="group-b-note">playmode: what happens when the track that's playing reaches its end. one rule, shared by every track.</p>
+        <div class="modes" role="radiogroup" aria-label="playmode">
+          <button type="button" class="mode" role="radio" data-mode="loop" aria-checked="true" aria-describedby="m-loop">
+            <span class="mode-name">loop</span>
+            <span class="mode-diagram" aria-hidden="true"><i class="t on">track</i><b>↻</b></span>
+            <span class="mode-desc" id="m-loop">repeats the track that's playing. it does <b>not</b> play all your loops at once, and it does <b>not</b> repeat the whole drive as one long piece. press the amp's mode button once to move to the next track.</span>
+          </button>
+          <button type="button" class="mode" role="radio" data-mode="oneshot" aria-checked="false" aria-describedby="m-oneshot">
+            <span class="mode-name">oneshot</span>
+            <span class="mode-diagram" aria-hidden="true"><i class="t on">track</i><b>■</b></span>
+            <span class="mode-desc" id="m-oneshot">plays the track that's playing once, to the end, and then stops.</span>
+          </button>
+          <button type="button" class="mode" role="radio" data-mode="normal" aria-checked="false" aria-describedby="m-normal">
+            <span class="mode-name">normal</span>
+            <span class="mode-diagram" aria-hidden="true"><i class="t on">1</i><b>→</b><i class="t">2</i><b>→</b><i class="t">3</i></span>
+            <span class="mode-desc" id="m-normal">plays the track to the end, then the next track starts by itself.</span>
+          </button>
+        </div>
+        <p class="setting-effect" id="e-playmode"></p>
+        <p class="setting-default">default: loop</p>
+      </fieldset>
+    </section>
+
+    <section class="output" aria-label="your settings file">
+      <div class="glass usb-glass">
+        <p class="out-eyebrow">what your drive will do</p>
+        <p class="summary" id="summary" aria-live="polite"></p>
+
+        <div class="tracks" id="tracks-box">
+          <div class="tracks-head">
+            <span class="out-eyebrow">your tracks <small>(optional)</small></span>
+            <button type="button" class="ghost" id="add-tracks">add prepared tracks</button>
+          </div>
+          <p class="tracks-empty" id="tracks-empty">add the files you're putting on the drive (for example the ones ring ritual saved) to see how these settings reach them. nothing is uploaded or changed; this list is only for you.</p>
+          <ul class="track-list" id="track-list"></ul>
+          <p class="tracks-foot" id="tracks-foot" hidden></p>
+        </div>
+
+        <div class="json-head">
+          <span class="out-eyebrow">the file · live preview</span>
+          <button type="button" class="ghost learn" data-open="json-help">understanding json</button>
+          <span class="valid" id="valid-led" data-ok="true">valid</span>
+        </div>
+        <pre class="json" id="json" tabindex="0" aria-label="json preview"></pre>
+        <p class="message" id="message" aria-live="polite"></p>
+      </div>
+
+      <div class="file-row">
+        <label for="file-name" class="setting-label">file name on your drive</label>
+        <input id="file-name" class="name-input" type="text" autocomplete="off" spellcheck="false" aria-describedby="file-name-hint err-file-name">
+        <p class="setting-error" id="err-file-name" role="alert" hidden></p>
+        <p class="hint" id="file-name-hint">teenage engineering's guide says this file sits in the drive's root folder but doesn't print its name. your drive already has one: use its exact name, or press <b>open the drive's file</b> and the name is kept for you.</p>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="key save" id="save-btn"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v11m-5-5 5 5 5-5M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>download .json</span></button>
+        <button type="button" class="key" id="copy-btn">copy json</button>
+        <button type="button" class="key" id="open-btn">open the drive's file</button>
+        <button type="button" class="key" id="reset-btn">reset to defaults</button>
+      </div>
+    </section>
+
+    <section class="place" id="place" aria-labelledby="place-h">
+      <h2 id="place-h">putting it on the drive</h2>
+      <p class="place-warn"><b>downloading the file does not configure your amp by itself.</b> the amp only sees it once it's on the usb drive.</p>
+      <ol>
+        <li><b>back up first.</b> plug the usb drive into your computer and copy the <b>.json</b> file in its top folder somewhere safe.</li>
+        <li><b>replace that file</b> with the one from this page, keeping the <b>same name</b> and the <b>same place</b>: the drive's root folder, not inside another folder.</li>
+        <li><b>copy your audio</b> onto the drive the way you normally do. teenage engineering says the drive takes mp3, wav and aiff files.</li>
+        <li><b>eject the drive</b> safely, then plug it into the amp's ep‑plug port.</li>
+      </ol>
+      <p class="hint">not documented by teenage engineering, so not covered here: the settings file's name, and which folders hold the a side and the b side. that's why this page doesn't build a ready-made drive layout or zip for you.</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span><b>nola drift ring ritual</b> · usb configurator · <span id="version"></span> · works without the internet</span>
+    <span>an independent community passion project. not affiliated with, sponsored by, or endorsed by teenage engineering. all product names and trademarks belong to their respective owners. settings tested against teenage engineering's published guide, not yet on a real k.o.–amp 35.</span>
+  </footer>
+</div>
+
+<input type="file" id="json-input" accept=".json,application/json" hidden>
+<input type="file" id="tracks-input" accept=".wav,.wave,.aif,.aiff,.aifc,.mp3,audio/*" multiple hidden>
+
+<dialog id="guide" aria-labelledby="guide-h">
+  <h2 id="guide-h">usb configurator guide</h2>
+  <ol>
+    <li><b>prepare your audio first</b> in stage 1 (or use files you already have).</li>
+    <li><b>choose the four settings.</b> autoplay, shuffle and volume are for the whole drive. playmode is what each track does when it reaches its end, the same for every track.</li>
+    <li><b>check the sentence</b> under "what your drive will do". it's written from your choices.</li>
+    <li><b>download the .json</b> (or copy it), named like the file already on your drive.</li>
+    <li><b>replace the file</b> in the drive's root folder, copy your audio, eject, plug in.</li>
+  </ol>
+  <p><b>what it can't do:</b> give different tracks different settings. the documented file has one value per setting for the whole drive.</p>
+  <p class="small">keyboard: ctrl/⌘ + s downloads, ctrl/⌘ + o opens a .json. the full guide is in the source repository: docs/USB-CONFIGURATOR.md.</p>
+  <form method="dialog"><button class="key">close</button></form>
+</dialog>
+
+<dialog id="json-help" aria-labelledby="json-help-h">
+  <h2 id="json-help-h">a little about json</h2>
+  <p class="dialog-q">what is json, and why are we making one?</p>
+  <p>JSON (JavaScript Object Notation) is a simple way of storing information that software and electronic devices can understand.</p>
+  <p>Think of it as a digital instruction sheet. It doesn’t contain your audio, music, or loops. Instead, it contains settings that tell a compatible device how to handle playback.</p>
+  <p>In Ring Ritual, we’re using JSON to create a configuration file for your K.O.-AMP 35 USB workflow. You choose your preferences, and the tool translates those choices into a properly formatted file.</p>
+  <p>You don’t need to know how to code. The configurator handles the technical formatting, checks that your settings are valid, and generates the file for you.</p>
+  <p class="dialog-q">a few things worth remembering</p>
+  <ul>
+    <li>JSON stores settings, not your audio files.</li>
+    <li>Setting names identify what the device should configure. <span class="json-eg">"playmode"</span></li>
+    <li>Setting values determine how those preferences are applied. <span class="json-eg">"loop"</span></li>
+    <li>Formatting matters because devices need to read the file correctly.</li>
+    <li>One configuration file contains the shared settings supported by its documented format.</li>
+  </ul>
+  <pre class="json json-anatomy" aria-label="example: a setting name and its value">"playmode": "loop"
+└─ name ─┘  └val─┘</pre>
+  <p class="dialog-close-line">The idea is simple: <b>you make the creative choices. Ring Ritual handles the technical translation.</b></p>
+  <form method="dialog"><button class="key">close</button></form>
+</dialog>
+
+<dialog id="about" aria-labelledby="about-h">
+  <h2 id="about-h">about</h2>
+  <p><b>nola drift ring ritual</b> · usb configurator <span id="about-version"></span></p>
+  <p>the second stage of ring ritual: once your loops are ready, set how the drive plays them.</p>
+  <p class="small">every setting and value here comes from teenage engineering's published K.O.–AMP 35 guide. this tool is an independent community passion project, not affiliated with, sponsored by, or endorsed by teenage engineering. it has been checked against that guide, not yet on a real k.o.–amp 35.</p>
+  <p class="small"><a href="https://github.com/SammiBabe666/nola-drift-ring-ritual" target="_blank" rel="noopener">source code</a> · <a href="https://fx.noladrift.com/ring-ritual.html" target="_blank" rel="noopener">fx hub page</a></p>
+  <form method="dialog"><button class="key">close</button></form>
+</dialog>
+
+<script type="module" src="usb.js"></script>
+<script src="/hub/consent.js?v=2" data-theme="dark" defer></script>
+</body>
+</html>
