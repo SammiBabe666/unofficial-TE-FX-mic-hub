@@ -70,6 +70,10 @@ On Chrome or Edge on a computer, the easiest way is **⚡ easy install** on the 
 
 Unofficial fan project. EP-2350, EP-1320 and FX-MIC are products of Teenage Engineering; these packs are not made, endorsed or supported by them.
 
+## Google Search (sitemap)
+
+`robots.txt` points Google at `sitemap.xml`, which lists every hub page. **A new page needs two things by hand:** its own `<link rel="canonical" href="https://fx.noladrift.com/<file>.html">` after its description, and a `<url><loc>https://fx.noladrift.com/<file>.html</loc></url>` line in `sitemap.xml`. `node tests/seo.test.js` (run by the tests workflow) fails if a page is missing from the sitemap, has a canonical that isn't its own address, or is marked noindex. The older copy of The Low Way in `the-low-way/` points its canonical at its real home, https://noladrift.com/the-low-way/, and stays out of the sitemap on purpose.
+
 ## Google Tag Manager (required)
 
 Every page must include the Nola Drift Google Tag Manager container `GTM-NVW5WT8J`: the script high in `<head>` and the `<noscript>` iframe immediately after `<body>`, exactly once each. These pages are plain HTML, so **a new page needs both parts added by hand**. Copy them from `index.html`. `node tests/gtm.test.js` (run by the tests workflow) fails if any page is missing them, has them twice, or carries another container or Analytics ID.
