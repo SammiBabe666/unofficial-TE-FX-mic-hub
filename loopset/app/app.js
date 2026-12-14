@@ -1,4 +1,4 @@
-// Nola Drift Offline Loopset · the instrument.
+// Nola Drift Offline Loopset · the creative audio tool.
 import { VERSION } from './version.js';
 import { buildLoopWav } from './core/wav.js';
 import {

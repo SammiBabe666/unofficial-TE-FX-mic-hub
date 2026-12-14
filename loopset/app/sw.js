@@ -1,6 +1,6 @@
 // Nola Drift Offline Loopset · service worker.
 // The build step (scripts/build-web.mjs) fills in VERSION and the list of files to keep offline.
-const VERSION = '1.0.0-906430fd02';
+const VERSION = '1.0.1-00ce4460eb';
 const ASSETS = [
   "./",
   "./app.js",

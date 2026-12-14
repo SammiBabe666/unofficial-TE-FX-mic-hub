@@ -13,12 +13,18 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })(window,document,'script','dataLayer','GTM-NVW5WT8J');</script>
 <!-- End Google Tag Manager -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Nola Drift Offline Loopset · standalone instrument</title>
-<meta name="description" content="An independent offline loop tool for the K.O.-AMP 35 looper: load a track, set the looper length, save a 48 kHz loop WAV. For macOS, Windows and the browser.">
+<title>Nola Drift Offline Loopset 1.0.1 | Offline Loop Preparation Tool</title>
+<meta name="description" content="Explore Nola Drift Offline Loopset 1.0.1, an independent offline-capable audio tool for preparing loops for the K.O.-AMP 35 looper on macOS, Windows and in the browser.">
 <link rel="canonical" href="https://fx.noladrift.com/loopset.html">
-<meta property="og:title" content="Nola Drift Offline Loopset">
-<meta property="og:description" content="Prepare your own loops for the K.O.-AMP 35 looper. macOS, Windows and browser, fully offline.">
+<meta property="og:title" content="Nola Drift Offline Loopset 1.0.1 | Offline Loop Preparation Tool">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fx.noladrift.com/loopset.html">
+<meta property="og:description" content="An independent offline-capable audio tool for preparing loops on macOS, Windows and in the browser.">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:image" content="https://fx.noladrift.com/media/loopset_og.jpg">
+<meta property="og:image:width" content="1240">
+<meta property="og:image:height" content="820">
+<meta property="og:image:alt" content="The Nola Drift Offline Loopset with a track loaded: a waveform with its first loop marked in violet.">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
@@ -52,7 +58,7 @@ section{padding:46px 0;border-top:1px solid var(--line)}
 .ed .os{font:12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 .ed .btns{display:flex;flex-direction:column;gap:8px;margin:6px 0}
 .ed .btns .button{justify-content:space-between}
-.ed .status{font:12px/1.5 var(--mono);color:var(--mute);margin:0}
+.ed .status{font:12px/1.5 var(--mono);color:var(--mute);margin:0}.ed .req{margin:0;font-size:14px}.ed.yours{border-color:var(--v);box-shadow:0 0 0 2px rgba(138,98,214,.25)}.ed.yours .os::after{content:" · this computer";color:var(--v)}.which{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-size:14px;margin:0 0 16px}
 .ed ol{margin:0;padding-left:18px;font-size:14px}.ed li{margin:3px 0}
 .ed details{font-size:14px}.ed summary{cursor:pointer;font:12px var(--mono);text-transform:lowercase}
 .meta{font:12px var(--mono);color:var(--mute);margin-top:12px}
@@ -80,43 +86,51 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <main>
 <section class="hero">
-<div class="eyebrow">standalone instruments · macOS · windows · browser <span class="new">new</span></div>
+<div class="eyebrow">creative tools · part of the fx hub collection · version 1.0.1 <span class="new">new</span></div>
 <h1><span class="nd">Nola Drift</span> offline <em>loopset</em></h1>
-<p class="lead">An independent offline loop workstation inspired by experimental electronic music hardware. Load your own track, set how many bars the looper repeats, and save a 48 kHz loop that the K.O.‑AMP 35 looper locks onto. It works the way the official loop set tool works, keeps working with the internet switched off, and runs on macOS, Windows and in your browser.</p>
-<div class="cta"><a class="button primary" href="loopset/app/">launch in your browser →</a><a class="button" href="#download">download for mac / windows ↓</a></div>
+<p class="lead">An independent, offline creative audio tool for preparing loops. Load your own track, let it find the tempo and bars, set how many bars the looper repeats, and save a 48 kHz loop that the K.O.‑AMP 35 looper locks onto. It works the way the official loop set tool works, keeps working with the internet switched off, and comes in three editions: macOS, Windows and the browser.</p>
+<div class="cta"><a class="button primary" href="#download">download 1.0.1 ↓</a><a class="button" href="loopset/app/" data-loopset="launch_browser">launch in your browser →</a></div>
 <img class="shot" src="media/loopset_screen.webp" width="2480" height="1640" alt="The Nola Drift Offline Loopset: cream keys on a charcoal faceplate, a green phosphor screen showing a waveform with the first loop highlighted in violet, looper length 4 bars, tempo 128.">
 </section>
 
 <section id="download">
 <h2>download</h2>
-<p class="meta" id="rel-meta">checking the latest release…</p>
+<p class="meta" id="rel-meta">current version <b data-ver>1.0.1</b> · released <span data-date>december 14, 2026</span> · <a href="https://github.com/SammiBabe666/ND-TE-unofficial-offline-loopset-tool-/releases/tag/v1.0.1" data-rel-notes data-loopset="release_notes" target="_blank" rel="noopener">release notes ↗</a></p>
+<p class="which" id="which">which one do i need? <b>a mac</b> → the macOS <b>.dmg</b>. <b>a windows pc</b> → the windows <b>installer</b>. <b>a phone, tablet, chromebook or linux</b> → the <b>browser edition</b>. all three make exactly the same loop files.</p>
 <div class="editions">
-  <div class="ed" id="ed-mac">
-    <div class="os"> macOS</div>
+  <div class="ed" id="ed-mac" data-os="mac">
+    <div class="os">macOS · universal</div>
     <h3>mac app</h3>
-    <p style="margin:0;font-size:14px">one universal app for apple silicon and intel macs. macOS 11 or newer.</p>
-    <div class="btns" data-slot="mac"></div>
-    <p class="status" data-status="mac"></p>
-    <details><summary>installation</summary><ol><li>open the <b>.dmg</b> and drag the app into <b>applications</b> (or unzip the .zip).</li><li>open it. if macOS says it can't verify the app, open <b>system settings → privacy &amp; security</b> and click <b>open anyway</b>. you only do this once.</li></ol></details>
+    <p class="req">one app for apple silicon (m1 and later) and intel macs. macOS 11 big sur or newer.</p>
+    <div class="btns" data-slot="mac">
+      <a class="button dark" href="https://github.com/SammiBabe666/ND-TE-unofficial-offline-loopset-tool-/releases/download/v1.0.1/Nola-Drift-Offline-Loopset-1.0.1-mac-universal.dmg" download data-nd-item="loopset-mac-dmg" data-asset="mac-dmg"><span>macOS universal · .dmg ↓</span><small><span data-size>174 mb</span> · recommended</small></a>
+      <a class="button" href="https://github.com/SammiBabe666/ND-TE-unofficial-offline-loopset-tool-/releases/download/v1.0.1/Nola-Drift-Offline-Loopset-1.0.1-mac-universal.zip" download data-nd-item="loopset-mac-zip" data-asset="mac-zip"><span>macOS universal · .zip ↓</span><small data-size>168 mb</small></a>
+    </div>
+    <p class="status"><span class="v">version <span data-ver>1.0.1</span></span> · not notarized by apple yet, so macOS asks once (see below).</p>
+    <details><summary>installation</summary><ol><li>open the <b>.dmg</b> and drag <b>Nola Drift Offline Loopset</b> into <b>applications</b>. (with the .zip: double‑click it, then move the app into applications.)</li><li>open it. when macOS says it can't verify the app, close the message, open <b>system settings → privacy &amp; security</b>, scroll down and click <b>open anyway</b>. you only do this once.</li></ol></details>
   </div>
-  <div class="ed" id="ed-win">
-    <div class="os">windows</div>
+  <div class="ed" id="ed-win" data-os="win">
+    <div class="os">windows · 64‑bit</div>
     <h3>windows app</h3>
-    <p style="margin:0;font-size:14px">windows 10 or 11, 64‑bit. nothing else to install.</p>
-    <div class="btns" data-slot="win"></div>
-    <p class="status" data-status="win"></p>
-    <details><summary>installation</summary><ol><li><b>installer:</b> run it, choose a folder and whether you want a desktop shortcut. it's in the start menu afterwards, and uninstalls from settings → apps.</li><li><b>portable:</b> no install, just double‑click it (works from a usb stick).</li><li>if windows says <b>"windows protected your pc"</b>, click <b>more info → run anyway</b>.</li></ol></details>
+    <p class="req">windows 10 or 11, 64‑bit. nothing else to install.</p>
+    <div class="btns" data-slot="win">
+      <a class="button dark" href="https://github.com/SammiBabe666/ND-TE-unofficial-offline-loopset-tool-/releases/download/v1.0.1/Nola-Drift-Offline-Loopset-1.0.1-win-x64-setup.exe" download data-nd-item="loopset-win-setup" data-asset="win-setup"><span>windows installer · .exe ↓</span><small><span data-size>78 mb</span> · recommended</small></a>
+      <a class="button" href="https://github.com/SammiBabe666/ND-TE-unofficial-offline-loopset-tool-/releases/download/v1.0.1/Nola-Drift-Offline-Loopset-1.0.1-win-x64-portable.exe" download data-nd-item="loopset-win-portable" data-asset="win-portable"><span>windows portable · .exe ↓</span><small data-size>78 mb</small></a>
+    </div>
+    <p class="status"><span class="v">version <span data-ver>1.0.1</span></span> · the <b>installer</b> adds a start‑menu entry and an uninstaller. the <b>portable</b> app runs without installing (even from a usb stick).</p>
+    <details><summary>installation</summary><ol><li><b>installer:</b> run it, choose a folder and whether you want a desktop shortcut. it's in the start menu afterwards and uninstalls from settings → apps.</li><li><b>portable:</b> no install, just double‑click it. it starts a little slower because it unpacks itself each time.</li><li>if windows says <b>"windows protected your pc"</b>, click <b>more info → run anyway</b>. the app isn't signed with a paid certificate yet.</li></ol></details>
   </div>
-  <div class="ed" id="ed-web">
-    <div class="os">browser</div>
+  <div class="ed" id="ed-web" data-os="web">
+    <div class="os">browser · offline‑capable</div>
     <h3>browser edition</h3>
-    <p style="margin:0;font-size:14px">chrome, edge, safari or firefox, on a computer, phone or tablet.</p>
-    <div class="btns"><a class="button dark" href="loopset/app/">launch the app <span>→</span></a></div>
-    <p class="status" id="web-version">version <span data-webver>…</span>, works offline once loaded</p>
-    <details><summary>install it like an app</summary><ol><li><b>chrome / edge:</b> the install icon in the address bar.</li><li><b>android:</b> menu → install app.</li><li><b>iphone / ipad:</b> share → add to home screen.</li></ol></details>
+    <p class="req">current chrome, edge, safari or firefox, on a computer, phone or tablet. nothing to download.</p>
+    <div class="btns"><a class="button dark" href="loopset/app/" data-loopset="launch_browser"><span>launch the browser edition →</span><small>version <span data-webver>1.0.1</span></small></a></div>
+    <p class="status">open it once online and wait for the light to say <b>offline ready</b>; after that it works with no connection.</p>
+    <details><summary>install it like an app</summary><ol><li><b>chrome / edge (computer):</b> the install icon at the right of the address bar.</li><li><b>safari (mac):</b> file → add to dock.</li><li><b>android:</b> menu → install app.</li><li><b>iphone / ipad:</b> share → add to home screen (this also keeps it offline reliably).</li></ol></details>
   </div>
 </div>
-<p class="meta">every file comes from the <a href="https://github.com/SammiBabe666/ND-TE-unofficial-offline-loopset-tool-/releases" target="_blank" rel="noopener">github releases page</a>, built and checked automatically before it's published. <span id="sums"></span></p>
+<p class="cta" style="margin-top:20px"><a class="button" href="https://github.com/SammiBabe666/ND-TE-unofficial-offline-loopset-tool-/releases" data-loopset="view_releases" target="_blank" rel="noopener">view all releases on github ↗</a><a class="button" href="https://github.com/SammiBabe666/ND-TE-unofficial-offline-loopset-tool-/releases/download/v1.0.1/SHA256SUMS.txt" download data-nd-item="loopset-checksums" data-asset="sums">sha‑256 checksums ↓</a></p>
+<p class="meta">every file comes straight from the github release, built and checked on real mac and windows machines before it was published.</p>
 </section>
 
 <section id="how">
@@ -157,16 +171,25 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </section>
 
 <section id="notes">
-<h2>release notes</h2>
-<div class="notes" id="notes-body">version 1.0.0, the first release. prepare loops for the k.o.‑amp 35 looper, offline, on macOS, windows and in the browser.</div>
+<h2>release notes · 1.0.1</h2>
+<div class="notes" id="notes-body"><b>1.0.1 · december 14, 2026.</b> the first release of the desktop editions (1.0.0 was the browser edition only).
+· a universal macOS app for apple silicon and intel, as a .dmg and a .zip
+· a windows installer and a portable windows app
+· load a track (wav or aiff; mp3, flac, ogg and m4a where supported), at least 10 seconds long
+· automatic 48 kHz conversion and tempo detection; tempo, beats per bar and loop points kept from prepared files
+· looper length, beats per bar (3 or 4), half or double tempo, total bars and detect tempo
+· warnings when a loop is too long (over 20 seconds), too short (under 5) or won't divide the track evenly
+· saves a 48 kHz wav with its loop and tempo inside, named like mytrack_120bpm_4bars.wav
+· works fully offline</div>
+<p class="meta"><a href="https://github.com/SammiBabe666/ND-TE-unofficial-offline-loopset-tool-/releases/tag/v1.0.1" data-loopset="release_notes" target="_blank" rel="noopener">full 1.0.1 release notes on github ↗</a> · <a href="https://github.com/SammiBabe666/ND-TE-unofficial-offline-loopset-tool-" data-loopset="source" target="_blank" rel="noopener">source repository ↗</a></p>
 </section>
 
 <section id="about">
 <h2>about</h2>
-<p>made by <span class="nd">Nola Drift</span>. an instrument you can take into the dark, disconnect from the world, and still make something beautiful.</p>
-<p><a class="button" href="https://github.com/SammiBabe666/ND-TE-unofficial-offline-loopset-tool-" target="_blank" rel="noopener">source code on github ↗</a></p>
+<p>made by <span class="nd">Nola Drift</span>: a creative audio tool you can take into the dark, disconnect from the world, and still make something beautiful. part of the fx hub collection of strange little tools.</p>
+<p><a class="button" href="https://github.com/SammiBabe666/ND-TE-unofficial-offline-loopset-tool-" data-loopset="source" target="_blank" rel="noopener">source code on github ↗</a></p>
 <p class="meta">license: original code under the <a href="https://github.com/SammiBabe666/ND-TE-unofficial-offline-loopset-tool-/blob/main/LICENSE" target="_blank" rel="noopener">mit license</a>. the <span class="nd">Nola Drift</span> name, wordmark and artwork are © <span class="nd">Nola Drift</span>.</p>
-<p class="note"><b>unofficial project.</b> <span class="nd">Nola Drift</span> Offline Loopset is an independent community passion project. It is not affiliated with, sponsored by, or endorsed by Teenage Engineering. All product names and trademarks belong to their respective owners. Licensing the original code grants no rights to Teenage Engineering firmware, software, branding or other intellectual property. No Teenage Engineering code, sounds or graphics are included.</p>
+<p class="note"><b>unofficial project.</b> <span class="nd">Nola Drift</span> Offline Loopset is an independent community passion project. It is not affiliated with, sponsored by, or endorsed by Teenage Engineering. All product names and trademarks belong to their respective owners. The MIT license covers the original project code only and grants no rights to Teenage Engineering firmware, software, branding or other intellectual property. No Teenage Engineering proprietary firmware, code, samples or graphics are included.</p>
 </section>
 </main>
 
@@ -175,46 +198,50 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <script>
 (function () {
   var REPO = 'SammiBabe666/ND-TE-unofficial-offline-loopset-tool-';
-  // Buttons appear only for files that are really attached to the latest published release.
-  var WANT = {
-    mac: [{ re: /-mac-universal\.dmg$/i, label: 'download dmg', item: 'loopset-mac-dmg' }, { re: /-mac-universal\.zip$/i, label: 'download zip', item: 'loopset-mac-zip' }],
-    win: [{ re: /-win-x64-setup\.exe$/i, label: 'download installer', item: 'loopset-win-setup' }, { re: /-win-x64-portable\.exe$/i, label: 'download portable', item: 'loopset-win-portable' }]
-  };
-  var mb = function (b) { return (b / 1048576).toFixed(0) + ' mb'; };
-  var $ = function (s) { return document.querySelector(s); };
-  function render(rel) {
-    var assets = (rel && rel.assets) || [];
-    Object.keys(WANT).forEach(function (os) {
-      var slot = $('[data-slot="' + os + '"]'), shown = 0;
-      WANT[os].forEach(function (w, i) {
-        var a = assets.filter(function (x) { return w.re.test(x.name) && x.state === 'uploaded' && x.size > 100000; })[0];
-        if (!a) return;
-        var el = document.createElement('a');
-        el.className = 'button' + (i === 0 ? ' dark' : '');
-        el.href = a.browser_download_url; el.setAttribute('download', a.name); el.setAttribute('data-nd-item', w.item);
-        el.innerHTML = '<span></span><small></small>';
-        el.firstChild.textContent = w.label + ' ↓'; el.lastChild.textContent = mb(a.size);
-        slot.appendChild(el); shown++;
-      });
-      $('[data-status="' + os + '"]').textContent = shown ? ('version ' + rel.tag_name.replace(/^v/, '')) :
-        'being built and checked right now. the download appears here as soon as it passes. meanwhile the browser edition works on this computer too.';
-    });
-    if (rel && rel.tag_name) {
-      $('#rel-meta').textContent = 'latest release: ' + rel.tag_name + (rel.published_at ? ' · ' + new Date(rel.published_at).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' }) : '');
-      var sums = assets.filter(function (x) { return x.name === 'SHA256SUMS.txt'; })[0];
-      if (sums) $('#sums').innerHTML = '<a href="' + sums.browser_download_url + '">sha‑256 checksums</a>.';
-      if (rel.body) $('#notes-body').textContent = rel.body.split(/\n### Checksums/)[0].replace(/^#+\s*/gm, '').replace(/\*\*/g, '').trim();
-    } else {
-      $('#rel-meta').textContent = 'the desktop apps are on their way. the browser edition is ready now.';
-    }
-  }
+  var $ = function (q) { return document.querySelector(q); }, $$ = function (q) { return Array.prototype.slice.call(document.querySelectorAll(q)); };
+  var mb = function (b) { return Math.round(b / 1048576) + ' mb'; };
+
+  // Point out the edition for this computer (a hint only; every edition stays visible).
+  var ua = navigator.userAgent || '', mobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(ua));
+  var mine = mobile || /CrOS|Linux/.test(ua) ? 'web' : /Mac/.test(ua) ? 'mac' : /Win/.test(ua) ? 'win' : 'web';
+  var card = $('[data-os="' + mine + '"]'); if (card) card.classList.add('yours');
+
+  // Analytics: downloads are counted by /hub/downloads.js (nd_download, one per click, labelled by data-nd-item).
+  // Launching the browser edition and visiting GitHub are not downloads, so they send one nd_loopset event each.
+  var last = 0;
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-loopset]');
+    if (!a || Date.now() - last < 800) return;
+    last = Date.now();
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: 'nd_loopset', loopset_action: a.getAttribute('data-loopset'), loopset_version: ($('[data-ver]') || {}).textContent || '' });
+  }, true);
+
+  // The 1.0.1 links in this page are the verified files. If GitHub has a newer published release that has
+  // every one of these files, switch to it; otherwise leave the verified 1.0.1 links exactly as they are.
+  var WANT = { 'mac-dmg': /-mac-universal\.dmg$/i, 'mac-zip': /-mac-universal\.zip$/i, 'win-setup': /-win-x64-setup\.exe$/i, 'win-portable': /-win-x64-portable\.exe$/i, sums: /^SHA256SUMS\.txt$/ };
+  var newer = function (a, b) { a = a.replace(/^v/, '').split('.').map(Number); b = b.split('.').map(Number); for (var i = 0; i < 3; i++) { if ((a[i] || 0) !== (b[i] || 0)) return (a[i] || 0) > (b[i] || 0); } return false; };
   fetch('https://api.github.com/repos/' + REPO + '/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
-    .then(function (r) { return r.ok ? r.json() : null; }).then(render).catch(function () {
-      render(null);
-      $('#rel-meta').innerHTML = 'couldn\'t reach github just now. see the <a href="https://github.com/' + REPO + '/releases">releases page</a>.';
-    });
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (rel) {
+      if (!rel || rel.draft || rel.prerelease || !newer(rel.tag_name, '1.0.1')) return;
+      var found = {};
+      Object.keys(WANT).forEach(function (k) {
+        found[k] = (rel.assets || []).filter(function (x) { return WANT[k].test(x.name) && x.state === 'uploaded' && (k === 'sums' || x.size > 100000); })[0];
+      });
+      if (Object.keys(WANT).some(function (k) { return !found[k]; })) return; // incomplete: keep 1.0.1
+      Object.keys(found).forEach(function (k) {
+        var a = $('[data-asset="' + k + '"]'); if (!a) return;
+        a.href = found[k].browser_download_url;
+        var sz = a.querySelector('[data-size]'); if (sz) sz.textContent = mb(found[k].size);
+      });
+      var v = rel.tag_name.replace(/^v/, '');
+      $$('[data-ver]').forEach(function (e) { e.textContent = v; });
+      $$('[data-rel-notes]').forEach(function (e) { e.href = rel.html_url; });
+      if (rel.published_at) $('[data-date]').textContent = new Date(rel.published_at).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }).toLowerCase();
+    }).catch(function () {});
   fetch('loopset/app/build.json', { cache: 'no-cache' }).then(function (r) { return r.json(); })
-    .then(function (b) { $('[data-webver]').textContent = b.version; }).catch(function () { $('[data-webver]').textContent = '1.0.0'; });
+    .then(function (b) { $$('[data-webver]').forEach(function (e) { e.textContent = b.version; }); }).catch(function () {});
 })();
 </script>
 <script src="/hub/consent.js?v=2" data-theme="auto" defer></script><script src="/hub/downloads.js?v=1" defer></script>

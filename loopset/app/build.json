@@ -1,6 +1,6 @@
 {
   "name": "nola-drift-offline-loopset",
-  "version": "1.0.0",
-  "build": "1.0.0-906430fd02",
+  "version": "1.0.1",
+  "build": "1.0.1-00ce4460eb",
   "edition": "hub"
 }
