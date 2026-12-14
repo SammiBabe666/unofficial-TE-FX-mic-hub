@@ -1,4 +1,4 @@
-// Nola Drift Offline Loopset · WAV and AIFF reading/writing.
+// Nola Drift Ring Ritual · WAV and AIFF reading/writing.
 // Pure functions, no DOM: the same file runs in the browser, in Electron and in Node tests.
 //
 // A prepared loop is an ordinary PCM WAV at 48 kHz with two extra chunks the
@@ -128,7 +128,7 @@ export function encodePcmWav(channels, sampleRate, bits) {
 }
 
 /**
- * Builds the file that goes onto the EP-plug drive.
+ * Builds the file that goes onto the USB drive.
  *  - keeps every chunk of the source except old smpl/acid chunks
  *  - resizes the audio to totalSamples (silence is added at the end, or the tail is cut)
  *  - appends a smpl chunk looping 0..loopEndSample and an acid chunk with tempo, beats and meter

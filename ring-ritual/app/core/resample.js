@@ -1,4 +1,4 @@
-// Nola Drift Offline Loopset · sample-rate conversion to 48 kHz.
+// Nola Drift Ring Ritual · sample-rate conversion to 48 kHz.
 // Kaiser-windowed sinc interpolation with a polyphase table. Good quality, no dependencies.
 
 function bessel0(x) {

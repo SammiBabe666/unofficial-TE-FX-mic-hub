@@ -1,4 +1,4 @@
-// Nola Drift Offline Loopset · the loop arithmetic.
+// Nola Drift Ring Ritual · the loop arithmetic.
 // Everything here is pure and tested in Node (tests/loopmath.test.mjs).
 
 export const MIN_FILE_SEC = 10;   // shorter files are refused

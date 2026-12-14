@@ -1,4 +1,4 @@
-// Nola Drift Offline Loopset · preview player.
+// Nola Drift Ring Ritual · preview player.
 // Plays the prepared audio on a loop so you can hear where the looper will wrap around.
 // Output chain: source -> volume -> limiter -> speakers. The limiter keeps the preview from ever clipping hard.
 

@@ -1,4 +1,4 @@
-// Nola Drift Offline Loopset · opening and saving files, in the browser and in the desktop app.
+// Nola Drift Ring Ritual · opening and saving files, in the browser and in the desktop app.
 // The desktop app (Electron) exposes window.ndDesktop from its preload script; the browser uses web APIs.
 
 export const desktop = typeof window !== 'undefined' ? window.ndDesktop || null : null;
@@ -23,7 +23,7 @@ export async function pickFile(input) {
 
 /**
  * Saves bytes as `name`. Returns { saved: true, where } or { saved: false } when cancelled.
- * Desktop: native save dialog. Chrome/Edge: the system save picker (you can pick the EP-plug drive).
+ * Desktop: native save dialog. Chrome/Edge: the system save picker (you can pick the USB drive).
  * Phones: the share sheet. Anything else: a normal download.
  */
 export async function saveFile(name, bytes) {

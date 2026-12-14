@@ -1,4 +1,4 @@
-// Nola Drift Offline Loopset · turning whatever was loaded into a 48 kHz WAV ready for the looper.
+// Nola Drift Ring Ritual · turning whatever was loaded into a 48 kHz WAV ready for the looper.
 // Used by the worker (dsp-worker.js) and directly when workers aren't available.
 
 import { parseWav, isPassThrough, outputBits, decodePcm, encodePcmWav, isAiff, decodeAiff, TARGET_RATE } from './wav.js';

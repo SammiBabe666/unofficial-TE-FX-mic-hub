@@ -1,8 +1,6 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<!-- Consent defaults: must run before Google Tag Manager (see /hub/consent.js) -->
+<html lang="en"><head><meta charset="utf-8">
+<!-- Consent defaults: must run before Google Tag Manager (see /js/consent.js) -->
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
 gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',wait_for_update:500,region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});
 gtag('consent','default',{analytics_storage:'granted',ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted'});
@@ -14,199 +12,17 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','GTM-NVW5WT8J');</script>
 <!-- End Google Tag Manager -->
-<link rel="canonical" href="https://fx.noladrift.com/loopset/app/index.html">
-<meta property="og:title" content="Nola Drift Offline Loopset">
-<meta property="og:description" content="Prepare your own loops for the K.O.-AMP 35 looper, offline.">
-<meta property="og:image" content="https://fx.noladrift.com/loopset/app/icons/icon-512.png">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Nola Drift Offline Loopset</title>
-<meta name="description" content="Prepare your own loops for the K.O.-AMP 35 looper, offline. Load a track, set the looper length, save a 48 kHz WAV that the looper syncs to. An unofficial Nola Drift tool.">
-<meta name="theme-color" content="#0d0c0e">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.googletagmanager.com; frame-src https://www.googletagmanager.com">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" href="icons/icon-192.png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="stylesheet" href="styles.css">
-</head>
-<body>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nola Drift Ring Ritual</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://fx.noladrift.com/ring-ritual/app/index.html">
+<meta http-equiv="refresh" content="0; url=../../ring-ritual/app/">
+<script>location.replace('../../ring-ritual/app/' + location.hash);</script>
+</head><body style="background:#111;color:#ddd;font-family:system-ui,sans-serif;padding:2em">
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NVW5WT8J"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <symbol id="moth" viewBox="0 0 64 48">
-      <path d="M32 9c-1.6 0-2.6 1.6-2.6 4v24c0 2.6 1 5 2.6 5s2.6-2.4 2.6-5V13c0-2.4-1-4-2.6-4z"/>
-      <path d="M29.8 9.5C27 5 24.5 2.6 22 1.8M34.2 9.5C37 5 39.5 2.6 42 1.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-      <path d="M29 15C20 6 6 4 2.5 9.5 0 14 6 23 15 26.5c5 2 10 1.5 14-1.5z"/>
-      <path d="M35 15c9-9 23-11 26.5-5.5C64 14 58 23 49 26.5c-5 2-10 1.5-14-1.5z"/>
-      <path d="M29 27c-8 0-16 4-17.5 9.5C10 42 15.5 46 21 44c4-1.5 7-6 8-11zM35 27c8 0 16 4 17.5 9.5C54 42 48.5 46 43 44c-4-1.5-7-6-8-11z"/>
-      <circle cx="16" cy="15" r="4.2" fill="var(--void)"/><circle cx="16" cy="15" r="1.8"/>
-      <circle cx="48" cy="15" r="4.2" fill="var(--void)"/><circle cx="48" cy="15" r="1.8"/>
-    </symbol>
-    <symbol id="eye" viewBox="0 0 40 24">
-      <path d="M2 12C8 4 14 1.5 20 1.5S32 4 38 12c-6 8-12 10.5-18 10.5S8 20 2 12z" fill="none" stroke="currentColor" stroke-width="1.6"/>
-      <circle cx="20" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="20" cy="12" r="2.4"/>
-      <path d="M20 0v-6M8 3 5-2M32 3l3-5" stroke="currentColor" stroke-width="1.4" transform="translate(0 0)"/>
-    </symbol>
-  </defs>
-</svg>
-
-<div class="room">
-  <header class="brand">
-    <a class="mark" href="#" aria-label="Nola Drift"><img src="assets/nd-wordmark.png" alt="Nola Drift" width="600" height="379"></a>
-    <div class="title">
-      <span class="eyebrow">static oracle tools · no.35</span>
-      <h1>offline loopset</h1>
-    </div>
-    <div class="status">
-      <span class="led" id="offline-led" data-state="idle" aria-hidden="true"></span>
-      <span id="offline-text">checking…</span>
-      <button type="button" class="update" id="update-btn" hidden>new version · reload</button>
-    </div>
-    <nav class="links">
-      <button type="button" data-open="help">help</button>
-      <button type="button" data-open="keys">keys</button>
-      <button type="button" data-open="about">about</button>
-    </nav>
-  </header>
-
-  <main class="device" id="device">
-    <span class="screw tl" aria-hidden="true"></span><span class="screw tr" aria-hidden="true"></span>
-    <span class="screw bl" aria-hidden="true"></span><span class="screw br" aria-hidden="true"></span>
-    <div class="plate-label" aria-hidden="true">nola drift · loop set · for the k.o.–amp 35 looper</div>
-
-    <section class="controls" aria-label="loop settings">
-      <button type="button" class="key load" id="load-btn">
-        <svg class="moth" aria-hidden="true"><use href="#moth"/></svg>
-        <span>load track</span>
-      </button>
-
-      <div class="file" id="file" hidden>
-        <button type="button" class="file-name" id="file-name" title="load another file"></button>
-        <button type="button" class="close" id="close-btn" aria-label="close file">✕</button>
-        <div class="file-meta" id="file-meta"></div>
-      </div>
-
-      <div class="row" data-row="loop">
-        <label id="lbl-loop">looper length</label>
-        <button type="button" class="key arrow" data-act="loop-down" aria-label="looper length down" aria-describedby="lbl-loop">◀</button>
-        <output class="lcd" id="v-loop" aria-labelledby="lbl-loop"></output>
-        <button type="button" class="key arrow" data-act="loop-up" aria-label="looper length up" aria-describedby="lbl-loop">▶</button>
-      </div>
-      <div class="row" data-row="meter">
-        <label id="lbl-meter">beats per bar <small>3/4 or 4/4</small></label>
-        <button type="button" class="key arrow" data-act="meter-3" aria-label="three beats per bar">3</button>
-        <output class="lcd" id="v-meter" aria-labelledby="lbl-meter"></output>
-        <button type="button" class="key arrow" data-act="meter-4" aria-label="four beats per bar">4</button>
-      </div>
-      <div class="row" data-row="tempo">
-        <label id="lbl-tempo">tempo <small>bpm · half or double</small></label>
-        <button type="button" class="key arrow" data-act="bpm-half" aria-label="halve the tempo">½</button>
-        <output class="lcd" id="v-tempo" aria-labelledby="lbl-tempo"></output>
-        <button type="button" class="key arrow" data-act="bpm-double" aria-label="double the tempo">×2</button>
-      </div>
-      <div class="row" data-row="bars">
-        <label id="lbl-bars">total bars</label>
-        <button type="button" class="key arrow" data-act="bars-down" aria-label="fewer total bars">◀</button>
-        <output class="lcd" id="v-bars" aria-labelledby="lbl-bars"></output>
-        <button type="button" class="key arrow" data-act="bars-up" aria-label="more total bars">▶</button>
-      </div>
-      <button type="button" class="key wide" id="detect-btn" title="find the tempo from the audio">detect tempo</button>
-    </section>
-
-    <section class="screen" id="screen" aria-label="oracle screen">
-      <div class="glass">
-        <div class="empty" id="empty">
-          <p class="lead">prepare your track for the<br>k.o.–amp 35 looper</p>
-          <ol>
-            <li><b>load a sound file</b><br>tempo and bars are found for you</li>
-            <li><b>set the looper length</b> in bars</li>
-            <li><b>save the file</b> to your ep‑plug drive</li>
-          </ol>
-          <p class="adjust">if needed you can adjust:<br>· beats per bar: 3 or 4<br>· the found tempo (half or double)<br>· total bars</p>
-          <p class="drop-hint">or drop a file anywhere</p>
-          <svg class="eye" aria-hidden="true"><use href="#eye"/></svg>
-        </div>
-        <div class="readout" id="readout" hidden>
-          <div class="big"><span id="r-loop-sec">0.000</span><small>sec loop</small></div>
-          <div class="big"><span id="r-loop-bars">0</span><small id="r-bars-word">bars</small></div>
-          <div class="big dim"><span id="r-out">0.0</span><small>sec saved</small></div>
-        </div>
-        <canvas id="wave" aria-label="waveform with loop points" role="img"></canvas>
-        <div class="warning" id="warning" role="alert" hidden><b id="w-title"></b><span id="w-msg"></span><span class="w-hint">adjust looper length</span></div>
-        <div class="message" id="message" aria-live="polite"></div>
-        <div class="dropzone" id="dropzone" hidden><span>drop to load</span></div>
-      </div>
-    </section>
-
-    <section class="deck" aria-label="listen and save">
-      <button type="button" class="key play" id="play-btn" aria-pressed="false"><span class="glyph" aria-hidden="true">▶</span><span class="txt">play</span></button>
-      <div class="hear" role="radiogroup" aria-label="what to hear">
-        <span class="hear-label">hear</span>
-        <button type="button" role="radio" aria-checked="true" data-hear="track">whole file</button>
-        <button type="button" role="radio" aria-checked="false" data-hear="loop">one loop</button>
-      </div>
-      <div class="knob-wrap">
-        <div class="knob" id="vol" role="slider" tabindex="0" aria-label="preview volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80"><span class="pointer"></span></div>
-        <span class="knob-label">volume</span>
-      </div>
-      <button type="button" class="key save" id="save-btn"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v11m-5-5 5 5 5-5M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>save to ep‑plug</span></button>
-    </section>
-  </main>
-
-  <footer class="foot">
-    <span><b>nola drift offline loopset</b> · <span id="version"></span> · works without the internet</span>
-    <span>an independent community passion project. not affiliated with, sponsored by, or endorsed by teenage engineering. all product names and trademarks belong to their respective owners.</span>
-  </footer>
-</div>
-
-<input type="file" id="file-input" hidden>
-
-<dialog id="help" aria-labelledby="help-h">
-  <h2 id="help-h">how it works</h2>
-  <p>the k.o.–amp 35 plays loops from its ep‑plug usb drive, and its looper can lock onto them. this tool makes a file the looper understands: a 48 kHz wav that knows its own tempo and where the loop wraps.</p>
-  <ol>
-    <li><b>load track.</b> pick a wav (or aiff, mp3, flac where your system can read it), or drop it on the window. it must be at least 10 seconds long. anything that isn't 48 kHz is converted for you.</li>
-    <li><b>listen.</b> press play (or space). the screen shows the loop: the bright part is one loop, the thin lines show where each repeat starts.</li>
-    <li><b>looper length.</b> how many bars the looper repeats. aim for 5 to 20 seconds. the screen tells you if it is too long (can't save), too short, or doesn't divide the track evenly (the loop will drift).</li>
-    <li><b>beats per bar.</b> most music counts 4 (one‑two‑three‑four). if it sways like a waltz (one‑two‑three), choose 3.</li>
-    <li><b>tempo.</b> how fast the track is, in beats per minute. it is read from the file or found by listening. if the loop feels twice too fast or slow, press ½ or ×2. <b>detect tempo</b> listens again.</li>
-    <li><b>total bars.</b> how long the track is, in bars. when the looper length divides it evenly, the saved file is trimmed or padded with silence to a whole number of loops.</li>
-    <li><b>save to ep‑plug.</b> the file is named like <code>mytrack_120bpm_4bars.wav</code>. save it onto the ep‑plug drive (or anywhere, then copy it over).</li>
-  </ol>
-  <p class="small">nothing leaves your device. files are read and written locally.</p>
-  <form method="dialog"><button class="key">close</button></form>
-</dialog>
-
-<dialog id="keys" aria-labelledby="keys-h">
-  <h2 id="keys-h">keyboard</h2>
-  <dl class="keys">
-    <dt>space</dt><dd>play / stop</dd>
-    <dt>o</dt><dd>load track</dd>
-    <dt>s</dt><dd>save to ep‑plug</dd>
-    <dt>[ ]</dt><dd>looper length down / up</dd>
-    <dt>- =</dt><dd>total bars down / up</dd>
-    <dt>3 4</dt><dd>beats per bar</dd>
-    <dt>h d</dt><dd>half / double tempo</dd>
-    <dt>t</dt><dd>detect tempo</dd>
-    <dt>l</dt><dd>hear whole file / one loop</dd>
-    <dt>esc</dt><dd>close the file</dd>
-  </dl>
-  <form method="dialog"><button class="key">close</button></form>
-</dialog>
-
-<dialog id="about" aria-labelledby="about-h">
-  <h2 id="about-h">about</h2>
-  <p><b>nola drift offline loopset</b> <span id="about-version"></span></p>
-  <p>a tool you can take into the dark, disconnect from the world, and still make something beautiful.</p>
-  <p>made by nola drift (sammibabe666). original code under the mit license; artwork © nola drift.</p>
-  <p class="small">nola drift offline loopset is an independent community passion project. it is not affiliated with, sponsored by, or endorsed by teenage engineering. all product names and trademarks belong to their respective owners. this license covers the original code only and grants no rights to teenage engineering firmware, software, branding or other intellectual property. it reproduces the observable behaviour of the k.o.–amp 35 loop set web tool; no teenage engineering code, sounds or graphics are included.</p>
-  <p class="small"><a href="https://github.com/SammiBabe666/ND-TE-unofficial-offline-loopset-tool-" target="_blank" rel="noopener">source code</a> · <a href="https://fx.noladrift.com/loopset.html" target="_blank" rel="noopener">fx hub page</a></p>
-  <form method="dialog"><button class="key">close</button></form>
-</dialog>
-
-<script type="module" src="app.js"></script>
-<script src="/hub/consent.js?v=2" data-theme="dark" defer></script>
-</body>
-</html>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){if(r.scope.indexOf('/loopset/app/')>-1)r.unregister();});});}</script>
+<p>Offline Loopset is now <b>Nola Drift Ring Ritual</b>. <a href="../../ring-ritual/app/" style="color:#c9b6ff">Continue to Ring Ritual →</a></p>
+</body></html>

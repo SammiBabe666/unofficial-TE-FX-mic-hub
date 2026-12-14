@@ -1,4 +1,4 @@
-// Nola Drift Offline Loopset · tempo detection.
+// Nola Drift Ring Ritual · tempo detection.
 // Onset envelope -> autocorrelation with harmonic weighting -> fine comb search.
 // Looks at up to 60 seconds from the middle of the track.
 

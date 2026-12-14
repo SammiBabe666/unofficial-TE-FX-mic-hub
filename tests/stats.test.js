@@ -44,8 +44,12 @@ ok('index.html description and loose number words match', () => {
 });
 ok('every page has one canonical address on fx.noladrift.com', () => {
   for (const f of fs.readdirSync(path.join(__dirname, '..')).filter((x) => x.endsWith('.html'))) {
-    const c = [...read(f).matchAll(/<link rel="canonical" href="([^"]+)">/g)].map((x) => x[1]);
-    assert.deepStrictEqual(c, ['https://fx.noladrift.com/' + (f === 'index.html' ? '' : f)], f + ' canonical');
+    const h = read(f);
+    const c = [...h.matchAll(/<link rel="canonical" href="([^"]+)">/g)].map((x) => x[1]);
+    // A forwarding page (meta refresh) points its canonical at where it forwards to.
+    const fwd = h.match(/<meta http-equiv="refresh" content="0; url=([^"]+)">/);
+    const want = fwd ? new URL(fwd[1], 'https://fx.noladrift.com/' + f).href : 'https://fx.noladrift.com/' + (f === 'index.html' ? '' : f);
+    assert.deepStrictEqual(c, [want], f + ' canonical');
   }
 });
 console.log(`\n✓ ${n} checks passed`);

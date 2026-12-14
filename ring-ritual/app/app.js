@@ -1,4 +1,4 @@
-// Nola Drift Offline Loopset · the creative audio tool.
+// Nola Drift Ring Ritual · the creative audio tool.
 import { VERSION } from './version.js';
 import { buildLoopWav } from './core/wav.js';
 import {
@@ -309,10 +309,10 @@ function setVol(v) {
   v = Math.min(1, Math.max(0, v)); player.setVolume(v);
   els.vol.style.setProperty('--a', `${-135 + v * 270}deg`);
   els.vol.setAttribute('aria-valuenow', String(Math.round(v * 100)));
-  try { localStorage.setItem('nd-loopset-vol', String(v)); } catch { /* storage may be off */ }
+  try { localStorage.setItem('nd-ringritual-vol', String(v)); } catch { /* storage may be off */ }
 }
 let stored = 0.8;
-try { const v = parseFloat(localStorage.getItem('nd-loopset-vol')); if (v >= 0 && v <= 1) stored = v; } catch { /* ignore */ }
+try { const v = parseFloat(localStorage.getItem('nd-ringritual-vol')); if (v >= 0 && v <= 1) stored = v; } catch { /* ignore */ }
 setVol(stored);
 let drag = null;
 els.vol.addEventListener('pointerdown', (e) => { drag = { y: e.clientY, v: player.volume }; els.vol.setPointerCapture(e.pointerId); });
