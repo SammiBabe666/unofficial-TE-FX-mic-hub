@@ -694,5 +694,5 @@ function shut(){m.hidden=true;b.setAttribute('aria-expanded','false');clearTimeo
 var say=['Can you find the hidden path?','you lost?','download your packs','Still not telling :P'],n=0;
 b.addEventListener('click',function(e){e.stopPropagation();m.textContent=say[n];n=(n+1)%say.length;m.hidden=true;void m.offsetWidth;m.hidden=false;b.setAttribute('aria-expanded','true');clearTimeout(t);t=setTimeout(shut,5000)});
 document.addEventListener('click',function(e){if(!m.hidden&&!m.contains(e.target))shut()});document.addEventListener('keydown',function(e){if(e.key==='Escape')shut()})})();</script>
-<script src="/hub/consent.js?v=2" data-theme="auto" defer></script>
+<script src="/hub/consent.js?v=2" data-theme="auto" defer></script><script src="/hub/downloads.js?v=1" defer></script>
 </body></html>

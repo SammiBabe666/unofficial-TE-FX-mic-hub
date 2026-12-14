@@ -70,6 +70,10 @@ On Chrome or Edge on a computer, the easiest way is **⚡ easy install** on the 
 
 Unofficial fan project. EP-2350, EP-1320 and FX-MIC are products of Teenage Engineering; these packs are not made, endorsed or supported by them.
 
+## Download tracking
+
+`hub/downloads.js` sends one `nd_download` event to Google Tag Manager for every download on the hub: pack zips, single samples, configs, and files the tools build in the browser (Download All, ND FX Maker, the Forge, Sample Forge, Share Studio, My Workshop). It sends what was downloaded (`download_item`: the pack name from `data-goatcounter-click`, or `data-nd-item`, or the file name) and which tool made it (`download_tool`), never anything a visitor typed or recorded. A new page needs `<script src="/hub/downloads.js?v=1" defer></script>` next to `hub/consent.js`; a new pack button gets its name from `data-goatcounter-click="download-<pack>"` like the others.
+
 ## Google Search (sitemap)
 
 `robots.txt` points Google at `sitemap.xml`, which lists every hub page. **A new page needs two things by hand:** its own `<link rel="canonical" href="https://fx.noladrift.com/<file>.html">` after its description, and a `<url><loc>https://fx.noladrift.com/<file>.html</loc></url>` line in `sitemap.xml`. `node tests/seo.test.js` (run by the tests workflow) fails if a page is missing from the sitemap, has a canonical that isn't its own address, or is marked noindex. The older copy of The Low Way in `the-low-way/` points its canonical at its real home, https://noladrift.com/the-low-way/, and stays out of the sitemap on purpose.
