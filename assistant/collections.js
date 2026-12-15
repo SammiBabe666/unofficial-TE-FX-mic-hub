@@ -26,6 +26,8 @@
  *     playmodes   how 1.wav–4.wav play (oneshot / hold / startstop), in order
  *     download    the single-pack zip if the hub links one, otherwise omit it
  *   notes         short, collection-specific install notes (optional)
+ *   byo           samples aren't included: { builder: url } where people make 1.wav–4.wav from
+ *                 their own device (optional). the hub then links the builder, not the bare zip.
  */
 (function (root) {
   'use strict';
@@ -62,7 +64,8 @@
         { id: 'bell-tower', name: 'i · the bell tower', configName: 'THE BELL TOWER', presets: ['CATHEDRAL OF ASH', 'THE IRON BELL', 'THE CHOIR BENEATH', 'THE TORTURE CHAMBER'], playmodes: ['oneshot', 'startstop', 'startstop', 'oneshot'], download: 'https://sammibabe666.github.io/Ep2350-Medieval-FX-packs-/downloads/THE_BELL_TOWER.zip' },
         { id: 'void-chapel', name: 'ii · the void chapel', configName: 'THE VOID CHAPEL', presets: ['THE STATIC ORACLE', 'THE DROWNED SIGNAL', 'WITCH BLOOD', 'THE GREAT BELOW'], playmodes: ['startstop', 'hold', 'oneshot', 'oneshot'], download: 'https://sammibabe666.github.io/Ep2350-Medieval-FX-packs-/downloads/THE_VOID_CHAPEL.zip' }
       ],
-      notes: ['medieval samples come from the ep–1320 and are for non-commercial use only.']
+      byo: { builder: 'https://sammibabe666.github.io/Ep2350-Medieval-FX-packs-/#builder' },
+      notes: ['the ep–1320 sounds aren\'t included: <a href="https://sammibabe666.github.io/Ep2350-Medieval-FX-packs-/#builder">build 1.wav–4.wav from your own ep–1320</a> (it gives you the pack as a zip, ready to drop in here). no ep–1320? copy just the pack\'s effects-only/config.json.']
     },
     {
       id: 'lofi', name: 'ep–2350 lo‑fi collection', tagline: 'warm tape, broken bits.',

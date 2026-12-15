@@ -201,8 +201,9 @@
   // ------------------------------------------------------------- 02 check
   function step2() {
     const c = coll(), p = pack();
-    const dl = S.type === 'collection' && c ? (p && p.download) || c.download : null;
-    const dlText = S.type === 'collection' && c ? (p && p.download ? `download ${esc(p.name)} ↓` : `download ${esc(c.name)} ↓`) : null;
+    const byo = S.type === 'collection' && c && c.byo;
+    const dl = byo ? c.byo.builder : S.type === 'collection' && c ? (p && p.download) || c.download : null;
+    const dlText = byo ? 'build the samples from your ep–1320 ↗' : S.type === 'collection' && c ? (p && p.download ? `download ${esc(p.name)} ↓` : `download ${esc(c.name)} ↓`) : null;
     const isApple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     const canDir = !isApple && 'webkitdirectory' in document.createElement('input');
     let h = head('02 · check', 'check your files', 'drop in the zip you downloaded, or the files themselves. the assistant opens them and checks the names, structure and contents against the ep–2350 guide.') + ctx();
@@ -407,7 +408,8 @@
     const files = mapFiles(), n = files.length;
     const what = ch.cfg && ch.wav !== false ? `config.json${ch.wav === null ? ' (plus 1.wav–4.wav if your build has its own sounds)' : ' and 1.wav–4.wav'}` : ch.cfg ? 'config.json' : '1.wav–4.wav';
     const steps = [];
-    if (S.type === 'collection') steps.push(['dl', 'download the pack', p && (p.download || c.download) ? `<a href="${esc(p.download || c.download)}">${p.download ? 'download ' + esc(p.name) : 'download the ' + esc(c.name)} ↓</a>` : 'from its collection card above.']);
+    if (S.type === 'collection' && c && c.byo) steps.push(['dl', 'build the pack', `the sounds aren't included. <a href="${esc(c.byo.builder)}">make them from your own ep–1320 ↗</a>: the builder hands you the pack zip.`]);
+    else if (S.type === 'collection') steps.push(['dl', 'download the pack', p && (p.download || c.download) ? `<a href="${esc(p.download || c.download)}">${p.download ? 'download ' + esc(p.name) : 'download the ' + esc(c.name)} ↓</a>` : 'from its collection card above.']);
     steps.push(['unzip', 'unzip it', 'double-click it on a computer. on a phone, the files app opens zips (but you\'ll need a computer or usb‑c adapter for the mic).']);
     steps.push(['conn', 'connect the ep‑2350', 'remove the lower lid, connect usb‑c to your computer and press the handle to power on. the <span class="files">fx-mic disk</span> drive appears.']);
     steps.push(['find', 'locate the files', S.check && S.check.mode === 'files' ? `the file map shows exactly which ${n} file${n > 1 ? 's' : ''} from your download go on the mic.` : `you need ${what}. ${c && c.layout === 'samples-sub' ? 'in this collection the wavs sit in the pack\'s samples folder.' : ''}`]);
@@ -574,7 +576,7 @@
       h += `<div class="a-loaded" role="status"><span aria-hidden="true">✓</span><span><b>${esc(packLabel())}</b>${live.files.map(f => `<span class="files">${esc(f.name)}</span>`).join(' ')} · ${kb(live.files.reduce((a, f) => a + f.bytes.length, 0))}${live.handoff ? ` · sent from ${esc(SOURCES[live.handoff.source] || 'a hub tool')}` : ''}</span><button type="button" class="a-link" data-act="unload">use other files</button></div>`;
       if (live.sets.length > 1) h += `<div class="a-sub"><p class="a-label">this download holds ${live.sets.length} packs. only one fits on the mic: which one?</p><div class="a-sets">${live.sets.map((s, i) => `<button type="button" class="a-chip" data-set="${i}" aria-pressed="${i === live.set}">${esc(setName(s))}${s.test ? ' (test)' : ''}</button>`).join('')}</div></div>`;
     } else {
-      if (S.type === 'collection' && c && p) h += `<div class="a-bar" style="margin-top:0"><button type="button" class="a-btn pri" data-act="fetchpack" ${live.busy ? 'disabled' : ''}>${live.busy ? 'getting it…' : `get ${esc(p.name)} from the hub`}</button></div><p class="a-mute" style="font-size:13.5px">it downloads straight into this page, nothing to unzip. already downloaded it? drop the zip below instead.</p>`;
+      if (S.type === 'collection' && c && p && !c.byo) h += `<div class="a-bar" style="margin-top:0"><button type="button" class="a-btn pri" data-act="fetchpack" ${live.busy ? 'disabled' : ''}>${live.busy ? 'getting it…' : `get ${esc(p.name)} from the hub`}</button></div><p class="a-mute" style="font-size:13.5px">it downloads straight into this page, nothing to unzip. already downloaded it? drop the zip below instead.</p>`;
       if (S.type && S.type !== 'unsure') h += dropZone(false, null, null);
       else h += `<p class="a-mute">pick what you're installing above, then the files.</p>`;
     }
@@ -1045,7 +1047,7 @@
     if (act === 'disconnect') { X = Object.assign(usbFresh(), { bk: X.bk }); return render(); }
     if (U && act === 'rescan') { await rescan(); return render(); }
     if (U && act === 'fetchpack') {
-      const c = coll(), p = pack(); if (!c || !p) return;
+      const c = coll(), p = pack(); if (!c || !p || c.byo) return;
       live.busy = true; live.err = null; render();
       try { const got = await U.fetchZip(p.download || c.download); live.busy = false; await takeFiles(null, { entries: got.entries, zips: got.zips }); }
       catch (err) { live.busy = false; live.err = `couldn't fetch it right now (${err.message}). download it here instead and drop the zip in: ${p.download || c.download}`; render(); }
