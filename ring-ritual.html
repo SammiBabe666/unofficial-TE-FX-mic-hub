@@ -47,6 +47,14 @@ h3{font-size:20px;letter-spacing:-.015em;font-weight:600;margin:0 0 6px;text-tra
 .lead{font-size:19px;max-width:720px;margin:0 0 22px}
 section{padding:46px 0;border-top:1px solid var(--line)}
 .hero{border-top:0;padding-top:24px}
+.drive{display:flex;align-items:center;gap:26px;margin:26px 0 6px;padding:18px 22px;background:var(--paper);border:1px solid var(--line);border-radius:18px;max-width:760px}
+.drive-pics{display:flex;align-items:flex-end;gap:14px;flex:none;text-decoration:none}
+.drive-pics img{display:block;width:100px;height:auto;filter:drop-shadow(0 8px 10px rgba(0,0,0,.28));transition:transform .25s}
+.drive-pics img+img{width:88px}
+.drive-pics:hover img{transform:translateY(-3px)}
+.drive figcaption{font-size:14px;line-height:1.5}
+.drive figcaption b{display:block;font:12px var(--mono);letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px}
+@media(max-width:560px){.drive{flex-direction:column;align-items:flex-start}.drive-pics img{width:88px}.drive-pics img+img{width:78px}}
 .shot{display:block;width:100%;height:auto;border-radius:18px;border:1px solid var(--line);box-shadow:0 30px 60px -30px rgba(0,0,0,.45);margin-top:26px;background:#0d0c0e}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
 .button{font:13px var(--mono);text-decoration:none;padding:12px 18px;border-radius:999px;border:1px solid var(--ink);background:var(--paper);display:inline-flex;align-items:center;gap:8px;text-transform:lowercase}
@@ -95,9 +103,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <section class="hero">
 <div class="eyebrow">creative tools · part of the fx hub collection · browser edition 1.2.1 <span class="new">new: usb configurator</span></div>
 <h1><span class="nd">Nola Drift</span> ring <em>ritual</em></h1>
-<p class="lead">An independent, offline creative audio tool for preparing loops. Load your own track, let it find the tempo and bars, set how many bars the looper repeats, and save a 48 kHz loop to copy onto the <a href="https://teenage.engineering/store/usb-drive-16gb" target="_blank" rel="noopener" data-loopset="te_usb_drive">16GB usb drive</a> that Teenage Engineering sells for the EP‑35 K.O.‑AMP, so the looper locks onto it. It works the way Teenage Engineering's own web tool for the EP‑35 works, keeps working with the internet switched off, and comes in three editions: macOS, Windows and the browser.</p>
+<p class="lead">An independent, offline creative audio tool for preparing loops. Load your own track, let it find the tempo and bars, set how many bars the looper repeats, and save a 48 kHz loop to copy onto the <a href="https://teenage.engineering/store/usb-drive-16gb" target="_blank" rel="noopener" data-loopset="te_usb_drive">16GB usb drive</a> that Teenage Engineering sells for the EP‑35 K.O.‑AMP, so the looper locks onto it. It's an original Nola Drift tool, written from scratch, keeps working with the internet switched off, and comes in three editions: macOS, Windows and the browser.</p>
 <p class="lead" style="font-size:16px">Then, in <b>stage 2</b>, the companion <b>USB Configurator</b> makes the drive's playback settings file for you: autoplay, shuffle, playmode and volume, explained in plain words, with no JSON to write. <a href="#stages">two stages ↓</a></p>
 <div class="cta"><a class="button primary" href="#download">download ↓</a><a class="button" href="ring-ritual/app/" data-loopset="launch_browser" target="_blank" rel="noopener">stage 1 · prepare your audio →</a><a class="button" href="ring-ritual/app/usb/" data-loopset="launch_usb_configurator" target="_blank" rel="noopener">stage 2 · configure your usb →</a></div>
+<figure class="drive">
+<a class="drive-pics" href="https://teenage.engineering/store/usb-drive-16gb" target="_blank" rel="noopener" data-loopset="te_usb_drive_photo" aria-label="Teenage Engineering's 16GB usb drive for the EP-35 K.O.-AMP, on the Teenage Engineering store"><img src="media/usb_drive_side_a.webp" width="306" height="600" alt="The usb drive, side A: a small light grey plug with a round body and a square top labelled SIDE A, with a hole through its corner"><img src="media/usb_drive_side_b.webp" width="226" height="502" alt="The same drive flipped over: the square top labelled SIDE B, with the usb-c connector underneath"></a>
+<figcaption><b>the drive this tool is for</b>Teenage Engineering's 16GB usb drive for the EP‑35 K.O.‑AMP. It has an <b style="display:inline;font:inherit;letter-spacing:0;text-transform:none">a side</b> and a <b style="display:inline;font:inherit;letter-spacing:0;text-transform:none">b side</b>: unplug it, flip it and plug it back in to hear the other side. Ring Ritual prepares the loops you copy onto it. <span class="meta">photos: Nola Drift's own drive.</span></figcaption>
+</figure>
 <img class="shot" src="media/loopset_screen.webp" width="2480" height="1640" alt="The Nola Drift Ring Ritual: cream keys on a charcoal faceplate, a green phosphor screen showing a waveform with the first loop highlighted in violet, looper length 4 bars, tempo 128.">
 </section>
 
