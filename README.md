@@ -53,9 +53,6 @@ In manual install, pick what you're installing, drop in your download and get a 
 
 **[Recovery & Safety Center](https://fx.noladrift.com/recovery.html)**: *experiment boldly. back up first. know your way home.* A guided recovery wizard, a backup assistant (check the fx-mic disk and save a backup zip through your browser), a config.json checker that points at the broken line and offers a corrected copy only after you've read every change, a sample checker (format, names, ~1 MB), a restore assistant, the white + grey recovery start-up, firmware safety, "not enough disk space" help with formatting as the last resort, and hardware care. Everything runs in your browser and every result says whether it's a file check or something only the mic can confirm. Checks live in `recovery/recovery-core.js` and reuse the Forge's parameter registry and the assistant's file rules, so the tools never disagree.
 
-## Ring Ritual compliance note
-Ring Ritual, hosted here, was self-audited for Teenage Engineering code on 14 December 2026 and rewritten from scratch where needed (1.2.1). See [COMPLIANCE-RING-RITUAL.md](COMPLIANCE-RING-RITUAL.md).
-
 ## The numbers (collections, packs, effects, samples)
 
 Every count on the hub comes from **`assistant/collections.js`**, the same list the Installation Assistant and Download All use. `hub/stats.js` counts it in the browser and fills in anything marked `data-stat="collections|packs|effects|samples"` or `data-stat-word="collections"`, so adding a collection there updates the front page by itself. The figures written into the HTML (and the line at the top of this README) are only the no-JavaScript fallback; `node tests/stats.test.js` fails if they fall out of step.
@@ -90,3 +87,5 @@ Every page must include the Nola Drift Google Tag Manager container `GTM-NVW5WT8
 ## Compliance
 
 Self-audited for intellectual property, licensing and trademark issues on 14 December 2026: see [COMPLIANCE_AUDIT.md](COMPLIANCE_AUDIT.md).
+
+Ring Ritual, hosted here in `ring-ritual/`, was audited separately for Teenage Engineering code and rewritten from scratch where needed (1.2.1): see [COMPLIANCE-RING-RITUAL.md](COMPLIANCE-RING-RITUAL.md).
