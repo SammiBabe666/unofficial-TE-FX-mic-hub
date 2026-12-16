@@ -413,6 +413,11 @@ async function setupOffline() {
     const ask = () => navigator.serviceWorker.controller
       ? navigator.serviceWorker.controller.postMessage({ type: 'offline-status?' })
       : reg.active && reg.active.postMessage({ type: 'offline-status?' });
+    if (reg.waiting && navigator.serviceWorker.controller) {
+      const w = reg.waiting;
+      els.update.hidden = false;
+      els.update.onclick = () => w.postMessage({ type: 'skip-waiting' });
+    }
     reg.addEventListener('updatefound', () => {
       const nw = reg.installing;
       nw && nw.addEventListener('statechange', () => {

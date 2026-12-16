@@ -19,7 +19,7 @@ const els = {
   save: $('#save-btn'), copy: $('#copy-btn'), open: $('#open-btn'), reset: $('#reset-btn'),
   jsonInput: $('#json-input'), tracksInput: $('#tracks-input'), addTracks: $('#add-tracks'),
   trackList: $('#track-list'), tracksEmpty: $('#tracks-empty'), tracksFoot: $('#tracks-foot'),
-  led: $('#offline-led'), ledText: $('#offline-text'),
+  led: $('#offline-led'), ledText: $('#offline-text'), update: $('#update-btn'),
 };
 
 // The state is exactly what the person chose. `volumeText` is what they typed; it only becomes the volume when valid.
@@ -292,6 +292,20 @@ async function setupOffline() {
   });
   try {
     const reg = await navigator.serviceWorker.register('../sw.js', { scope: '../' });
+    // A newer version waiting (found now, or already downloaded on an earlier visit): offer it, one tap to switch.
+    const offer = (nw) => {
+      if (!nw || !navigator.serviceWorker.controller) return;
+      els.update.hidden = false;
+      els.update.onclick = () => nw.postMessage({ type: 'skip-waiting' });
+    };
+    offer(reg.waiting);
+    reg.addEventListener('updatefound', () => {
+      const nw = reg.installing;
+      nw && nw.addEventListener('statechange', () => { if (nw.state === 'installed') offer(nw); });
+    });
+    let reloading = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (!els.update.hidden && !reloading) { reloading = true; location.reload(); } });
+    reg.update().catch(() => {}); // look for a newer version straight away, not only on the browser's own schedule
     await navigator.serviceWorker.ready;
     const sw = navigator.serviceWorker.controller || reg.active;
     if (sw) sw.postMessage({ type: 'offline-status?' });
