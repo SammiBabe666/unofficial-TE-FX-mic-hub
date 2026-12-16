@@ -4,7 +4,7 @@
 import { VERSION } from '../version.js';
 import { parseWav } from '../core/wav.js';
 import {
-  DEFAULTS, KEYS, FALLBACK_FILE_NAME, validate, parseVolumeInput, toJson, summarize, parseImported, checkFileName, isDefault,
+  DEFAULTS, KEYS, FILE_NAME, validate, parseVolumeInput, toJson, describe, parseImported, isExpectedFileName, isDefault,
 } from '../core/usbconfig.js';
 
 const $ = (s) => document.querySelector(s);
@@ -15,7 +15,7 @@ const els = {
   range: $('#volume'), num: $('#volume-num'), errVol: $('#err-volume'),
   modes: [...document.querySelectorAll('[data-mode]')],
   summary: $('#summary'), json: $('#json'), valid: $('#valid-led'), message: $('#message'),
-  fileName: $('#file-name'), errName: $('#err-file-name'),
+  fileLabels: [...document.querySelectorAll('[data-file-name]')],
   save: $('#save-btn'), copy: $('#copy-btn'), open: $('#open-btn'), reset: $('#reset-btn'),
   jsonInput: $('#json-input'), tracksInput: $('#tracks-input'), addTracks: $('#add-tracks'),
   trackList: $('#track-list'), tracksEmpty: $('#tracks-empty'), tracksFoot: $('#tracks-foot'),
@@ -23,19 +23,17 @@ const els = {
 };
 
 // The state is exactly what the person chose. `volumeText` is what they typed; it only becomes the volume when valid.
-const state = { config: { ...DEFAULTS }, volumeText: String(DEFAULTS.volume), fileName: FALLBACK_FILE_NAME, nameFromDrive: false, tracks: [] };
+const state = { config: { ...DEFAULTS }, volumeText: String(DEFAULTS.volume), tracks: [] };
 
 $('#version').textContent = `v${VERSION}`;
 $('#about-version').textContent = `v${VERSION}`;
-els.fileName.value = state.fileName;
+for (const el of els.fileLabels) el.textContent = FILE_NAME;
 
 // ---------------- reading the current choices ----------------
 function currentErrors() {
   const errors = {};
   const vol = parseVolumeInput(state.volumeText);
   if (vol.error) errors.volume = vol.error;
-  const name = checkFileName(state.fileName);
-  if (name.error) errors.fileName = name.error;
   const v = validate(state.config);
   for (const [k, m] of Object.entries(v.errors)) if (!errors[k]) errors[k] = m;
   return errors;
@@ -52,28 +50,29 @@ function render() {
   els.vShuffle.textContent = c.shuffle ? 'on' : 'off';
   els.eAutoplay.textContent = c.autoplay
     ? 'on → plug the drive in and it plays straight away.'
-    : 'off → plug the drive in and it waits; press the amp’s mode button to start playback.';
+    : 'off → plug the drive in and it waits; press the amp’s mode button once to start playback.';
   els.eShuffle.textContent = c.shuffle
-    ? 'on → the amp picks tracks in a random order, on the a side and the b side.'
+    ? 'on → the track order is randomized across both usb sides, the a side and the b side.'
     : 'off → the amp plays the tracks in their normal order.';
   els.ePlaymode.textContent = {
-    loop: 'loop → when any track reaches its end, that same track starts again. it keeps looping until you change it.',
-    oneshot: 'oneshot → when any track reaches its end, playback stops.',
-    normal: 'normal → when any track reaches its end, the next track starts.',
+    loop: 'loop → the track that’s playing repeats. it keeps repeating until you change tracks yourself with the amp’s mode button.',
+    oneshot: 'oneshot → the track that’s playing plays once, and when it finishes, playback stops.',
+    normal: 'normal → the track that’s playing finishes, then the next track starts automatically.',
   }[c.playmode];
   for (const b of els.modes) b.setAttribute('aria-checked', String(b.dataset.mode === c.playmode));
 
   if (!errors.volume) els.range.value = String(c.volume);
   if (document.activeElement !== els.num) els.num.value = state.volumeText;
   showError(els.errVol, els.num, errors.volume);
-  showError(els.errName, els.fileName, errors.fileName);
 
-  els.summary.textContent = configOk ? summarize(c) : `fix the volume first: ${errors.volume}.`;
+  els.summary.replaceChildren(...(configOk ? describe(c) : [`Fix the volume first: ${errors.volume}.`]).map((line) => {
+    const li = document.createElement('li'); li.textContent = line; return li;
+  }));
   els.summary.classList.toggle('bad', !configOk);
   els.json.textContent = configOk ? toJson(c) : `// not valid yet: ${errors.volume}`;
   els.json.classList.toggle('bad', !configOk);
-  els.valid.dataset.ok = String(configOk && !errors.fileName);
-  els.valid.textContent = configOk ? (errors.fileName ? 'check file name' : 'valid') : 'not valid';
+  els.valid.dataset.ok = String(configOk);
+  els.valid.textContent = configOk ? 'valid json' : 'not valid';
   els.reset.disabled = isDefault(c) && !errors.volume;
   renderTracks(configOk);
 }
@@ -157,7 +156,6 @@ els.num.addEventListener('input', () => {
   render();
 });
 els.num.addEventListener('blur', render);
-els.fileName.addEventListener('input', () => { state.fileName = els.fileName.value; state.nameFromDrive = false; render(); });
 
 els.reset.addEventListener('click', () => {
   state.config = { ...DEFAULTS }; state.volumeText = String(DEFAULTS.volume);
@@ -168,9 +166,8 @@ els.reset.addEventListener('click', () => {
 // ---------------- output ----------------
 function ready() {
   const errors = currentErrors();
-  const first = errors.volume ? ['volume', els.num] : errors.fileName ? ['fileName', els.fileName] : null;
-  if (first) { say(`can't save yet: ${errors[first[0]]}.`, true); first[1].focus(); return null; }
-  return { text: toJson(state.config), name: checkFileName(state.fileName).name };
+  if (errors.volume) { say(`can't save yet: ${errors.volume}.`, true); els.num.focus(); return null; }
+  return { text: toJson(state.config), name: FILE_NAME };
 }
 
 async function saveJson() {
@@ -180,7 +177,12 @@ async function saveJson() {
     const res = await writeFile(r.name, r.text);
     if (!res.saved) { say('not saved.'); return; }
     const where = res.where === 'downloads' ? 'your downloads folder' : res.where === 'shared' ? 'the share sheet' : res.where;
-    say(`saved ${r.name} to ${where}. next: put it in the drive's root folder, replacing the old one (see below).`);
+    const base = String(res.where).split(/[\\/]/).pop();
+    const renamed = res.where !== 'downloads' && res.where !== 'shared' && !isExpectedFileName(base);
+    say(renamed
+      ? `saved as ${base}, but the amp looks for ${FILE_NAME}. rename it to exactly ${FILE_NAME} before you copy it to the drive.`
+      : `saved ${FILE_NAME} to ${where}. next: put it in the top level (root) of the usb drive, not inside a folder. `
+        + `if your computer named it something like "playback (1).json", rename it to ${FILE_NAME} first.`, renamed);
   } catch (e) {
     say(`couldn't save: ${e && e.message ? e.message : e}`, true);
   }
@@ -219,7 +221,7 @@ async function copyJson() {
   const errors = currentErrors();
   if (errors.volume) { say(`can't copy yet: ${errors.volume}.`, true); els.num.focus(); return; }
   const text = toJson(state.config);
-  try { await navigator.clipboard.writeText(text); say('json copied. paste it into the settings file on your drive, replacing everything in it.'); }
+  try { await navigator.clipboard.writeText(text); say(`json copied. paste it into ${FILE_NAME} in the root of your drive, replacing everything in it.`); }
   catch {
     const r = document.createRange(); r.selectNodeContents(els.json);
     const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
@@ -238,12 +240,12 @@ els.jsonInput.addEventListener('change', async () => {
   const r = parseImported(await f.text());
   if (r.error) { say(`${f.name}: ${r.error}.`, true); return; }
   state.config = r.config; state.volumeText = String(r.config.volume);
-  const name = checkFileName(f.name);
-  if (name.name) { state.fileName = name.name; state.nameFromDrive = true; els.fileName.value = name.name; }
   render();
-  say(r.notes.length
+  const nameNote = isExpectedFileName(f.name) ? ''
+    : ` note: this file is called ${f.name}. the amp looks for ${FILE_NAME}, so the file you download from here is named ${FILE_NAME}.`;
+  say((r.notes.length
     ? `opened ${f.name}. please check before saving: ${r.notes.join('; ')}.`
-    : `opened ${f.name}. its settings are shown, and saving keeps the name ${f.name}.`, r.notes.length > 0);
+    : `opened ${f.name}. its settings are shown above, ready to inspect or change.`) + nameNote, r.notes.length > 0 || !!nameNote);
 });
 
 els.save.addEventListener('click', saveJson);

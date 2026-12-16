@@ -74,23 +74,43 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="truth-text">
         <h2 id="truth-h">one shared set of settings for the whole drive</h2>
         <p class="truth-lead">Your USB configuration controls how the K.O.-AMP 35 plays audio from the drive. <b>These settings are not individual settings for every loop.</b></p>
-        <p>Autoplay, shuffle, and volume are USB-wide playback settings. Playmode determines what happens to the currently playing track.</p>
+        <ul class="truth-list">
+          <li><b>autoplay</b>: whether playback starts by itself when the drive is plugged in.</li>
+          <li><b>shuffle</b>: randomizes the track order across both usb sides, the a side and the b side.</li>
+          <li><b>volume</b>: the drive's playback level, from 0 to 100.</li>
+          <li><b>playmode</b>: what happens when the track that's playing finishes.</li>
+        </ul>
+        <p>All four are shared by every track on the drive. You can't give one track loop and another track oneshot: the file has one playmode, and it applies to whichever track is playing.</p>
         <p>For example, choosing Loop repeats the current track. It does not make every loop play at once or repeat your entire collection as one continuous sequence.</p>
-        <p>The JSON file contains one shared set of playback preferences. If you want different playback behavior for different tracks, this documented configuration format does not currently provide individual per-track settings.</p>
         <details class="how" id="how">
           <summary>how does this work?</summary>
           <div class="how-body">
-            <p>Teenage Engineering's K.O.–AMP 35 guide says the usb drive keeps a small <b>.json</b> text file in its <b>root folder</b> (the top level of the drive, not inside another folder). The amp reads it to decide how to play the drive. That file holds exactly four settings, and each one has a single value:</p>
+            <p>Teenage Engineering's K.O.–AMP 35 guide says the usb drive keeps a small <b>.json</b> text file in its <b>root folder</b> (the top level of the drive, not inside another folder). The amp reads it to decide how to play the drive. Community users report the file must be named <b>playback.json</b>. That file holds exactly four settings, and each one has a single value:</p>
             <ul>
               <li><b>autoplay</b>, <b>shuffle</b> and <b>volume</b> describe the drive as a whole.</li>
               <li><b>playmode</b> describes what happens when <em>whichever track is playing</em> reaches its end. it's the same rule for every track.</li>
             </ul>
             <p>So if you choose <b>loop</b>, every track on the drive loops when it's the one playing. You can't make track 3 loop and track 4 play once: the format has no place to say that.</p>
             <p>This page writes that file for you. Downloading it doesn't change your amp or your drive by itself: you copy it onto the drive yourself (see <a href="#place">putting it on the drive</a>).</p>
-            <p class="small">source: teenage engineering, K.O.–AMP 35 user guide, section 15.2 "usb–drive" → "json file". this tool is unofficial.</p>
+            <p class="small">sources: the four settings and the three playmodes come from teenage engineering's K.O.–AMP 35 user guide, section 15.2 "usb–drive" → "json file". the file name, playback.json, comes from community-reported experience in r/teenageengineering; the guide itself doesn't print a name. this tool is unofficial.</p>
           </div>
         </details>
       </div>
+    </section>
+
+    <section class="jobs" aria-labelledby="jobs-h">
+      <h2 id="jobs-h">two stages, two different jobs</h2>
+      <div class="jobs-grid">
+        <div class="job">
+          <p class="job-no">stage 1 · loop set preparation</p>
+          <p>Ring Ritual's first stage prepares audio loops for the K.O.–AMP 35's <b>looper</b>, so they stay in time with the backing track. You only need it for files you want the looper to lock onto.</p>
+        </div>
+        <div class="job">
+          <p class="job-no">stage 2 · usb playback configuration</p>
+          <p>This page. It decides <b>how the drive plays</b> the tracks stored on it: start by itself or not, shuffle or not, how loud, and what happens when a track finishes.</p>
+        </div>
+      </div>
+      <p class="jobs-note"><b>you don't have to prepare every file in stage 1 just to make it play.</b> teenage engineering's guide says ordinary audio files on the drive loop on their own and can be played along with. stage 1 is only for files that need to sync with the amp's looper.</p>
     </section>
 
     <section class="settings" aria-label="playback settings">
@@ -142,17 +162,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <button type="button" class="mode" role="radio" data-mode="loop" aria-checked="true" aria-describedby="m-loop">
             <span class="mode-name">loop</span>
             <span class="mode-diagram" aria-hidden="true"><i class="t on">track</i><b>↻</b></span>
-            <span class="mode-desc" id="m-loop">repeats the track that's playing. it does <b>not</b> play all your loops at once, and it does <b>not</b> repeat the whole drive as one long piece. press the amp's mode button once to move to the next track.</span>
+            <span class="mode-desc" id="m-loop">repeats the track that's playing, over and over. it does <b>not</b> turn your whole drive into one long loop, and it does <b>not</b> play all your loops at once. to move to another track, use the amp's mode button: press once for the next track, twice for the previous one.</span>
           </button>
           <button type="button" class="mode" role="radio" data-mode="oneshot" aria-checked="false" aria-describedby="m-oneshot">
             <span class="mode-name">oneshot</span>
             <span class="mode-diagram" aria-hidden="true"><i class="t on">track</i><b>■</b></span>
-            <span class="mode-desc" id="m-oneshot">plays the track that's playing once, to the end, and then stops.</span>
+            <span class="mode-desc" id="m-oneshot">plays the selected track once, to the end. when it finishes, playback stops.</span>
           </button>
           <button type="button" class="mode" role="radio" data-mode="normal" aria-checked="false" aria-describedby="m-normal">
             <span class="mode-name">normal</span>
             <span class="mode-diagram" aria-hidden="true"><i class="t on">1</i><b>→</b><i class="t">2</i><b>→</b><i class="t">3</i></span>
-            <span class="mode-desc" id="m-normal">plays the track to the end, then the next track starts by itself.</span>
+            <span class="mode-desc" id="m-normal">plays the current track to the end, then moves on to the next track by itself.</span>
           </button>
         </div>
         <p class="setting-effect" id="e-playmode"></p>
@@ -163,7 +183,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <section class="output" aria-label="your settings file">
       <div class="glass usb-glass">
         <p class="out-eyebrow">what your drive will do</p>
-        <p class="summary" id="summary" aria-live="polite"></p>
+        <ul class="summary" id="summary" aria-live="polite"></ul>
 
         <div class="tracks" id="tracks-box">
           <div class="tracks-head">
@@ -178,23 +198,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="json-head">
           <span class="out-eyebrow">the file · live preview</span>
           <button type="button" class="ghost learn" data-open="json-help">understanding json</button>
-          <span class="valid" id="valid-led" data-ok="true">valid</span>
+          <span class="valid" id="valid-led" data-ok="true">valid json</span>
         </div>
-        <pre class="json" id="json" tabindex="0" aria-label="json preview"></pre>
+        <p class="file-label"><span class="file-icon" aria-hidden="true">{ }</span><code data-file-name>playback.json</code></p>
+        <p class="file-note">This is your K.O.-AMP 35 USB playback configuration. It contains playback instructions, not audio files.</p>
+        <pre class="json" id="json" tabindex="0" aria-label="json preview of playback.json"></pre>
         <p class="message" id="message" aria-live="polite"></p>
       </div>
 
-      <div class="file-row">
-        <label for="file-name" class="setting-label">file name on your drive</label>
-        <input id="file-name" class="name-input" type="text" autocomplete="off" spellcheck="false" aria-describedby="file-name-hint err-file-name">
-        <p class="setting-error" id="err-file-name" role="alert" hidden></p>
-        <p class="hint" id="file-name-hint">teenage engineering's guide says this file sits in the drive's root folder but doesn't print its name. your drive already has one: use its exact name, or press <b>open the drive's file</b> and the name is kept for you.</p>
-      </div>
+      <p class="hint file-hint">the download is always named <b>playback.json</b>. it goes in the <b>root</b> of the usb drive: the top level you see when you open the drive, not inside another folder.</p>
 
       <div class="actions">
-        <button type="button" class="key save" id="save-btn"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v11m-5-5 5 5 5-5M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>download .json</span></button>
+        <button type="button" class="key save" id="save-btn"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v11m-5-5 5 5 5-5M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>download playback.json</span></button>
         <button type="button" class="key" id="copy-btn">copy json</button>
-        <button type="button" class="key" id="open-btn">open the drive's file</button>
+        <button type="button" class="key" id="open-btn">open an existing .json</button>
         <button type="button" class="key" id="reset-btn">reset to defaults</button>
       </div>
     </section>
@@ -203,18 +220,35 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h2 id="place-h">putting it on the drive</h2>
       <p class="place-warn"><b>downloading the file does not configure your amp by itself.</b> the amp only sees it once it's on the usb drive.</p>
       <ol>
-        <li><b>back up first.</b> plug the usb drive into your computer and copy the <b>.json</b> file in its top folder somewhere safe.</li>
-        <li><b>replace that file</b> with the one from this page, keeping the <b>same name</b> and the <b>same place</b>: the drive's root folder, not inside another folder.</li>
-        <li><b>copy your audio</b> onto the drive the way you normally do. teenage engineering says the drive takes mp3, wav and aiff files.</li>
-        <li><b>eject the drive</b> safely, then plug it into the amp's ep‑plug port.</li>
+        <li><b>prepare your audio</b> using ring ritual (stage 1 for looper files; ordinary files can go on as they are).</li>
+        <li><b>download</b> the generated <b>playback.json</b> from this page.</li>
+        <li><b>connect your usb drive</b> to your computer.</li>
+        <li><b>place playback.json directly in the root</b> of the usb drive: the top level, not inside any folder. <b>if a playback.json is already there, back it up first</b> (copy it somewhere safe), then replace it.</li>
+        <li><b>copy your prepared audio files</b> onto the drive using the a-side and b-side layout your drive already has.</li>
+        <li><b>safely eject</b> the drive (eject on mac, "safely remove" on windows) before you unplug it.</li>
+        <li><b>connect the usb drive</b> to the k.o.–amp 35's <b>ep‑plug port</b>.</li>
+        <li><b>test playback.</b> check it does what "what your drive will do" says.</li>
       </ol>
-      <p class="hint">not documented by teenage engineering, so not covered here: the settings file's name, and which folders hold the a side and the b side. that's why this page doesn't build a ready-made drive layout or zip for you.</p>
+      <p class="hint">teenage engineering's guide says the drive has an a side and a b side (flip the drive to hear the other side), but it doesn't document folder names or a directory layout, so this page doesn't invent any or build a ready-made drive for you.</p>
+    </section>
+
+    <section class="trouble" id="trouble" aria-labelledby="trouble-h">
+      <h2 id="trouble-h">Why wasn't my USB playing correctly?</h2>
+      <p>a correct file name is one important requirement, but it isn't the only one. common mistakes:</p>
+      <ul>
+        <li><b>the wrong json file name.</b> it needs to be exactly <code>playback.json</code>. watch for <code>playback (1).json</code> (what a computer makes when downloads already holds one) or a hidden extra ending like <code>playback.json.txt</code> or <code>playback.json.json</code>.</li>
+        <li><b>the file is inside a folder</b> instead of the drive's root (top level).</li>
+        <li><b>the json is incorrectly formatted.</b> a missing comma or quote can stop the file being read. press <b>open an existing .json</b> to check it here, or download a fresh one.</li>
+        <li><b>the playback mode doesn't match what you wanted.</b> for example, loop repeats one track; it doesn't play through the whole drive. for that, choose normal.</li>
+        <li><b>loop set preparation confused with usb playback configuration.</b> stage 1 prepares loops for the looper; this page sets how the drive plays. one doesn't do the other's job.</li>
+        <li><b>the drive wasn't safely ejected</b>, so the file may not have finished saving.</li>
+      </ul>
     </section>
   </main>
 
   <footer class="foot">
     <span><b>nola drift ring ritual</b> · usb configurator · <span id="version"></span> · works without the internet</span>
-    <span>an independent community passion project. not affiliated with, sponsored by, or endorsed by teenage engineering. all product names and trademarks belong to their respective owners. settings tested against teenage engineering's published guide, not yet on a real k.o.–amp 35.</span>
+    <span>an independent community passion project. not affiliated with, sponsored by, or endorsed by teenage engineering. all product names and trademarks belong to their respective owners. settings follow teenage engineering's published guide; the playback.json name is community-reported. not yet tested by this project on a real k.o.–amp 35.</span>
   </footer>
 </div>
 
@@ -225,13 +259,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <h2 id="guide-h">usb configurator guide</h2>
   <ol>
     <li><b>prepare your audio first</b> in stage 1 (or use files you already have).</li>
-    <li><b>choose the four settings.</b> autoplay, shuffle and volume are for the whole drive. playmode is what each track does when it reaches its end, the same for every track.</li>
-    <li><b>check the sentence</b> under "what your drive will do". it's written from your choices.</li>
-    <li><b>download the .json</b> (or copy it), named like the file already on your drive.</li>
-    <li><b>replace the file</b> in the drive's root folder, copy your audio, eject, plug in.</li>
+    <li><b>choose the four settings.</b> autoplay, shuffle and volume are for the whole drive. playmode is what happens when the playing track finishes, the same rule for every track.</li>
+    <li><b>check "what your drive will do".</b> it's written from your choices.</li>
+    <li><b>download playback.json</b> (or copy the text).</li>
+    <li><b>put playback.json in the drive's root folder</b> (back up any old one first), copy your audio, eject safely, plug in, test.</li>
   </ol>
   <p><b>what it can't do:</b> give different tracks different settings. the documented file has one value per setting for the whole drive.</p>
-  <p class="small">keyboard: ctrl/⌘ + s downloads, ctrl/⌘ + o opens a .json. the full guide is in the source repository: docs/USB-CONFIGURATOR.md.</p>
+  <p class="small">keyboard: ctrl/⌘ + s downloads playback.json, ctrl/⌘ + o opens a .json to inspect. the full guide is in the source repository: docs/USB-CONFIGURATOR.md.</p>
   <form method="dialog"><button class="key">close</button></form>
 </dialog>
 
@@ -260,7 +294,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <h2 id="about-h">about</h2>
   <p><b>nola drift ring ritual</b> · usb configurator <span id="about-version"></span></p>
   <p>the second stage of ring ritual: once your loops are ready, set how the drive plays them.</p>
-  <p class="small">every setting and value here comes from teenage engineering's published K.O.–AMP 35 guide. this tool is an independent community passion project, not affiliated with, sponsored by, or endorsed by teenage engineering. it has been checked against that guide, not yet on a real k.o.–amp 35.</p>
+  <p class="small"><b>officially documented:</b> every setting, value and playmode here comes from teenage engineering's published K.O.–AMP 35 guide, section 15.2.</p>
+  <p class="small"><b>community-confirmed:</b> the file name playback.json comes from real-world reports in r/teenageengineering, not from the official guide.</p>
+  <p class="small"><b>not yet tested:</b> this project hasn't tried the file on a real k.o.–amp 35.</p>
+  <p class="small">this tool is an independent community passion project, not affiliated with, sponsored by, or endorsed by teenage engineering.</p>
   <p class="small"><a href="https://github.com/SammiBabe666/nola-drift-ring-ritual" target="_blank" rel="noopener">source code</a> · <a href="https://fx.noladrift.com/ring-ritual.html" target="_blank" rel="noopener">fx hub page</a></p>
   <form method="dialog"><button class="key">close</button></form>
 </dialog>

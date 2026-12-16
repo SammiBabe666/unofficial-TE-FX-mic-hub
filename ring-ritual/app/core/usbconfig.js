@@ -1,21 +1,29 @@
 // Nola Drift Ring Ritual · USB Configurator, the pure part (no DOM, tested in Node).
 //
-// Teenage Engineering's K.O.-AMP 35 guide (section 15.2, "json file", checked 14 December 2026) documents one JSON
-// file in the root folder of the usb drive with exactly four settings:
+// What comes from where (kept apart on purpose):
+//
+// OFFICIALLY DOCUMENTED — Teenage Engineering's K.O.-AMP 35 guide, section 15.2 "usb–drive" → "json file"
+// (teenage.engineering/guides/ep-35, read 14 and 16 December 2026): one JSON file in the root folder of the usb drive,
+// with exactly four settings:
 //   "autoplay": true | false                       start playing the moment the drive is plugged in
-//   "shuffle":  true | false                       random track order, on both the a side and the b side
+//   "shuffle":  true | false                       random track order, across both the a side and the b side
 //   "playmode": "loop" | "oneshot" | "normal"      what happens when the current track reaches its end
 //   "volume":   0…100                              how loud the drive plays compared with the other inputs
-// The guide's example shows the defaults below. It does NOT give the file's name or any folder layout, so nothing here
-// invents one: the name is whatever the drive already uses (open that file here and the name is kept).
-// These four settings are shared by every track on the drive. There is no per-track setting in this format.
+// The guide's example shows the defaults below. These four settings are shared by every track on the drive. There is
+// no per-track setting in this format.
+//
+// COMMUNITY-CONFIRMED — the file's name. The guide shows only ".json" and never prints a name. People in the
+// r/teenageengineering community report that naming the file playback.json is what made the amp pick it up. That is
+// real-world experience, not something printed in Teenage Engineering's guide.
+//
+// NOT YET TESTED ON HARDWARE by this project: everything above, on a physical K.O.-AMP 35.
 
 export const KEYS = ['autoplay', 'shuffle', 'playmode', 'volume'];
 export const DEFAULTS = Object.freeze({ autoplay: true, shuffle: false, playmode: 'loop', volume: 90 });
 export const PLAYMODES = ['loop', 'oneshot', 'normal'];
 export const VOLUME_MIN = 0, VOLUME_MAX = 100;
-/** Used only until the person opens the drive's own file or types its name; TE does not publish the name. */
-export const FALLBACK_FILE_NAME = 'usb-playback-settings.json';
+/** The settings file's name (community-confirmed, see above). Always exactly this, never "playback.json.json". */
+export const FILE_NAME = 'playback.json';
 
 const isBool = (v) => v === true || v === false;
 const isVolume = (v) => typeof v === 'number' && Number.isInteger(v) && v >= VOLUME_MIN && v <= VOLUME_MAX;
@@ -47,28 +55,49 @@ export function parseVolumeInput(text) {
   return { value: n };
 }
 
-/** The file's text: the four documented keys in TE's order, two-space indent, ending in a newline. */
+/**
+ * The file's text: the four documented keys in TE's order, two-space indent, ending in a newline.
+ * The text is parsed back and compared before it is returned, so what leaves here is always valid JSON holding exactly
+ * the four settings.
+ */
 export function toJson(config) {
   const v = validate(config);
   if (!v.ok) throw new Error(Object.values(v.errors)[0]);
-  return JSON.stringify(Object.fromEntries(KEYS.map((k) => [k, config[k]])), null, 2) + '\n';
+  const text = JSON.stringify(Object.fromEntries(KEYS.map((k) => [k, config[k]])), null, 2) + '\n';
+  const back = JSON.parse(text);
+  if (Object.keys(back).join() !== KEYS.join() || KEYS.some((k) => back[k] !== config[k])) throw new Error('the settings file did not come out right');
+  return text;
 }
 
+/** What happens when the current track finishes, in plain words (one sentence per playmode). */
 export const PLAYMODE_TEXT = Object.freeze({
-  loop: 'each track will repeat until playback is changed',
-  oneshot: 'each track will play once and then playback will stop',
-  normal: 'each track will play once and then the next track will start',
+  loop: 'Your current track will repeat until you manually change tracks.',
+  oneshot: 'Your current track will play once and then stop.',
+  normal: 'Your current track will finish and the next track will start automatically.',
 });
 
-/** One plain sentence describing the whole drive's behaviour, built from the current choices. */
-export function summarize(config) {
+/**
+ * "What your drive will do": a list of plain sentences built from the current choices, playmode first because it's
+ * the one people most often misread.
+ */
+export function describe(config) {
   const v = validate(config);
-  if (!v.ok) return 'fix the setting marked in red to see what your usb drive will do.';
-  return `Your USB drive will ${config.autoplay ? 'start playing by itself as soon as it is plugged in' : 'wait for you to press the mode button before it plays'}, `
-    + `shuffle will be ${config.shuffle ? 'on (random order, on both sides)' : 'off'}, `
-    + `volume will be set to ${config.volume}, `
-    + `and ${PLAYMODE_TEXT[config.playmode]}. These settings apply to every track on the drive.`;
+  if (!v.ok) return ['Fix the setting marked in red to see what your USB drive will do.'];
+  return [
+    PLAYMODE_TEXT[config.playmode],
+    config.autoplay
+      ? 'Playback starts by itself as soon as you plug the drive into the amp.'
+      : 'Autoplay is off, so nothing plays when you plug the drive in: press the amp’s mode button once to start playback.',
+    config.shuffle
+      ? 'Shuffle is on: the track order will be randomized across both the A side and the B side.'
+      : 'Shuffle is off: tracks play in their normal order.',
+    `Volume is ${config.volume} out of 100, compared with the amp’s other inputs.`,
+    'These four settings are shared by every track on the drive.',
+  ];
 }
+
+/** The same description as one paragraph. */
+export const summarize = (config) => describe(config).join(' ');
 
 /**
  * Reads a JSON file someone already has (for example the one on their drive).
@@ -79,7 +108,7 @@ export function summarize(config) {
 export function parseImported(text) {
   let data;
   try { data = JSON.parse(String(text).replace(/^﻿/, '')); }
-  catch { return { error: "this file isn't valid JSON, so nothing was loaded from it" }; }
+  catch { return { error: "this file isn't valid JSON, so nothing was loaded from it. a file like this could stop the amp reading your settings" }; }
   if (!data || typeof data !== 'object' || Array.isArray(data)) return { error: "this JSON file doesn't hold a set of settings, so nothing was loaded from it" };
   const config = { ...DEFAULTS }, notes = [];
   for (const k of KEYS) {
@@ -92,15 +121,12 @@ export function parseImported(text) {
   return { config, notes };
 }
 
-/** Checks a file name typed by the person. Returns { name } or { error }. */
-export function checkFileName(text) {
-  const s = String(text ?? '').trim();
-  if (!s) return { error: 'type the name of the .json file on your drive' };
-  if (/[\\/:*?"<>|\u0000-\u001f]/.test(s)) return { error: 'a file name can’t contain / \\ : * ? " < > |' };
-  if (!/\.json$/i.test(s)) return { error: 'the name must end in .json' };
-  if (s.length > 200) return { error: 'that name is too long' };
-  return { name: s };
-}
+/**
+ * Is this the expected settings file name? USB drives are usually formatted FAT32 or exFAT, which ignore letter case,
+ * so "Playback.JSON" counts; "playback (1).json" (what a browser makes when Downloads already holds one) or
+ * "playback.json.json" does not.
+ */
+export const isExpectedFileName = (name) => String(name ?? '').toLowerCase() === FILE_NAME;
 
 /** Same object, same values? (used to show "changed from default") */
 export const isDefault = (config) => KEYS.every((k) => config[k] === DEFAULTS[k]);
